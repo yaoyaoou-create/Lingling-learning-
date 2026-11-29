@@ -1,951 +1,213 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>數學探索島 · Maths Day 18 港幣小超市</title>
-  <link rel="stylesheet" href="theme.css?v=1">
-  <script src="report-hub.js?v=3"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>P.26-29《聖誕節》每日課堂</title>
+  <link rel="stylesheet" href="theme.css?v=1" />
   <style>
     * {
       box-sizing: border-box;
       touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
+
     html, body {
       margin: 0;
       padding: 0;
-      min-height: 100vh;
-      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
-      background: linear-gradient(135deg, #ecfdf5 0%, #fef3c7 55%, #e0f2fe 100%);
-      color: #1e293b;
+      min-height: 100dvh;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      background: linear-gradient(160deg, #fee2e2 0%, #fef3c7 52%, #dcfce7 100%);
+      color: #450a0a;
+      overflow-x: hidden;
+    }
+
+    body {
       display: block !important;
+      padding: 16px 14px 24px;
     }
-    .app-shell {
-      max-width: 820px;
+
+    .board {
+      max-width: 860px;
       margin: 0 auto;
-      padding: 10px 14px 24px;
-      min-height: 100vh;
+      background: #ffffff;
+      border: 5px solid #ef4444;
+      border-radius: 32px;
+      padding: 18px 18px 22px;
+      box-shadow: 0 10px 0 #b91c1c, 0 18px 34px rgba(185, 28, 28, 0.16);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
-    /* 頂部導航列（圓點獨立換行，絕不切字） */
-    .top-nav {
-      background: rgba(255, 255, 255, 0.94);
-      border: 3px solid #fff;
-      border-radius: 20px;
-      padding: 8px 12px;
-      box-shadow: 0 5px 0 #cbd5e1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .nav-row {
+
+    /* 頂部導航列（手機與 iPad 不切字） */
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    .nav-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.92rem;
-      font-weight: 900;
-      cursor: pointer;
+
+    .nav-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-    .nav-btn:active { transform: translateY(2px); }
-    .btn-home { background: #fde68a; color: #92400e; box-shadow: 0 3px 0 #d97706; }
-    .btn-replay { background: #bae6fd; color: #0369a1; box-shadow: 0 3px 0 #0284c7; }
-    .day-title {
-      font-size: 1.05rem;
-      font-weight: 900;
-      color: #065f46;
-      text-align: center;
-      flex: 1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .step-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
       gap: 6px;
-      flex-wrap: wrap;
-    }
-    .step-dot {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: none;
-      font-size: 0.85rem;
-      font-weight: 900;
-      background: #e2e8f0;
-      color: #475569;
-      cursor: pointer;
-      box-shadow: 0 3px 0 #cbd5e1;
-      transition: all 0.15s;
-    }
-    .step-dot.active {
-      background: #10b981;
-      color: #fff;
-      box-shadow: 0 3px 0 #047857;
-      transform: scale(1.1);
-    }
-    .step-dot.done {
-      background: #34d399;
-      color: #fff;
-      box-shadow: 0 3px 0 #059669;
-    }
-    .step-dot.hinted {
-      background: #fbbf24;
-      color: #78350f;
-      box-shadow: 0 3px 0 #d97706;
-    }
-    /* Anna 老師橫幅 */
-    .anna-bar {
-      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
-      border: 3px solid #fff;
-      border-radius: 18px;
-      padding: 10px 14px;
-      box-shadow: 0 5px 0 #eab308;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-    .anna-avatar {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.9rem;
-      flex-shrink: 0;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    }
-    .anna-text {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #713f12;
-      line-height: 1.4;
-      flex: 1;
-    }
-    /* 主舞台（iPad 豎屏緊湊置中） */
-    .stage-card {
-      background: linear-gradient(to bottom, #ffffff, #f0fdf4);
-      border: 4px solid #fff;
-      border-radius: 26px;
-      padding: 16px 16px 22px;
-      box-shadow: 0 8px 0 #cbd5e1, 0 12px 24px rgba(0,0,0,0.08);
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-    }
-    .q-badge {
-      background: #d1fae5;
-      color: #065f46;
-      border: 2px solid #6ee7b7;
+      text-decoration: none;
+      padding: 8px 16px;
       border-radius: 999px;
-      padding: 4px 14px;
+      font-size: 15px;
       font-weight: 900;
-      font-size: 0.9rem;
+      transition: transform 0.14s ease;
+      flex-shrink: 0;
     }
-    .reveal-banner {
-      width: 100%;
-      max-width: 620px;
-      min-height: 46px;
-      border-radius: 16px;
+    .nav-pill:active {
+      transform: translateY(2px);
+    }
+
+    .nav-back {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 3px solid #fca5a5;
+      box-shadow: 0 4px 0 #f87171;
+    }
+
+    .nav-home {
+      background: #f0fdf4;
+      color: #166534;
+      border: 3px solid #86efac;
+      box-shadow: 0 4px 0 #4ade80;
+    }
+
+    .unit-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #991b1b;
+      text-align: center;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    /* Anna 老師歡迎橫幅 */
+    .teacher-banner {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 6px 14px;
-      font-weight: 900;
-      font-size: 1.15rem;
-      text-align: center;
-    }
-    .reveal-banner.idle {
-      background: #f8fafc;
-      color: #64748b;
-      border: 2px dashed #cbd5e1;
-      font-size: 0.98rem;
-    }
-    .reveal-banner.success {
-      background: #dcfce7;
-      color: #15803d;
-      border: 3px solid #4ade80;
-    }
-    .reveal-banner.gentle-hint-box {
-      background: #fef3c7;
-      color: #b45309;
-      border: 3px solid #fbbf24;
-    }
-    /* 視覺展示區 */
-    .visual-box {
-      width: 100%;
-      max-width: 620px;
-      background: #fff;
-      border: 3px solid #e2e8f0;
+      gap: 12px;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 3px solid #f59e0b;
       border-radius: 22px;
-      padding: 16px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
+      padding: 12px 16px;
+      box-shadow: 0 5px 0 #d97706;
     }
-    /* 靜音自主點數實物（嚴禁顯示數字標籤） */
-    .countable-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+
+    .teacher-icon {
+      font-size: 34px;
+      flex-shrink: 0;
     }
-    .count-item {
-      width: 62px;
-      height: 62px;
-      border-radius: 16px;
-      background: #fefce8;
-      border: 2px solid #fde047;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.35rem;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.12s, box-shadow 0.12s;
-    }
-    .count-item.tapped {
-      background: #dcfce7;
-      border-color: #22c55e;
-      transform: scale(1.08);
-      box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
-    }
-    .count-item.tapped::after {
-      content: "✨";
-      position: absolute;
-      top: -6px;
-      right: -4px;
-      font-size: 1rem;
-      pointer-events: none;
-    }
-    .count-item.empty-slot {
-      background: #f8fafc;
-      border: 3px dashed #94a3b8;
-      color: #94a3b8;
-      font-size: 1.7rem;
+
+    .teacher-msg {
+      font-size: 16px;
       font-weight: 900;
+      line-height: 1.45;
+      color: #78350f;
     }
-    .count-item.crossed {
-      opacity: 0.35;
-      background: #f1f5f9;
-      border: 2px dashed #cbd5e1;
-      pointer-events: none;
-    }
-    .count-item.crossed::before {
-      content: "";
-      position: absolute;
-      width: 75%;
-      height: 4px;
-      background: #f97316;
-      transform: rotate(-35deg);
-      border-radius: 4px;
-    }
-    /* 蛋盒／禮盒分格 */
-    .carton-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      background: #fffbeb;
-      border: 3px solid #fcd34d;
-      border-radius: 18px;
-      padding: 12px;
-    }
-    /* 跳數分組 */
-    .skip-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .skip-group {
-      background: #eff6ff;
-      border: 3px solid #93c5fd;
-      border-radius: 16px;
-      padding: 8px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      min-width: 82px;
-    }
-    .skip-num {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: #1d4ed8;
-    }
-    .skip-group.q-mark {
-      background: #fef3c7;
-      border: 3px dashed #f59e0b;
-    }
-    /* 方位展示 */
-    .pos-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      width: 100%;
-    }
-    .pos-card {
-      flex: 1;
-      max-width: 150px;
-      background: #f8fafc;
-      border: 3px solid #cbd5e1;
-      border-radius: 18px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-    .pos-card.center {
-      background: #ecfdf5;
-      border-color: #34d399;
-    }
-    /* 比較相差對齊列 */
-    .compare-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-      align-items: flex-start;
-      padding-left: 10px;
-    }
-    .compare-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    /* 選項區 */
-    .options-grid {
+
+    /* 6 日課程卡片網格（iPad 3x2 單屏無須捲動） */
+    .days-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      width: 100%;
-      max-width: 560px;
-    }
-    .options-grid.cols-3 {
       grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 4px;
     }
-    .opt-btn {
-      background: #fff;
-      border: 3px solid #cbd5e1;
-      border-radius: 20px;
-      padding: 16px 10px;
-      font-size: 2rem;
-      font-weight: 900;
-      color: #1e293b;
-      cursor: pointer;
-      box-shadow: 0 6px 0 #cbd5e1;
+
+    .day-card {
+      text-decoration: none;
+      border-radius: 24px;
+      padding: 18px 12px;
+      min-height: 148px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: transform 0.1s;
-    }
-    .opt-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #cbd5e1; }
-    .opt-btn.correct {
-      background: #dcfce7;
-      border-color: #22c55e;
-      color: #15803d;
-      box-shadow: 0 6px 0 #16a34a;
-    }
-    .opt-btn.wrong-shake {
-      animation: shake 0.36s;
-      background: #fef3c7;
-      border-color: #f59e0b;
-    }
-    /* 開始遮罩 */
-    .start-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: linear-gradient(135deg, #059669 0%, #10b981 55%, #f59e0b 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .start-card {
-      background: rgba(255,255,255,0.96);
-      border: 4px solid #fff;
-      border-radius: 28px;
-      padding: 28px 22px;
-      max-width: 440px;
-      width: 100%;
       text-align: center;
-      box-shadow: 0 12px 0 rgba(0,0,0,0.16);
+      transition: transform 0.14s ease;
     }
-    .primary-btn {
-      border: none;
-      border-radius: 18px;
-      padding: 13px 28px;
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: #fff;
-      background: linear-gradient(135deg, #10b981, #059669);
-      box-shadow: 0 6px 0 #047857;
+
+    .day-card.unlocked {
+      background: linear-gradient(180deg, #fff5f5 0%, #fee2e2 100%);
+      border: 4px solid #ef4444;
+      box-shadow: 0 6px 0 #b91c1c;
+      color: #991b1b;
       cursor: pointer;
     }
-    .primary-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #047857; }
-    .primary-btn.purple {
-      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-      box-shadow: 0 6px 0 #5b21b6;
+    .day-card.unlocked:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #b91c1c;
     }
-    /* 結算表格 */
-    .result-table {
-      width: 100%;
-      max-width: 640px;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-      background: #fff;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid #cbd5e1;
+
+    .day-card.locked {
+      background: #f8fafc;
+      border: 3px dashed #cbd5e1;
+      color: #94a3b8;
+      pointer-events: none;
+      cursor: default;
     }
-    .result-table th, .result-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #e2e8f0;
-      text-align: left;
+
+    .day-icon {
+      font-size: 42px;
+      line-height: 1.1;
     }
-    .result-table th {
-      background: #ecfdf5;
-      color: #065f46;
+
+    .day-num {
+      font-size: 20px;
       font-weight: 900;
     }
-    .sync-pill {
-      background: #ecfdf5;
-      color: #047857;
-      border: 2px solid #6ee7b7;
-      border-radius: 999px;
-      padding: 6px 14px;
+
+    .day-sub {
+      font-size: 14px;
       font-weight: 800;
-      font-size: 0.9rem;
+      line-height: 1.3;
     }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
-    }
-    @media (max-width: 540px) {
-      .count-item { width: 50px; height: 50px; font-size: 1.9rem; }
-      .opt-btn { font-size: 1.65rem; padding: 13px 8px; }
+
+    @media (max-width: 600px) {
+      .days-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .unit-title {
+        font-size: 19px;
+      }
+      .day-card {
+        min-height: 132px;
+      }
     }
   </style>
 </head>
 <body>
-
-  <!-- 開始歡迎頁 -->
-  <div id="startOverlay" class="start-overlay">
-    <div class="start-card">
-      <div style="font-size:3.8rem; margin-bottom:6px;">🛒🪙✨</div>
-      <h1 style="margin:0 0 8px; font-size:1.75rem; color:#065f46;">Maths Day 18 · 港幣小超市</h1>
-      <p style="margin:0 0 16px; font-size:1rem; font-weight:700; color:#475569; line-height:1.5;">
-        六大維度 10 題大冒險<br>
-        <span style="display:inline-block; margin-top:6px; background:#fef3c7; color:#b45309; padding:4px 12px; border-radius:999px; font-size:0.88rem;">
-          🚀 新解鎖：2 個一數跳數 ＋ 認識港幣 $2 / $5
-        </span>
-      </p>
-      <button class="primary-btn" onclick="startGame()">🔊 推購物車出發！</button>
-    </div>
-  </div>
-
-  <div class="app-shell">
-    <!-- 頂部導航與隨按即跳圓點 -->
-    <div class="top-nav">
-      <div class="nav-row">
-        <button class="nav-btn btn-home" onclick="goHome()">🏠 返回</button>
-        <div class="day-title">🛒 Day 18 · 港幣小超市</div>
-        <button class="nav-btn btn-replay" onclick="replayCurrentQuestion()">🔊 聽題目</button>
-      </div>
-      <div class="step-dots" id="stepDots"></div>
+  <main class="board">
+    <div class="top-bar">
+      <a href="index.html?v=1" class="nav-pill nav-back">🏠 返回學習大門</a>
+      <h1 class="unit-title">🎄 P.26-29《聖誕節》每日課堂</h1>
+      <a href="index.html?v=1" class="nav-pill nav-home">✨ 樂園首頁</a>
     </div>
 
-    <!-- Anna 老師常駐橫幅 -->
-    <div class="anna-bar" onclick="replayCurrentQuestion()">
-      <div class="anna-avatar">🧚‍♀️</div>
-      <div class="anna-text" id="annaText">歡迎嚟到港幣小超市！準備好同 Anna 老師一齊去買嘢未呀？</div>
+    <div class="teacher-banner">
+      <div class="teacher-icon">👩‍🏫</div>
+      <div class="teacher-msg">Hello 玲玲！今日由 Anna 老師同你一齊玩《聖誕節》Day 1 生字拆字魔法課（主耶穌・聖誕節・禮物），快啲撳下面紅色卡片開始啦！</div>
     </div>
 
-    <!-- 主舞台 -->
-    <div class="stage-card" id="stageCard"></div>
-  </div>
+    <section class="days-grid" aria-label="聖誕節六日課堂列表">
+      <a href="cn-p26-p29-d1.html?v=1" class="day-card unlocked"><span class="day-icon">🎄</span><span class="day-num">Day 1</span><span class="day-sub">聖誕生字拆字魔法</span></a>
+      <a href="cn-p26-p29-d2.html?v=1" class="day-card unlocked"><span class="day-icon">🎁</span><span class="day-num">Day 2</span><span class="day-sub">生字重溫＋句式</span></a>
+      <a href="cn-p26-p29-d3.html?v=1" class="day-card unlocked"><span class="day-icon">🎵</span><span class="day-num">Day 3</span><span class="day-sub">兒歌《聖誕節》</span></a>
+      <a href="cn-p26-p29-d4.html?v=1" class="day-card unlocked"><span class="day-icon">🎄</span><span class="day-num">Day 4</span><span class="day-sub">聖誕節重溫與自己做</span></a>
+      <a href="cn-p26-p29-d5.html?v=1" class="day-card unlocked"><span class="day-icon">🎶</span><span class="day-num">Day 5</span><span class="day-sub">雙兒歌綜合與接龍</span></a>
+      <a href="cn-p26-p29-d6.html?v=1" class="day-card unlocked"><span class="day-icon">🎓</span><span class="day-num">Day 6</span><span class="day-sub">畢業課 · L2構詞</span></a>
 
-  <script>
-    // ========= 1. 廣東話防 GC 安全語音引擎（播完先跳題） =========
-    window.utterancePool = [];
-    let hkVoice = null;
-    let activeTimers = [];
-    let currentQuestionSpeech = '';
-    let isLocked = false;
-
-    function initVoices() {
-      const vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-      hkVoice = vs.find(v => v.lang === 'zh-HK')
-             || vs.find(v => v.lang && v.lang.toLowerCase().includes('hk'))
-             || vs.find(v => v.lang && v.lang.toLowerCase().includes('zh-tw'))
-             || vs[0] || null;
-    }
-    if (window.speechSynthesis) {
-      initVoices();
-      window.speechSynthesis.onvoiceschanged = initVoices;
-    }
-
-    function clearTimers() {
-      activeTimers.forEach(t => clearTimeout(t));
-      activeTimers = [];
-    }
-    function safeTimeout(fn, ms) {
-      const id = setTimeout(fn, ms);
-      activeTimers.push(id);
-      return id;
-    }
-    function stopAllSpeech() {
-      clearTimers();
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-    }
-
-    function speakCantonese(text, onDone = null) {
-      if (!window.speechSynthesis) {
-        if (onDone) safeTimeout(onDone, 700);
-        return;
-      }
-      window.speechSynthesis.cancel();
-      safeTimeout(() => {
-        const u = new SpeechSynthesisUtterance(text);
-        if (!hkVoice) initVoices();
-        if (hkVoice) u.voice = hkVoice;
-        u.lang = 'zh-HK';
-        u.rate = 0.76;
-        u.pitch = 1.05;
-        window.utterancePool.push(u);
-        if (window.utterancePool.length > 20) window.utterancePool.shift();
-
-        let done = false;
-        const finishOnce = () => {
-          if (done) return;
-          done = true;
-          if (onDone) onDone();
-        };
-        u.onend = () => safeTimeout(finishOnce, 700);
-        u.onerror = () => safeTimeout(finishOnce, 500);
-        // 保險秒數防卡死
-        safeTimeout(finishOnce, Math.max(4200, text.length * 380 + 1400));
-
-        window.speechSynthesis.speak(u);
-      }, 40);
-    }
-
-    function replayCurrentQuestion() {
-      if (currentQuestionSpeech) speakCantonese(currentQuestionSpeech);
-    }
-
-    function goHome() {
-      stopAllSpeech();
-      window.location.href = 'index.html?v=4';
-    }
-
-    // ========= 2. 香港硬幣清晰 SVG 產生器 =========
-    function coinSVG(val) {
-      if (val === 1) {
-        return `<svg width="74" height="74" viewBox="0 0 80 80">
-          <circle cx="40" cy="40" r="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="4"/>
-          <circle cx="40" cy="40" r="28" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 2"/>
-          <text x="40" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="#334155">$1</text>
-          <text x="40" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">壹圓</text>
-        </svg>`;
-      }
-      if (val === 2) {
-        // 香港 2 蚊 12 瓣波浪邊特色外框
-        return `<svg width="78" height="78" viewBox="0 0 80 80">
-          <path d="M40,4 C45,4 48,8 53,7 C58,6 62,11 65,15 C68,19 73,22 73,27 C73,32 76,36 76,40 C76,44 73,48 73,53 C73,58 68,61 65,65 C62,69 58,74 53,73 C48,72 45,76 40,76 C35,76 32,72 27,73 C22,74 18,69 15,65 C12,61 7,58 7,53 C7,48 4,44 4,40 C4,36 7,32 7,27 C7,22 12,19 15,15 C18,11 22,6 27,7 C32,8 35,4 40,4 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="3.5"/>
-          <text x="40" y="39" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a">$2</text>
-          <text x="40" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">貳圓</text>
-        </svg>`;
-      }
-      if (val === 5) {
-        return `<svg width="80" height="80" viewBox="0 0 80 80">
-          <circle cx="40" cy="40" r="36" fill="#f1f5f9" stroke="#64748b" stroke-width="5"/>
-          <circle cx="40" cy="40" r="29" fill="none" stroke="#94a3b8" stroke-width="2"/>
-          <text x="40" y="39" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">$5</text>
-          <text x="40" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">伍圓</text>
-        </svg>`;
-      }
-      // $10 金銀雙色硬幣
-      return `<svg width="78" height="78" viewBox="0 0 80 80">
-        <circle cx="40" cy="40" r="35" fill="#fde047" stroke="#ca8a04" stroke-width="4"/>
-        <circle cx="40" cy="40" r="23" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-        <text x="40" y="38" text-anchor="middle" font-size="20" font-weight="900" fill="#1e293b">$10</text>
-        <text x="40" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">拾圓</text>
-      </svg>`;
-    }
-
-    // ========= 3. 10 題數據驅動題庫（方案 B 六維全覆蓋） =========
-    const quizData = [
-      {
-        id: 1, dim: 'ADD', skill_id: 'ADD-1', level: 'L1',
-        reportLabel: '5至10分合(6的組成)',
-        badge: '🥚 第 1 題 · 6 的組成',
-        speech: '第一題！雞蛋盒一共有六格，入面已經放咗四隻雞蛋，仲差幾多隻雞蛋先裝滿六格呢？可以撳空位自己數下！',
-        hint: '數一數虛線空位有幾多個呀？',
-        praise: '答啱喇！四同二合埋就係六！',
-        answer: '2',
-        options: ['1', '2', '3'],
-        renderVisual: () => `
-          <div style="font-weight:800; color:#92400e;">雞蛋盒總共裝 6 隻（撳一撳可以自己靜音數）</div>
-          <div class="carton-grid">
-            ${[1,1,1,1].map(() => `<div class="count-item" onclick="tapCount(this)">🥚</div>`).join('')}
-            ${[0,0].map(() => `<div class="count-item empty-slot" onclick="tapCount(this)">？</div>`).join('')}
-          </div>
-        `
-      },
-      {
-        id: 2, dim: 'LOG', skill_id: 'LOG-2', level: 'L1',
-        reportLabel: '分類與配對(唔同類)',
-        badge: '🍎 第 2 題 · 超市水果架分類',
-        speech: '第二題！超市水果架上面擺錯咗一樣嘢！睇清楚下面四樣嘢，邊一樣唔係水果，唔同類呢？',
-        hint: '搵出邊一樣唔係食落肚嘅水果呀！',
-        praise: '好眼力！波鞋唔係水果，搵啱喇！',
-        answer: '👟',
-        options: ['🍎', '🍌', '🍇', '👟'],
-        optLabels: { '🍎': '蘋果', '🍌': '香蕉', '🍇': '提子', '👟': '波鞋' },
-        renderVisual: () => `
-          <div style="font-size:1.1rem; font-weight:900; color:#065f46;">🛒 邊一樣唔屬於「水果類」？</div>
-        `
-      },
-      {
-        id: 3, dim: 'NUM', skill_id: 'NUM-3', level: 'L2',
-        reportLabel: '雙數跳數(2個一數)',
-        badge: '🚀 第 3 題 · L2 兩個一數跳數',
-        speech: '第三題新挑戰！牛奶兩盒兩盒咁數：二、四、六，下一個數字係幾多呢？你可以逐盒撳嚟自己數！',
-        hint: '六之後再加多兩盒，數吓係七、定係八呀？',
-        praise: '超勁呀！二、四、六、八，兩個一數過關！',
-        answer: '8',
-        options: ['7', '8', '9'],
-        renderVisual: () => `
-          <div class="skip-row">
-            <div class="skip-group"><div class="countable-row"><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div></div><div class="skip-num">2</div></div>
-            <div class="skip-group"><div class="countable-row"><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div></div><div class="skip-num">4</div></div>
-            <div class="skip-group"><div class="countable-row"><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div></div><div class="skip-num">6</div></div>
-            <div class="skip-group q-mark"><div class="countable-row"><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div></div><div class="skip-num" style="color:#d97706;">？</div></div>
-          </div>
-        `
-      },
-      {
-        id: 4, dim: 'APP', skill_id: 'APP-3', level: 'L2',
-        reportLabel: '香港硬幣($2硬幣)',
-        badge: '🪙 第 4 題 · L2 認識港幣 $2',
-        speech: '第四題！港幣小超市開張喇！請問下面邊一個係波浪邊嘅「兩蚊」硬幣呢？',
-        hint: '搵出邊緣一格格波浪形，上面寫住二字嗰個硬幣呀！',
-        praise: '答啱喇！波浪邊嗰個就係兩蚊硬幣！',
-        answer: '2',
-        isCoin: true,
-        options: ['1', '2', '5', '10'],
-        renderVisual: () => `
-          <div style="font-size:1.15rem; font-weight:900; color:#b45309;">🪙 請搵出「兩蚊」($2) 波浪邊硬幣！</div>
-        `
-      },
-      {
-        id: 5, dim: 'SPA', skill_id: 'SPA-1', level: 'L1',
-        reportLabel: '上下前後左右方位(右邊)',
-        badge: '🧭 第 5 題 · 左右方位',
-        speech: '第五題！收銀機擺喺中間，請問收銀機嘅「右邊」擺咗邊一樣食物呢？',
-        hint: '舉起你寫字同拎匙羹嗰隻右手，望向同一邊搵呀！',
-        praise: '答啱晒！芝士就喺收銀機嘅右邊！',
-        answer: '🧀',
-        options: ['🍞', '🧀'],
-        optLabels: { '🍞': '麵包', '🧀': '芝士' },
-        renderVisual: () => `
-          <div class="pos-row">
-            <div class="pos-card"><div style="font-size:3rem;">🍞</div><div style="font-weight:800; color:#64748b;">⬅️ 呢邊</div></div>
-            <div class="pos-card center"><div style="font-size:3rem;">🛒</div><div style="font-weight:900; color:#047857;">中間</div></div>
-            <div class="pos-card"><div style="font-size:3rem;">🧀</div><div style="font-weight:800; color:#64748b;">呢邊 ➡️</div></div>
-          </div>
-        `
-      },
-      {
-        id: 6, dim: 'ADD', skill_id: 'ADD-1', level: 'L1',
-        reportLabel: '5至10分合(7的組成)',
-        badge: '🍎 第 6 題 · 7 的組成',
-        speech: '第六題！蘋果禮盒一共有七格，已經放咗五個紅蘋果，仲要加多幾個先湊夠七個呢？',
-        hint: '撳一撳虛線空位，數吓仲有幾個吉位呀！',
-        praise: '好叻呀！五同二合埋就係七，補漏成功！',
-        answer: '2',
-        options: ['1', '2', '3'],
-        renderVisual: () => `
-          <div style="font-weight:800; color:#991b1b;">蘋果禮盒總共裝 7 個（撳一撳靜音數）</div>
-          <div class="carton-grid">
-            ${[1,1,1,1,1].map(() => `<div class="count-item" onclick="tapCount(this)">🍎</div>`).join('')}
-            ${[0,0].map(() => `<div class="count-item empty-slot" onclick="tapCount(this)">？</div>`).join('')}
-          </div>
-        `
-      },
-      {
-        id: 7, dim: 'ADD', skill_id: 'ADD-2', level: 'L1',
-        reportLabel: '10以內基礎加法(4+3)',
-        badge: '🍓 第 7 題 · 基礎加法 4+3',
-        speech: '第七題！購物車入面有四粒士多啤梨，再買多三粒，夾埋總共有幾多粒士多啤梨呢？可以逐粒撳嚟自己數！',
-        hint: '先數左邊四粒，再接著數埋右邊三粒呀！',
-        praise: '答啱喇！四加三等於七！',
-        answer: '7',
-        options: ['6', '7', '8'],
-        renderVisual: () => `
-          <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
-            <div class="countable-row" style="background:#fff1f2; padding:10px; border-radius:16px; border:2px solid #fda4af;">
-              ${[1,2,3,4].map(() => `<div class="count-item" onclick="tapCount(this)">🍓</div>`).join('')}
-            </div>
-            <div style="font-size:2rem; font-weight:900; color:#e11d48;">＋</div>
-            <div class="countable-row" style="background:#fff1f2; padding:10px; border-radius:16px; border:2px solid #fda4af;">
-              ${[1,2,3].map(() => `<div class="count-item" onclick="tapCount(this)">🍓</div>`).join('')}
-            </div>
-          </div>
-          <div style="font-size:1.35rem; font-weight:900; color:#be123c;">4 ＋ 3 ＝ ？</div>
-        `
-      },
-      {
-        id: 8, dim: 'SUB', skill_id: 'SUB-1', level: 'L1',
-        reportLabel: '10以內基礎減法(6-2)',
-        badge: '🍩 第 8 題 · 基礎減法 6-2',
-        speech: '第八題！貨架上原本有六個冬甩，客人買走咗兩個，仲剩返幾個冬甩呢？數吓未劃走嗰啲！',
-        hint: '只係數清楚仲留喺度、未劃走嘅冬甩有幾個呀！',
-        praise: '好快手！六減二等於四！',
-        answer: '4',
-        options: ['3', '4', '5'],
-        renderVisual: () => `
-          <div class="countable-row">
-            ${[1,2,3,4].map(() => `<div class="count-item" onclick="tapCount(this)">🍩</div>`).join('')}
-            ${[5,6].map(() => `<div class="count-item crossed">🍩</div>`).join('')}
-          </div>
-          <div style="font-size:1.35rem; font-weight:900; color:#9a3412;">6 － 2 ＝ ？</div>
-        `
-      },
-      {
-        id: 9, dim: 'APP', skill_id: 'APP-3', level: 'L2',
-        reportLabel: '香港硬幣($5硬幣)',
-        badge: '🪙 第 9 題 · L2 認識港幣 $5',
-        speech: '第九題！買一盒五蚊嘅鮮奶，應該要畀下面邊一個「五蚊」硬幣呢？',
-        hint: '搵出圓形銀色、寫住大大個五字嗰個硬幣呀！',
-        praise: '答啱晒！你已經識得認兩蚊同五蚊港幣喇！',
-        answer: '5',
-        isCoin: true,
-        options: ['1', '2', '5', '10'],
-        renderVisual: () => `
-          <div style="font-size:1.15rem; font-weight:900; color:#0369a1;">🥛 一盒鮮奶 $5 — 請揀出「五蚊」($5) 硬幣！</div>
-        `
-      },
-      {
-        id: 10, dim: 'SUB', skill_id: 'SUB-3', level: 'L2',
-        reportLabel: '比較相差(多幾個)',
-        badge: '🍊 第 10 題 · L2 比較相差',
-        speech: '最後一題！上面有六個橙，下面有四個檸檬，大家已經排齊晒隊。請問橙比檸檬「多幾個」呢？',
-        hint: '睇吓橙仔多咗出嚟、下面無檸檬配對嘅有幾個呀！',
-        praise: '答啱喇！橙比檸檬多兩個，十題全部滿分完成！',
-        answer: '2',
-        options: ['1', '2', '3'],
-        renderVisual: () => `
-          <div class="compare-wrap">
-            <div class="compare-line">
-              ${[1,2,3,4,5,6].map(() => `<div class="count-item" style="width:48px;height:48px;font-size:1.85rem;" onclick="tapCount(this)">🍊</div>`).join('')}
-            </div>
-            <div class="compare-line">
-              ${[1,2,3,4].map(() => `<div class="count-item" style="width:48px;height:48px;font-size:1.85rem;" onclick="tapCount(this)">🍋</div>`).join('')}
-            </div>
-          </div>
-        `
-      }
-    ];
-
-    // ========= 4. 狀態管理與互動邏輯 =========
-    let currentIdx = 0;
-    let qStartTs = 0;
-    let currentHadHint = false;
-    const records = quizData.map(() => ({ done: false, firstTryCorrect: true, sec: 0 }));
-
-    function renderDots() {
-      const wrap = document.getElementById('stepDots');
-      wrap.innerHTML = quizData.map((q, i) => {
-        const r = records[i];
-        let cls = 'step-dot';
-        if (i === currentIdx) cls += ' active';
-        else if (r.done) cls += r.firstTryCorrect ? ' done' : ' hinted';
-        return `<button class="${cls}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
-      }).join('');
-    }
-
-    function startGame() {
-      document.getElementById('startOverlay').style.display = 'none';
-      jumpToQuestion(0);
-    }
-
-    function jumpToQuestion(idx) {
-      stopAllSpeech();
-      isLocked = false;
-      currentIdx = idx;
-      currentHadHint = false;
-      qStartTs = Date.now();
-      renderDots();
-      renderQuestion();
-    }
-
-    // 靜音自主點數（僅視覺彈跳發光＋小星星，嚴禁播數或標數字）
-    function tapCount(el) {
-      el.classList.toggle('tapped');
-    }
-
-    function renderQuestion() {
-      const q = quizData[currentIdx];
-      currentQuestionSpeech = q.speech;
-      document.getElementById('annaText').textContent = q.speech;
-
-      const colsClass = q.options.length === 3 ? 'options-grid cols-3' : 'options-grid';
-      const optionsHtml = q.options.map(opt => {
-        if (q.isCoin) {
-          return `<button class="opt-btn" onclick="checkAnswer(this, '${opt}')">${coinSVG(Number(opt))}<span style="font-size:1rem;color:#475569;">$${opt}</span></button>`;
-        }
-        const sub = q.optLabels && q.optLabels[opt] ? `<span style="font-size:0.95rem;color:#475569;">${q.optLabels[opt]}</span>` : '';
-        return `<button class="opt-btn" onclick="checkAnswer(this, '${opt}')"><span>${opt}</span>${sub}</button>`;
-      }).join('');
-
-      document.getElementById('stageCard').innerHTML = `
-        <div class="q-badge">${q.badge}</div>
-        <div class="reveal-banner idle" id="revealBanner">🛒 聽清楚 Anna 老師提問，揀出正確答案！</div>
-        <div class="visual-box">${q.renderVisual()}</div>
-        <div class="${colsClass}">${optionsHtml}</div>
-      `;
-      speakCantonese(q.speech);
-    }
-
-    function checkAnswer(btn, choice) {
-      if (isLocked) return;
-      const q = quizData[currentIdx];
-      const banner = document.getElementById('revealBanner');
-
-      if (choice === q.answer) {
-        isLocked = true;
-        btn.classList.add('correct');
-        const sec = Math.max(1, Math.round((Date.now() - qStartTs) / 1000));
-        records[currentIdx] = {
-          done: true,
-          firstTryCorrect: !currentHadHint,
-          sec
-        };
-        renderDots();
-
-        banner.className = 'reveal-banner success';
-        banner.textContent = `🎉 ${q.praise}`;
-        speakCantonese(q.praise, () => {
-          if (currentIdx + 1 < quizData.length) {
-            jumpToQuestion(currentIdx + 1);
-          } else {
-            renderSummary();
-          }
-        });
-      } else {
-        currentHadHint = true;
-        btn.classList.add('wrong-shake');
-        setTimeout(() => btn.classList.remove('wrong-shake'), 380);
-        banner.className = 'reveal-banner gentle-hint-box';
-        banner.textContent = `💡 ${q.hint}`;
-        speakCantonese(`唔緊要呀，${q.hint}`);
-      }
-    }
-
-    // ========= 5. 結算表格＋雙保險戰報與儀表板自動同步 =========
-    function renderSummary() {
-      stopAllSpeech();
-      renderDots();
-
-      const parts = [];
-      const skillMap = {};
-      quizData.forEach((q, i) => {
-        const r = records[i].done ? records[i] : { done: true, firstTryCorrect: false, sec: 1 };
-        const statusTxt = r.firstTryCorrect ? '1次答對' : '需提示';
-        parts.push(`Q${q.id} ${q.reportLabel}: ${r.sec}s(${statusTxt})`);
-
-        if (!skillMap[q.skill_id]) {
-          skillMap[q.skill_id] = { dim: q.dim, skill_id: q.skill_id, level: q.level, total: 0, correct: 0, sumSec: 0 };
-        }
-        skillMap[q.skill_id].total += 1;
-        if (r.firstTryCorrect) skillMap[q.skill_id].correct += 1;
-        skillMap[q.skill_id].sumSec += r.sec;
-      });
-
-      const skillStats = Object.values(skillMap).map(s => ({
-        dim: s.dim,
-        skill_id: s.skill_id,
-        level: s.level,
-        total: s.total,
-        correct: s.correct,
-        avg_sec: Math.round((s.sumSec / Math.max(1, s.total)) * 10) / 10
-      }));
-
-      const reportText = `【數學測驗回報】Day 18（港幣小超市） | ${parts.join(' | ')}`;
-
-      if (window.LinglingReport && typeof window.LinglingReport.save === 'function') {
-        window.LinglingReport.save('數學探索島', 'Maths Day 18（港幣小超市）', reportText, {
-          term: 'K2-T1',
-          skill_stats: skillStats
-        });
-      }
-
-      const rowsHtml = quizData.map((q, i) => {
-        const r = records[i];
-        return `<tr>
-          <td><strong>Q${q.id}</strong></td>
-          <td>${q.reportLabel}</td>
-          <td>${r.sec}s</td>
-          <td>${r.firstTryCorrect ? '✅ 1次答對' : '💡 需提示'}</td>
-        </tr>`;
-      }).join('');
-
-      document.getElementById('annaText').textContent = '🏆 恭喜玲玲完成港幣小超市全部 10 題大冒險！';
-      document.getElementById('stageCard').innerHTML = `
-        <div style="font-size:3.5rem;">🏆🛒🪙</div>
-        <h2 style="margin:0; color:#065f46; font-size:1.55rem;">Maths Day 18 滿貫通關！</h2>
-        <div class="sync-pill">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
-        <table class="result-table">
-          <thead><tr><th>題號</th><th>考核項目</th><th>耗時</th><th>表現</th></tr></thead>
-          <tbody>${rowsHtml}</tbody>
-        </table>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-          <button class="primary-btn purple" onclick="copyReport()">📋 一鍵複製進度暗號俾 Anna 老師</button>
-          <button class="primary-btn" onclick="goHome()">🏠 返回數學探索島</button>
-        </div>
-        <textarea id="hiddenReport" style="position:absolute; left:-9999px;">${reportText}</textarea>
-      `;
-      speakCantonese('恭喜玲玲！你已經完成港幣小超市全部十題挑戰，識得兩個一數又識認港幣，真係超級叻女呀！');
-    }
-
-    function copyReport() {
-      const txt = document.getElementById('hiddenReport').value;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(txt).then(() => alert('已複製 Maths Day 18 進度暗號！'));
-      }
-    }
-  </script>
+    </section>
+  </main>
 </body>
 </html>
