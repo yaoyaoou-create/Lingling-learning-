@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>中文闖關測驗 · P.26-29 聖誕節 Test 1</title>
+  <link rel="stylesheet" href="theme.css?v=1" />
+  <script src="report-hub.js?v=3"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(160deg, #fff1f2 0%, #ffe4e6 45%, #fef2f2 100%);
+      color: #1e293b;
+      display: block !important;
+    }
+    .app-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 14px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 頂部導航（防切字兩行設計） */
+    .top-nav {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #e11d48;
+      border-radius: 20px;
+      padding: 10px 12px;
+      box-shadow: 0 5px 0 #be123c;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nav-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffe4e6;
+      color: #9f1239;
+      border: 2px solid #e11d48;
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 3px 0 #be123c;
+      flex-shrink: 0;
+    }
+    .home-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #be123c; }
+    .quiz-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: #be123c;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 隨按即跳關卡圓點 */
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .step-dot {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 2.5px solid #fda4af;
+      background: #ffffff;
+      color: #9f1239;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .step-dot:active { transform: scale(0.95); }
+    .step-dot.active {
+      background: #e11d48;
+      border-color: #9f1239;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #9f1239;
+    }
+    .step-dot.done {
+      background: #10b981;
+      border-color: #047857;
+      color: #ffffff;
+    }
+
+    /* Anna 老師常駐橫幅 */
+    .teacher-bar {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef08a 100%);
+      border: 3px solid #eab308;
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 0 #ca8a04;
+      cursor: pointer;
+    }
+    .teacher-bar:active { transform: translateY(2px); box-shadow: 0 2px 0 #ca8a04; }
+    .teacher-avatar {
+      font-size: 1.9rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #eab308;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .teacher-text {
+      flex: 1;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #713f12;
+      line-height: 1.35;
+    }
+    .replay-pill {
+      background: #e11d48;
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 #9f1239;
+    }
+
+    /* 主互動舞台（iPad 豎屏緊湊置中，嚴禁 space-between） */
+    .stage-card {
+      background: #ffffff;
+      border: 4px solid #fb7185;
+      border-radius: 26px;
+      padding: 16px 16px 20px;
+      box-shadow: 0 8px 0 #be123c;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* 題目上方揭曉／回饋欄（絕不遮擋選項卡） */
+    .feedback-banner {
+      width: 100%;
+      min-height: 42px;
+      border-radius: 14px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.06rem;
+      font-weight: 900;
+      text-align: center;
+      background: #f8fafc;
+      color: #64748b;
+      border: 2px dashed #cbd5e1;
+    }
+    .feedback-banner.success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 2.5px solid #10b981;
+      animation: popIn 0.25s ease;
+    }
+    .feedback-banner.hint {
+      background: #fef3c7;
+      color: #92400e;
+      border: 2.5px solid #f59e0b;
+      animation: popIn 0.25s ease;
+    }
+
+    .level-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .meta-pill {
+      background: #ffe4e6;
+      color: #be123c;
+      border: 2px solid #fda4af;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 900;
+    }
+    .meta-pill.l2 {
+      background: #ede9fe;
+      color: #6d28d9;
+      border-color: #c4b5fd;
+    }
+
+    .stage-instruction {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #0f172a;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* 第 1 關：純字閃卡 */
+    .flash-card {
+      width: 100%;
+      max-width: 440px;
+      min-height: 170px;
+      background: linear-gradient(145deg, #fff1f2, #ffffff);
+      border: 4px solid #f43f5e;
+      border-radius: 24px;
+      box-shadow: 0 8px 0 #be123c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+    }
+    .flash-word {
+      font-size: 4.1rem;
+      font-weight: 900;
+      color: #9f1239;
+      letter-spacing: 6px;
+      line-height: 1.1;
+    }
+    .flash-timer {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .judge-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 460px;
+    }
+    .judge-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 16px 12px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: #ffffff;
+    }
+    .judge-btn.ok {
+      background: linear-gradient(180deg, #10b981, #059669);
+      box-shadow: 0 6px 0 #047857;
+    }
+    .judge-btn.help {
+      background: linear-gradient(180deg, #f59e0b, #d97706);
+      box-shadow: 0 6px 0 #b45309;
+    }
+    .judge-btn:active { transform: translateY(3px); }
+
+    /* 第 2 關：零劇透盲聽辨詞 */
+    .word-grid-4 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 560px;
+    }
+    .word-card-btn {
+      background: #ffffff;
+      border: 3.5px solid #38bdf8;
+      border-radius: 20px;
+      padding: 20px 10px;
+      font-size: 2.15rem;
+      font-weight: 900;
+      color: #0f172a;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #0284c7;
+      transition: transform 0.12s ease;
+    }
+    .word-card-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #0284c7; }
+    .word-card-btn.correct {
+      background: #10b981;
+      border-color: #047857;
+      color: #ffffff;
+      box-shadow: 0 6px 0 #047857;
+    }
+    .word-card-btn.wrong-shake {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+      animation: shake 0.35s ease;
+    }
+
+    /* 第 3 關：L2 合體字構詞小火車 */
+    .train-track {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #f0fdf4;
+      border: 3px solid #86efac;
+      border-radius: 20px;
+      padding: 14px 16px;
+      width: 100%;
+      max-width: 520px;
+    }
+    .train-head { font-size: 2.6rem; }
+    .train-slot {
+      width: 76px;
+      height: 76px;
+      border-radius: 16px;
+      border: 3px dashed #16a34a;
+      background: #ffffff;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: #15803d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .train-slot.filled {
+      border-style: solid;
+      background: #dcfce7;
+    }
+    .char-pool-6 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 480px;
+    }
+    .char-tile {
+      background: #ffffff;
+      border: 3.5px solid #8b5cf6;
+      border-radius: 18px;
+      padding: 14px 6px;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #4c1d95;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #6d28d9;
+    }
+    .char-tile:active { transform: translateY(3px); box-shadow: 0 3px 0 #6d28d9; }
+    .char-tile.used { opacity: 0.35; pointer-events: none; }
+    .char-tile.wrong-shake { animation: shake 0.35s ease; background: #fef3c7; border-color: #f59e0b; }
+
+    /* 第 4 關：L2 4x4 全字庫語境尋寶 */
+    .maze-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 460px;
+    }
+    .maze-cell {
+      background: #ffffff;
+      border: 3px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px 4px;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #78350f;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #d97706;
+    }
+    .maze-cell:active { transform: translateY(2px); box-shadow: 0 3px 0 #d97706; }
+    .maze-cell.found {
+      background: #10b981;
+      border-color: #047857;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #047857;
+    }
+    .maze-cell.wrong-shake {
+      background: #fef3c7;
+      animation: shake 0.35s ease;
+    }
+
+    /* 第 5 關：L1 + L2 句式積木重組 */
+    .sentence-slots {
+      width: 100%;
+      min-height: 76px;
+      background: #fffbeb;
+      border: 3px dashed #f59e0b;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .placed-block {
+      background: #fef08a;
+      border: 2.5px solid #eab308;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #713f12;
+      cursor: pointer;
+    }
+    .blocks-pool {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .block-btn {
+      background: #ffffff;
+      border: 3px solid #ec4899;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #9d174d;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #be185d;
+    }
+    .block-btn:active { transform: translateY(2px); box-shadow: 0 3px 0 #be185d; }
+    .block-btn.used { opacity: 0.3; pointer-events: none; }
+
+    .small-action-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .sub-btn {
+      background: #f1f5f9;
+      color: #334155;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .submit-btn {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 24px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #047857;
+    }
+
+    /* 啟動頁 */
+    .start-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 241, 242, 0.97);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .start-card {
+      background: #ffffff;
+      border: 4px solid #e11d48;
+      border-radius: 28px;
+      padding: 28px 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 0 #be123c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .start-btn {
+      background: linear-gradient(180deg, #e11d48, #be123c);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 36px;
+      font-size: 1.32rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #881337;
+    }
+
+    /* 結算畫面 */
+    .summary-card {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #fecdd3;
+    }
+    .summary-table th, .summary-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #ffe4e6;
+      text-align: center;
+      font-weight: 700;
+    }
+    .summary-table th {
+      background: #ffe4e6;
+      color: #9f1239;
+      font-weight: 900;
+    }
+    .sync-pill {
+      background: #ecfdf5;
+      color: #047857;
+      border: 2px solid #6ee7b7;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+    .copy-btn {
+      background: #0ea5e9;
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #0369a1;
+    }
+    .retry-btn {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #047857;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @media (max-width: 480px) {
+      .flash-word { font-size: 3.3rem; }
+      .word-card-btn { font-size: 1.8rem; padding: 16px 8px; }
+      .maze-cell { font-size: 1.7rem; padding: 12px 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 啟動解鎖遮罩 -->
+  <div id="startOverlay" class="start-overlay">
+    <div class="start-card">
+      <div style="font-size: 3.6rem;">🎄</div>
+      <h1 style="margin:0; font-size:1.6rem; color:#be123c; font-weight:900;">P.26-29《聖誕節》Test 1</h1>
+      <div style="font-size:1.1rem; font-weight:900; color:#7c3aed;">5 關 3D 魔法盲測 · 加入進階 L2</div>
+      <p style="margin:0; color:#475569; font-size:0.96rem; line-height:1.5;">
+        閃卡認讀 ➔ 零劇透盲聽 ➔ L2 合體字火車<br>
+        ➔ L2 4×4 語境尋寶 ➔ L2 長句積木重組
+      </p>
+      <button class="start-btn" onclick="startQuiz()">🔊 開始魔法闖關！</button>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- 頂部導航 -->
+    <header class="top-nav">
+      <div class="nav-row-1">
+        <a href="index.html" class="home-btn" onclick="stopAllAudio()">🏠 返回樂園</a>
+        <div class="quiz-title">🎄 P.26-29 聖誕節 Test 1（進階 L2）</div>
+      </div>
+      <div id="stepDots" class="step-dots" aria-label="關卡進度導航"></div>
+    </header>
+
+    <!-- Anna 老師語音橫幅（嚴禁印出盲測答案） -->
+    <div class="teacher-bar" onclick="replayCurrentPrompt()">
+      <div class="teacher-avatar">👩‍🏫</div>
+      <div id="teacherText" class="teacher-text">準備好未呀玲玲？一齊入聖誕節魔法盲測啦！</div>
+      <div class="replay-pill">🔊 重聽題目</div>
+    </div>
+
+    <!-- 主互動區 -->
+    <main id="quizStage" class="stage-card">
+      <div id="feedbackBanner" class="feedback-banner">留心聽 Anna 老師嘅指引，慢慢做就得喇！</div>
+      <div id="levelMeta" class="level-meta"></div>
+      <h2 id="stageInstruction" class="stage-instruction"></h2>
+      <div id="interactiveArea" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;"></div>
+    </main>
+
+    <!-- 結算區 -->
+    <section id="summaryStage" class="stage-card summary-card">
+      <div style="font-size: 3.4rem;">🏆</div>
+      <h2 style="margin:0; font-size:1.5rem; color:#be123c; font-weight:900;">聖誕節 Test 1 全 5 關通關！</h2>
+      <div id="summaryStats" style="font-size:1.05rem; font-weight:800; color:#047857; text-align:center;"></div>
+      <div class="sync-pill">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
+      <div style="width:100%; overflow-x:auto;">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>關卡</th>
+              <th>技能維度</th>
+              <th>耗時</th>
+              <th>一次答對</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTbody"></tbody>
+        </table>
+      </div>
+      <div class="small-action-row">
+        <button id="copyBtn" class="copy-btn" onclick="copyReport()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+        <button class="retry-btn" onclick="restartAll()">🔄 再玩一次</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    window.utterancePool = [];
+    let pendingTimers = [];
+    let flashInterval = null;
+    let currentLevel = 0; // 0..4
+    let currentSubIdx = 0;
+    let currentPromptSpeech = "";
+    let itemStartTime = 0;
+    let quizStartTime = 0;
+    let isLocked = false;
+    let hasSubmittedCloud = false;
+    let finalReportText = "";
+
+    const levelNames = ["1 閃卡", "2 盲聽", "3 L2火車", "4 L2尋寶", "5 L2句式"];
+    const levelDone = [false, false, false, false, false];
+    const errorWords = [];
+    const skillLog = {}; // skill_id -> { dim, skill_id, level, total, correct, secSum }
+    const levelStats = [
+      { name: "L1 閃卡認讀", dim: "CN-REC-1", total: 0, correct: 0, sec: 0 },
+      { name: "L2 零劇透盲聽", dim: "CN-LIS-1/2", total: 0, correct: 0, sec: 0 },
+      { name: "L3 L2合體字火車", dim: "CN-MOR-2/3", total: 0, correct: 0, sec: 0 },
+      { name: "L4 L2語境尋寶", dim: "CN-CTX-2", total: 0, correct: 0, sec: 0 },
+      { name: "L5 L2句式積木", dim: "CN-SEN-1/2", total: 0, correct: 0, sec: 0 }
+    ];
+
+    /* 關卡數據定義 */
+    const L1_FLASH = [
+      { word: "聖誕節", dim: "REC", skill_id: "CN-REC-1", level: "L1" },
+      { word: "主耶穌", dim: "REC", skill_id: "CN-REC-1", level: "L1" },
+      { word: "禮物",   dim: "REC", skill_id: "CN-REC-1", level: "L1" },
+      { word: "快樂",   dim: "REC", skill_id: "CN-REC-1", level: "L1" },
+      { word: "愛家人", dim: "REC", skill_id: "CN-REC-1", level: "L1" }
+    ];
+
+    const L2_LISTEN = [
+      {
+        target: "禮物", options: ["禮物", "食物", "水果", "動物"],
+        speech: "請你留心聽，揀出「禮物」！聖誕禮物嘅「禮物」。",
+        dim: "LIS", skill_id: "CN-LIS-1", level: "L1"
+      },
+      {
+        target: "主耶穌", options: ["主耶穌", "聖誕節", "好朋友", "小朋友"],
+        speech: "請你留心聽，揀出「主耶穌」！",
+        dim: "LIS", skill_id: "CN-LIS-2", level: "L2"
+      },
+      {
+        target: "愛", options: ["愛", "家", "快", "唱"],
+        speech: "請你留心聽，揀出「愛」字！老師教我「愛」家人嘅「愛」。",
+        dim: "LIS", skill_id: "CN-LIS-1", level: "L1"
+      },
+      {
+        target: "聖誕節", options: ["聖誕節", "主耶穌", "幼稚園", "電飯鍋"],
+        speech: "請你留心聽，揀出「聖誕節」！",
+        dim: "LIS", skill_id: "CN-LIS-2", level: "L2"
+      },
+      {
+        target: "同學", options: ["同學", "學校", "老師", "朋友"],
+        speech: "進階聽音挑戰！請你留心聽，揀出「同學」！老師同「同學」一齊玩嘅「同學」。",
+        dim: "LIS", skill_id: "CN-LIS-2", level: "L2"
+      }
+    ];
+
+    const L3_TRAIN = [
+      {
+        target: "唱歌", chars: ["唱", "歌", "喝", "高", "快", "樂"],
+        speech: "L2 合體字小火車！請你順序點兩節車廂，拼出「唱歌」！一家快樂來高唱嘅「唱歌」。",
+        dim: "MOR", skill_id: "CN-MOR-3", level: "L2"
+      },
+      {
+        target: "禮物", chars: ["禮", "物", "食", "主", "耶", "穌"],
+        speech: "請你順序點兩節車廂，拼出「禮物」！",
+        dim: "MOR", skill_id: "CN-MOR-2", level: "L1"
+      },
+      {
+        target: "聖誕", chars: ["聖", "誕", "節", "怪", "耳", "口"],
+        speech: "L2 合體字挑戰！請你順序點兩節車廂，拼出「聖誕」！",
+        dim: "MOR", skill_id: "CN-MOR-3", level: "L2"
+      },
+      {
+        target: "老師", chars: ["老", "師", "帥", "學", "校", "家"],
+        speech: "最後一列 L2 火車！請你順序點兩節車廂，拼出「老師」！",
+        dim: "MOR", skill_id: "CN-MOR-3", level: "L2"
+      }
+    ];
+
+    const MAZE_CHARS = [
+      "聖", "誕", "節", "禮",
+      "物", "主", "耶", "穌",
+      "愛", "唱", "歌", "快",
+      "樂", "老", "師", "羊"
+    ];
+
+    const L4_MAZE = [
+      {
+        target: "禮",
+        speech: "語境尋寶第 1 題：請喺迷宮入面搵出「聖誕禮物」嘅「禮」字！",
+        dim: "CTX", skill_id: "CN-CTX-2", level: "L2"
+      },
+      {
+        target: "愛",
+        speech: "語境尋寶第 2 題：兒歌「老師教我愛家人」，請搵出「愛」字喺邊度！",
+        dim: "CTX", skill_id: "CN-CTX-2", level: "L2"
+      },
+      {
+        target: "誕",
+        speech: "語境尋寶第 3 題：請喺迷宮入面搵出「聖誕節」中間嗰個「誕」字！",
+        dim: "CTX", skill_id: "CN-CTX-2", level: "L2"
+      },
+      {
+        target: "唱",
+        speech: "語境尋寶第 4 題：兒歌「一家快樂來高唱」，請搵出「唱」字喺邊度！",
+        dim: "CTX", skill_id: "CN-CTX-2", level: "L2"
+      }
+    ];
+
+    const L5_SENTENCES = [
+      {
+        answer: ["聖誕", "快樂", "！"],
+        shuffled: ["快樂", "！", "聖誕"],
+        full: "聖誕快樂！",
+        speech: "句式積木第 1 題！留心聽，幫我拼出：「聖誕快樂！」",
+        dim: "SEN", skill_id: "CN-SEN-1", level: "L1"
+      },
+      {
+        answer: ["聖誕節", "是", "慶祝", "主耶穌", "降生。"],
+        shuffled: ["主耶穌", "聖誕節", "降生。", "是", "慶祝"],
+        full: "聖誕節是慶祝主耶穌降生。",
+        speech: "L2 長句大挑戰！留心聽，幫我拼出：「聖誕節是慶祝主耶穌降生。」",
+        dim: "SEN", skill_id: "CN-SEN-2", level: "L2"
+      },
+      {
+        answer: ["老師", "教我", "愛", "家人。"],
+        shuffled: ["愛", "老師", "家人。", "教我"],
+        full: "老師教我愛家人。",
+        speech: "L2 兒歌句式！留心聽，幫我拼出：「老師教我愛家人。」",
+        dim: "SEN", skill_id: "CN-SEN-2", level: "L2"
+      },
+      {
+        answer: ["一家", "快樂", "來", "高唱。"],
+        shuffled: ["快樂", "高唱。", "一家", "來"],
+        full: "一家快樂來高唱。",
+        speech: "最後一句 L2 兒歌句式！留心聽，幫我拼出：「一家快樂來高唱。」",
+        dim: "SEN", skill_id: "CN-SEN-2", level: "L2"
+      }
+    ];
+
+    /* 語音與計時管理 */
+    function clearTimers() {
+      pendingTimers.forEach(t => clearTimeout(t));
+      pendingTimers = [];
+      if (flashInterval) { clearInterval(flashInterval); flashInterval = null; }
+    }
+
+    function stopAllAudio() {
+      clearTimers();
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakCantonese(text, onEndCallback, maxFallbackMs = 6000) {
+      stopAllAudio();
+      if (!("speechSynthesis" in window)) {
+        if (onEndCallback) {
+          const t = setTimeout(onEndCallback, 700);
+          pendingTimers.push(t);
+        }
+        return;
+      }
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        if (onEndCallback) onEndCallback();
+      };
+      const tSpeak = setTimeout(() => {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "zh-HK";
+        u.rate = 0.74;
+        u.pitch = 1.05;
+        window.utterancePool.push(u);
+        if (window.utterancePool.length > 12) window.utterancePool.shift();
+
+        u.onend = () => {
+          const tBuf = setTimeout(done, 700);
+          pendingTimers.push(tBuf);
+        };
+        u.onerror = () => {
+          const tErr = setTimeout(done, 500);
+          pendingTimers.push(tErr);
+        };
+        window.speechSynthesis.speak(u);
+
+        if (onEndCallback) {
+          const tSafe = setTimeout(done, maxFallbackMs);
+          pendingTimers.push(tSafe);
+        }
+      }, 40);
+      pendingTimers.push(tSpeak);
+    }
+
+    function replayCurrentPrompt() {
+      if (document.getElementById("summaryStage").style.display === "flex") return;
+      if (currentPromptSpeech) speakCantonese(currentPromptSpeech);
+    }
+
+    function recordSkill(dim, skillId, level, isFirstTryCorrect, sec, levelIdx, errTag) {
+      if (!skillLog[skillId]) {
+        skillLog[skillId] = { dim, skill_id: skillId, level, total: 0, correct: 0, secSum: 0 };
+      }
+      skillLog[skillId].total += 1;
+      if (isFirstTryCorrect) skillLog[skillId].correct += 1;
+      skillLog[skillId].secSum += sec;
+
+      levelStats[levelIdx].total += 1;
+      if (isFirstTryCorrect) levelStats[levelIdx].correct += 1;
+      levelStats[levelIdx].sec += sec;
+
+      if (!isFirstTryCorrect && errTag && !errorWords.includes(errTag)) {
+        errorWords.push(errTag);
+      }
+    }
+
+    function renderDots() {
+      const box = document.getElementById("stepDots");
+      box.innerHTML = "";
+      levelNames.forEach((name, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "step-dot";
+        if (idx === currentLevel && document.getElementById("summaryStage").style.display !== "flex") {
+          btn.classList.add("active");
+        } else if (levelDone[idx]) {
+          btn.classList.add("done");
+        }
+        btn.textContent = name;
+        btn.onclick = () => jumpToLevel(idx);
+        box.appendChild(btn);
+      });
+    }
+
+    function startQuiz() {
+      document.getElementById("startOverlay").style.display = "none";
+      quizStartTime = Date.now();
+      jumpToLevel(0);
+    }
+
+    function jumpToLevel(lvlIdx) {
+      stopAllAudio();
+      isLocked = false;
+      currentLevel = lvlIdx;
+      currentSubIdx = 0;
+      document.getElementById("summaryStage").style.display = "none";
+      document.getElementById("quizStage").style.display = "flex";
+      renderDots();
+
+      if (lvlIdx === 0) renderL1Flash();
+      else if (lvlIdx === 1) renderL2Listen();
+      else if (lvlIdx === 2) renderL3Train();
+      else if (lvlIdx === 3) renderL4Maze();
+      else if (lvlIdx === 4) renderL5Sentence();
+    }
+
+    function setFeedback(type, msg) {
+      const fb = document.getElementById("feedbackBanner");
+      fb.className = "feedback-banner" + (type ? " " + type : "");
+      fb.textContent = msg;
+    }
+
+    /* ================= 第 1 關：純字閃卡大聲讀 ================= */
+    function renderL1Flash() {
+      stopAllAudio();
+      isLocked = false;
+      const item = L1_FLASH[currentSubIdx];
+      document.getElementById("levelMeta").innerHTML = `
+        <span class="meta-pill">第 1 關 · 閃卡認讀 (${currentSubIdx + 1}/${L1_FLASH.length})</span>
+        <span class="meta-pill">CN-REC-1</span>
+      `;
+      document.getElementById("stageInstruction").textContent = "大聲讀出畫面嘅中文字詞！";
+      document.getElementById("teacherText").textContent = "睇吓閃卡上面係咩字，大聲讀俾媽媽聽啦！";
+      setFeedback("", "讀完由媽媽按下面其中一粒按鈕打卡");
+
+      let secLeft = 10;
+      const area = document.getElementById("interactiveArea");
+      area.innerHTML = `
+        <div class="flash-card">
+          <div class="flash-word">${item.word}</div>
+          <div id="flashTimer" class="flash-timer">⏱️ 慢慢睇：10 秒參考</div>
+        </div>
+        <div class="judge-row">
+          <button class="judge-btn ok" onclick="judgeFlash(true)">🌟 自己讀到</button>
+          <button class="judge-btn help" onclick="judgeFlash(false)">💡 需提示</button>
+        </div>
+      `;
+
+      itemStartTime = Date.now();
+      currentPromptSpeech = "睇吓閃卡上面係咩字，大聲讀俾媽媽聽啦！";
+      if (currentSubIdx === 0) speakCantonese(currentPromptSpeech);
+
+      flashInterval = setInterval(() => {
+        secLeft--;
+        const el = document.getElementById("flashTimer");
+        if (!el) return;
+        if (secLeft > 0) el.textContent = `⏱️ 慢慢睇：${secLeft} 秒參考`;
+        else { el.textContent = "💡 唔使急，慢慢讀就得！"; clearInterval(flashInterval); flashInterval = null; }
+      }, 1000);
+    }
+
+    function judgeFlash(ok) {
+      if (isLocked) return;
+      isLocked = true;
+      if (flashInterval) { clearInterval(flashInterval); flashInterval = null; }
+      const item = L1_FLASH[currentSubIdx];
+      const sec = Math.max(1, Math.round((Date.now() - itemStartTime) / 1000));
+      recordSkill(item.dim, item.skill_id, item.level, ok, sec, 0, ok ? null : `閃卡:${item.word}`);
+
+      const praise = ok ? `好叻呀！「${item.word}」，你自己讀到！` : `一齊讀一次：「${item.word}」，你好快就記實！`;
+      setFeedback("success", `🌟 ${praise}`);
+      speakCantonese(praise, () => {
+        if (currentSubIdx + 1 < L1_FLASH.length) {
+          currentSubIdx++;
+          renderL1Flash();
+        } else {
+          levelDone[0] = true;
+          jumpToLevel(1);
+        }
+      }, 5000);
+    }
+
+    /* ================= 第 2 關：零劇透盲聽辨詞 ================= */
+    let l2HadWrong = false;
+    function renderL2Listen() {
+      stopAllAudio();
+      isLocked = false;
+      l2HadWrong = false;
+      const item = L2_LISTEN[currentSubIdx];
+      const shuffled = [...item.options].sort(() => Math.random() - 0.5);
+
+      document.getElementById("levelMeta").innerHTML = `
+        <span class="meta-pill">第 2 關 · 盲聽辨詞 (${currentSubIdx + 1}/${L2_LISTEN.length})</span>
+        <span class="meta-pill ${item.level === 'L2' ? 'l2' : ''}">${item.skill_id} ${item.level === 'L2' ? '進階 L2' : ''}</span>
+      `;
+      document.getElementById("stageInstruction").textContent = "留心聽聲音，揀出啱嘅字卡！";
+      document.getElementById("teacherText").textContent = "聽唔清楚可以隨時㩒右邊「🔊 重聽題目」呀！";
+      setFeedback("", "純聽音挑戰：睇清楚每個中文字再㩒呀");
+
+      const area = document.getElementById("interactiveArea");
+      area.innerHTML = `<div class="word-grid-4" id="l2Grid"></div>`;
+      const grid = document.getElementById("l2Grid");
+      shuffled.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "word-card-btn";
+        btn.textContent = opt;
+        btn.onclick = () => checkL2(btn, opt);
+        grid.appendChild(btn);
+      });
+
+      itemStartTime = Date.now();
+      currentPromptSpeech = item.speech;
+      speakCantonese(currentPromptSpeech);
+    }
+
+    function checkL2(btn, val) {
+      if (isLocked) return;
+      const item = L2_LISTEN[currentSubIdx];
+      if (val === item.target) {
+        isLocked = true;
+        btn.classList.add("correct");
+        const sec = Math.max(1, Math.round((Date.now() - itemStartTime) / 1000));
+        recordSkill(item.dim, item.skill_id, item.level, !l2HadWrong, sec, 1, l2HadWrong ? `聽音:${item.target}` : null);
+        const praise = `答啱喇！呢個就係「${item.target}」！`;
+        setFeedback("success", `🌟 ${praise}`);
+        speakCantonese(praise, () => {
+          if (currentSubIdx + 1 < L2_LISTEN.length) {
+            currentSubIdx++;
+            renderL2Listen();
+          } else {
+            levelDone[1] = true;
+            jumpToLevel(2);
+          }
+        }, 5000);
+      } else {
+        l2HadWrong = true;
+        btn.classList.remove("wrong-shake");
+        void btn.offsetWidth;
+        btn.classList.add("wrong-shake");
+        setFeedback("hint", "💡 唔啱呀，㩒「重聽題目」再聽多次，睇清楚隔離啲字卡！");
+        speakCantonese("唔緊要，再聽清楚少少，試吓揀隔離嗰張字卡啦！");
+      }
+    }
+
+    /* ================= 第 3 關：L2 合體字構詞小火車 ================= */
+    let l3HadWrong = false;
+    let l3Picked = [];
+    function renderL3Train() {
+      stopAllAudio();
+      isLocked = false;
+      l3HadWrong = false;
+      l3Picked = [];
+      const item = L3_TRAIN[currentSubIdx];
+      const pool = [...item.chars].sort(() => Math.random() - 0.5);
+
+      document.getElementById("levelMeta").innerHTML = `
+        <span class="meta-pill">第 3 關 · 構詞小火車 (${currentSubIdx + 1}/${L3_TRAIN.length})</span>
+        <span class="meta-pill ${item.level === 'L2' ? 'l2' : ''}">${item.skill_id} ${item.level === 'L2' ? '進階 L2' : ''}</span>
+      `;
+      document.getElementById("stageInstruction").textContent = "聽聲音，順序點兩個字拼成詞語！";
+      document.getElementById("teacherText").textContent = "火車準備開出！按次序點第 1 個字同第 2 個字啦！";
+      setFeedback("", "先點第 1 個字，再點第 2 個字");
+
+      const area = document.getElementById("interactiveArea");
+      area.innerHTML = `
+        <div class="train-track">
+          <div class="train-head">🚂</div>
+          <div id="slot0" class="train-slot">?</div>
+          <div id="slot1" class="train-slot">?</div>
+        </div>
+        <div class="char-pool-6" id="l3Pool"></div>
+      `;
+      const poolEl = document.getElementById("l3Pool");
+      pool.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "char-tile";
+        btn.textContent = ch;
+        btn.onclick = () => pickTrainChar(btn, ch);
+        poolEl.appendChild(btn);
+      });
+
+      itemStartTime = Date.now();
+      currentPromptSpeech = item.speech;
+      speakCantonese(currentPromptSpeech);
+    }
+
+    function pickTrainChar(btn, ch) {
+      if (isLocked) return;
+      const item = L3_TRAIN[currentSubIdx];
+      const expected = item.target[l3Picked.length];
+      if (ch === expected) {
+        l3Picked.push(ch);
+        btn.classList.add("used");
+        const slot = document.getElementById(`slot${l3Picked.length - 1}`);
+        slot.textContent = ch;
+        slot.classList.add("filled");
+
+        if (l3Picked.length === 2) {
+          isLocked = true;
+          const sec = Math.max(1, Math.round((Date.now() - itemStartTime) / 1000));
+          recordSkill(item.dim, item.skill_id, item.level, !l3HadWrong, sec, 2, l3HadWrong ? `火車:${item.target}` : null);
+          const praise = `嘟嘟！拼啱喇！火車載住「${item.target}」出發！`;
+          setFeedback("success", `🌟 ${praise}`);
+          speakCantonese(praise, () => {
+            if (currentSubIdx + 1 < L3_TRAIN.length) {
+              currentSubIdx++;
+              renderL3Train();
+            } else {
+              levelDone[2] = true;
+              jumpToLevel(3);
+            }
+          }, 5000);
+        }
+      } else {
+        l3HadWrong = true;
+        btn.classList.remove("wrong-shake");
+        void btn.offsetWidth;
+        btn.classList.add("wrong-shake");
+        setFeedback("hint", "💡 再聽清楚第 1 個字同第 2 個字嘅次序，試吓隔離嗰粒字！");
+        speakCantonese("試吓隔離嗰粒字啦，聽唔清楚可以按重聽題目呀！");
+      }
+    }
+
+    /* ================= 第 4 關：L2 4×4 全字庫語境尋寶 ================= */
+    let l4HadWrong = false;
+    let l4FoundChars = [];
+    function renderL4Maze() {
+      stopAllAudio();
+      isLocked = false;
+      l4HadWrong = false;
+      const item = L4_MAZE[currentSubIdx];
+
+      document.getElementById("levelMeta").innerHTML = `
+        <span class="meta-pill">第 4 關 · 4×4 語境尋寶 (${currentSubIdx + 1}/${L4_MAZE.length})</span>
+        <span class="meta-pill l2">CN-CTX-2 進階 L2</span>
+      `;
+      document.getElementById("stageInstruction").textContent = "喺 16 字迷宮入面搵出目標寶石字！";
+      document.getElementById("teacherText").textContent = "留心聽 Anna 老師嘅兒歌同詞語提示，搵出嗰個字！";
+      setFeedback("", "純聽音尋寶：細心掃視每一行搵出目標字");
+
+      const area = document.getElementById("interactiveArea");
+      area.innerHTML = `<div class="maze-grid" id="mazeGrid"></div>`;
+      const grid = document.getElementById("mazeGrid");
+      MAZE_CHARS.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "maze-cell" + (l4FoundChars.includes(ch) ? " found" : "");
+        btn.textContent = ch;
+        btn.onclick = () => checkL4(btn, ch);
+        grid.appendChild(btn);
+      });
+
+      itemStartTime = Date.now();
+      currentPromptSpeech = item.speech;
+      speakCantonese(currentPromptSpeech);
+    }
+
+    function checkL4(btn, ch) {
+      if (isLocked) return;
+      const item = L4_MAZE[currentSubIdx];
+      if (ch === item.target) {
+        isLocked = true;
+        btn.classList.add("found");
+        if (!l4FoundChars.includes(ch)) l4FoundChars.push(ch);
+        const sec = Math.max(1, Math.round((Date.now() - itemStartTime) / 1000));
+        recordSkill(item.dim, item.skill_id, item.level, !l4HadWrong, sec, 3, l4HadWrong ? `尋寶:${item.target}` : null);
+        const praise = `搵到寶石喇！呢個就係「${item.target}」字！`;
+        setFeedback("success", `💎 ${praise}`);
+        speakCantonese(praise, () => {
+          if (currentSubIdx + 1 < L4_MAZE.length) {
+            currentSubIdx++;
+            renderL4Maze();
+          } else {
+            levelDone[3] = true;
+            l4FoundChars = [];
+            jumpToLevel(4);
+          }
+        }, 5000);
+      } else {
+        l4HadWrong = true;
+        btn.classList.remove("wrong-shake");
+        void btn.offsetWidth;
+        btn.classList.add("wrong-shake");
+        setFeedback("hint", "💡 未係呢一格呀，再望望其他行搵出目標字！");
+        speakCantonese("未係呢一格呀，再細心望吓其他行啦！");
+      }
+    }
+
+    /* ================= 第 5 關：L1 + L2 句式積木重組 ================= */
+    let l5HadWrong = false;
+    let l5Placed = []; // array of { idx, text }
+    function renderL5Sentence() {
+      stopAllAudio();
+      isLocked = false;
+      l5HadWrong = false;
+      l5Placed = [];
+      const item = L5_SENTENCES[currentSubIdx];
+
+      document.getElementById("levelMeta").innerHTML = `
+        <span class="meta-pill">第 5 關 · 句式積木 (${currentSubIdx + 1}/${L5_SENTENCES.length})</span>
+        <span class="meta-pill ${item.level === 'L2' ? 'l2' : ''}">${item.skill_id} ${item.level === 'L2' ? '進階 L2' : ''}</span>
+      `;
+      document.getElementById("stageInstruction").textContent = "聽聲音，按次序點積木拼出完整句子！";
+      document.getElementById("teacherText").textContent = "留心聽完整句子，逐塊點下面嘅積木排返好啦！";
+      setFeedback("", "拼完可以按「確認句子」，或者按積木拎返落嚟");
+
+      const area = document.getElementById("interactiveArea");
+      area.innerHTML = `
+        <div id="sentenceSlots" class="sentence-slots"><span style="color:#94a3b8; font-weight:800;">請按次序點下面嘅詞語積木...</span></div>
+        <div id="blocksPool" class="blocks-pool"></div>
+        <div class="small-action-row">
+          <button type="button" class="sub-btn" onclick="resetSentenceBlocks()">🔄 清除重拼</button>
+          <button type="button" class="submit-btn" onclick="checkL5Sentence()">✅ 確認句子</button>
+        </div>
+      `;
+      renderL5BlocksUI();
+
+      itemStartTime = Date.now();
+      currentPromptSpeech = item.speech;
+      speakCantonese(currentPromptSpeech);
+    }
+
+    function renderL5BlocksUI() {
+      const item = L5_SENTENCES[currentSubIdx];
+      const slotsEl = document.getElementById("sentenceSlots");
+      const poolEl = document.getElementById("blocksPool");
+      if (l5Placed.length === 0) {
+        slotsEl.innerHTML = `<span style="color:#94a3b8; font-weight:800;">請按次序點下面嘅詞語積木...</span>`;
+      } else {
+        slotsEl.innerHTML = "";
+        l5Placed.forEach((p, pos) => {
+          const span = document.createElement("button");
+          span.type = "button";
+          span.className = "placed-block";
+          span.textContent = p.text;
+          span.onclick = () => {
+            if (isLocked) return;
+            l5Placed.splice(pos, 1);
+            renderL5BlocksUI();
+          };
+          slotsEl.appendChild(span);
+        });
+      }
+
+      poolEl.innerHTML = "";
+      const usedIndices = l5Placed.map(p => p.idx);
+      item.shuffled.forEach((txt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "block-btn" + (usedIndices.includes(idx) ? " used" : "");
+        btn.textContent = txt;
+        btn.onclick = () => {
+          if (isLocked) return;
+          l5Placed.push({ idx, text: txt });
+          renderL5BlocksUI();
+        };
+        poolEl.appendChild(btn);
+      });
+    }
+
+    function resetSentenceBlocks() {
+      if (isLocked) return;
+      l5Placed = [];
+      renderL5BlocksUI();
+    }
+
+    function checkL5Sentence() {
+      if (isLocked) return;
+      const item = L5_SENTENCES[currentSubIdx];
+      const userSeq = l5Placed.map(p => p.text).join("");
+      const targetSeq = item.answer.join("");
+      if (userSeq === targetSeq) {
+        isLocked = true;
+        const sec = Math.max(1, Math.round((Date.now() - itemStartTime) / 1000));
+        recordSkill(item.dim, item.skill_id, item.level, !l5HadWrong, sec, 4, l5HadWrong ? `句式:${item.full}` : null);
+        const praise = `太厲害喇！完整句子係：「${item.full}」`;
+        setFeedback("success", `🌟 ${praise}`);
+        speakCantonese(praise, () => {
+          if (currentSubIdx + 1 < L5_SENTENCES.length) {
+            currentSubIdx++;
+            renderL5Sentence();
+          } else {
+            levelDone[4] = true;
+            showSummary();
+          }
+        }, 5500);
+      } else {
+        l5HadWrong = true;
+        setFeedback("hint", "💡 次序爭少少呀！按「重聽題目」再聽一次，檢查每塊積木嘅位置啦！");
+        speakCantonese("次序爭少少呀，可以按清除重拼，再聽一次完整句子啦！");
+      }
+    }
+
+    /* ================= 總結與自動雲端戰報 ================= */
+    function showSummary() {
+      stopAllAudio();
+      document.getElementById("quizStage").style.display = "none";
+      document.getElementById("summaryStage").style.display = "flex";
+      renderDots();
+
+      const totalSec = Math.max(1, Math.round((Date.now() - quizStartTime) / 1000));
+      let allTotal = 0, allCorrect = 0;
+      const tbody = document.getElementById("summaryTbody");
+      tbody.innerHTML = "";
+
+      levelStats.forEach(st => {
+        allTotal += st.total;
+        allCorrect += st.correct;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${st.name}</td>
+          <td>${st.dim}</td>
+          <td>${st.sec}秒</td>
+          <td>${st.correct}/${st.total}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const acc = allTotal > 0 ? Math.round((allCorrect / allTotal) * 100) : 100;
+      const errText = errorWords.length > 0 ? errorWords.join(", ") : "無（全數一次答對！）";
+      document.getElementById("summaryStats").textContent =
+        `總正確率：${acc}%（${allCorrect}/${allTotal}）｜總耗時：${totalSec} 秒｜待加強：${errText}`;
+
+      const skillStats = Object.values(skillLog).map(s => ({
+        dim: s.dim,
+        skill_id: s.skill_id,
+        level: s.level,
+        total: s.total,
+        correct: s.correct,
+        avg_sec: Number((s.secSum / Math.max(1, s.total)).toFixed(1))
+      }));
+
+      finalReportText = `【中文盲測回報】P.26-29 Test 1 (cn-p26-p29-test1.html) | 總正確率: ${acc}% | 總耗時: ${totalSec}s | 表現: ${errorWords.length === 0 ? '全數一次答對滿分通關！' : '待加強項目共 ' + errorWords.length + ' 項'} | 錯誤字詞: ${errText}`;
+
+      if (!hasSubmittedCloud && window.LinglingReport) {
+        hasSubmittedCloud = true;
+        window.LinglingReport.save("中文闖關測驗", "P.26-29 Test 1（聖誕節盲測）", finalReportText, {
+          term: "K2-T1",
+          skill_stats: skillStats,
+          error_words: errorWords
+        });
+      }
+
+      document.getElementById("teacherText").textContent = "嘩！玲玲完成晒聖誕節 Test 1 全部五關喇，進階 L2 都挑戰成功！";
+      speakCantonese("嘩！玲玲完成晒聖誕節測試全部五關喇，連進階 L2 合體字火車同長句積木都過到關，好叻女呀！");
+    }
+
+    function copyReport() {
+      if (!finalReportText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(finalReportText).then(() => {
+          const btn = document.getElementById("copyBtn");
+          btn.textContent = "✅ 已複製進度暗號！";
+          setTimeout(() => btn.textContent = "📋 一鍵複製進度暗號俾 Anna 老師", 2500);
+        });
+      }
+    }
+
+    function restartAll() {
+      hasSubmittedCloud = false;
+      errorWords.length = 0;
+      for (const k in skillLog) delete skillLog[k];
+      levelStats.forEach(s => { s.total = 0; s.correct = 0; s.sec = 0; });
+      for (let i = 0; i < levelDone.length; i++) levelDone[i] = false;
+      l4FoundChars = [];
+      quizStartTime = Date.now();
+      jumpToLevel(0);
+    }
+
+    renderDots();
+  </script>
+</body>
+</html>
