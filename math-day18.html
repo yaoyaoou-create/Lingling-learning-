@@ -3,963 +3,947 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>英文 AI 課堂｜Unit 9 Day 5 美食小餐廳與全單元總複習</title>
+  <title>數學探索島 · Maths Day 18 港幣小超市</title>
   <link rel="stylesheet" href="theme.css?v=1">
-  <script src="voice-engine.js?v=1"></script>
   <script src="report-hub.js?v=3"></script>
   <style>
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
     }
-    body {
-      display: block !important;
+    html, body {
       margin: 0;
-      font-family: "PingFang HK", "Nunito", "Noto Sans TC", sans-serif;
-      background: linear-gradient(160deg, #e0f2fe 0%, #f0f9ff 50%, #fef9c3 100%);
-      color: #0f172a;
+      padding: 0;
       min-height: 100vh;
-      overflow-x: hidden;
+      font-family: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #fef3c7 55%, #e0f2fe 100%);
+      color: #1e293b;
+      display: block !important;
     }
-
-    /* iPad Safari 首次點擊解鎖啟動頁 */
-    .unlock-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: linear-gradient(160deg, #0284c7 0%, #38bdf8 55%, #7dd3fc 100%);
+    .app-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 14px 24px;
+      min-height: 100vh;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
+      flex-direction: column;
+      gap: 10px;
     }
-    .unlock-card {
-      background: rgba(255,255,255,0.97);
-      color: #0c4a6e;
-      border-radius: 30px;
-      padding: 30px 24px;
-      max-width: 440px;
-      width: 100%;
-      border: 4px solid #bae6fd;
-      border-bottom: 10px solid #0369a1;
-      box-shadow: 0 18px 40px rgba(3, 105, 161, 0.35);
+    /* 頂部導航列（圓點獨立換行，絕不切字） */
+    .top-nav {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #fff;
+      border-radius: 20px;
+      padding: 8px 12px;
+      box-shadow: 0 5px 0 #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .unlock-emoji { font-size: 70px; margin-bottom: 8px; }
-    .unlock-title { font-size: 26px; font-weight: 900; margin: 0 0 8px; }
-    .unlock-sub { font-size: 17px; font-weight: 700; color: #334155; margin: 0 0 22px; line-height: 1.5; }
-    .btn-start {
-      width: 100%;
-      padding: 16px 24px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, #4ade80, #16a34a);
-      color: #fff;
-      border: 3px solid #15803d;
-      border-bottom: 7px solid #166534;
-      font-size: 24px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .btn-start:active { transform: translateY(3px); border-bottom-width: 3px; }
-
-    /* 深藍頂部導航列 */
-    .top-bar {
+    .nav-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 14px;
-      background: linear-gradient(90deg, #0c4a6e, #0369a1);
-      color: #fff;
-      border-bottom: 4px solid #38bdf8;
-      position: sticky;
-      top: 0;
-      z-index: 30;
     }
-    .back-btn {
+    .nav-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 8px 12px;
-      background: #e0f2fe;
-      color: #0c4a6e;
-      border: 2px solid #7dd3fc;
-      border-bottom: 4px solid #0284c7;
-      border-radius: 14px;
-      font-weight: 900;
-      font-size: 15px;
-      text-decoration: none;
-      white-space: nowrap;
       flex-shrink: 0;
     }
-    .back-btn:active { transform: translateY(2px); }
-    .top-title {
-      font-size: 17px;
+    .nav-btn:active { transform: translateY(2px); }
+    .btn-home { background: #fde68a; color: #92400e; box-shadow: 0 3px 0 #d97706; }
+    .btn-replay { background: #bae6fd; color: #0369a1; box-shadow: 0 3px 0 #0284c7; }
+    .day-title {
+      font-size: 1.05rem;
       font-weight: 900;
+      color: #065f46;
       text-align: center;
+      flex: 1;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      min-width: 0;
     }
     .step-dots {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
     .step-dot {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      border: 2px solid #7dd3fc;
-      border-bottom: 4px solid #0284c7;
-      background: rgba(255,255,255,0.2);
-      color: #fff;
+      border: none;
+      font-size: 0.85rem;
       font-weight: 900;
-      font-size: 14px;
+      background: #e2e8f0;
+      color: #475569;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.15s;
     }
     .step-dot.active {
-      background: #facc15;
-      color: #713f12;
-      border-color: #fde047;
-      border-bottom-color: #ca8a04;
-      transform: scale(1.08);
+      background: #10b981;
+      color: #fff;
+      box-shadow: 0 3px 0 #047857;
+      transform: scale(1.1);
     }
     .step-dot.done {
-      background: #22c55e;
+      background: #34d399;
       color: #fff;
-      border-color: #4ade80;
-      border-bottom-color: #15803d;
+      box-shadow: 0 3px 0 #059669;
     }
-
-    /* 主容器 */
-    .stage-wrap {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 12px 16px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .step-dot.hinted {
+      background: #fbbf24;
+      color: #78350f;
+      box-shadow: 0 3px 0 #d97706;
     }
-
-    /* Anna 老師黃色橫幅 */
+    /* Anna 老師橫幅 */
     .anna-bar {
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+      border: 3px solid #fff;
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: 0 5px 0 #eab308;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: #fef9c3;
-      border: 3px solid #fde047;
-      border-bottom: 6px solid #eab308;
-      border-radius: 22px;
-      padding: 12px 16px;
+      gap: 10px;
       cursor: pointer;
     }
-    .anna-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
     .anna-avatar {
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 28px;
+      font-size: 1.9rem;
       flex-shrink: 0;
-      border: 3px solid #facc15;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     }
     .anna-text {
-      font-size: 18px;
-      font-weight: 900;
+      font-size: 1.05rem;
+      font-weight: 800;
       color: #713f12;
       line-height: 1.4;
+      flex: 1;
     }
-    .btn-replay {
-      padding: 10px 14px;
-      border-radius: 16px;
-      background: #fff;
-      color: #0369a1;
-      border: 2px solid #38bdf8;
-      border-bottom: 4px solid #0284c7;
-      font-size: 15px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* 主卡片舞台 */
-    .panel {
-      background: #fff;
-      border: 3px solid #bae6fd;
-      border-bottom: 7px solid #38bdf8;
+    /* 主舞台（iPad 豎屏緊湊置中） */
+    .stage-card {
+      background: linear-gradient(to bottom, #ffffff, #f0fdf4);
+      border: 4px solid #fff;
       border-radius: 26px;
-      padding: 18px;
-      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.1);
+      padding: 16px 16px 22px;
+      box-shadow: 0 8px 0 #cbd5e1, 0 12px 24px rgba(0,0,0,0.08);
+      flex: 1;
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      align-items: center;
       gap: 14px;
     }
-
-    /* 第一幕：美食菜單字形口訣卡 */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .menu-card {
-      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
-      border: 3px solid #7dd3fc;
-      border-bottom: 7px solid #0284c7;
-      border-radius: 20px;
-      padding: 14px 8px;
-      text-align: center;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.12s;
-    }
-    .menu-card:active { transform: translateY(3px); border-bottom-width: 3px; }
-    .menu-card.heard {
-      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-      border-color: #34d399;
-      border-bottom-color: #059669;
-    }
-    .menu-emoji { font-size: 46px; line-height: 1.05; }
-    .menu-word { font-size: 24px; font-weight: 900; color: #0c4a6e; }
-    .menu-hl { color: #dc2626; }
-    .tip-banner {
-      background: #fffbeb;
-      border: 3px dashed #f59e0b;
-      border-radius: 18px;
-      padding: 12px 16px;
-      font-size: 18px;
+    .q-badge {
+      background: #d1fae5;
+      color: #065f46;
+      border: 2px solid #6ee7b7;
+      border-radius: 999px;
+      padding: 4px 14px;
       font-weight: 900;
-      color: #92400e;
-      text-align: center;
-      min-height: 54px;
+      font-size: 0.9rem;
+    }
+    .reveal-banner {
+      width: 100%;
+      max-width: 620px;
+      min-height: 46px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-
-    /* 第二幕：Phonics /p/ 餐盤挑戰 */
-    .pho-hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    .big-ear-btn {
-      padding: 14px 28px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, #60a5fa, #2563eb);
-      color: #fff;
-      border: 3px solid #1d4ed8;
-      border-bottom: 7px solid #1e3a8a;
-      font-size: 21px;
+      padding: 6px 14px;
       font-weight: 900;
-      cursor: pointer;
+      font-size: 1.15rem;
+      text-align: center;
     }
-    .big-ear-btn:active { transform: translateY(3px); border-bottom-width: 3px; }
-    .reveal-text {
-      min-height: 34px;
-      font-size: 24px;
-      font-weight: 900;
+    .reveal-banner.idle {
+      background: #f8fafc;
+      color: #64748b;
+      border: 2px dashed #cbd5e1;
+      font-size: 0.98rem;
+    }
+    .reveal-banner.success {
+      background: #dcfce7;
       color: #15803d;
-      text-align: center;
+      border: 3px solid #4ade80;
     }
-    .opt-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      max-width: 600px;
+    .reveal-banner.gentle-hint-box {
+      background: #fef3c7;
+      color: #b45309;
+      border: 3px solid #fbbf24;
+    }
+    /* 視覺展示區 */
+    .visual-box {
       width: 100%;
-      margin: 0 auto;
-    }
-    .opt-card {
-      padding: 20px 12px;
+      max-width: 620px;
+      background: #fff;
+      border: 3px solid #e2e8f0;
       border-radius: 22px;
-      background: #f8fafc;
-      border: 3px solid #cbd5e1;
-      border-bottom: 7px solid #94a3b8;
-      cursor: pointer;
+      padding: 16px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-    }
-    .opt-card:active { transform: translateY(3px); border-bottom-width: 3px; }
-    .opt-card.correct {
-      background: #dcfce7;
-      border-color: #22c55e;
-      border-bottom-color: #15803d;
-      color: #166534;
-    }
-    .opt-card.wrong {
-      background: #fef3c7;
-      border-color: #f59e0b;
-      animation: shake 0.35s;
-    }
-    .opt-emoji { font-size: 56px; line-height: 1.1; }
-    .opt-word { font-size: 36px; font-weight: 900; color: #0c4a6e; }
-
-    /* 第三幕：小老闆開口點餐（兩粒純事實掣） */
-    .spk-stage {
-      text-align: center;
-      background: linear-gradient(180deg, #f0fdf4 0%, #dcfce7 100%);
-      border: 3px solid #86efac;
-      border-radius: 24px;
-      padding: 20px 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       gap: 12px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.03);
     }
-    .spk-progress { font-size: 16px; font-weight: 900; color: #166534; }
-    .spk-emoji { font-size: 70px; }
-    .spk-sentence { font-size: 30px; font-weight: 900; color: #0c4a6e; }
-    .btn-listen-demo {
-      padding: 12px 24px;
-      border-radius: 18px;
-      background: #38bdf8;
-      color: #fff;
-      border: 2px solid #0284c7;
-      border-bottom: 5px solid #0369a1;
-      font-size: 19px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .fact-btn-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      width: 100%;
-      max-width: 580px;
-      margin: 0 auto;
-    }
-    .btn-fact-self {
-      padding: 18px 12px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, #fde047, #f59e0b);
-      color: #78350f;
-      border: 3px solid #d97706;
-      border-bottom: 7px solid #b45309;
-      font-size: 22px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .btn-fact-mom {
-      padding: 18px 12px;
-      border-radius: 22px;
-      background: linear-gradient(180deg, #86efac, #22c55e);
-      color: #14532d;
-      border: 3px solid #16a34a;
-      border-bottom: 7px solid #15803d;
-      font-size: 22px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .btn-fact-self:active, .btn-fact-mom:active { transform: translateY(3px); border-bottom-width: 3px; }
-
-    /* 通用大按鈕 */
-    .btn-next {
-      padding: 14px 30px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, #4ade80, #16a34a);
-      color: #fff;
-      border: 3px solid #15803d;
-      border-bottom: 6px solid #166534;
-      font-size: 20px;
-      font-weight: 900;
-      cursor: pointer;
-      align-self: center;
-      text-decoration: none;
-    }
-    .btn-next:active { transform: translateY(3px); border-bottom-width: 3px; }
-
-    /* 煙花慶祝浮層 */
-    .fx-toast {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.8);
-      background: rgba(255, 255, 255, 0.96);
-      border: 4px solid #facc15;
-      border-radius: 26px;
-      padding: 18px 28px;
-      font-size: 28px;
-      font-weight: 900;
-      color: #b45309;
-      box-shadow: 0 14px 34px rgba(0,0,0,0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s;
-      z-index: 200;
-    }
-    .fx-toast.show {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    /* 結算區 */
-    .summary-box {
-      text-align: center;
+    /* 靜音自主點數實物（嚴禁顯示數字標籤） */
+    .countable-row {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    .sync-badge {
-      background: #dcfce7;
-      color: #166534;
-      border: 2px solid #86efac;
-      border-radius: 14px;
-      padding: 8px 16px;
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .report-preview {
-      width: 100%;
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 12px;
-      font-size: 14px;
-      text-align: left;
-      color: #334155;
-      line-height: 1.5;
-      word-break: break-all;
-    }
-    .action-row {
-      display: flex;
-      gap: 12px;
       flex-wrap: wrap;
       justify-content: center;
+      gap: 10px;
     }
-    .btn-copy {
-      padding: 12px 22px;
+    .count-item {
+      width: 62px;
+      height: 62px;
       border-radius: 16px;
-      background: #fef08a;
-      color: #713f12;
-      border: 2px solid #eab308;
-      border-bottom: 5px solid #a16207;
-      font-size: 17px;
+      background: #fefce8;
+      border: 2px solid #fde047;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.35rem;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .count-item.tapped {
+      background: #dcfce7;
+      border-color: #22c55e;
+      transform: scale(1.08);
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
+    }
+    .count-item.tapped::after {
+      content: "✨";
+      position: absolute;
+      top: -6px;
+      right: -4px;
+      font-size: 1rem;
+      pointer-events: none;
+    }
+    .count-item.empty-slot {
+      background: #f8fafc;
+      border: 3px dashed #94a3b8;
+      color: #94a3b8;
+      font-size: 1.7rem;
       font-weight: 900;
+    }
+    .count-item.crossed {
+      opacity: 0.35;
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      pointer-events: none;
+    }
+    .count-item.crossed::before {
+      content: "";
+      position: absolute;
+      width: 75%;
+      height: 4px;
+      background: #f97316;
+      transform: rotate(-35deg);
+      border-radius: 4px;
+    }
+    /* 蛋盒／禮盒分格 */
+    .carton-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      background: #fffbeb;
+      border: 3px solid #fcd34d;
+      border-radius: 18px;
+      padding: 12px;
+    }
+    /* 跳數分組 */
+    .skip-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .skip-group {
+      background: #eff6ff;
+      border: 3px solid #93c5fd;
+      border-radius: 16px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 82px;
+    }
+    .skip-num {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #1d4ed8;
+    }
+    .skip-group.q-mark {
+      background: #fef3c7;
+      border: 3px dashed #f59e0b;
+    }
+    /* 方位展示 */
+    .pos-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+    .pos-card {
+      flex: 1;
+      max-width: 150px;
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .pos-card.center {
+      background: #ecfdf5;
+      border-color: #34d399;
+    }
+    /* 比較相差對齊列 */
+    .compare-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      align-items: flex-start;
+      padding-left: 10px;
+    }
+    .compare-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    /* 選項區 */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 560px;
+    }
+    .options-grid.cols-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .opt-btn {
+      background: #fff;
+      border: 3px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 16px 10px;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #1e293b;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s;
+    }
+    .opt-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #cbd5e1; }
+    .opt-btn.correct {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
+      box-shadow: 0 6px 0 #16a34a;
+    }
+    .opt-btn.wrong-shake {
+      animation: shake 0.36s;
+      background: #fef3c7;
+      border-color: #f59e0b;
+    }
+    /* 開始遮罩 */
+    .start-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(135deg, #059669 0%, #10b981 55%, #f59e0b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .start-card {
+      background: rgba(255,255,255,0.96);
+      border: 4px solid #fff;
+      border-radius: 28px;
+      padding: 28px 22px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 0 rgba(0,0,0,0.16);
+    }
+    .primary-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 13px 28px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 6px 0 #047857;
       cursor: pointer;
     }
-
+    .primary-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #047857; }
+    .primary-btn.purple {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      box-shadow: 0 6px 0 #5b21b6;
+    }
+    /* 結算表格 */
+    .result-table {
+      width: 100%;
+      max-width: 640px;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+    }
+    .result-table th, .result-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    .result-table th {
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 900;
+    }
+    .sync-pill {
+      background: #ecfdf5;
+      color: #047857;
+      border: 2px solid #6ee7b7;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-8px); }
       75% { transform: translateX(8px); }
     }
-
-    @media (max-width: 640px) {
-      .menu-grid { grid-template-columns: repeat(2, 1fr); }
-      .fact-btn-row { grid-template-columns: 1fr; }
-      .spk-sentence { font-size: 24px; }
-      .opt-word { font-size: 28px; }
-      .anna-text { font-size: 15px; }
-      .top-title { font-size: 15px; }
-      .step-dot { width: 30px; height: 30px; font-size: 13px; }
+    @media (max-width: 540px) {
+      .count-item { width: 50px; height: 50px; font-size: 1.9rem; }
+      .opt-btn { font-size: 1.65rem; padding: 13px 8px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- iPad Safari 首次點擊啟動解鎖頁 -->
-  <div class="unlock-overlay" id="unlockOverlay">
-    <div class="unlock-card">
-      <div class="unlock-emoji">🍽️👨‍🍳</div>
-      <h1 class="unlock-title">Unit 9 · Day 5</h1>
-      <p class="unlock-sub">Tickles 美食小餐廳總複習！<br>今日做小小餐廳老闆，重溫所有美食單字、Phonics p 同演說句型！</p>
-      <button type="button" class="btn-start" onclick="startLesson()">🔊 開始營業！</button>
+  <!-- 開始歡迎頁 -->
+  <div id="startOverlay" class="start-overlay">
+    <div class="start-card">
+      <div style="font-size:3.8rem; margin-bottom:6px;">🛒🪙✨</div>
+      <h1 style="margin:0 0 8px; font-size:1.75rem; color:#065f46;">Maths Day 18 · 港幣小超市</h1>
+      <p style="margin:0 0 16px; font-size:1rem; font-weight:700; color:#475569; line-height:1.5;">
+        六大維度 10 題大冒險<br>
+        <span style="display:inline-block; margin-top:6px; background:#fef3c7; color:#b45309; padding:4px 12px; border-radius:999px; font-size:0.88rem;">
+          🚀 新解鎖：2 個一數跳數 ＋ 認識港幣 $2 / $5
+        </span>
+      </p>
+      <button class="primary-btn" onclick="startGame()">🔊 推購物車出發！</button>
     </div>
   </div>
 
-  <div class="fx-toast" id="fxToast">🎆🌟 Yummy!</div>
-
-  <header class="top-bar">
-    <a href="en-unit9.html?v=1" class="back-btn" onclick="stopAll()">🏠 返回</a>
-    <div class="top-title">🍽️ Unit 9 Day 5 · 美食餐廳總複習</div>
-    <div class="step-dots" id="stepDots">
-      <button type="button" class="step-dot active" onclick="jumpStage(0)" aria-label="第1幕">1</button>
-      <button type="button" class="step-dot" onclick="jumpStage(1)" aria-label="第2幕">2</button>
-      <button type="button" class="step-dot" onclick="jumpStage(2)" aria-label="第3幕">3</button>
-      <button type="button" class="step-dot" onclick="jumpStage(3)" aria-label="第4幕">4</button>
-    </div>
-  </header>
-
-  <main class="stage-wrap">
-    <section class="anna-bar" onclick="replayGuide()">
-      <div class="anna-left">
-        <div class="anna-avatar">👩‍🏫</div>
-        <div class="anna-text" id="annaText">歡迎嚟到 Tickles 美食小餐廳！</div>
+  <div class="app-shell">
+    <!-- 頂部導航與隨按即跳圓點 -->
+    <div class="top-nav">
+      <div class="nav-row">
+        <button class="nav-btn btn-home" onclick="goHome()">🏠 返回</button>
+        <div class="day-title">🛒 Day 18 · 港幣小超市</div>
+        <button class="nav-btn btn-replay" onclick="replayCurrentQuestion()">🔊 聽題目</button>
       </div>
-      <button type="button" class="btn-replay" id="replayBtn" onclick="event.stopPropagation(); replayGuide();">🔊 重聽</button>
-    </section>
+      <div class="step-dots" id="stepDots"></div>
+    </div>
 
-    <section class="panel" id="mainPanel"></section>
-  </main>
+    <!-- Anna 老師常駐橫幅 -->
+    <div class="anna-bar" onclick="replayCurrentQuestion()">
+      <div class="anna-avatar">🧚‍♀️</div>
+      <div class="anna-text" id="annaText">歡迎嚟到港幣小超市！準備好同 Anna 老師一齊去買嘢未呀？</div>
+    </div>
+
+    <!-- 主舞台 -->
+    <div class="stage-card" id="stageCard"></div>
+  </div>
 
   <script>
-    // ========= 1. 全單元食物總庫（100% 重用現有 ElevenLabs MP3） =========
-    const FOODS = [
-      { id: 'bread',   word: 'bread',   html: '<span class="menu-hl">b</span>rea<span class="menu-hl">d</span>', emoji: '🍞', mp3: 'en-bread.mp3',   isP: false, tip: '🍞 bread：前面大肚腩 b、後面大肚腩 d，好似兩塊厚多士夾住餡料！' },
-      { id: 'eggs',    word: 'eggs',    html: 'e<span class="menu-hl">gg</span>s',                              emoji: '🥚', mp3: 'en-eggs.mp3',    isP: false, tip: '🥚 eggs：後面有兩個圓碌碌嘅 g，好似兩隻圓圓嘅雞蛋！' },
-      { id: 'rice',    word: 'rice',    html: '<span class="menu-hl">r</span>ice',                              emoji: '🍚', mp3: 'en-rice.mp3',    isP: false, tip: '🍚 rice：香噴噴白飯，簡簡單單四個字母 r-i-c-e！' },
-      { id: 'fish',    word: 'fish',    html: '<span class="menu-hl">f</span>ish',                              emoji: '🐟', mp3: 'en-fish.mp3',    isP: false, tip: '🐟 fish：前面個 f 彎彎哋，好似一支釣魚竿釣起條魚！' },
-      { id: 'meat',    word: 'meat',    html: '<span class="menu-hl">m</span>eat',                              emoji: '🥩', mp3: 'en-meat.mp3',    isP: false, tip: '🥩 meat：開頭係摸肚仔閉嘴音 m，一見到 m 就諗起食肉肉！' },
-      { id: 'pear',    word: 'pear',    html: '<span class="menu-hl">p</span>ear',                              emoji: '🍐', mp3: 'en-pear.mp3',    isP: true,  tip: '🍐 pear：p-p-pear！爆破音 p 開頭嘅香甜啤梨！' },
-      { id: 'pumpkin', word: 'pumpkin', html: '<span class="menu-hl">p</span>um<span class="menu-hl">p</span>kin', emoji: '🎃', mp3: 'en-pumpkin.mp3', isP: true,  tip: '🎃 pumpkin：p-p-pumpkin！仲藏住兩個 p 嘅圓碌碌大南瓜！' },
-      { id: 'potato',  word: 'potato',  html: '<span class="menu-hl">p</span>otato',                            emoji: '🥔', mp3: 'en-potato.mp3',  isP: true,  tip: '🥔 potato：p-p-potato！兩個圓圓 o 嘅可愛薯仔！' }
-    ];
+    // ========= 1. 廣東話防 GC 安全語音引擎（播完先跳題） =========
+    window.utterancePool = [];
+    let hkVoice = null;
+    let activeTimers = [];
+    let currentQuestionSpeech = '';
+    let isLocked = false;
 
-    const SPK_SENTENCES = [
-      { id: 's1', emoji: '🍞❓', text: 'Do you like bread? Yes, I do.', mp3: 'en-do-you-like-bread.mp3' },
-      { id: 's2', emoji: '🍚😊', text: 'I like rice.',                  mp3: 'en-i-like-rice.mp3' },
-      { id: 's3', emoji: '🍐🟢', text: 'I have a pear.',                mp3: 'en-i-have-a-pear.mp3' },
-      { id: 's4', emoji: '😋✨', text: 'Yummy!',                        mp3: 'en-yummy.mp3' }
-    ];
-
-    const PHO_ROUNDS = [
-      { target: 'pear',    distractors: ['bread', 'fish', 'meat'] },
-      { target: 'pumpkin', distractors: ['eggs', 'rice', 'fish'] },
-      { target: 'potato',  distractors: ['bread', 'meat', 'eggs'] }
-    ];
-
-    // 第四幕：前 3 題純圖盲聽 (EN-LIS-1)，後 3 題純英文字形認讀 (EN-VOC-2)
-    const ORDER_ROUNDS = [
-      { mode: 'pic',  target: 'bread',   pool: ['bread', 'eggs', 'rice', 'meat'] },
-      { mode: 'pic',  target: 'fish',    pool: ['fish', 'pear', 'pumpkin', 'bread'] },
-      { mode: 'pic',  target: 'potato',  pool: ['potato', 'eggs', 'meat', 'rice'] },
-      { mode: 'word', target: 'eggs',    pool: ['eggs', 'bread', 'fish', 'meat'] },
-      { mode: 'word', target: 'meat',    pool: ['meat', 'rice', 'pear', 'fish'] },
-      { mode: 'word', target: 'pear',    pool: ['pear', 'bread', 'rice', 'potato'] }
-    ];
-
-    const state = {
-      lessonStart: Date.now(),
-      stage: 0,
-      doneStages: new Set(),
-      activeTimer: null,
-      currentGuideAction: null,
-      // Stage 1
-      heardMenu: new Set(),
-      // Stage 2 (Phonics p)
-      phoIdx: 0,
-      phoStart: Date.now(),
-      phoWrong: false,
-      phoResults: [],
-      // Stage 3 (Speaking)
-      spkIdx: 0,
-      spkStart: Date.now(),
-      spkResults: [],
-      // Stage 4 (Restaurant Orders: 3 pic + 3 word)
-      ordIdx: 0,
-      ordStart: Date.now(),
-      ordWrong: false,
-      ordResults: [],
-      reported: false
-    };
-
-    const errorWords = new Set();
-
-    function stopAll() {
-      if (state.activeTimer) { clearTimeout(state.activeTimer); state.activeTimer = null; }
-      if (window.LinglingVoice) window.LinglingVoice.stop();
+    function initVoices() {
+      const vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      hkVoice = vs.find(v => v.lang === 'zh-HK')
+             || vs.find(v => v.lang && v.lang.toLowerCase().includes('hk'))
+             || vs.find(v => v.lang && v.lang.toLowerCase().includes('zh-tw'))
+             || vs[0] || null;
+    }
+    if (window.speechSynthesis) {
+      initVoices();
+      window.speechSynthesis.onvoiceschanged = initVoices;
     }
 
-    function showFireworks(msg = '🎆🌟 Good job!') {
-      const t = document.getElementById('fxToast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 950);
+    function clearTimers() {
+      activeTimers.forEach(t => clearTimeout(t));
+      activeTimers = [];
+    }
+    function safeTimeout(fn, ms) {
+      const id = setTimeout(fn, ms);
+      activeTimers.push(id);
+      return id;
+    }
+    function stopAllSpeech() {
+      clearTimers();
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
     }
 
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
+    function speakCantonese(text, onDone = null) {
+      if (!window.speechSynthesis) {
+        if (onDone) safeTimeout(onDone, 700);
+        return;
       }
-      return a;
+      window.speechSynthesis.cancel();
+      safeTimeout(() => {
+        const u = new SpeechSynthesisUtterance(text);
+        if (!hkVoice) initVoices();
+        if (hkVoice) u.voice = hkVoice;
+        u.lang = 'zh-HK';
+        u.rate = 0.76;
+        u.pitch = 1.05;
+        window.utterancePool.push(u);
+        if (window.utterancePool.length > 20) window.utterancePool.shift();
+
+        let done = false;
+        const finishOnce = () => {
+          if (done) return;
+          done = true;
+          if (onDone) onDone();
+        };
+        u.onend = () => safeTimeout(finishOnce, 700);
+        u.onerror = () => safeTimeout(finishOnce, 500);
+        // 保險秒數防卡死
+        safeTimeout(finishOnce, Math.max(4200, text.length * 380 + 1400));
+
+        window.speechSynthesis.speak(u);
+      }, 40);
     }
 
-    function getFood(id) {
-      return FOODS.find(f => f.id === id);
+    function replayCurrentQuestion() {
+      if (currentQuestionSpeech) speakCantonese(currentQuestionSpeech);
     }
 
-    function updateDots() {
-      document.querySelectorAll('.step-dot').forEach((btn, i) => {
-        btn.classList.remove('active', 'done');
-        if (i === state.stage) btn.classList.add('active');
-        else if (state.doneStages.has(i)) btn.classList.add('done');
-      });
+    function goHome() {
+      stopAllSpeech();
+      window.location.href = 'index.html?v=4';
     }
 
-    function replayGuide() {
-      if (typeof state.currentGuideAction === 'function') state.currentGuideAction();
-    }
-
-    function startLesson() {
-      if (window.LinglingVoice) window.LinglingVoice.unlock();
-      document.getElementById('unlockOverlay').style.display = 'none';
-      state.lessonStart = Date.now();
-      jumpStage(0);
-    }
-
-    function jumpStage(idx) {
-      stopAll();
-      state.stage = idx;
-      if (idx === 1) { state.phoIdx = 0; state.phoResults = []; }
-      if (idx === 2) { state.spkIdx = 0; state.spkResults = []; }
-      if (idx === 3) { state.ordIdx = 0; state.ordResults = []; }
-      renderStage();
-    }
-
-    function renderStage() {
-      updateDots();
-      document.getElementById('replayBtn').style.visibility = state.stage === 4 ? 'hidden' : 'visible';
-      if (state.stage === 0) renderMenuStage();
-      else if (state.stage === 1) renderPhonicsStage();
-      else if (state.stage === 2) renderSpeakingStage();
-      else if (state.stage === 3) renderOrderStage();
-      else renderSummary();
-    }
-
-    // ========= 第一幕：美食菜單字形口訣總溫習 =========
-    function renderMenuStage() {
-      document.getElementById('annaText').textContent = '第一幕：小餐廳菜單總溫習！點開下面每張美食卡，聽英文發音同重溫字形魔法口訣！';
-      state.currentGuideAction = () => {
-        window.LinglingVoice.playZh('第一幕，歡迎嚟到美食小餐廳！點一點下面嘅食物菜單，聽英文發音同重溫字形小口訣啦！');
-      };
-      state.currentGuideAction();
-
-      const panel = document.getElementById('mainPanel');
-      panel.innerHTML = `
-        <div class="tip-banner" id="menuTip">👆 點擊任何一張美食卡，顯示字形口訣並播放英文原聲！</div>
-        <div class="menu-grid">
-          ${FOODS.map(f => `
-            <button type="button" class="menu-card ${state.heardMenu.has(f.id) ? 'heard' : ''}" id="mc-${f.id}" onclick="tapMenuFood('${f.id}')">
-              <div class="menu-emoji">${f.emoji}</div>
-              <div class="menu-word">${f.html}</div>
-            </button>
-          `).join('')}
-        </div>
-        <button type="button" class="btn-next" onclick="finishMenu()">溫習完畢！去 Phonics p 餐盤挑戰 ➡️</button>
-      `;
-    }
-
-    function tapMenuFood(id) {
-      stopAll();
-      const f = getFood(id);
-      state.heardMenu.add(id);
-      const card = document.getElementById('mc-' + id);
-      if (card) card.classList.add('heard');
-      const tip = document.getElementById('menuTip');
-      if (tip) tip.textContent = f.tip;
-      window.LinglingVoice.playMp3(f.mp3);
-    }
-
-    function finishMenu() {
-      state.doneStages.add(0);
-      jumpStage(1);
-    }
-
-    // ========= 第二幕：Phonics /p/ 餐盤尋寶（零劇透） =========
-    function renderPhonicsStage() {
-      const round = PHO_ROUNDS[state.phoIdx];
-      const target = getFood(round.target);
-      state.phoStart = Date.now();
-      state.phoWrong = false;
-
-      document.getElementById('annaText').textContent = `第二幕：Phonics p 餐盤挑戰（第 ${state.phoIdx + 1} / ${PHO_ROUNDS.length} 題）！留心聽首音同單字，揀出以 p 開頭嘅美食！`;
-      state.currentGuideAction = () => {
-        window.LinglingVoice.playQueue([
-          { type: 'mp3', file: 'en-p-sound.mp3' },
-          { type: 'mp3', file: target.mp3 }
-        ]);
-      };
-      if (state.phoIdx === 0) {
-        window.LinglingVoice.playQueue([
-          { type: 'zh', text: '第二幕，Phonics p 餐盤挑戰！留心聽英文首音同單字，揀出啱嘅美食啦！' },
-          { type: 'mp3', file: 'en-p-sound.mp3' },
-          { type: 'mp3', file: target.mp3 }
-        ]);
-      } else {
-        state.currentGuideAction();
+    // ========= 2. 香港硬幣清晰 SVG 產生器 =========
+    function coinSVG(val) {
+      if (val === 1) {
+        return `<svg width="74" height="74" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" fill="#e2e8f0" stroke="#94a3b8" stroke-width="4"/>
+          <circle cx="40" cy="40" r="28" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="40" y="38" text-anchor="middle" font-size="24" font-weight="900" fill="#334155">$1</text>
+          <text x="40" y="56" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">壹圓</text>
+        </svg>`;
       }
-
-      const opts = shuffle([round.target, ...round.distractors]).map(getFood);
-      const panel = document.getElementById('mainPanel');
-      panel.innerHTML = `
-        <div class="pho-hero">
-          <div style="font-size:15px;font-weight:900;color:#64748b;">第 ${state.phoIdx + 1} 題 ／ 共 ${PHO_ROUNDS.length} 題</div>
-          <button type="button" class="big-ear-btn" onclick="replayGuide()">👂 再聽 /p/ 提示</button>
-          <div class="reveal-text" id="phoReveal"></div>
-        </div>
-        <div class="opt-grid">
-          ${opts.map(f => `
-            <button type="button" class="opt-card" onclick="checkPhonics(this, '${f.id}')">
-              <div class="opt-emoji">${f.emoji}</div>
-            </button>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function checkPhonics(btn, chosenId) {
-      if (btn.disabled) return;
-      const round = PHO_ROUNDS[state.phoIdx];
-      const target = getFood(round.target);
-
-      if (chosenId === round.target) {
-        const sec = Math.max(1, Math.round((Date.now() - state.phoStart) / 1000));
-        state.phoResults.push({ id: target.id, correct: !state.phoWrong, sec });
-        document.querySelectorAll('.opt-card').forEach(b => b.disabled = true);
-        btn.classList.add('correct');
-        document.getElementById('phoReveal').textContent = `🌟 p-p-${target.word}!`;
-        showFireworks(`🎆 p-p-${target.word}!`);
-        window.LinglingVoice.playMp3(target.mp3);
-
-        state.activeTimer = setTimeout(() => {
-          if (state.phoIdx + 1 < PHO_ROUNDS.length) {
-            state.phoIdx++;
-            renderPhonicsStage();
-          } else {
-            state.doneStages.add(1);
-            jumpStage(2);
-          }
-        }, 1500);
-      } else {
-        state.phoWrong = true;
-        errorWords.add('Phonics p:' + target.word);
-        btn.classList.add('wrong');
-        setTimeout(() => btn.classList.remove('wrong'), 400);
-        window.LinglingVoice.playZh('試吓隔離嗰張圖卡啦！');
+      if (val === 2) {
+        // 香港 2 蚊 12 瓣波浪邊特色外框
+        return `<svg width="78" height="78" viewBox="0 0 80 80">
+          <path d="M40,4 C45,4 48,8 53,7 C58,6 62,11 65,15 C68,19 73,22 73,27 C73,32 76,36 76,40 C76,44 73,48 73,53 C73,58 68,61 65,65 C62,69 58,74 53,73 C48,72 45,76 40,76 C35,76 32,72 27,73 C22,74 18,69 15,65 C12,61 7,58 7,53 C7,48 4,44 4,40 C4,36 7,32 7,27 C7,22 12,19 15,15 C18,11 22,6 27,7 C32,8 35,4 40,4 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="3.5"/>
+          <text x="40" y="39" text-anchor="middle" font-size="25" font-weight="900" fill="#0f172a">$2</text>
+          <text x="40" y="57" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">貳圓</text>
+        </svg>`;
       }
+      if (val === 5) {
+        return `<svg width="80" height="80" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="36" fill="#f1f5f9" stroke="#64748b" stroke-width="5"/>
+          <circle cx="40" cy="40" r="29" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <text x="40" y="39" text-anchor="middle" font-size="26" font-weight="900" fill="#0f172a">$5</text>
+          <text x="40" y="58" text-anchor="middle" font-size="12" font-weight="800" fill="#334155">伍圓</text>
+        </svg>`;
+      }
+      // $10 金銀雙色硬幣
+      return `<svg width="78" height="78" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="35" fill="#fde047" stroke="#ca8a04" stroke-width="4"/>
+        <circle cx="40" cy="40" r="23" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+        <text x="40" y="38" text-anchor="middle" font-size="20" font-weight="900" fill="#1e293b">$10</text>
+        <text x="40" y="54" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">拾圓</text>
+      </svg>`;
     }
 
-    // ========= 第三幕：小老闆開口點餐打卡（兩粒純事實掣） =========
-    function renderSpeakingStage() {
-      const s = SPK_SENTENCES[state.spkIdx];
-      state.spkStart = Date.now();
+    // ========= 3. 10 題數據驅動題庫（方案 B 六維全覆蓋） =========
+    const quizData = [
+      {
+        id: 1, dim: 'ADD', skill_id: 'ADD-1', level: 'L1',
+        reportLabel: '5至10分合(6的組成)',
+        badge: '🥚 第 1 題 · 6 的組成',
+        speech: '第一題！雞蛋盒一共有六格，入面已經放咗四隻雞蛋，仲差幾多隻雞蛋先裝滿六格呢？可以撳空位自己數下！',
+        hint: '數一數虛線空位有幾多個呀？',
+        praise: '答啱喇！四同二合埋就係六！',
+        answer: '2',
+        options: ['1', '2', '3'],
+        renderVisual: () => `
+          <div style="font-weight:800; color:#92400e;">雞蛋盒總共裝 6 隻（撳一撳可以自己靜音數）</div>
+          <div class="carton-grid">
+            ${[1,1,1,1].map(() => `<div class="count-item" onclick="tapCount(this)">🥚</div>`).join('')}
+            ${[0,0].map(() => `<div class="count-item empty-slot" onclick="tapCount(this)">？</div>`).join('')}
+          </div>
+        `
+      },
+      {
+        id: 2, dim: 'LOG', skill_id: 'LOG-2', level: 'L1',
+        reportLabel: '分類與配對(唔同類)',
+        badge: '🍎 第 2 題 · 超市水果架分類',
+        speech: '第二題！超市水果架上面擺錯咗一樣嘢！睇清楚下面四樣嘢，邊一樣唔係水果，唔同類呢？',
+        hint: '搵出邊一樣唔係食落肚嘅水果呀！',
+        praise: '好眼力！波鞋唔係水果，搵啱喇！',
+        answer: '👟',
+        options: ['🍎', '🍌', '🍇', '👟'],
+        optLabels: { '🍎': '蘋果', '🍌': '香蕉', '🍇': '提子', '👟': '波鞋' },
+        renderVisual: () => `
+          <div style="font-size:1.1rem; font-weight:900; color:#065f46;">🛒 邊一樣唔屬於「水果類」？</div>
+        `
+      },
+      {
+        id: 3, dim: 'NUM', skill_id: 'NUM-3', level: 'L2',
+        reportLabel: '雙數跳數(2個一數)',
+        badge: '🚀 第 3 題 · L2 兩個一數跳數',
+        speech: '第三題新挑戰！牛奶兩盒兩盒咁數：二、四、六，下一個數字係幾多呢？你可以逐盒撳嚟自己數！',
+        hint: '六之後再加多兩盒，數吓係七、定係八呀？',
+        praise: '超勁呀！二、四、六、八，兩個一數過關！',
+        answer: '8',
+        options: ['7', '8', '9'],
+        renderVisual: () => `
+          <div class="skip-row">
+            <div class="skip-group"><div class="countable-row"><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div></div><div class="skip-num">2</div></div>
+            <div class="skip-group"><div class="countable-row"><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div></div><div class="skip-num">4</div></div>
+            <div class="skip-group"><div class="countable-row"><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div></div><div class="skip-num">6</div></div>
+            <div class="skip-group q-mark"><div class="countable-row"><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div><div class="count-item" style="width:44px;height:44px;font-size:1.6rem;" onclick="tapCount(this)">🥛</div></div><div class="skip-num" style="color:#d97706;">？</div></div>
+          </div>
+        `
+      },
+      {
+        id: 4, dim: 'APP', skill_id: 'APP-3', level: 'L2',
+        reportLabel: '香港硬幣($2硬幣)',
+        badge: '🪙 第 4 題 · L2 認識港幣 $2',
+        speech: '第四題！港幣小超市開張喇！請問下面邊一個係波浪邊嘅「兩蚊」硬幣呢？',
+        hint: '搵出邊緣一格格波浪形，上面寫住二字嗰個硬幣呀！',
+        praise: '答啱喇！波浪邊嗰個就係兩蚊硬幣！',
+        answer: '2',
+        isCoin: true,
+        options: ['1', '2', '5', '10'],
+        renderVisual: () => `
+          <div style="font-size:1.15rem; font-weight:900; color:#b45309;">🪙 請搵出「兩蚊」($2) 波浪邊硬幣！</div>
+        `
+      },
+      {
+        id: 5, dim: 'SPA', skill_id: 'SPA-1', level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        badge: '🧭 第 5 題 · 左右方位',
+        speech: '第五題！收銀機擺喺中間，請問收銀機嘅「右邊」擺咗邊一樣食物呢？',
+        hint: '舉起你寫字同拎匙羹嗰隻右手，望向同一邊搵呀！',
+        praise: '答啱晒！芝士就喺收銀機嘅右邊！',
+        answer: '🧀',
+        options: ['🍞', '🧀'],
+        optLabels: { '🍞': '麵包', '🧀': '芝士' },
+        renderVisual: () => `
+          <div class="pos-row">
+            <div class="pos-card"><div style="font-size:3rem;">🍞</div><div style="font-weight:800; color:#64748b;">⬅️ 呢邊</div></div>
+            <div class="pos-card center"><div style="font-size:3rem;">🛒</div><div style="font-weight:900; color:#047857;">中間</div></div>
+            <div class="pos-card"><div style="font-size:3rem;">🧀</div><div style="font-weight:800; color:#64748b;">呢邊 ➡️</div></div>
+          </div>
+        `
+      },
+      {
+        id: 6, dim: 'ADD', skill_id: 'ADD-1', level: 'L1',
+        reportLabel: '5至10分合(7的組成)',
+        badge: '🍎 第 6 題 · 7 的組成',
+        speech: '第六題！蘋果禮盒一共有七格，已經放咗五個紅蘋果，仲要加多幾個先湊夠七個呢？',
+        hint: '撳一撳虛線空位，數吓仲有幾個吉位呀！',
+        praise: '好叻呀！五同二合埋就係七，補漏成功！',
+        answer: '2',
+        options: ['1', '2', '3'],
+        renderVisual: () => `
+          <div style="font-weight:800; color:#991b1b;">蘋果禮盒總共裝 7 個（撳一撳靜音數）</div>
+          <div class="carton-grid">
+            ${[1,1,1,1,1].map(() => `<div class="count-item" onclick="tapCount(this)">🍎</div>`).join('')}
+            ${[0,0].map(() => `<div class="count-item empty-slot" onclick="tapCount(this)">？</div>`).join('')}
+          </div>
+        `
+      },
+      {
+        id: 7, dim: 'ADD', skill_id: 'ADD-2', level: 'L1',
+        reportLabel: '10以內基礎加法(4+3)',
+        badge: '🍓 第 7 題 · 基礎加法 4+3',
+        speech: '第七題！購物車入面有四粒士多啤梨，再買多三粒，夾埋總共有幾多粒士多啤梨呢？可以逐粒撳嚟自己數！',
+        hint: '先數左邊四粒，再接著數埋右邊三粒呀！',
+        praise: '答啱喇！四加三等於七！',
+        answer: '7',
+        options: ['6', '7', '8'],
+        renderVisual: () => `
+          <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <div class="countable-row" style="background:#fff1f2; padding:10px; border-radius:16px; border:2px solid #fda4af;">
+              ${[1,2,3,4].map(() => `<div class="count-item" onclick="tapCount(this)">🍓</div>`).join('')}
+            </div>
+            <div style="font-size:2rem; font-weight:900; color:#e11d48;">＋</div>
+            <div class="countable-row" style="background:#fff1f2; padding:10px; border-radius:16px; border:2px solid #fda4af;">
+              ${[1,2,3].map(() => `<div class="count-item" onclick="tapCount(this)">🍓</div>`).join('')}
+            </div>
+          </div>
+          <div style="font-size:1.35rem; font-weight:900; color:#be123c;">4 ＋ 3 ＝ ？</div>
+        `
+      },
+      {
+        id: 8, dim: 'SUB', skill_id: 'SUB-1', level: 'L1',
+        reportLabel: '10以內基礎減法(6-2)',
+        badge: '🍩 第 8 題 · 基礎減法 6-2',
+        speech: '第八題！貨架上原本有六個冬甩，客人買走咗兩個，仲剩返幾個冬甩呢？數吓未劃走嗰啲！',
+        hint: '只係數清楚仲留喺度、未劃走嘅冬甩有幾個呀！',
+        praise: '好快手！六減二等於四！',
+        answer: '4',
+        options: ['3', '4', '5'],
+        renderVisual: () => `
+          <div class="countable-row">
+            ${[1,2,3,4].map(() => `<div class="count-item" onclick="tapCount(this)">🍩</div>`).join('')}
+            ${[5,6].map(() => `<div class="count-item crossed">🍩</div>`).join('')}
+          </div>
+          <div style="font-size:1.35rem; font-weight:900; color:#9a3412;">6 － 2 ＝ ？</div>
+        `
+      },
+      {
+        id: 9, dim: 'APP', skill_id: 'APP-3', level: 'L2',
+        reportLabel: '香港硬幣($5硬幣)',
+        badge: '🪙 第 9 題 · L2 認識港幣 $5',
+        speech: '第九題！買一盒五蚊嘅鮮奶，應該要畀下面邊一個「五蚊」硬幣呢？',
+        hint: '搵出圓形銀色、寫住大大個五字嗰個硬幣呀！',
+        praise: '答啱晒！你已經識得認兩蚊同五蚊港幣喇！',
+        answer: '5',
+        isCoin: true,
+        options: ['1', '2', '5', '10'],
+        renderVisual: () => `
+          <div style="font-size:1.15rem; font-weight:900; color:#0369a1;">🥛 一盒鮮奶 $5 — 請揀出「五蚊」($5) 硬幣！</div>
+        `
+      },
+      {
+        id: 10, dim: 'SUB', skill_id: 'SUB-3', level: 'L2',
+        reportLabel: '比較相差(多幾個)',
+        badge: '🍊 第 10 題 · L2 比較相差',
+        speech: '最後一題！上面有六個橙，下面有四個檸檬，大家已經排齊晒隊。請問橙比檸檬「多幾個」呢？',
+        hint: '睇吓橙仔多咗出嚟、下面無檸檬配對嘅有幾個呀！',
+        praise: '答啱喇！橙比檸檬多兩個，十題全部滿分完成！',
+        answer: '2',
+        options: ['1', '2', '3'],
+        renderVisual: () => `
+          <div class="compare-wrap">
+            <div class="compare-line">
+              ${[1,2,3,4,5,6].map(() => `<div class="count-item" style="width:48px;height:48px;font-size:1.85rem;" onclick="tapCount(this)">🍊</div>`).join('')}
+            </div>
+            <div class="compare-line">
+              ${[1,2,3,4].map(() => `<div class="count-item" style="width:48px;height:48px;font-size:1.85rem;" onclick="tapCount(this)">🍋</div>`).join('')}
+            </div>
+          </div>
+        `
+      }
+    ];
 
-      document.getElementById('annaText').textContent = `第三幕：小小餐廳老闆開口講（第 ${state.spkIdx + 1} / ${SPK_SENTENCES.length} 句）！企直身，聽完示範大聲讀出嚟！`;
-      state.currentGuideAction = () => {
-        if (state.spkIdx === 0) {
-          window.LinglingVoice.playHybrid('第三幕，輪到小老闆大聲講英文！聽住示範讀呢一句：', s.mp3);
-        } else {
-          window.LinglingVoice.playMp3(s.mp3);
+    // ========= 4. 狀態管理與互動邏輯 =========
+    let currentIdx = 0;
+    let qStartTs = 0;
+    let currentHadHint = false;
+    const records = quizData.map(() => ({ done: false, firstTryCorrect: true, sec: 0 }));
+
+    function renderDots() {
+      const wrap = document.getElementById('stepDots');
+      wrap.innerHTML = quizData.map((q, i) => {
+        const r = records[i];
+        let cls = 'step-dot';
+        if (i === currentIdx) cls += ' active';
+        else if (r.done) cls += r.firstTryCorrect ? ' done' : ' hinted';
+        return `<button class="${cls}" onclick="jumpToQuestion(${i})">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function startGame() {
+      document.getElementById('startOverlay').style.display = 'none';
+      jumpToQuestion(0);
+    }
+
+    function jumpToQuestion(idx) {
+      stopAllSpeech();
+      isLocked = false;
+      currentIdx = idx;
+      currentHadHint = false;
+      qStartTs = Date.now();
+      renderDots();
+      renderQuestion();
+    }
+
+    // 靜音自主點數（僅視覺彈跳發光＋小星星，嚴禁播數或標數字）
+    function tapCount(el) {
+      el.classList.toggle('tapped');
+    }
+
+    function renderQuestion() {
+      const q = quizData[currentIdx];
+      currentQuestionSpeech = q.speech;
+      document.getElementById('annaText').textContent = q.speech;
+
+      const colsClass = q.options.length === 3 ? 'options-grid cols-3' : 'options-grid';
+      const optionsHtml = q.options.map(opt => {
+        if (q.isCoin) {
+          return `<button class="opt-btn" onclick="checkAnswer(this, '${opt}')">${coinSVG(Number(opt))}<span style="font-size:1rem;color:#475569;">$${opt}</span></button>`;
         }
-      };
-      state.currentGuideAction();
+        const sub = q.optLabels && q.optLabels[opt] ? `<span style="font-size:0.95rem;color:#475569;">${q.optLabels[opt]}</span>` : '';
+        return `<button class="opt-btn" onclick="checkAnswer(this, '${opt}')"><span>${opt}</span>${sub}</button>`;
+      }).join('');
 
-      const panel = document.getElementById('mainPanel');
-      panel.innerHTML = `
-        <div class="spk-stage">
-          <div class="spk-progress">第 ${state.spkIdx + 1} 句 ／ 共 ${SPK_SENTENCES.length} 句</div>
-          <div class="spk-emoji">${s.emoji}</div>
-          <div class="spk-sentence">${s.text}</div>
-          <button type="button" class="btn-listen-demo" onclick="window.LinglingVoice.playMp3('${s.mp3}')">🔊 再聽示範</button>
-        </div>
-        <div class="fact-btn-row">
-          <button type="button" class="btn-fact-self" onclick="recordSpeaking(true)">🌟 自己讀到</button>
-          <button type="button" class="btn-fact-mom" onclick="recordSpeaking(false)">🌱 跟住媽媽讀</button>
-        </div>
+      document.getElementById('stageCard').innerHTML = `
+        <div class="q-badge">${q.badge}</div>
+        <div class="reveal-banner idle" id="revealBanner">🛒 聽清楚 Anna 老師提問，揀出正確答案！</div>
+        <div class="visual-box">${q.renderVisual()}</div>
+        <div class="${colsClass}">${optionsHtml}</div>
       `;
+      speakCantonese(q.speech);
     }
 
-    function recordSpeaking(isSelf) {
-      stopAll();
-      const s = SPK_SENTENCES[state.spkIdx];
-      const sec = Math.max(1, Math.round((Date.now() - state.spkStart) / 1000));
-      state.spkResults.push({ id: s.id, self: isSelf, sec });
+    function checkAnswer(btn, choice) {
+      if (isLocked) return;
+      const q = quizData[currentIdx];
+      const banner = document.getElementById('revealBanner');
 
-      showFireworks(isSelf ? '🎆🌟 自己讀到好犀利！' : '🎆🌱 讀得好大聲好棒！');
-      window.LinglingVoice.playZh(isSelf ? '嘩！自己讀到好犀利呀！' : '跟住媽媽讀得好大聲好棒呀！');
-
-      state.activeTimer = setTimeout(() => {
-        if (state.spkIdx + 1 < SPK_SENTENCES.length) {
-          state.spkIdx++;
-          renderSpeakingStage();
-        } else {
-          state.doneStages.add(2);
-          jumpStage(3);
-        }
-      }, 1300);
-    }
-
-    // ========= 第四幕：零劇透餐廳點餐大挑戰（3 題盲聽選圖 ＋ 3 題純英文字形認讀） =========
-    function renderOrderStage() {
-      const round = ORDER_ROUNDS[state.ordIdx];
-      const target = getFood(round.target);
-      state.ordStart = Date.now();
-      state.ordWrong = false;
-
-      const isWordMode = round.mode === 'word';
-      // 嚴格零劇透：絕不出現目標單字中文意思或暗示
-      document.getElementById('annaText').textContent = isWordMode
-        ? `第四幕：純英文字形點餐（第 ${state.ordIdx + 1} / ${ORDER_ROUNDS.length} 題）！留心聽英文，憑字形揀出啱嘅英文單字卡！`
-        : `第四幕：餐廳盲聽點餐（第 ${state.ordIdx + 1} / ${ORDER_ROUNDS.length} 題）！留心聽下客人點邊款食物，揀出啱嘅圖卡！`;
-
-      state.currentGuideAction = () => {
-        window.LinglingVoice.playMp3(target.mp3);
-      };
-      if (state.ordIdx === 0) {
-        window.LinglingVoice.playHybrid('最後一關，餐廳點餐大挑戰！留心聽下英文聲音，揀出啱嘅圖卡啦！', target.mp3);
-      } else if (state.ordIdx === 3) {
-        window.LinglingVoice.playHybrid('升級挑戰！今次睇英文字形，留心聽英文搵出啱嘅單字卡啦！', target.mp3);
-      } else {
-        state.currentGuideAction();
-      }
-
-      const opts = shuffle(round.pool).map(getFood);
-      const panel = document.getElementById('mainPanel');
-      panel.innerHTML = `
-        <div class="pho-hero">
-          <div style="font-size:15px;font-weight:900;color:#64748b;">第 ${state.ordIdx + 1} 題 ／ 共 ${ORDER_ROUNDS.length} 題（${isWordMode ? '🔤 純英文字形認讀' : '👂 盲聽選圖'}）</div>
-          <button type="button" class="big-ear-btn" onclick="replayGuide()">👂 再聽客人點餐</button>
-          <div class="reveal-text" id="ordReveal"></div>
-        </div>
-        <div class="opt-grid">
-          ${opts.map(f => `
-            <button type="button" class="opt-card" onclick="checkOrder(this, '${f.id}')">
-              ${isWordMode
-                ? `<div class="opt-word">${f.word}</div>`
-                : `<div class="opt-emoji">${f.emoji}</div>`
-              }
-            </button>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function checkOrder(btn, chosenId) {
-      if (btn.disabled) return;
-      const round = ORDER_ROUNDS[state.ordIdx];
-      const target = getFood(round.target);
-
-      if (chosenId === round.target) {
-        const sec = Math.max(1, Math.round((Date.now() - state.ordStart) / 1000));
-        state.ordResults.push({ mode: round.mode, id: target.id, correct: !state.ordWrong, sec });
-        document.querySelectorAll('.opt-card').forEach(b => b.disabled = true);
+      if (choice === q.answer) {
+        isLocked = true;
         btn.classList.add('correct');
-        document.getElementById('ordReveal').textContent = `🌟 ${target.emoji} ${target.word}!`;
-        showFireworks(`🎆 ${target.emoji} ${target.word}!`);
-        window.LinglingVoice.playMp3(target.mp3);
+        const sec = Math.max(1, Math.round((Date.now() - qStartTs) / 1000));
+        records[currentIdx] = {
+          done: true,
+          firstTryCorrect: !currentHadHint,
+          sec
+        };
+        renderDots();
 
-        state.activeTimer = setTimeout(() => {
-          if (state.ordIdx + 1 < ORDER_ROUNDS.length) {
-            state.ordIdx++;
-            renderOrderStage();
+        banner.className = 'reveal-banner success';
+        banner.textContent = `🎉 ${q.praise}`;
+        speakCantonese(q.praise, () => {
+          if (currentIdx + 1 < quizData.length) {
+            jumpToQuestion(currentIdx + 1);
           } else {
-            state.doneStages.add(3);
-            state.stage = 4;
             renderSummary();
           }
-        }, 1500);
+        });
       } else {
-        state.ordWrong = true;
-        errorWords.add(target.word);
-        btn.classList.add('wrong');
-        setTimeout(() => btn.classList.remove('wrong'), 400);
-        window.LinglingVoice.playZh('試吓隔離嗰張卡啦！');
+        currentHadHint = true;
+        btn.classList.add('wrong-shake');
+        setTimeout(() => btn.classList.remove('wrong-shake'), 380);
+        banner.className = 'reveal-banner gentle-hint-box';
+        banner.textContent = `💡 ${q.hint}`;
+        speakCantonese(`唔緊要呀，${q.hint}`);
       }
     }
 
-    // ========= 結算與香港 K2 客觀儀表板同步 =========
+    // ========= 5. 結算表格＋雙保險戰報與儀表板自動同步 =========
     function renderSummary() {
-      stopAll();
-      updateDots();
-      const totalSec = Math.max(1, Math.round((Date.now() - state.lessonStart) / 1000));
-      const avg = arr => arr.length ? Math.round((arr.reduce((s, x) => s + x.sec, 0) / arr.length) * 10) / 10 : 0;
+      stopAllSpeech();
+      renderDots();
 
-      const phoOk = state.phoResults.filter(x => x.correct).length;
-      const phoTot = state.phoResults.length || PHO_ROUNDS.length;
-      const selfCount = state.spkResults.filter(x => x.self).length;
-      const spkTot = state.spkResults.length || SPK_SENTENCES.length;
+      const parts = [];
+      const skillMap = {};
+      quizData.forEach((q, i) => {
+        const r = records[i].done ? records[i] : { done: true, firstTryCorrect: false, sec: 1 };
+        const statusTxt = r.firstTryCorrect ? '1次答對' : '需提示';
+        parts.push(`Q${q.id} ${q.reportLabel}: ${r.sec}s(${statusTxt})`);
 
-      const picArr = state.ordResults.filter(x => x.mode === 'pic');
-      const wordArr = state.ordResults.filter(x => x.mode === 'word');
-      const ordOk = state.ordResults.filter(x => x.correct).length;
-      const ordTot = state.ordResults.length || ORDER_ROUNDS.length;
+        if (!skillMap[q.skill_id]) {
+          skillMap[q.skill_id] = { dim: q.dim, skill_id: q.skill_id, level: q.level, total: 0, correct: 0, sumSec: 0 };
+        }
+        skillMap[q.skill_id].total += 1;
+        if (r.firstTryCorrect) skillMap[q.skill_id].correct += 1;
+        skillMap[q.skill_id].sumSec += r.sec;
+      });
 
-      const skillStats = [];
-      if (state.phoResults.length) {
-        skillStats.push({ dim: 'PHO', skill_id: 'EN-PHO-2', level: 'L1', total: phoTot, correct: phoOk, avg_sec: avg(state.phoResults) });
-      }
-      if (state.spkResults.length) {
-        skillStats.push({ dim: 'SPK', skill_id: 'EN-SPK-2', level: 'L2', total: spkTot, correct: selfCount, avg_sec: avg(state.spkResults) });
-      }
-      if (picArr.length) {
-        skillStats.push({ dim: 'LIS', skill_id: 'EN-LIS-1', level: 'L1', total: picArr.length, correct: picArr.filter(x => x.correct).length, avg_sec: avg(picArr) });
-      }
-      if (wordArr.length) {
-        skillStats.push({ dim: 'VOC', skill_id: 'EN-VOC-2', level: 'L2', total: wordArr.length, correct: wordArr.filter(x => x.correct).length, avg_sec: avg(wordArr) });
-      }
+      const skillStats = Object.values(skillMap).map(s => ({
+        dim: s.dim,
+        skill_id: s.skill_id,
+        level: s.level,
+        total: s.total,
+        correct: s.correct,
+        avg_sec: Math.round((s.sumSec / Math.max(1, s.total)) * 10) / 10
+      }));
 
-      const errArr = Array.from(errorWords);
-      const reportText = `【英文AI課堂｜Unit 9 Day 5 完成戰報】美食小餐廳全單元總複習（bread, eggs, rice, fish, meat ＋ Phonics p: pear, pumpkin, potato）全部畢業！Phonics p 餐盤 ${phoOk}/${phoTot}｜開口打卡：自己讀到 ${selfCount}/${spkTot}｜餐廳點餐盲聽與認字 ${ordOk}/${ordTot} 一次答對！｜總用時：${totalSec}秒。`;
+      const reportText = `【數學測驗回報】Day 18（港幣小超市） | ${parts.join(' | ')}`;
 
-      if (!state.reported && window.LinglingReport) {
-        state.reported = true;
-        window.LinglingReport.save('英文AI課堂', 'Unit 9 Day 5', reportText, {
+      if (window.LinglingReport && typeof window.LinglingReport.save === 'function') {
+        window.LinglingReport.save('數學探索島', 'Maths Day 18（港幣小超市）', reportText, {
           term: 'K2-T1',
-          skill_stats: skillStats,
-          error_words: errArr
+          skill_stats: skillStats
         });
       }
 
-      document.getElementById('annaText').textContent = '恭喜玲玲！Unit 9《Time to eat》五日微課堂全部圓滿畢業！';
-      window.LinglingVoice.playZh('恭喜玲玲！Unit Nine 美食小餐廳總複習全部過關，你真係超級叻呀！');
+      const rowsHtml = quizData.map((q, i) => {
+        const r = records[i];
+        return `<tr>
+          <td><strong>Q${q.id}</strong></td>
+          <td>${q.reportLabel}</td>
+          <td>${r.sec}s</td>
+          <td>${r.firstTryCorrect ? '✅ 1次答對' : '💡 需提示'}</td>
+        </tr>`;
+      }).join('');
 
-      const panel = document.getElementById('mainPanel');
-      panel.innerHTML = `
-        <div class="summary-box">
-          <div style="font-size:66px;">🏆🍽️</div>
-          <div style="font-size:26px;font-weight:900;color:#0c4a6e;">Unit 9 Day 5 圓滿畢業！</div>
-          <div class="sync-badge">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
-          <div class="report-preview" id="reportBox">${reportText}</div>
-          <div class="action-row">
-            <button type="button" class="btn-copy" onclick="copyReport()">📋 一鍵複製進度暗號</button>
-            <a href="en-unit9.html?v=1" class="btn-next">返回 Unit 9 主頁 🏠</a>
-          </div>
+      document.getElementById('annaText').textContent = '🏆 恭喜玲玲完成港幣小超市全部 10 題大冒險！';
+      document.getElementById('stageCard').innerHTML = `
+        <div style="font-size:3.5rem;">🏆🛒🪙</div>
+        <h2 style="margin:0; color:#065f46; font-size:1.55rem;">Maths Day 18 滿貫通關！</h2>
+        <div class="sync-pill">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
+        <table class="result-table">
+          <thead><tr><th>題號</th><th>考核項目</th><th>耗時</th><th>表現</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+          <button class="primary-btn purple" onclick="copyReport()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+          <button class="primary-btn" onclick="goHome()">🏠 返回數學探索島</button>
         </div>
+        <textarea id="hiddenReport" style="position:absolute; left:-9999px;">${reportText}</textarea>
       `;
+      speakCantonese('恭喜玲玲！你已經完成港幣小超市全部十題挑戰，識得兩個一數又識認港幣，真係超級叻女呀！');
     }
 
     function copyReport() {
-      const text = document.getElementById('reportBox').textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => alert('已複製進度暗號！'));
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        alert('已複製進度暗號！');
+      const txt = document.getElementById('hiddenReport').value;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(txt).then(() => alert('已複製 Maths Day 18 進度暗號！'));
       }
     }
   </script>
