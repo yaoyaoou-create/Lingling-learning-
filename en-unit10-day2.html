@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit 10 Day 2：🥭 健康水果早餐｜玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=1">
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=3"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      display: block !important;
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #e0f2fe 0%, #bae6fd 48%, #fef9c3 100%);
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .app-shell {
+      max-width: 780px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 10px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 頂部深藍導航列 */
+    .top-nav {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+      border: 3px solid #38bdf8;
+      border-bottom: 6px solid #075985;
+      border-radius: 20px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(3, 105, 161, 0.22);
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      color: #0369a1;
+      border: 2px solid #bae6fd;
+      border-bottom: 4px solid #7dd3fc;
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-home:active { transform: translateY(2px); }
+    .day-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .step-dot {
+      border-radius: 999px;
+      border: 2px solid #7dd3fc;
+      border-bottom: 4px solid #0369a1;
+      background: rgba(255, 255, 255, 0.2);
+      color: #e0f2fe;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .step-dot:active { transform: scale(0.95); }
+    .step-dot.current {
+      background: #fde047;
+      border-color: #facc15;
+      border-bottom-color: #ca8a04;
+      color: #713f12;
+      transform: scale(1.06);
+    }
+    .step-dot.done {
+      background: #4ade80;
+      border-color: #22c55e;
+      border-bottom-color: #15803d;
+      color: #052e16;
+    }
+
+    /* 主互動卡片：iPad 豎屏緊湊置中 */
+    .stage-card {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #7dd3fc;
+      border-bottom: 8px solid #0284c7;
+      border-radius: 26px;
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 啟動解鎖遮罩 */
+    .unlock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(160deg, rgba(14, 165, 233, 0.96), rgba(3, 105, 161, 0.98));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: #fff;
+      gap: 16px;
+    }
+    .unlock-emoji { font-size: 4.5rem; }
+    .unlock-title { margin: 0; font-size: 2rem; font-weight: 900; }
+    .unlock-sub { margin: 0; font-size: 1.15rem; font-weight: 700; opacity: 0.95; line-height: 1.5; }
+    .btn-unlock {
+      background: #fde047;
+      color: #713f12;
+      border: 3px solid #facc15;
+      border-bottom: 8px solid #ca8a04;
+      border-radius: 24px;
+      padding: 16px 38px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-unlock:active { transform: translateY(3px); }
+
+    /* Anna 老師黃色常駐橫幅 */
+    .teacher-bar {
+      width: 100%;
+      background: #fef9c3;
+      border: 2px solid #facc15;
+      border-bottom: 5px solid #eab308;
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .teacher-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .teacher-avatar { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+    .teacher-text {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #713f12;
+      line-height: 1.38;
+    }
+    .btn-replay {
+      background: #0284c7;
+      color: #fff;
+      border: 2px solid #0369a1;
+      border-bottom: 5px solid #075985;
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-replay:active { transform: translateY(2px); }
+
+    /* 題目上方揭曉與慶祝區（絕不遮擋選項） */
+    .feedback-slot {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .praise-banner {
+      width: 100%;
+      background: #dcfce7;
+      border: 2px solid #4ade80;
+      border-radius: 16px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #166534;
+      animation: popIn 0.22s ease;
+    }
+    .hint-banner {
+      width: 100%;
+      background: #fffbeb;
+      border: 2px solid #fbbf24;
+      border-radius: 16px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #92400e;
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* 視覺舞台 */
+    .stage-body {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* 第 1 幕：超大 3D 單字圖卡 */
+    .flash-card {
+      width: 100%;
+      max-width: 440px;
+      background: #f0f9ff;
+      border: 3px solid #38bdf8;
+      border-bottom: 8px solid #0284c7;
+      border-radius: 26px;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.14s ease;
+    }
+    .flash-card:active { transform: scale(0.97); }
+    .flash-emoji { font-size: 5rem; line-height: 1.05; }
+    .flash-word {
+      font-size: 2.35rem;
+      font-weight: 900;
+      color: #0c4a6e;
+      letter-spacing: 1px;
+    }
+    .flash-word .hl {
+      color: #ea580c;
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+    }
+    .mnemonic-chip {
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #9a3412;
+      line-height: 1.4;
+    }
+    .tap-audio-tip {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0284c7;
+    }
+
+    /* 第 2 幕：字母積木與 a/an 配對 */
+    .letter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .letter-tile {
+      width: 58px;
+      height: 66px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 3px solid #60a5fa;
+      border-bottom: 6px solid #2563eb;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .letter-tile:active { transform: translateY(3px); }
+    .letter-tile.lit {
+      background: #fde047;
+      border-color: #eab308;
+      border-bottom-color: #ca8a04;
+      color: #713f12;
+      transform: scale(1.08);
+    }
+    .aan-choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 380px;
+    }
+    .choice-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 3px solid #7dd3fc;
+      border-bottom: 7px solid #0284c7;
+      border-radius: 20px;
+      padding: 16px 12px;
+      font-size: 1.85rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .choice-btn:active { transform: translateY(3px); }
+    .choice-btn.correct {
+      background: #4ade80;
+      border-color: #16a34a;
+      border-bottom-color: #15803d;
+      color: #fff;
+    }
+    .choice-btn.wrong-shake {
+      animation: shake 0.36s ease;
+      background: #fef9c3;
+      border-color: #facc15;
+    }
+
+    /* 第 3 幕：兩粒純事實口語打卡掣 */
+    .speak-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 520px;
+    }
+    .btn-fact-self {
+      background: #22c55e;
+      color: #fff;
+      border: 3px solid #16a34a;
+      border-bottom: 7px solid #15803d;
+      border-radius: 20px;
+      padding: 15px 10px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-fact-follow {
+      background: #38bdf8;
+      color: #0c4a6e;
+      border: 3px solid #0284c7;
+      border-bottom: 7px solid #0369a1;
+      border-radius: 20px;
+      padding: 15px 10px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-fact-self:active, .btn-fact-follow:active { transform: translateY(3px); }
+
+    /* 第 4 幕：零劇透盲聽尋寶卡 */
+    .listen-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .listen-card {
+      background: #ffffff;
+      border: 3px solid #93c5fd;
+      border-bottom: 7px solid #3b82f6;
+      border-radius: 22px;
+      padding: 20px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .listen-card:active { transform: translateY(3px); }
+    .listen-emoji { font-size: 4rem; line-height: 1.05; }
+    .listen-card.correct {
+      background: #dcfce7;
+      border-color: #22c55e;
+      border-bottom-color: #15803d;
+    }
+    .listen-card.wrong-shake {
+      animation: shake 0.36s ease;
+      background: #fef9c3;
+      border-color: #facc15;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    /* 通用大按鈕 */
+    .nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .btn-next {
+      background: #f97316;
+      color: #fff;
+      border: 2px solid #ea580c;
+      border-bottom: 6px solid #c2410c;
+      border-radius: 18px;
+      padding: 12px 26px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-next:active { transform: translateY(2px); }
+    .btn-sub {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+      border-bottom: 5px solid #0284c7;
+      border-radius: 18px;
+      padding: 11px 18px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-sub:active { transform: translateY(2px); }
+
+    /* 結算頁 */
+    .result-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .result-title { font-size: 1.85rem; font-weight: 900; color: #0369a1; }
+    .sync-badge {
+      background: #dcfce7;
+      color: #166534;
+      border: 2px solid #86efac;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+    .summary-card {
+      width: 100%;
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0c4a6e;
+      line-height: 1.65;
+      text-align: left;
+    }
+    .btn-copy {
+      background: #10b981;
+      color: #fff;
+      border: 2px solid #059669;
+      border-bottom: 6px solid #047857;
+      border-radius: 18px;
+      padding: 12px 22px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* 輕量煙花粒子 */
+    .spark-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      overflow: hidden;
+    }
+    .spark {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatUp 0.95s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-130px) scale(1.35); }
+    }
+  </style>
+</head>
+<body>
+  <!-- iPad Safari 首次點擊解鎖啟動頁 -->
+  <div class="unlock-overlay" id="unlockOverlay">
+    <div class="unlock-emoji">🥭🍐🍌</div>
+    <h1 class="unlock-title">Unit 10 Day 2：健康水果早餐</h1>
+    <p class="unlock-sub">今日同 Anna 老師認識 mango 同 pear，<br>仲會玩 a / an 小配對同水果盲聽尋寶！</p>
+    <button type="button" class="btn-unlock" onclick="unlockAndStart()">🔊 開始上堂！</button>
+  </div>
+
+  <div class="spark-layer" id="sparkLayer"></div>
+
+  <div class="app-shell">
+    <nav class="top-nav">
+      <div class="top-row">
+        <a href="en-unit10.html?v=1" class="btn-home" onclick="stopAll()">🏠 返回 Unit 10</a>
+        <div class="day-title">🥭 Unit 10 Day 2</div>
+      </div>
+      <div class="step-dots" id="stepDots"></div>
+    </nav>
+
+    <main class="stage-card">
+      <div class="teacher-bar" id="teacherBar">
+        <div class="teacher-left">
+          <div class="teacher-avatar">👩‍🏫</div>
+          <div class="teacher-text" id="teacherText">準備開始上堂！</div>
+        </div>
+        <button type="button" class="btn-replay" id="replayBtn" onclick="replayStageAudio()">🔊 重聽</button>
+      </div>
+
+      <div class="feedback-slot" id="feedbackSlot"></div>
+      <div class="stage-body" id="stageBody"></div>
+    </main>
+  </div>
+
+  <script>
+    const STAGES = [
+      { id: 0, label: '1. 認水果' },
+      { id: 1, label: '2. 字母與 a/an' },
+      { id: 2, label: '3. 大聲讀' },
+      { id: 3, label: '4. 盲聽尋寶' }
+    ];
+
+    // 第 1 幕：視覺字形口訣 ＋ 健康早餐句型
+    const MEANING_CARDS = [
+      {
+        emoji: '🥭',
+        wordHtml: '<span class="hl">m</span>ango',
+        plain: 'a mango',
+        mp3: 'en-mango.mp3',
+        mnemonic: '👀 字形口訣：開頭係 m（摸肚仔），食芒果甜到摸肚仔！',
+        zhGuide: '今日第一個新水果係 mango，芒果！開頭係 m 摸肚仔，好似食芒果甜到摸肚仔呀，跟我聽下！'
+      },
+      {
+        emoji: '🍐',
+        wordHtml: '<span class="hl">p</span>ear',
+        plain: 'a pear',
+        mp3: 'en-pear.mp3',
+        mnemonic: '👀 字形口訣：開頭係 p 爆破音，好似啤梨肥嘟嘟嘅肚腩！',
+        zhGuide: '第二個係我哋老朋友 pear，啤梨！開頭係 p 爆破音，聽下佢點讀！'
+      },
+      {
+        emoji: '🥣🥭',
+        wordHtml: 'I have a <span class="hl">m</span>ango.',
+        plain: 'I have a mango.',
+        mp3: 'en-i-have-a-mango.mp3',
+        mnemonic: '☀️ P.41 健康早餐分享：朝早食新鮮水果好健康！',
+        zhGuide: '朝早食健康早餐可以話：我有一個芒果，聽下英文點講！'
+      },
+      {
+        emoji: '🥣🍌',
+        wordHtml: 'I have a <span class="hl">b</span>anana.',
+        plain: 'I have a banana.',
+        mp3: 'en-i-have-a-banana.mp3',
+        mnemonic: '🍌 溫故知新：banana 入面有三個 a，似一串彎彎嘅香蕉！',
+        zhGuide: '再溫下尋日嘅香蕉：我有一個香蕉，聽下英文原聲！'
+      }
+    ];
+
+    // 第 2A 幕：字母積木拆解
+    const PHONICS_WORDS = [
+      { emoji: '🥭', word: 'mango', letters: ['m', 'a', 'n', 'g', 'o'], mp3: 'en-mango.mp3', soundMp3: 'en-m-sound.mp3', zh: '點下每一粒字母積木，再聽下成個字点讀！' },
+      { emoji: '🍐', word: 'pear', letters: ['p', 'e', 'a', 'r'], mp3: 'en-pear.mp3', soundMp3: 'en-p-sound.mp3', zh: '試下點下 pear 嘅字母積木，聽下 p 開頭嘅聲音！' }
+    ];
+
+    // 第 2B 幕：a / an 趣味配對 (EN-VOC-1)
+    const AAN_QUIZ = [
+      { emoji: '🍊', word: 'orange', answer: 'an', mp3: 'en-orange.mp3', hint: 'o 開頭圓碌碌似個大橙，用 an 呀！再試下！' },
+      { emoji: '🍎', word: 'apple', answer: 'an', mp3: 'en-apple.mp3', hint: 'a 開頭張大口咬蘋果，用 an 呀！再試下！' },
+      { emoji: '🥭', word: 'mango', answer: 'a', mp3: 'en-mango.mp3', hint: 'm 開頭摸肚仔，用 a 就啱喇！再試下！' }
+    ];
+
+    // 第 3 幕：開口打卡（兩粒純事實掣）
+    const SPEAK_ITEMS = [
+      { emoji: '🥭', text: 'mango', mp3: 'en-mango.mp3', skill_id: 'EN-SPK-1', level: 'L1' },
+      { emoji: '🍐', text: 'pear', mp3: 'en-pear.mp3', skill_id: 'EN-SPK-1', level: 'L1' },
+      { emoji: '🥣🥭', text: 'I have a mango.', mp3: 'en-i-have-a-mango.mp3', skill_id: 'EN-SPK-2', level: 'L2' },
+      { emoji: '🥣🍐', text: 'I have a pear.', mp3: 'en-i-have-a-pear.mp3', skill_id: 'EN-SPK-2', level: 'L2' },
+      { emoji: '🥣🍌', text: 'I have a banana.', mp3: 'en-i-have-a-banana.mp3', skill_id: 'EN-SPK-2', level: 'L2' }
+    ];
+
+    // 第 4 幕：零劇透盲聽尋寶（相鄰答案絕不重複，避開同首字母干擾）
+    const LISTEN_QUIZ = [
+      {
+        target: 'mango', reveal: 'a mango 🥭', mp3: 'en-mango.mp3',
+        dim: 'LIS', skill_id: 'EN-LIS-1', level: 'L1',
+        options: [{ id: 'mango', emoji: '🥭' }, { id: 'apple', emoji: '🍎' }, { id: 'banana', emoji: '🍌' }]
+      },
+      {
+        target: 'banana', reveal: 'I have a banana. 🍌', mp3: 'en-i-have-a-banana.mp3',
+        dim: 'QNA', skill_id: 'EN-QNA-2', level: 'L2',
+        options: [{ id: 'orange', emoji: '🍊' }, { id: 'banana', emoji: '🍌' }, { id: 'pear', emoji: '🍐' }]
+      },
+      {
+        target: 'pear', reveal: 'a pear 🍐', mp3: 'en-pear.mp3',
+        dim: 'LIS', skill_id: 'EN-LIS-1', level: 'L1',
+        options: [{ id: 'pear', emoji: '🍐' }, { id: 'orange', emoji: '🍊' }, { id: 'mango', emoji: '🥭' }]
+      },
+      {
+        target: 'mango', reveal: 'I have a mango. 🥭', mp3: 'en-i-have-a-mango.mp3',
+        dim: 'QNA', skill_id: 'EN-QNA-2', level: 'L2',
+        options: [{ id: 'apple', emoji: '🍎' }, { id: 'pear', emoji: '🍐' }, { id: 'mango', emoji: '🥭' }]
+      },
+      {
+        target: 'orange', reveal: 'I have an orange. 🍊', mp3: 'en-i-have-an-orange.mp3',
+        dim: 'QNA', skill_id: 'EN-QNA-2', level: 'L2',
+        options: [{ id: 'banana', emoji: '🍌' }, { id: 'orange', emoji: '🍊' }, { id: 'mango', emoji: '🥭' }]
+      }
+    ];
+
+    let stageIdx = 0;
+    let subIdx = 0;
+    let phonicsMode = 'tiles'; // 'tiles' or 'aan'
+    let stageDone = [false, false, false, false];
+    let locked = false;
+    let lessonStartMs = Date.now();
+    let stepStartMs = Date.now();
+    let currentReplayFn = null;
+    let pendingTimer = null;
+    let safetyTimer = null;
+    let reportSent = false;
+    let finalReportText = '';
+
+    // 客觀數據追蹤
+    const stats = {
+      voc1: { total: 0, correct: 0, secSum: 0 },
+      spk1: { total: 0, correct: 0, secSum: 0 },
+      spk2: { total: 0, correct: 0, secSum: 0 },
+      lis1: { total: 0, correct: 0, secSum: 0 },
+      qna2: { total: 0, correct: 0, secSum: 0 }
+    };
+    const aanAttempted = AAN_QUIZ.map(() => ({ done: false, firstTry: true }));
+    const spkAttempted = SPEAK_ITEMS.map(() => ({ done: false, self: false }));
+    const listenAttempted = LISTEN_QUIZ.map(() => ({ done: false, firstTry: true }));
+    const errorWordsSet = new Set();
+
+    function stopAll() {
+      if (pendingTimer) { clearTimeout(pendingTimer); pendingTimer = null; }
+      if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+      if (window.LinglingVoice && window.LinglingVoice.stop) {
+        window.LinglingVoice.stop();
+      }
+    }
+
+    function launchSparks() {
+      const layer = document.getElementById('sparkLayer');
+      const icons = ['🌟', '✨', '🎉', '🥭', '🍐'];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('div');
+        el.className = 'spark';
+        el.textContent = icons[i % icons.length];
+        el.style.left = (15 + Math.random() * 70) + '%';
+        el.style.top = (42 + Math.random() * 25) + '%';
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 980);
+      }
+    }
+
+    function playWithSafeNext(playFn, nextFn, maxWaitMs = 4500) {
+      let called = false;
+      const go = () => {
+        if (called) return;
+        called = true;
+        if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
+        pendingTimer = setTimeout(() => {
+          nextFn();
+        }, 700);
+      };
+      safetyTimer = setTimeout(go, maxWaitMs);
+      playFn(go);
+    }
+
+    function unlockAndStart() {
+      if (window.LinglingVoice && window.LinglingVoice.unlock) {
+        window.LinglingVoice.unlock();
+      }
+      document.getElementById('unlockOverlay').style.display = 'none';
+      lessonStartMs = Date.now();
+      goStage(0);
+    }
+
+    function renderDots() {
+      const box = document.getElementById('stepDots');
+      box.innerHTML = '';
+      STAGES.forEach((st, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'step-dot';
+        if (idx === stageIdx) btn.classList.add('current');
+        else if (stageDone[idx]) btn.classList.add('done');
+        btn.textContent = st.label;
+        btn.onclick = () => goStage(idx);
+        box.appendChild(btn);
+      });
+    }
+
+    function goStage(idx) {
+      stopAll();
+      stageIdx = idx;
+      subIdx = 0;
+      phonicsMode = 'tiles';
+      locked = false;
+      document.getElementById('teacherBar').style.display = 'flex';
+      document.getElementById('feedbackSlot').innerHTML = '';
+      renderDots();
+
+      if (idx === 0) renderMeaning();
+      else if (idx === 1) renderPhonicsTiles();
+      else if (idx === 2) renderSpeaking();
+      else if (idx === 3) renderListening();
+    }
+
+    function replayStageAudio() {
+      if (typeof currentReplayFn === 'function') {
+        stopAll();
+        currentReplayFn();
+      }
+    }
+
+    // ===== 第 1 幕：Meaning（視覺字形口訣） =====
+    function renderMeaning() {
+      stopAll();
+      const item = MEANING_CARDS[subIdx];
+      document.getElementById('teacherText').textContent = item.zhGuide;
+      document.getElementById('feedbackSlot').innerHTML = '';
+
+      const body = document.getElementById('stageBody');
+      body.innerHTML = `
+        <div class="flash-card" onclick="playMeaningCard()">
+          <div class="flash-emoji">${item.emoji}</div>
+          <div class="flash-word">${item.wordHtml}</div>
+          <div class="mnemonic-chip">${item.mnemonic}</div>
+          <div class="tap-audio-tip">🔊 點一下圖卡聽純正英文發音</div>
+        </div>
+        <div class="nav-row">
+          ${subIdx > 0 ? '<button type="button" class="btn-sub" onclick="prevMeaning()">⬅️ 上一張</button>' : ''}
+          <button type="button" class="btn-next" onclick="nextMeaning()">${subIdx < MEANING_CARDS.length - 1 ? '下一張 ➡️' : '進入字母與 a/an 遊戲 ➡️'}</button>
+        </div>
+      `;
+
+      currentReplayFn = () => window.LinglingVoice.playHybrid(item.zhGuide, item.mp3);
+      currentReplayFn();
+    }
+
+    function playMeaningCard() {
+      stopAll();
+      const item = MEANING_CARDS[subIdx];
+      window.LinglingVoice.playMp3(item.mp3);
+    }
+    function prevMeaning() {
+      if (subIdx > 0) { subIdx--; renderMeaning(); }
+    }
+    function nextMeaning() {
+      if (subIdx < MEANING_CARDS.length - 1) {
+        subIdx++;
+        renderMeaning();
+      } else {
+        stageDone[0] = true;
+        goStage(1);
+      }
+    }
+
+    // ===== 第 2A 幕：Phonics 字母積木 =====
+    function renderPhonicsTiles() {
+      stopAll();
+      phonicsMode = 'tiles';
+      const item = PHONICS_WORDS[subIdx];
+      document.getElementById('teacherText').textContent = item.zh;
+      document.getElementById('feedbackSlot').innerHTML = '';
+
+      const tilesHtml = item.letters.map((ch, i) => `
+        <button type="button" class="letter-tile" id="lt_${i}" onclick="tapLetter('${ch}', ${i})">${ch}</button>
+      `).join('');
+
+      document.getElementById('stageBody').innerHTML = `
+        <div class="flash-card" onclick="window.LinglingVoice.playMp3('${item.mp3}')">
+          <div class="flash-emoji">${item.emoji}</div>
+          <div class="letter-row">${tilesHtml}</div>
+          <div class="tap-audio-tip">👆 逐粒點字母聽發音，點圖卡聽成個字！</div>
+        </div>
+        <div class="nav-row">
+          <button type="button" class="btn-sub" onclick="playWordBlend()">🥁 首音＋單字連讀</button>
+          <button type="button" class="btn-next" onclick="nextPhonicsTile()">${subIdx < PHONICS_WORDS.length - 1 ? '下一個單字 ➡️' : '玩 a / an 小配對 ➡️'}</button>
+        </div>
+      `;
+
+      currentReplayFn = () => window.LinglingVoice.playHybrid(item.zh, item.mp3);
+      currentReplayFn();
+    }
+
+    function tapLetter(ch, idx) {
+      stopAll();
+      const el = document.getElementById('lt_' + idx);
+      if (el) el.classList.add('lit');
+      window.LinglingVoice.playMp3(`en-${ch}.mp3`);
+    }
+
+    function playWordBlend() {
+      stopAll();
+      const item = PHONICS_WORDS[subIdx];
+      window.LinglingVoice.playQueue([
+        { type: 'mp3', file: item.soundMp3 },
+        { type: 'mp3', file: item.mp3 }
+      ]);
+    }
+
+    function nextPhonicsTile() {
+      if (subIdx < PHONICS_WORDS.length - 1) {
+        subIdx++;
+        renderPhonicsTiles();
+      } else {
+        subIdx = 0;
+        phonicsMode = 'aan';
+        renderAanQuiz();
+      }
+    }
+
+    // ===== 第 2B 幕：a / an 趣味配對 (EN-VOC-1) =====
+    function renderAanQuiz() {
+      stopAll();
+      locked = false;
+      stepStartMs = Date.now();
+      const q = AAN_QUIZ[subIdx];
+      const promptZh = `健康早餐小配對！${q.word} 前面應該配 a 定 an 呀？`;
+      document.getElementById('teacherText').textContent = `健康早餐小配對（${subIdx + 1}/${AAN_QUIZ.length}）：前面配 a 定 an 呀？`;
+      document.getElementById('feedbackSlot').innerHTML = '';
+
+      document.getElementById('stageBody').innerHTML = `
+        <div class="flash-card" onclick="window.LinglingVoice.playMp3('${q.mp3}')">
+          <div class="flash-emoji">${q.emoji}</div>
+          <div class="flash-word">___ ${q.word}</div>
+          <div class="tap-audio-tip">🔊 點圖卡可以再聽發音</div>
+        </div>
+        <div class="aan-choices">
+          <button type="button" class="choice-btn" id="opt_a" onclick="checkAan('a', this)">a</button>
+          <button type="button" class="choice-btn" id="opt_an" onclick="checkAan('an', this)">an</button>
+        </div>
+      `;
+
+      currentReplayFn = () => window.LinglingVoice.playHybrid(promptZh, q.mp3);
+      currentReplayFn();
+    }
+
+    function checkAan(ans, btnEl) {
+      if (locked) return;
+      const q = AAN_QUIZ[subIdx];
+      const slot = document.getElementById('feedbackSlot');
+
+      if (ans === q.answer) {
+        locked = true;
+        btnEl.classList.add('correct');
+        launchSparks();
+
+        if (!aanAttempted[subIdx].done) {
+          aanAttempted[subIdx].done = true;
+          const sec = Math.max(1, Math.round((Date.now() - stepStartMs) / 1000));
+          stats.voc1.total += 1;
+          if (aanAttempted[subIdx].firstTry) stats.voc1.correct += 1;
+          stats.voc1.secSum += sec;
+        }
+
+        slot.innerHTML = `<div class="praise-banner">🌟 好叻呀！係 ${q.answer} ${q.word}！</div>`;
+        playWithSafeNext(
+          (done) => window.LinglingVoice.playQueue([
+            { type: 'zh', text: '答啱晒！好叻女！' },
+            { type: 'mp3', file: q.mp3 }
+          ], done),
+          () => {
+            if (subIdx < AAN_QUIZ.length - 1) {
+              subIdx++;
+              renderAanQuiz();
+            } else {
+              stageDone[1] = true;
+              goStage(2);
+            }
+          }
+        );
+      } else {
+        aanAttempted[subIdx].firstTry = false;
+        errorWordsSet.add(`${q.answer} ${q.word}`);
+        btnEl.classList.remove('wrong-shake');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('wrong-shake');
+        slot.innerHTML = `<div class="hint-banner">💡 ${q.hint}</div>`;
+        stopAll();
+        window.LinglingVoice.playZh(q.hint);
+      }
+    }
+
+    // ===== 第 3 幕：開口打卡（兩粒純事實按鈕） =====
+    function renderSpeaking() {
+      stopAll();
+      locked = false;
+      stepStartMs = Date.now();
+      const item = SPEAK_ITEMS[subIdx];
+      const zh = `大聲讀出嚟！（${subIdx + 1}/${SPEAK_ITEMS.length}）聽完原聲，跟住大聲讀一次呀！`;
+      document.getElementById('teacherText').textContent = zh;
+      document.getElementById('feedbackSlot').innerHTML = '';
+
+      document.getElementById('stageBody').innerHTML = `
+        <div class="flash-card" onclick="window.LinglingVoice.playMp3('${item.mp3}')">
+          <div class="flash-emoji">${item.emoji}</div>
+          <div class="flash-word">${item.text}</div>
+          <div class="tap-audio-tip">🔊 點一下可以再聽示範發音</div>
+        </div>
+        <div class="speak-actions">
+          <button type="button" class="btn-fact-self" onclick="recordSpeak(true)">🌟 自己讀到</button>
+          <button type="button" class="btn-fact-follow" onclick="recordSpeak(false)">🌱 跟住媽媽讀</button>
+        </div>
+      `;
+
+      currentReplayFn = () => window.LinglingVoice.playMp3(item.mp3);
+      window.LinglingVoice.playHybrid('聽完原聲，大聲讀出嚟啦！', item.mp3);
+    }
+
+    function recordSpeak(isSelf) {
+      if (locked) return;
+      locked = true;
+      launchSparks();
+
+      const item = SPEAK_ITEMS[subIdx];
+      if (!spkAttempted[subIdx].done) {
+        spkAttempted[subIdx].done = true;
+        spkAttempted[subIdx].self = isSelf;
+        const sec = Math.max(1, Math.round((Date.now() - stepStartMs) / 1000));
+        const bucket = item.skill_id === 'EN-SPK-1' ? stats.spk1 : stats.spk2;
+        bucket.total += 1;
+        if (isSelf) bucket.correct += 1;
+        bucket.secSum += sec;
+      }
+
+      const praise = isSelf ? '嘩！玲玲自己讀得超標準呀！' : '跟住媽媽讀得好好聽呀，繼續加油！';
+      document.getElementById('feedbackSlot').innerHTML = `<div class="praise-banner">🎉 ${praise}</div>`;
+
+      playWithSafeNext(
+        (done) => window.LinglingVoice.playZh(praise, done),
+        () => {
+          if (subIdx < SPEAK_ITEMS.length - 1) {
+            subIdx++;
+            renderSpeaking();
+          } else {
+            stageDone[2] = true;
+            goStage(3);
+          }
+        }
+      );
+    }
+
+    // ===== 第 4 幕：零劇透盲聽尋寶 =====
+    function renderListening() {
+      stopAll();
+      locked = false;
+      stepStartMs = Date.now();
+      const q = LISTEN_QUIZ[subIdx];
+      const neutralZh = '留心聽下英文聲音，揀出啱嘅圖卡啦！';
+      document.getElementById('teacherText').textContent = `盲聽尋寶（${subIdx + 1}/${LISTEN_QUIZ.length}）：${neutralZh}`;
+      document.getElementById('feedbackSlot').innerHTML = '';
+
+      const cardsHtml = q.options.map(opt => `
+        <button type="button" class="listen-card" onclick="checkListen('${opt.id}', this)">
+          <span class="listen-emoji">${opt.emoji}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('stageBody').innerHTML = `
+        <div class="listen-grid">${cardsHtml}</div>
+        <button type="button" class="btn-sub" onclick="replayStageAudio()">🔊 再聽一次題目聲音</button>
+      `;
+
+      // 重聽鍵獨立保存題目原音，不被答錯提示覆蓋
+      currentReplayFn = () => window.LinglingVoice.playMp3(q.mp3);
+      window.LinglingVoice.playHybrid(neutralZh, q.mp3);
+    }
+
+    function checkListen(chosenId, btnEl) {
+      if (locked) return;
+      const q = LISTEN_QUIZ[subIdx];
+      const slot = document.getElementById('feedbackSlot');
+
+      if (chosenId === q.target) {
+        locked = true;
+        btnEl.classList.add('correct');
+        launchSparks();
+
+        if (!listenAttempted[subIdx].done) {
+          listenAttempted[subIdx].done = true;
+          const sec = Math.max(1, Math.round((Date.now() - stepStartMs) / 1000));
+          const bucket = q.skill_id === 'EN-LIS-1' ? stats.lis1 : stats.qna2;
+          bucket.total += 1;
+          if (listenAttempted[subIdx].firstTry) bucket.correct += 1;
+          bucket.secSum += sec;
+        }
+
+        slot.innerHTML = `<div class="praise-banner">🌟 答啱喇！係 ${q.reveal}</div>`;
+        playWithSafeNext(
+          (done) => window.LinglingVoice.playQueue([
+            { type: 'zh', text: '好叻女，耳仔好靈呀！' },
+            { type: 'mp3', file: q.mp3 }
+          ], done),
+          () => {
+            if (subIdx < LISTEN_QUIZ.length - 1) {
+              subIdx++;
+              renderListening();
+            } else {
+              stageDone[3] = true;
+              renderDots();
+              finishLesson();
+            }
+          }
+        );
+      } else {
+        listenAttempted[subIdx].firstTry = false;
+        errorWordsSet.add(q.target);
+        btnEl.classList.remove('wrong-shake');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('wrong-shake');
+        slot.innerHTML = `<div class="hint-banner">💛 試吓隔離嗰張圖卡啦！可以按下面再聽一次聲音。</div>`;
+        stopAll();
+        window.LinglingVoice.playZh('試吓隔離嗰張圖卡啦！');
+      }
+    }
+
+    // ===== 結算與儀表板自動同步 =====
+    function finishLesson() {
+      stopAll();
+      launchSparks();
+      document.getElementById('teacherBar').style.display = 'none';
+      document.getElementById('feedbackSlot').innerHTML = '';
+
+      const totalSec = Math.max(1, Math.round((Date.now() - lessonStartMs) / 1000));
+      const selfCount = spkAttempted.filter(s => s.done && s.self).length;
+      const spkTotal = SPEAK_ITEMS.length;
+      const listenFirst = listenAttempted.filter(l => l.done && l.firstTry).length;
+      const aanFirst = aanAttempted.filter(a => a.done && a.firstTry).length;
+      const errorWords = Array.from(errorWordsSet);
+
+      const skillStats = [];
+      const pushStat = (dim, skill_id, level, b) => {
+        if (b.total > 0) {
+          skillStats.push({
+            dim, skill_id, level,
+            total: b.total,
+            correct: b.correct,
+            avg_sec: Number((b.secSum / b.total).toFixed(1))
+          });
+        }
+      };
+      pushStat('VOC', 'EN-VOC-1', 'L1', stats.voc1);
+      pushStat('SPK', 'EN-SPK-1', 'L1', stats.spk1);
+      pushStat('SPK', 'EN-SPK-2', 'L2', stats.spk2);
+      pushStat('LIS', 'EN-LIS-1', 'L1', stats.lis1);
+      pushStat('QNA', 'EN-QNA-2', 'L2', stats.qna2);
+
+      const errPart = errorWords.length ? ` | 錯誤字詞: ${errorWords.join(', ')}` : '';
+      finalReportText = `【英文AI課堂｜Unit 10 Day 2 完成戰報】水果認知下與健康早餐（a mango, a pear ＋ I have a mango/pear/banana ＋ a/an配對）全部完成！a/an配對 ${aanFirst}/${AAN_QUIZ.length}｜開口打卡：自己讀到 ${selfCount}/${spkTotal}｜盲聽尋寶 ${listenFirst}/${LISTEN_QUIZ.length} 一次答對！｜總用時：${totalSec}秒。${errPart}`;
+
+      if (!reportSent && window.LinglingReport) {
+        reportSent = true;
+        window.LinglingReport.save('英文AI課堂', 'Unit 10 Day 2', finalReportText, {
+          term: 'K2-T1',
+          skill_stats: skillStats,
+          error_words: errorWords
+        });
+      }
+
+      document.getElementById('stageBody').innerHTML = `
+        <div class="result-box">
+          <div style="font-size:4rem;">🏆🥭🍐</div>
+          <div class="result-title">Unit 10 Day 2 順利完成！</div>
+          <div class="sync-badge">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
+          <div class="summary-card">
+            ✅ <strong>練習內容：</strong>a mango, a pear, I have a mango/pear/banana.<br>
+            🧩 <strong>a / an 趣味配對：</strong>${aanFirst} / ${AAN_QUIZ.length} 一次答對<br>
+            🎤 <strong>開口打卡：</strong>自己讀到 ${selfCount} / ${spkTotal}<br>
+            👂 <strong>盲聽尋寶：</strong>${listenFirst} / ${LISTEN_QUIZ.length} 一次答對<br>
+            ⏱️ <strong>總用時：</strong>${totalSec} 秒
+          </div>
+          <div class="nav-row">
+            <button type="button" class="btn-copy" id="copyBtn" onclick="copyReport()">📋 一鍵複製進度暗號</button>
+            <a href="en-unit10.html?v=1" class="btn-next" style="text-decoration:none;" onclick="stopAll()">🏠 返回 Unit 10</a>
+          </div>
+        </div>
+      `;
+
+      window.LinglingVoice.playZh('嘩！玲玲完成晒 Unit 10 Day 2 健康水果早餐課喇，好叻女呀！');
+    }
+
+    function copyReport() {
+      const btn = document.getElementById('copyBtn');
+      const done = () => {
+        btn.textContent = '✅ 已複製進度暗號！';
+        setTimeout(() => { btn.textContent = '📋 一鍵複製進度暗號'; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(finalReportText).then(done).catch(() => fallbackCopy(done));
+      } else {
+        fallbackCopy(done);
+      }
+    }
+
+    function fallbackCopy(cb) {
+      const ta = document.createElement('textarea');
+      ta.value = finalReportText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    renderDots();
+  </script>
+</body>
+</html>
