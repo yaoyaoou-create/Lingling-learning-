@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
+    <meta name="robots" content="noindex, nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>🌟 玲玲K2嘅學習成長樂園 🌟</title>
@@ -646,4 +647,37 @@
 </script>
 <script src="report-hub.js?v=4"></script>
 </body>
+    <!-- 🔒 家庭私密門鎖（首次登入後自動記住） -->
+<div id="family-gate-overlay" style="display:none; position:fixed; inset:0; z-index:99999; background:linear-gradient(135deg,#FFF7ED,#FEF3C7); flex-direction:column; align-items:center; justify-content:center; padding:24px; font-family:sans-serif;">
+  <div style="background:#FFFFFF; border:3px solid #F59E0B; border-radius:24px; padding:32px 24px; max-width:340px; width:100%; text-align:center; box-shadow:0 12px 30px rgba(0,0,0,0.12);">
+    <div style="font-size:48px; margin-bottom:8px;">🏡</div>
+    <h2 style="margin:0 0 8px; color:#92400E; font-size:22px;">家庭專屬學習樂園</h2>
+    <p style="margin:0 0 20px; color:#78350F; font-size:14px;">請輸入家庭密碼進入（登入一次後會自動記住）</p>
+    <input id="family-gate-input" type="password" inputmode="numeric" placeholder="請輸入密碼" style="width:100%; box-sizing:border-box; padding:12px 16px; font-size:18px; text-align:center; border:2px solid #FCD34D; border-radius:14px; outline:none; margin-bottom:12px;">
+    <button onclick="checkFamilyPin()" style="width:100%; padding:12px; font-size:16px; font-weight:bold; color:#FFFFFF; background:#F59E0B; border:none; border-radius:14px; cursor:pointer;">解鎖進入</button>
+    <p id="family-gate-err" style="display:none; color:#DC2626; font-size:13px; margin:10px 0 0;">密碼唔啱，請再試一次</p>
+  </div>
+</div>
+<script>
+(function(){
+  const FAMILY_PIN = '2022'; // 👈 可以將 2026 改成你想要嘅密碼
+  const STORAGE_KEY = 'lingling_family_unlocked_v1';
+  if (localStorage.getItem(STORAGE_KEY) !== 'yes') {
+    document.getElementById('family-gate-overlay').style.display = 'flex';
+  }
+  window.checkFamilyPin = function() {
+    const val = document.getElementById('family-gate-input').value.trim();
+    if (val === FAMILY_PIN) {
+      localStorage.setItem(STORAGE_KEY, 'yes');
+      document.getElementById('family-gate-overlay').style.display = 'none';
+    } else {
+      document.getElementById('family-gate-err').style.display = 'block';
+    }
+  };
+  document.getElementById('family-gate-input').addEventListener('keydown', function(e){
+    if (e.key === 'Enter') checkFamilyPin();
+  });
+})();
+</script>
+
 </html>
