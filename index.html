@@ -17,7 +17,7 @@
         :root {
             --bg-main: #FFFDF9;
             --text-dark: #2C3E50;
-            --text-muted: #7F8C8D;ƒ
+            --text-muted: #7F8C8D;
             --cn-class-bg: linear-gradient(135deg, #FFEAA7 0%, #F9CA24 100%);
             --cn-class-shadow: #D58D00;
             --en-class-bg: linear-gradient(135deg, #DFF9FB 0%, #68B3F4 100%);
@@ -34,7 +34,7 @@
             --math-shadow: #0D8264;
         }
 
-        /* 修復：確保內容從頂部開始排列，防止卡片過多時頂部溢出 */
+        /* 確保內容從頂部開始排列，防止卡片過多時頂部溢出 */
         body {
             margin: 0;
             padding: 24px 20px;
@@ -204,6 +204,10 @@
             box-shadow: 0 20px 40px rgba(0,0,0,0.25);
             position: relative; transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
+        .modal-content.cn-theme {
+            border-color: #6EE7B7;
+            border-bottom-color: #10B981;
+        }
         .modal-overlay.show .modal-content { transform: scale(1); }
         .modal-close {
             position: absolute; top: -16px; right: -16px;
@@ -216,7 +220,7 @@
         .modal-close:active { transform: scale(0.9); }
         .modal-title { font-size: 22px; font-weight: 900; color: #1E293B; margin-top: 0; margin-bottom: 18px; text-align: center; }
         .modal-list { display: flex; flex-direction: column; gap: 12px; }
-        
+
         .modal-item {
             display: flex; align-items: center; padding: 14px 16px;
             border-radius: 18px; text-decoration: none; font-weight: 800; font-size: 15px;
@@ -224,8 +228,13 @@
         }
         .modal-item:active { transform: translateY(3px); border-bottom-width: 3px; }
         .modal-item.unlocked { background: #E0F2FE; border-color: #7DD3FC; border-bottom-color: #0EA5E9; color: #0369A1; }
+        .modal-content.cn-theme .modal-item.unlocked { background: #E6FBF2; border-color: #6EE7B7; border-bottom-color: #10B981; color: #047857; }
         .modal-item.locked { background: #F1F5F9; border-color: #E2E8F0; border-bottom-color: #CBD5E1; color: #94A3B8; pointer-events: none; border-bottom-style: dashed; }
-        
+
+        /* 補齊彈窗 Emoji 圖示間距樣式（相容日後新增行） */
+        .text-xl { font-size: 20px; line-height: 1; }
+        .mr-2 { margin-right: 8px; }
+
         @media (max-width: 720px) {
             .category-nav { display: grid; grid-template-columns: repeat(3, 1fr); }
             .nav-tab { max-width: none; flex: none; }
@@ -235,7 +244,10 @@
 <body>
 
 <div class="container">
-<div style="margin-top:12px;"><a href="dashboard.html?v=4" onclick="var a=prompt('🔒 家長專用入口\n請輸入 6 × 7 的答案：');if(a&&a.trim()==='42'){location.href='dashboard.html?v=4';}else if(a!==null){alert('答案未啱喔，呢度係媽媽專用位，快啲返去玩遊戲啦 😊');}return false;" style="display:inline-flex;align-items:center;gap:6px;padding:9px 22px;border-radius:999px;background:#EEF2FF;color:#3730A3;border:3px solid #6366F1;border-bottom-width:6px;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 4px 10px rgba(99,102,241,0.15);">🔒 成長評估儀表板</a></div>
+    <div style="margin-top:12px;">
+        <a href="dashboard.html?v=4" onclick="var a=prompt('🔒 家長專用入口\n請輸入 6 × 7 的答案：');if(a&&a.trim()==='42'){location.href='dashboard.html?v=4';}else if(a!==null){alert('答案未啱喔，呢度係媽媽專用位，快啲返去玩遊戲啦 😊');}return false;" style="display:inline-flex;align-items:center;gap:6px;padding:9px 22px;border-radius:999px;background:#EEF2FF;color:#3730A3;border:3px solid #6366F1;border-bottom-width:6px;font-weight:900;font-size:15px;text-decoration:none;box-shadow:0 4px 10px rgba(99,102,241,0.15);">🔒 成長評估儀表板</a>
+    </div>
+
     <header>
         <h1 class="header-title">🌟 玲玲K2嘅學習成長樂園 🌟</h1>
         <p class="header-subtitle">中文、英文、數學探索、點讀書與視頻大堂入口</p>
@@ -330,17 +342,26 @@
         </div>
         <div class="unit-grid">
             <a href="chinese.html" class="unit-card card-cn-quiz"><span class="unit-card-icon">🐥</span><span class="unit-tag">識字闖關</span><h3 class="unit-name">好朋友課室唱歌</h3><p class="unit-desc">Test 1-5 綜合闖關</p></a>
-            
-            <!-- 升級：中文子欄目彈窗入口 -->
+
+            <!-- 中文子欄目彈窗入口 -->
             <a href="javascript:void(0)" onclick="openModal('modal-cn-p21')" class="unit-card card-cn-quiz">
                 <span class="unit-card-icon">💝</span>
                 <span class="unit-tag">單元闖關</span>
                 <h3 class="unit-name">P.21-25 我要謝謝你</h3>
                 <p class="unit-desc">點擊展開 Test 1-3 列表</p>
             </a>
-             <a href="javascript:void(0)" onclick="openModal('modal-cn-p1')" class="unit-card card-cn-quiz"><span class="unit-card-icon">🎒</span><span class="unit-tag">單元闖關</span><h3 class="unit-name">P.1-4 適應週</h3><p class="unit-desc">點擊展開 Test 1-3 列表</p></a>
-             <a href="javascript:void(0)" onclick="openModal('modal-cn-p26')" class="unit-card card-cn-quiz"><span class="unit-card-icon">🎄</span><span class="unit-tag">單元闖關</span><h3 class="unit-name">P.26-29 聖誕節</h3><p class="unit-desc">點擊展開 Test 1-3 列表</p></a>
-
+            <a href="javascript:void(0)" onclick="openModal('modal-cn-p1')" class="unit-card card-cn-quiz">
+                <span class="unit-card-icon">🎒</span>
+                <span class="unit-tag">單元闖關</span>
+                <h3 class="unit-name">P.1-4 適應週</h3>
+                <p class="unit-desc">點擊展開 Test 1-3 列表</p>
+            </a>
+            <a href="javascript:void(0)" onclick="openModal('modal-cn-p26')" class="unit-card card-cn-quiz">
+                <span class="unit-card-icon">🎄</span>
+                <span class="unit-tag">單元闖關</span>
+                <h3 class="unit-name">P.26-29 聖誕節</h3>
+                <p class="unit-desc">點擊展開 Test 1-3 列表</p>
+            </a>
         </div>
     </section>
 
@@ -356,14 +377,13 @@
             <a href="en-stationery.html" class="unit-card card-en-quiz"><span class="unit-card-icon">✏️</span><span class="unit-tag">專題挑戰 · 3</span><h3 class="unit-name">校園文具</h3><p class="unit-desc">發音預習與連線</p></a>
             <a href="en-master.html" class="unit-card card-en-quiz"><span class="unit-card-icon">🏆</span><span class="unit-tag">期末必備</span><h3 class="unit-name">全能總測</h3><p class="unit-desc">K2 總考與錯題本</p></a>
 
-            <!-- 單元闖關子欄目入口（Unit 8、Unit 4 及日後新單元） -->
+            <!-- 單元闖關子欄目入口（Unit 8、Unit 4、Unit 9 及日後新單元） -->
             <a href="javascript:void(0)" onclick="openModal('modal-en-unit8')" class="unit-card card-en-quiz"><span class="unit-card-icon">🏡</span><span class="unit-tag">單元闖關入口</span><h3 class="unit-name">Unit 8: Love at Home</h3><p class="unit-desc">點擊展開 Test 1-3 列表</p></a>
             <a href="javascript:void(0)" onclick="openModal('modal-en-unit4')" class="unit-card card-en-quiz"><span class="unit-card-icon">🤸</span><span class="unit-tag">單元闖關入口</span><h3 class="unit-name">Unit 4: I can do it</h3><p class="unit-desc">點擊展開 Test 1-3 列表</p></a>
             <a href="javascript:void(0)" onclick="openModal('modal-en-unit9')" class="unit-card card-en-quiz"><span class="unit-card-icon">🍞</span><span class="unit-tag">單元闖關入口</span><h3 class="unit-name">Unit 9: Time to eat</h3><p class="unit-desc">點擊展開 Test 1-3 列表</p></a>
             <!-- 日後新測試單元由此向下新增 -->
         </div>
     </section>
-
 
     <!-- 5. 點讀書 -->
     <section id="sec-book" class="category-section" style="border-color: #FDA4AF;">
@@ -392,55 +412,56 @@
         <div class="section-header">
             <h2 class="section-title" style="color: #0D8264;">🚀 數學探索島 (K2 邏輯思維)</h2>
         </div>
-        <!-- 升級：數學一行式預留格架構 (解鎖只需刪除 locked 並替換標題) -->
+        <!-- 第三期：Day 17–24（最新一期置頂，一行式預留格架構） -->
         <div class="unit-grid">
-  <a href="math-day17.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🚂</span><span class="unit-tag">Day 17 · 已解鎖</span><h3 class="unit-name">Maths Day 17</h3><p class="unit-desc">🚂 彩虹積木樂園</p></a>
-  <a href="math-day18.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🛒</span><span class="unit-tag">Day 18 · 已解鎖</span><h3 class="unit-name">Maths Day 18</h3><p class="unit-desc">🛒 港幣小超市</p></a>
-  <a href="math-day19.html?v=1" class="unit-card card-math"><span class="unit-card-icon">⏰</span><span class="unit-tag">Day 19 · 已解鎖</span><h3 class="unit-name">Maths Day 19</h3><p class="unit-desc">⏰ 叮噹鐘錶店（整點提速＋半點鐘面啟蒙）</p></a>
-  <a href="#" class="unit-card card-math locked" onclick="return false;"><span class="unit-card-icon">🔒</span><span class="unit-tag">Day 20 · 預留</span><h3 class="unit-name">Maths Day 20</h3><p class="unit-desc">🧱 積木建築師</p></a>
-  <a href="#" class="unit-card card-math locked" onclick="return false;"><span class="unit-card-icon">🔒</span><span class="unit-tag">Day 21 · 預留</span><h3 class="unit-name">Maths Day 21</h3><p class="unit-desc">🍦 雪糕車小老闆</p></a>
-  <a href="#" class="unit-card card-math locked" onclick="return false;"><span class="unit-card-icon">🔒</span><span class="unit-tag">Day 22 · 預留</span><h3 class="unit-name">Maths Day 22</h3><p class="unit-desc">🌌 雙數太空船</p></a>
-  <a href="#" class="unit-card card-math locked" onclick="return false;"><span class="unit-card-icon">🔒</span><span class="unit-tag">Day 23 · 預留</span><h3 class="unit-name">Maths Day 23</h3><p class="unit-desc">🎢 嘉年華大挑戰</p></a>
-  <a href="#" class="unit-card card-math locked" onclick="return false;"><span class="unit-card-icon">🔒</span><span class="unit-tag">Day 24 · 預留</span><h3 class="unit-name">Maths Day 24</h3><p class="unit-desc">🏆 第三期超級數學大師總考</p></a>
-</div>
-
-        <div class="unit-grid">
-            <!-- 🚀 第二期：Day 9–16（最新一期置頂） -->
-            <details style="grid-column: 1 / -1; margin-top: 12px; background: #FFFBEB; border: 2px solid #FDE68A; border-radius: 16px; padding: 12px;">
-  <summary style="cursor: pointer; font-weight: 800; color: #92400E; display: flex; justify-content: space-between; align-items: center;">
-    <span>📦 溫習區：第二期 Maths Day 9 - Day 16 (已完成)</span>
-    <span style="font-size: 0.85rem; background: #FEF3C7; padding: 4px 10px; border-radius: 999px;">點擊展開</span>
-  </summary>
-  <div class="unit-grid" style="margin-top: 12px;">
-<a href="math-day9.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🍕</span><span class="unit-tag">Day 9 · 已解鎖</span><h3 class="unit-name">Maths Day 9</h3><p class="unit-desc">披薩分享日數學挑戰</p></a>
-<a href="math-day10.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🏆</span><span class="unit-tag">Day 10 · 已解鎖</span><h3 class="unit-name">Maths Day 10</h3><p class="unit-desc">數學小博士總考</p></a>
-<a href="math-day11.html?v=2" class="unit-card card-math"><span class="unit-card-icon">🌌</span><span class="unit-tag">Day 11 · 已解鎖</span><h3 class="unit-name">Maths Day 11</h3><p class="unit-desc">太空站奇遇記</p></a>
-<a href="math-day12.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🏰</span><span class="unit-tag">Day 12 · 已解鎖</span><h3 class="unit-name">Maths Day 12</h3><p class="unit-desc">城堡尋寶大冒險</p></a>
-<a href="math-day13.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🦊</span><span class="unit-tag">Day 13 · 已解鎖</span><h3 class="unit-name">Maths Day 13</h3><p class="unit-desc">森林小狐狸野餐會</p></a>
-<a href="math-day14.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🐾</span><span class="unit-tag">Day 14 · 已解鎖</span><h3 class="unit-name">Maths Day 14</h3><p class="unit-desc">動物運動會（六維全覆蓋＋相差題解鎖）</p></a>
-<a href="math-day15.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🎪</span><span class="unit-tag">Day 15 · 已解鎖</span><h3 class="unit-name">Maths Day 15</h3><p class="unit-desc">奇幻馬戲團</p></a>
-<a href="math-day16.html?v=1" class="unit-card card-math"><span class="unit-card-icon">👑</span><span class="unit-tag">Day 16 · 已解鎖</span><h3 class="unit-name">Maths Day 16</h3><p class="unit-desc">👑 第二期超級數學小專家總考</p></a>
+            <a href="math-day17.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🚂</span><span class="unit-tag">Day 17 · 已解鎖</span><h3 class="unit-name">Maths Day 17</h3><p class="unit-desc">🚂 彩虹積木樂園</p></a>
+            <a href="math-day18.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🛒</span><span class="unit-tag">Day 18 · 已解鎖</span><h3 class="unit-name">Maths Day 18</h3><p class="unit-desc">🛒 港幣小超市</p></a>
+            <a href="math-day19.html?v=1" class="unit-card card-math"><span class="unit-card-icon">⏰</span><span class="unit-tag">Day 19 · 已解鎖</span><h3 class="unit-name">Maths Day 19</h3><p class="unit-desc">⏰ 叮噹鐘錶店（整點提速＋半點鐘面啟蒙）</p></a>
+            <a href="#" class="unit-card card-math locked" onclick="return false;"><span class="unit-card-icon">🔒</span><span class="unit-tag">Day 20 · 預留</span><h3 class="unit-name">Maths Day 20</h3><p class="unit-desc">🧱 積木建築師</p></a>
+            <a href="#" class="unit-card card-math locked" onclick="return false;"><span class="unit-card-icon">🔒</span><span class="unit-tag">Day 21 · 預留</span><h3 class="unit-name">Maths Day 21</h3><p class="unit-desc">🍦 雪糕車小老闆</p></a>
+            <a href="#" class="unit-card card-math locked" onclick="return false;"><span class="unit-card-icon">🔒</span><span class="unit-tag">Day 22 · 預留</span><h3 class="unit-name">Maths Day 22</h3><p class="unit-desc">🌌 雙數太空船</p></a>
+            <a href="#" class="unit-card card-math locked" onclick="return false;"><span class="unit-card-icon">🔒</span><span class="unit-tag">Day 23 · 預留</span><h3 class="unit-name">Maths Day 23</h3><p class="unit-desc">🎢 嘉年華大挑戰</p></a>
+            <a href="#" class="unit-card card-math locked" onclick="return false;"><span class="unit-card-icon">🔒</span><span class="unit-tag">Day 24 · 預留</span><h3 class="unit-name">Maths Day 24</h3><p class="unit-desc">🏆 第三期超級數學大師總考</p></a>
         </div>
-</details>
 
-<!-- 📦 第一期溫習摺疊區：Day 1–8（每 8 日自動收納） -->
-<details style="grid-column: 1 / -1; margin-top: 12px; background: #F0FDF4; border: 2px dashed #6EE7B7; border-radius: 20px; padding: 14px 18px;">
-  <summary style="cursor: pointer; font-weight: 800; color: #047857; font-size: 1.05rem; list-style: none; display: flex; align-items: center; justify-content: space-between;">
-    <span>📦 溫習區：第一期 Maths Day 1 – Day 8（已完成）</span>
-    <span style="font-size: 0.85rem; background: #D1FAE5; padding: 4px 12px; border-radius: 999px;">點擊展開 / 收起 ▾</span>
-  </summary>
-  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 16px;">
-    <a href="math-day1.html" class="unit-card card-math"><span class="unit-card-icon">🍭</span><span class="unit-tag">Day 1 · 已解鎖</span><h3 class="unit-name">Maths Day 1</h3><p class="unit-desc">超市購物啟蒙互動</p></a>
-    <a href="math-day2-adv.html" class="unit-card card-math"><span class="unit-card-icon">🚀</span><span class="unit-tag">Day 2 · 已解鎖</span><h3 class="unit-name">Maths Day 2</h3><p class="unit-desc">邏輯思維進階大冒險</p></a>
-    <a href="math-day3.html?v=2" class="unit-card card-math"><span class="unit-card-icon">🍬</span><span class="unit-tag">Day 3 · 已解鎖</span><h3 class="unit-name">Maths Day 3</h3><p class="unit-desc">Tickles 糖果屋大冒險</p></a>
-    <a href="math-day4.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🧁</span><span class="unit-tag">Day 4 · 已解鎖</span><h3 class="unit-name">Maths Day 4</h3><p class="unit-desc">魔法烘焙坊加減挑戰</p></a>
-    <a href="math-day5.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🐠</span><span class="unit-tag">Day 5 · 已解鎖</span><h3 class="unit-name">Maths Day 5</h3><p class="unit-desc">海底尋寶記數學挑戰</p></a>
-    <a href="math-day6.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🚂</span><span class="unit-tag">Day 6 · 已解鎖</span><h3 class="unit-name">Maths Day 6</h3><p class="unit-desc">森林小火車數字順序</p></a>
-    <a href="math-day7.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🎡</span><span class="unit-tag">Day 7 · 已解鎖</span><h3 class="unit-name">Maths Day 7</h3><p class="unit-desc">遊樂園派對數學挑戰</p></a>
-    <a href="math-day8.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🦖</span><span class="unit-tag">Day 8 · 已解鎖</span><h3 class="unit-name">Maths Day 8</h3><p class="unit-desc">恐龍探險島數學挑戰</p></a>
-  </div>
-</details>
+        <!-- 往期溫習摺疊區（每 8 日自動收納） -->
+        <div class="unit-grid">
+            <!-- 📦 第二期溫習摺疊區：Day 9–16 -->
+            <details style="grid-column: 1 / -1; margin-top: 12px; background: #FFFBEB; border: 2px solid #FDE68A; border-radius: 16px; padding: 12px;">
+                <summary style="cursor: pointer; font-weight: 800; color: #92400E; display: flex; justify-content: space-between; align-items: center;">
+                    <span>📦 溫習區：第二期 Maths Day 9 - Day 16 (已完成)</span>
+                    <span style="font-size: 0.85rem; background: #FEF3C7; padding: 4px 10px; border-radius: 999px;">點擊展開</span>
+                </summary>
+                <div class="unit-grid" style="margin-top: 12px;">
+                    <a href="math-day9.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🍕</span><span class="unit-tag">Day 9 · 已解鎖</span><h3 class="unit-name">Maths Day 9</h3><p class="unit-desc">披薩分享日數學挑戰</p></a>
+                    <a href="math-day10.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🏆</span><span class="unit-tag">Day 10 · 已解鎖</span><h3 class="unit-name">Maths Day 10</h3><p class="unit-desc">數學小博士總考</p></a>
+                    <a href="math-day11.html?v=2" class="unit-card card-math"><span class="unit-card-icon">🌌</span><span class="unit-tag">Day 11 · 已解鎖</span><h3 class="unit-name">Maths Day 11</h3><p class="unit-desc">太空站奇遇記</p></a>
+                    <a href="math-day12.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🏰</span><span class="unit-tag">Day 12 · 已解鎖</span><h3 class="unit-name">Maths Day 12</h3><p class="unit-desc">城堡尋寶大冒險</p></a>
+                    <a href="math-day13.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🦊</span><span class="unit-tag">Day 13 · 已解鎖</span><h3 class="unit-name">Maths Day 13</h3><p class="unit-desc">森林小狐狸野餐會</p></a>
+                    <a href="math-day14.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🐾</span><span class="unit-tag">Day 14 · 已解鎖</span><h3 class="unit-name">Maths Day 14</h3><p class="unit-desc">動物運動會（六維全覆蓋＋相差題解鎖）</p></a>
+                    <a href="math-day15.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🎪</span><span class="unit-tag">Day 15 · 已解鎖</span><h3 class="unit-name">Maths Day 15</h3><p class="unit-desc">奇幻馬戲團</p></a>
+                    <a href="math-day16.html?v=1" class="unit-card card-math"><span class="unit-card-icon">👑</span><span class="unit-tag">Day 16 · 已解鎖</span><h3 class="unit-name">Maths Day 16</h3><p class="unit-desc">👑 第二期超級數學小專家總考</p></a>
+                </div>
+            </details>
 
+            <!-- 📦 第一期溫習摺疊區：Day 1–8 -->
+            <details style="grid-column: 1 / -1; margin-top: 12px; background: #F0FDF4; border: 2px dashed #6EE7B7; border-radius: 20px; padding: 14px 18px;">
+                <summary style="cursor: pointer; font-weight: 800; color: #047857; font-size: 1.05rem; list-style: none; display: flex; align-items: center; justify-content: space-between;">
+                    <span>📦 溫習區：第一期 Maths Day 1 – Day 8（已完成）</span>
+                    <span style="font-size: 0.85rem; background: #D1FAE5; padding: 4px 12px; border-radius: 999px;">點擊展開 / 收起 ▾</span>
+                </summary>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 16px;">
+                    <a href="math-day1.html" class="unit-card card-math"><span class="unit-card-icon">🍭</span><span class="unit-tag">Day 1 · 已解鎖</span><h3 class="unit-name">Maths Day 1</h3><p class="unit-desc">超市購物啟蒙互動</p></a>
+                    <a href="math-day2-adv.html" class="unit-card card-math"><span class="unit-card-icon">🚀</span><span class="unit-tag">Day 2 · 已解鎖</span><h3 class="unit-name">Maths Day 2</h3><p class="unit-desc">邏輯思維進階大冒險</p></a>
+                    <a href="math-day3.html?v=2" class="unit-card card-math"><span class="unit-card-icon">🍬</span><span class="unit-tag">Day 3 · 已解鎖</span><h3 class="unit-name">Maths Day 3</h3><p class="unit-desc">Tickles 糖果屋大冒險</p></a>
+                    <a href="math-day4.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🧁</span><span class="unit-tag">Day 4 · 已解鎖</span><h3 class="unit-name">Maths Day 4</h3><p class="unit-desc">魔法烘焙坊加減挑戰</p></a>
+                    <a href="math-day5.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🐠</span><span class="unit-tag">Day 5 · 已解鎖</span><h3 class="unit-name">Maths Day 5</h3><p class="unit-desc">海底尋寶記數學挑戰</p></a>
+                    <a href="math-day6.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🚂</span><span class="unit-tag">Day 6 · 已解鎖</span><h3 class="unit-name">Maths Day 6</h3><p class="unit-desc">森林小火車數字順序</p></a>
+                    <a href="math-day7.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🎡</span><span class="unit-tag">Day 7 · 已解鎖</span><h3 class="unit-name">Maths Day 7</h3><p class="unit-desc">遊樂園派對數學挑戰</p></a>
+                    <a href="math-day8.html?v=1" class="unit-card card-math"><span class="unit-card-icon">🦖</span><span class="unit-tag">Day 8 · 已解鎖</span><h3 class="unit-name">Maths Day 8</h3><p class="unit-desc">恐龍探險島數學挑戰</p></a>
+                </div>
+            </details>
+        </div>
     </section>
 
     <div class="footer-bar">
@@ -453,26 +474,19 @@
      升級：3D 彈出式子欄目 (Modals) 代碼區塊
      ========================================================= -->
 
-
 <!-- 英文闖關：Unit 8 子欄目彈窗 -->
 <div id="modal-en-unit8" class="modal-overlay" onclick="closeModal('modal-en-unit8')">
     <div class="modal-content" onclick="event.stopPropagation()">
         <button class="modal-close" onclick="closeModal('modal-en-unit8')">✖</button>
         <h2 class="modal-title">🏡 Unit 8: Love at Home</h2>
         <div class="modal-list">
-            <!-- Test 1 (已解鎖) -->
-            <a href="en-unit8-test1.html?v=1" class="modal-item unlocked">
-                <span class="text-xl mr-2">🏆</span> Test 1：家庭成員與 Phonics s
-            </a>
+            <a href="en-unit8-test1.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 1：家庭成員與 Phonics s</a>
             <a href="en-unit8-test2.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 2：進階綜合挑戰</a>
-            </a>
-            <!-- Test 3 (預留格) -->
-            <a href="en-unit8-test3.html" class="modal-item locked">
-                <span class="text-xl mr-2">🔒</span> Test 3：全單元錯題特訓 (預留)
-            </a>
+            <a href="en-unit8-test3.html" class="modal-item locked"><span class="text-xl mr-2">🔒</span> Test 3：全單元錯題特訓 (預留)</a>
         </div>
     </div>
 </div>
+
 <!-- 英文闖關：Unit 4 子欄目彈窗 -->
 <div id="modal-en-unit4" class="modal-overlay" onclick="closeModal('modal-en-unit4')">
     <div class="modal-content" onclick="event.stopPropagation()">
@@ -485,55 +499,57 @@
         </div>
     </div>
 </div>
-    <div id="modal-en-unit9" class="modal-overlay" onclick="closeModal('modal-en-unit9')"><div class="modal-content" onclick="event.stopPropagation()"><button class="modal-close" onclick="closeModal('modal-en-unit9')">✖</button><h2 class="modal-title">🍞 Unit 9: Time to eat</h2><div class="modal-list"><a href="en-unit9-test1.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 1：食物詞彙與句型闖關</a>
-    <a href="en-unit9-test2.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 2：Phonics p 與進階拼寫</a>
-    <a href="en-unit9-test3.html" class="modal-item locked"><span class="text-xl mr-2">🔒</span> Test 3：全單元錯題特訓 (預留)</a></div></div></div>
+
+<!-- 英文闖關：Unit 9 子欄目彈窗 -->
+<div id="modal-en-unit9" class="modal-overlay" onclick="closeModal('modal-en-unit9')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal('modal-en-unit9')">✖</button>
+        <h2 class="modal-title">🍞 Unit 9: Time to eat</h2>
+        <div class="modal-list">
+            <a href="en-unit9-test1.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 1：食物詞彙與句型闖關</a>
+            <a href="en-unit9-test2.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 2：Phonics p 與進階拼寫</a>
+            <a href="en-unit9-test3.html" class="modal-item locked"><span class="text-xl mr-2">🔒</span> Test 3：全單元錯題特訓 (預留)</a>
+        </div>
+    </div>
+</div>
 
 <!-- 中文闖關：P.21-25 子欄目彈窗 -->
 <div id="modal-cn-p21" class="modal-overlay" onclick="closeModal('modal-cn-p21')">
-    <div class="modal-content" style="border-color: #6EE7B7; border-bottom-color: #10B981;" onclick="event.stopPropagation()">
+    <div class="modal-content cn-theme" onclick="event.stopPropagation()">
         <button class="modal-close" onclick="closeModal('modal-cn-p21')">✖</button>
         <h2 class="modal-title">💝 P.21-25 謝謝你闖關</h2>
         <div class="modal-list">
-            <a href="cn-p21-p25-test1.html?v=1" class="modal-item unlocked" style="background: #E6FBF2; border-color: #6EE7B7; border-bottom-color: #10B981; color: #047857;"><span class="text-xl mr-2">🏆</span> Test 1：詞語與句式盲測</a>
-            </a>
-            <a href="cn-p21-p25-test2.html?v=1" class="modal-item unlocked" style="background: #E6FBF2; border-color: #6EE7B7; border-bottom-color: #10B981; color: #047857;"><span class="text-xl mr-2">🏆</span> Test 2：兒歌與拆字盲測</a>
-            </a>
-            <!-- Test 3 (預留格) -->
-            <a href="cn-p21-p25-test3.html" class="modal-item locked">
-                <span class="text-xl mr-2">🔒</span> Test 3：全單元錯字特訓 (預留)
-            </a>
-        </div>
-      
+            <a href="cn-p21-p25-test1.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 1：詞語與句式盲測</a>
+            <a href="cn-p21-p25-test2.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 2：兒歌與拆字盲測</a>
+            <a href="cn-p21-p25-test3.html" class="modal-item locked"><span class="text-xl mr-2">🔒</span> Test 3：全單元錯字特訓 (預留)</a>
         </div>
     </div>
 </div>
 
-    </div>
-</div>
-  <!-- 中文闖關：P.1-4 適應週子欄目彈窗 -->
+<!-- 中文闖關：P.1-4 適應週子欄目彈窗 -->
 <div id="modal-cn-p1" class="modal-overlay" onclick="closeModal('modal-cn-p1')">
-    <div class="modal-content" style="border-color: #6EE7B7; border-bottom-color: #10B981;" onclick="event.stopPropagation()">
+    <div class="modal-content cn-theme" onclick="event.stopPropagation()">
         <button class="modal-close" onclick="closeModal('modal-cn-p1')">✖</button>
         <h2 class="modal-title">🎒 P.1-4 適應週闖關</h2>
         <div class="modal-list">
             <a href="cn-p1-p4-test1.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 1：校園詞語與兒歌盲測</a>
             <a href="cn-p1-p4-test2.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 2：進階綜合盲測（快樂・老師特訓）</a>
             <a href="cn-p1-p4-test3.html" class="modal-item locked"><span class="text-xl mr-2">🔒</span> Test 3：全單元錯字特訓 (預留)</a>
-            <!-- 中文闖關：P.26-29 聖誕節子欄目彈窗 -->
-   </div>
-  </div>
-</div>
- <div id="modal-cn-p26" class="modal-overlay" onclick="closeModal('modal-cn-p26', event)">
-  <div class="modal-content" style="border-color: #6EE7B7; border-bottom-color: #10B981;">
-    <button class="modal-close" onclick="closeModal('modal-cn-p26')">×</button>
-    <h2 class="modal-title">🎄 P.26-29 聖誕節闖關</h2>
-    <div class="modal-list">
-      <a href="cn-p26-p29-test1.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 1：聖誕節詞語、L2構詞與兒歌盲測</a>
-      <a href="javascript:void(0)" class="modal-item locked"><span class="text-xl mr-2">🔒</span> Test 2：進階綜合盲測（預留）</a>
-      <a href="javascript:void(0)" class="modal-item locked"><span class="text-xl mr-2">🔒</span> Test 3：全單元錯字特訓（預留）</a>
+        </div>
     </div>
-  </div>
+</div>
+
+<!-- 中文闖關：P.26-29 聖誕節子欄目彈窗 -->
+<div id="modal-cn-p26" class="modal-overlay" onclick="closeModal('modal-cn-p26')">
+    <div class="modal-content cn-theme" onclick="event.stopPropagation()">
+        <button class="modal-close" onclick="closeModal('modal-cn-p26')">✖</button>
+        <h2 class="modal-title">🎄 P.26-29 聖誕節闖關</h2>
+        <div class="modal-list">
+            <a href="cn-p26-p29-test1.html?v=1" class="modal-item unlocked"><span class="text-xl mr-2">🏆</span> Test 1：聖誕節詞語、L2構詞與兒歌盲測</a>
+            <a href="javascript:void(0)" class="modal-item locked"><span class="text-xl mr-2">🔒</span> Test 2：進階綜合盲測（預留）</a>
+            <a href="javascript:void(0)" class="modal-item locked"><span class="text-xl mr-2">🔒</span> Test 3：全單元錯字特訓（預留）</a>
+        </div>
+    </div>
 </div>
 
 <script>
@@ -557,12 +573,12 @@
 
     let isShowingAll = false;
 
-    // 升級：切換板塊時，同步寫入 sessionStorage 記憶！
+    // 切換板塊時，同步寫入 sessionStorage 記憶
     function switchCategory(catKey, tabElement) {
         silenceAllSpeech();
         isShowingAll = false;
         document.querySelector('.show-all-btn').innerText = '🌈 展開全部分類一覽';
-        
+
         // 記憶最後點擊的板塊
         sessionStorage.setItem('lingling_last_tab', catKey);
 
@@ -598,7 +614,7 @@
         }
     }
 
-    // 升級：Modal 彈窗控制邏輯
+    // Modal 彈窗控制邏輯
     function openModal(modalId) {
         silenceAllSpeech();
         const modal = document.getElementById(modalId);
@@ -625,9 +641,9 @@
             }
         }
     });
-    
+
     window.addEventListener('pageshow', silenceAllSpeech);
 </script>
-    <script src="report-hub.js?v=4"></script>
+<script src="report-hub.js?v=4"></script>
 </body>
 </html>
