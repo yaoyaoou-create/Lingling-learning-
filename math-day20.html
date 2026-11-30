@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 20：🧱 積木建築師｜玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=1">
+  <script src="report-hub.js?v=3"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #fff7ed 0%, #fef3c7 50%, #e0f2fe 100%);
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+    .app-shell {
+      max-width: 780px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 10px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    /* 頂部導航：標題行與圓點行分離，絕不切字 */
+    .top-nav {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #fdba74;
+      border-bottom: 6px solid #f97316;
+      border-radius: 20px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 14px rgba(249, 115, 22, 0.12);
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 2px solid #fdba74;
+      border-bottom: 4px solid #ea580c;
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-home:active { transform: translateY(2px); }
+    .day-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #9a3412;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .step-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      border-bottom: 4px solid #94a3b8;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+    .step-dot:active { transform: scale(0.92); }
+    .step-dot.current {
+      background: #fb923c;
+      border-color: #ea580c;
+      border-bottom-color: #c2410c;
+      color: #fff;
+      transform: scale(1.1);
+    }
+    .step-dot.done-ok {
+      background: #34d399;
+      border-color: #10b981;
+      border-bottom-color: #059669;
+      color: #fff;
+    }
+    .step-dot.done-hint {
+      background: #fbbf24;
+      border-color: #f59e0b;
+      border-bottom-color: #d97706;
+      color: #fff;
+    }
+
+    /* 主互動卡片：iPad 豎屏緊湊置中 */
+    .stage-card {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #fed7aa;
+      border-bottom: 8px solid #fb923c;
+      border-radius: 26px;
+      padding: 16px 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    /* 老師語音橫幅 */
+    .teacher-bar {
+      width: 100%;
+      background: #fffbeb;
+      border: 2px solid #fde68a;
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .teacher-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .teacher-avatar {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .question-text {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #78350f;
+      line-height: 1.35;
+    }
+    .btn-speak {
+      background: #f59e0b;
+      color: #fff;
+      border: 2px solid #d97706;
+      border-bottom: 5px solid #b45309;
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-speak:active { transform: translateY(2px); }
+
+    /* 題目上方揭曉與溫柔提示區（絕不遮擋選項） */
+    .feedback-slot {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .praise-banner {
+      width: 100%;
+      background: #dcfce7;
+      border: 2px solid #4ade80;
+      border-radius: 16px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #166534;
+      animation: popIn 0.22s ease;
+    }
+    .gentle-hint-box {
+      width: 100%;
+      background: #fef9c3;
+      border: 2px solid #facc15;
+      border-radius: 16px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #854d0e;
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* 視覺互動舞台 */
+    .visual-box {
+      width: 100%;
+      min-height: 195px;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 22px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .tap-tip {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    /* 靜音可點數積木樣式（無數字標籤） */
+    .count-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .group-box {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .plus-sign {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #f97316;
+    }
+    .tap-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .tap-item.block-chip {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      font-size: 2.2rem;
+      background: #eff6ff;
+      border: 3px solid #60a5fa;
+      border-bottom: 6px solid #2563eb;
+    }
+    .tap-item.block-chip.yellow {
+      background: #fefce8;
+      border-color: #facc15;
+      border-bottom-color: #ca8a04;
+    }
+    .tap-item.block-chip.red {
+      background: #fef2f2;
+      border-color: #f87171;
+      border-bottom-color: #dc2626;
+    }
+    .tap-item.block-chip.green {
+      background: #ecfdf5;
+      border-color: #34d399;
+      border-bottom-color: #059669;
+    }
+    .tap-item.block-chip.ghost {
+      background: #f1f5f9;
+      border: 3px dashed #94a3b8;
+      border-bottom: 3px dashed #94a3b8;
+      opacity: 0.42;
+    }
+    .tap-item.block-chip.empty-slot {
+      background: #fff7ed;
+      border: 3px dashed #fb923c;
+      border-bottom: 3px dashed #fb923c;
+      color: #fdba74;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+    .tap-item.lit {
+      transform: scale(1.12) translateY(-3px);
+      filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.95));
+    }
+    .tap-item.lit::after {
+      content: "✨";
+      position: absolute;
+      top: -10px;
+      right: -8px;
+      font-size: 1.15rem;
+      pointer-events: none;
+    }
+
+    /* 3D SVG 立體積木靜音點擊發光 */
+    .cube-3d {
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .cube-3d.lit {
+      filter: drop-shadow(0 0 8px #facc15) brightness(1.12);
+      transform: translateY(-4px);
+    }
+
+    /* 數序火車 */
+    .seq-train {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .train-car {
+      width: 64px;
+      height: 68px;
+      border-radius: 16px;
+      background: #e0f2fe;
+      border: 3px solid #38bdf8;
+      border-bottom: 6px solid #0284c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #0c4a6e;
+    }
+    .train-car.blank {
+      background: #fef9c3;
+      border: 3px dashed #f59e0b;
+      border-bottom: 6px solid #d97706;
+      color: #b45309;
+      font-size: 2rem;
+    }
+
+    /* 遞增高塔 */
+    .tower-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 18px;
+      padding-top: 8px;
+    }
+    .tower-col {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-brick {
+      width: 44px;
+      height: 30px;
+      border-radius: 8px;
+      background: #fb923c;
+      border: 2px solid #ea580c;
+      border-bottom: 4px solid #c2410c;
+    }
+    .tower-q {
+      width: 56px;
+      height: 112px;
+      border-radius: 14px;
+      background: #fef9c3;
+      border: 3px dashed #f59e0b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #b45309;
+    }
+
+    /* 上下對齊比較相差 */
+    .compare-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .compare-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .compare-tag {
+      font-size: 1rem;
+      font-weight: 900;
+      width: 48px;
+      text-align: right;
+      color: #334155;
+    }
+    .diff-highlight {
+      display: flex;
+      gap: 8px;
+      padding: 4px 8px;
+      border-radius: 14px;
+      border: 3px dashed #f97316;
+      background: rgba(254, 215, 170, 0.35);
+    }
+
+    /* 算式提示條 */
+    .eq-banner {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #1d4ed8;
+      background: #dbeafe;
+      padding: 6px 20px;
+      border-radius: 14px;
+      letter-spacing: 2px;
+    }
+
+    /* 選項按鈕區 */
+    .options-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .opt-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 3px solid #93c5fd;
+      border-bottom: 7px solid #3b82f6;
+      border-radius: 20px;
+      padding: 16px 8px;
+      font-size: 1.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .opt-btn:active { transform: translateY(3px); }
+    .opt-btn.correct {
+      background: #4ade80;
+      border-color: #16a34a;
+      border-bottom-color: #15803d;
+      color: #fff;
+    }
+    .opt-btn.wrong-shake {
+      animation: shake 0.38s ease;
+      background: #fef9c3;
+      border-color: #facc15;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    /* 結算畫面 */
+    .result-card {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .result-title {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #ea580c;
+      text-align: center;
+    }
+    .sync-badge {
+      background: #dcfce7;
+      color: #166534;
+      border: 2px solid #86efac;
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #fed7aa;
+    }
+    .report-table th, .report-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #ffedd5;
+      text-align: left;
+    }
+    .report-table th {
+      background: #ffedd5;
+      color: #9a3412;
+      font-weight: 900;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .btn-primary {
+      background: #10b981;
+      color: #fff;
+      border: 2px solid #059669;
+      border-bottom: 6px solid #047857;
+      border-radius: 18px;
+      padding: 12px 20px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: #3b82f6;
+      color: #fff;
+      border: 2px solid #2563eb;
+      border-bottom: 6px solid #1d4ed8;
+      border-radius: 18px;
+      padding: 12px 20px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary:active, .btn-secondary:active { transform: translateY(2px); }
+
+    /* 啟動頁 */
+    .start-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 16px;
+      padding: 20px 10px;
+    }
+    .start-icon { font-size: 4.5rem; }
+    .start-h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #9a3412;
+    }
+    .start-sub {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .btn-start {
+      background: #f97316;
+      color: #fff;
+      border: 3px solid #ea580c;
+      border-bottom: 7px solid #c2410c;
+      border-radius: 22px;
+      padding: 14px 34px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-start:active { transform: translateY(3px); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav">
+      <div class="top-row">
+        <a href="index.html" class="btn-home" onclick="stopAllAudioAndTimers()">🏠 返回主頁</a>
+        <div class="day-title">🧱 Maths Day 20：積木建築師</div>
+      </div>
+      <div class="step-dots" id="stepDots" aria-label="題目進度導航"></div>
+    </nav>
+
+    <main class="stage-card">
+      <!-- 啟動畫面 -->
+      <section class="start-screen" id="startScreen">
+        <div class="start-icon">🧱🏗️</div>
+        <h1 class="start-h1">積木建築師大挑戰</h1>
+        <p class="start-sub">今日同 Anna 老師一齊數立體積木、砌高塔、<br>認半點鐘面，仲有積木火車冒險！</p>
+        <button type="button" class="btn-start" onclick="startQuiz()">🚀 開始起積木城堡</button>
+      </section>
+
+      <!-- 測驗畫面 -->
+      <section id="quizSection" style="display:none; width:100%; flex-direction:column; align-items:center; gap:14px;">
+        <div class="teacher-bar">
+          <div class="teacher-left">
+            <div class="teacher-avatar">👩‍🏫</div>
+            <div class="question-text" id="qText">題目載入中...</div>
+          </div>
+          <button type="button" class="btn-speak" onclick="replayCurrentQuestion()">🔊 重聽</button>
+        </div>
+
+        <div class="feedback-slot" id="feedbackSlot"></div>
+        <div class="visual-box" id="visualBox"></div>
+        <div class="options-grid" id="optionsGrid"></div>
+      </section>
+
+      <!-- 結算畫面 -->
+      <section class="result-card" id="resultCard">
+        <div class="result-title" id="resultTitle">🏆 積木建築師滿分畢業！</div>
+        <div class="sync-badge">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>題目</th>
+              <th>技能項目</th>
+              <th>表現</th>
+              <th>耗時</th>
+            </tr>
+          </thead>
+          <tbody id="reportTbody"></tbody>
+        </table>
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="copyBtn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+          <a href="index.html" class="btn-secondary" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ===== iPad Safari 防 GC 語音池 =====
+    window.utterancePool = [];
+    let activeTimer = null;
+    let fallbackTimer = null;
+    let currentIndex = 0;
+    let qStartTime = 0;
+    let locked = false;
+    let quizStarted = false;
+    let finalReportText = "";
+
+    // 輕快無語音點擊音效（實物靜音自主點數用）
+    let audioCtx = null;
+    function playTapPop() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(580, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(860, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    function stopAllAudioAndTimers() {
+      if (activeTimer) { clearTimeout(activeTimer); activeTimer = null; }
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakCantonese(text, onDone) {
+      if (!window.speechSynthesis) {
+        if (onDone) activeTimer = setTimeout(onDone, 900);
+        return;
+      }
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      if (activeTimer) { clearTimeout(activeTimer); activeTimer = null; }
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+
+      setTimeout(() => {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-HK';
+        u.rate = 0.75;
+        u.pitch = 1.05;
+        window.utterancePool.push(u);
+        if (window.utterancePool.length > 20) window.utterancePool.shift();
+
+        let finished = false;
+        const doneOnce = () => {
+          if (finished) return;
+          finished = true;
+          if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+          if (onDone) activeTimer = setTimeout(onDone, 700);
+        };
+
+        u.onend = doneOnce;
+        u.onerror = doneOnce;
+        if (onDone) {
+          fallbackTimer = setTimeout(doneOnce, 4500);
+        }
+        window.speechSynthesis.speak(u);
+      }, 40);
+    }
+
+    // ===== SVG 繪圖元件 =====
+    function drawIsoCube(x, y, fillTop, fillLeft, fillRight, idAttr) {
+      // 等軸測 3D 積木（寬 60, 高 52）
+      const top = `${x},${y - 26} ${x + 30},${y - 11} ${x},${y + 4} ${x - 30},${y - 11}`;
+      const left = `${x - 30},${y - 11} ${x},${y + 4} ${x},${y + 34} ${x - 30},${y + 19}`;
+      const right = `${x + 30},${y - 11} ${x},${y + 4} ${x},${y + 34} ${x + 30},${y + 19}`;
+      return `
+        <g class="cube-3d" data-cube="${idAttr}" onclick="toggleCubeLit(this)">
+          <polygon points="${left}" fill="${fillLeft}" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="${right}" fill="${fillRight}" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="${top}" fill="${fillTop}" stroke="#1e293b" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+      `;
+    }
+
+    function renderCube3SVG() {
+      // 3 粒立體積木：底層左、右各 1 粒，左上方疊 1 粒（全可見零遮擋）
+      return `
+        <svg width="240" height="150" viewBox="0 0 240 150" aria-label="3粒立體積木">
+          ${drawIsoCube(90, 102, '#93c5fd', '#3b82f6', '#2563eb', 'c1')}
+          ${drawIsoCube(152, 102, '#86efac', '#22c55e', '#16a34a', 'c2')}
+          ${drawIsoCube(90, 62, '#fde047', '#eab308', '#ca8a04', 'c3')}
+        </svg>
+        <div class="tap-tip">👆 可以逐粒點下啲積木幫自己數數（靜音自主點數）</div>
+      `;
+    }
+
+    function renderCube4SVG() {
+      // 4 粒立體積木：底層 3 粒橫排 ＋ 中間上方疊 1 粒「凸」字形
+      return `
+        <svg width="280" height="155" viewBox="0 0 280 155" aria-label="4粒立體積木">
+          ${drawIsoCube(78, 106, '#fda4af', '#f43f5e', '#e11d48', 'c1')}
+          ${drawIsoCube(140, 106, '#93c5fd', '#3b82f6', '#2563eb', 'c2')}
+          ${drawIsoCube(202, 106, '#86efac', '#22c55e', '#16a34a', 'c3')}
+          ${drawIsoCube(140, 66, '#fde047', '#eab308', '#ca8a04', 'c4')}
+        </svg>
+        <div class="tap-tip">👆 逐粒點下積木自己數數，一共有幾多粒？</div>
+      `;
+    }
+
+    function renderHalfPastSixClock() {
+      // 6點半鐘面：短紅針指向 6 與 7 中間 (195deg)，長藍針指向 6 (180deg)
+      let nums = '';
+      for (let i = 1; i <= 12; i++) {
+        const ang = (i * 30 - 90) * Math.PI / 180;
+        const nx = 90 + Math.cos(ang) * 64;
+        const ny = 90 + Math.sin(ang) * 64 + 6;
+        nums += `<text x="${nx.toFixed(1)}" y="${ny.toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">${i}</text>`;
+      }
+      return `
+        <svg width="180" height="180" viewBox="0 0 180 180" aria-label="6點半鐘面">
+          <circle cx="90" cy="90" r="82" fill="#ffffff" stroke="#f97316" stroke-width="6"/>
+          <circle cx="90" cy="90" r="76" fill="none" stroke="#ffedd5" stroke-width="3"/>
+          ${nums}
+          <!-- 長藍針指住 6 -->
+          <line x1="90" y1="90" x2="90" y2="146" stroke="#2563eb" stroke-width="6" stroke-linecap="round"/>
+          <!-- 短紅針指住 6 與 7 中間 (6.5 ➔ 195度) -->
+          <line x1="90" y1="90" x2="79" y2="131" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="90" cy="90" r="6" fill="#0f172a"/>
+        </svg>
+        <div class="tap-tip">🔴 短針行過 6 字少少，🔵 長針指實 6 字！</div>
+      `;
+    }
+
+    function toggleBlockLit(el) {
+      playTapPop();
+      el.classList.toggle('lit');
+    }
+    function toggleCubeLit(el) {
+      playTapPop();
+      el.classList.toggle('lit');
+    }
+
+    // ===== 方案 B：10 題數據驅動（六維全覆蓋） =====
+    const quizData = [
+      {
+        dim: 'SPA', skill_id: 'SPA-3', level: 'L2',
+        reportLabel: '立體積木計數(3粒積木)',
+        text: '數下呢座小積木，一共有幾多粒立體積木呀？',
+        speech: '小建築師，你數下呢座小積木，一共有幾多粒立體積木呀？',
+        hint: '慢慢點下下面兩粒，再點埋上面嗰一粒數下啦！',
+        praise: '好叻呀！下面 2 粒加埋上面 1 粒，一共有 3 粒積木！',
+        options: ['2', '3', '4'],
+        answer: '3',
+        render: renderCube3SVG
+      },
+      {
+        dim: 'NUM', skill_id: 'NUM-3', level: 'L2',
+        reportLabel: '50以內數序(21-25相鄰數)',
+        text: '積木火車出發喇！中間唔見咗邊個車廂號碼呀？',
+        speech: '積木火車出發喇！21、22、跟住係咩數字呀？',
+        hint: '跟住順序數：21、22，之後就係邊個數呢？',
+        praise: '答啱晒！21、22、23、24、25，順晒！',
+        options: ['20', '23', '26'],
+        answer: '23',
+        render: () => `
+          <div class="seq-train">
+            <div class="train-car">21</div>
+            <div class="train-car">22</div>
+            <div class="train-car blank">?</div>
+            <div class="train-car">24</div>
+            <div class="train-car">25</div>
+          </div>
+        `
+      },
+      {
+        dim: 'LOG', skill_id: 'LOG-3', level: 'L2',
+        reportLabel: '進階序列(遞增規律)',
+        text: '積木高塔越砌越高！下一座高塔應該有幾多粒積木？',
+        speech: '睇下啲積木高塔越砌越高：1 粒、2 粒、3 粒，下一座應該有幾多粒積木呀？',
+        hint: '每次都多 1 粒積木㗎！3 粒再加多 1 粒係幾多呢？',
+        praise: '好聰明！1、2、3、4，每次多 1 粒積木！',
+        options: ['2', '4', '5'],
+        answer: '4',
+        render: () => `
+          <div class="tower-row">
+            <div class="tower-col"><div class="mini-brick"></div></div>
+            <div class="tower-col"><div class="mini-brick"></div><div class="mini-brick"></div></div>
+            <div class="tower-col"><div class="mini-brick"></div><div class="mini-brick"></div><div class="mini-brick"></div></div>
+            <div class="tower-q">?</div>
+          </div>
+          <div class="tap-tip">👀 睇下每一座高塔每次多咗幾多粒！</div>
+        `
+      },
+      {
+        dim: 'ADD', skill_id: 'ADD-2', level: 'L1',
+        reportLabel: '10以內基礎加法(4+2)',
+        text: '左邊有 4 粒藍積木，右邊有 2 粒黃積木，一共有幾多粒？',
+        speech: '左邊有 4 粒藍積木，右邊有 2 粒黃積木，加埋一共有幾多粒積木呀？',
+        hint: '試下用手指逐粒點下啲積木，由 4 接著數多 2 粒啦！',
+        praise: '冇錯！4 加 2 等於 6，一共有 6 粒積木！',
+        options: ['5', '6', '7'],
+        answer: '6',
+        render: () => `
+          <div class="eq-banner">4 + 2 = ?</div>
+          <div class="count-row">
+            <div class="group-box">
+              ${Array(4).fill('<div class="tap-item block-chip" onclick="toggleBlockLit(this)">🟦</div>').join('')}
+            </div>
+            <div class="plus-sign">＋</div>
+            <div class="group-box">
+              ${Array(2).fill('<div class="tap-item block-chip yellow" onclick="toggleBlockLit(this)">🟨</div>').join('')}
+            </div>
+          </div>
+          <div class="tap-tip">👆 可以逐粒點下積木幫自己數數</div>
+        `
+      },
+      {
+        dim: 'APP', skill_id: 'APP-3', level: 'L2',
+        reportLabel: '半點鐘面(6點半)',
+        text: '工地小鐘響喇！睇下鐘面，依家係幾點半呀？',
+        speech: '工地小鐘響喇！你睇下鐘面，短針行過 6 字，長針指住 6 字，依家係幾點半呀？',
+        hint: '長針指實 6 字就係半點，短針剛剛行過 6 字，所以係幾點半呢？',
+        praise: '勁呀！依家正正係 6 點半！',
+        options: ['5點半', '6點半', '7點半'],
+        answer: '6點半',
+        render: renderHalfPastSixClock
+      },
+      {
+        dim: 'SPA', skill_id: 'SPA-3', level: 'L2',
+        reportLabel: '立體積木計數(4粒積木)',
+        text: '呢座積木橋仲靚呀！數下佢一共有幾多粒立體積木？',
+        speech: '呢座積木橋好靚呀！你逐粒數下，一共有幾多粒立體積木呀？',
+        hint: '下面有 3 粒排成一行，中間上面再疊咗 1 粒，數下合埋幾多粒！',
+        praise: '好眼力！下面 3 粒加埋上面 1 粒，一共係 4 粒積木！',
+        options: ['3', '4', '5'],
+        answer: '4',
+        render: renderCube4SVG
+      },
+      {
+        dim: 'SUB', skill_id: 'SUB-1', level: 'L1',
+        reportLabel: '10以內基礎減法(6-2)',
+        text: '本來有 6 粒綠積木，搬走咗 2 粒，仲剩返幾多粒呀？',
+        speech: '本來有 6 粒綠積木，貨車搬走咗 2 粒，仲剩返幾多粒積木呀？',
+        hint: '數下仲係實心清晰嗰啲綠積木有幾多粒啦！',
+        praise: '答得真快！6 減 2 等於 4，仲剩返 4 粒！',
+        options: ['3', '4', '5'],
+        answer: '4',
+        render: () => `
+          <div class="eq-banner">6 - 2 = ?</div>
+          <div class="count-row">
+            ${Array(4).fill('<div class="tap-item block-chip green" onclick="toggleBlockLit(this)">🟩</div>').join('')}
+            ${Array(2).fill('<div class="tap-item block-chip ghost">🟩</div>').join('')}
+          </div>
+          <div class="tap-tip">🚚 淡色虛線嗰 2 粒搬走咗喇，點下剩低嘅積木數下啦！</div>
+        `
+      },
+      {
+        dim: 'NUM', skill_id: 'NUM-3', level: 'L2',
+        reportLabel: '50以內數序(26-30相鄰數)',
+        text: '積木大廈貼門牌！28 嘅後面應該係幾多號呀？',
+        speech: '積木大廈貼門牌喇！26、27、28，跟住係幾多號呀？',
+        hint: '順住數落去：26、27、28，下一格就係邊個數呀？',
+        praise: '好叻呀！26、27、28、29、30，完全正確！',
+        options: ['25', '29', '31'],
+        answer: '29',
+        render: () => `
+          <div class="seq-train">
+            <div class="train-car">26</div>
+            <div class="train-car">27</div>
+            <div class="train-car">28</div>
+            <div class="train-car blank">?</div>
+            <div class="train-car">30</div>
+          </div>
+        `
+      },
+      {
+        dim: 'ADD', skill_id: 'ADD-4', level: 'L2',
+        reportLabel: '逆向填數(3+?=6)',
+        text: '藍圖要 6 粒積木，已經放好 3 粒，仲要加多幾多粒呀？',
+        speech: '建築藍圖要 6 粒積木，已經放好咗 3 粒，仲要加多幾多粒先夠 6 粒呀？',
+        hint: '點下右邊虛線空位有幾多格，就知要加多幾多粒喇！',
+        praise: '滿分建築師！3 加 3 等於 6，啱啱好夠 6 粒！',
+        options: ['2', '3', '4'],
+        answer: '3',
+        render: () => `
+          <div class="eq-banner">3 + ? = 6</div>
+          <div class="count-row">
+            ${Array(3).fill('<div class="tap-item block-chip" onclick="toggleBlockLit(this)">🟦</div>').join('')}
+            ${Array(3).fill('<div class="tap-item block-chip empty-slot" onclick="toggleBlockLit(this)">？</div>').join('')}
+          </div>
+          <div class="tap-tip">👆 點下右邊虛線空位，數下仲欠幾多粒！</div>
+        `
+      },
+      {
+        dim: 'SUB', skill_id: 'SUB-3', level: 'L2',
+        reportLabel: '比較相差(多幾個)',
+        text: '紅積木比藍積木多幾多粒呀？',
+        speech: '睇下上下兩排對齊咗嘅積木，紅色積木比藍色積木多幾多粒呀？',
+        hint: '睇下右邊橙色虛線框入面多出嚟嗰啲紅積木，點下數下有幾多粒！',
+        praise: '超犀利！紅積木有 6 粒，藍積木有 4 粒，多咗 2 粒！',
+        options: ['1', '2', '3'],
+        answer: '2',
+        render: () => `
+          <div class="compare-wrap">
+            <div class="compare-line">
+              <div class="compare-tag">紅色</div>
+              ${Array(4).fill('<div class="tap-item block-chip red" onclick="toggleBlockLit(this)">🟥</div>').join('')}
+              <div class="diff-highlight">
+                ${Array(2).fill('<div class="tap-item block-chip red" onclick="toggleBlockLit(this)">🟥</div>').join('')}
+              </div>
+            </div>
+            <div class="compare-line">
+              <div class="compare-tag">藍色</div>
+              ${Array(4).fill('<div class="tap-item block-chip" onclick="toggleBlockLit(this)">🟦</div>').join('')}
+            </div>
+          </div>
+          <div class="tap-tip">👆 虛線框入面就係多出嚟嘅積木，點下數下啦！</div>
+        `
+      }
+    ];
+
+    // 記錄每題作答結果
+    const records = quizData.map(() => ({
+      done: false,
+      firstTry: true,
+      sec: 0
+    }));
+
+    function renderDots() {
+      const container = document.getElementById('stepDots');
+      container.innerHTML = '';
+      quizData.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'step-dot';
+        if (quizStarted && idx === currentIndex) {
+          btn.classList.add('current');
+        } else if (records[idx].done) {
+          btn.classList.add(records[idx].firstTry ? 'done-ok' : 'done-hint');
+        }
+        btn.textContent = idx + 1;
+        btn.setAttribute('aria-label', `跳去第 ${idx + 1} 題`);
+        btn.onclick = () => jumpToQuestion(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function startQuiz() {
+      quizStarted = true;
+      document.getElementById('startScreen').style.display = 'none';
+      document.getElementById('resultCard').style.display = 'none';
+      document.getElementById('quizSection').style.display = 'flex';
+      loadQuestion(0);
+    }
+
+    function jumpToQuestion(idx) {
+      stopAllAudioAndTimers();
+      if (!quizStarted) {
+        quizStarted = true;
+        document.getElementById('startScreen').style.display = 'none';
+      }
+      document.getElementById('resultCard').style.display = 'none';
+      document.getElementById('quizSection').style.display = 'flex';
+      loadQuestion(idx);
+    }
+
+    function loadQuestion(idx) {
+      stopAllAudioAndTimers();
+      currentIndex = idx;
+      locked = false;
+      qStartTime = Date.now();
+
+      const q = quizData[idx];
+      document.getElementById('qText').textContent = `Q${idx + 1}. ${q.text}`;
+      document.getElementById('feedbackSlot').innerHTML = '';
+      document.getElementById('visualBox').innerHTML = q.render();
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt;
+        btn.onclick = () => handleAnswer(opt, btn);
+        grid.appendChild(btn);
+      });
+
+      renderDots();
+      speakCantonese(q.speech);
+    }
+
+    function replayCurrentQuestion() {
+      if (!quizStarted) return;
+      const q = quizData[currentIndex];
+      speakCantonese(q.speech);
+    }
+
+    function handleAnswer(selected, btnEl) {
+      if (locked) return;
+      const q = quizData[currentIndex];
+      const slot = document.getElementById('feedbackSlot');
+
+      if (selected === q.answer) {
+        locked = true;
+        btnEl.classList.add('correct');
+        const elapsed = Math.max(1, Math.round((Date.now() - qStartTime) / 1000));
+        if (!records[currentIndex].done) {
+          records[currentIndex].done = true;
+          records[currentIndex].sec = elapsed;
+        }
+        renderDots();
+        slot.innerHTML = `<div class="praise-banner">🌟 ${q.praise}</div>`;
+
+        speakCantonese(q.praise, () => {
+          const nextUnfinished = records.findIndex((r, i) => i > currentIndex && !r.done);
+          if (currentIndex + 1 < quizData.length) {
+            loadQuestion(currentIndex + 1);
+          } else if (nextUnfinished !== -1) {
+            loadQuestion(nextUnfinished);
+          } else {
+            const anyUnfinished = records.findIndex(r => !r.done);
+            if (anyUnfinished !== -1) {
+              loadQuestion(anyUnfinished);
+            } else {
+              finishQuiz();
+            }
+          }
+        });
+      } else {
+        if (!records[currentIndex].done) {
+          records[currentIndex].firstTry = false;
+        }
+        btnEl.classList.remove('wrong-shake');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('wrong-shake');
+        slot.innerHTML = `<div class="gentle-hint-box">💡 ${q.hint}</div>`;
+        speakCantonese(q.hint);
+      }
+    }
+
+    function finishQuiz() {
+      stopAllAudioAndTimers();
+      document.getElementById('quizSection').style.display = 'none';
+      document.getElementById('resultCard').style.display = 'flex';
+      renderDots();
+
+      const tbody = document.getElementById('reportTbody');
+      tbody.innerHTML = '';
+
+      const parts = [];
+      const skillMap = {};
+
+      quizData.forEach((q, idx) => {
+        const rec = records[idx];
+        const statusStr = rec.firstTry ? '1次答對' : '需提示';
+        const statusBadge = rec.firstTry ? '✅ 1次答對' : '💡 需提示';
+        parts.push(`Q${idx + 1} ${q.reportLabel}: ${rec.sec}s(${statusStr})`);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>Q${idx + 1}</td>
+          <td>${q.reportLabel}</td>
+          <td>${statusBadge}</td>
+          <td>${rec.sec}s</td>
+        `;
+        tbody.appendChild(tr);
+
+        if (!skillMap[q.skill_id]) {
+          skillMap[q.skill_id] = {
+            dim: q.dim,
+            skill_id: q.skill_id,
+            level: q.level,
+            total: 0,
+            correct: 0,
+            sumSec: 0
+          };
+        }
+        skillMap[q.skill_id].total += 1;
+        if (rec.firstTry) skillMap[q.skill_id].correct += 1;
+        skillMap[q.skill_id].sumSec += rec.sec;
+      });
+
+      const skillStats = Object.values(skillMap).map(item => ({
+        dim: item.dim,
+        skill_id: item.skill_id,
+        level: item.level,
+        total: item.total,
+        correct: item.correct,
+        avg_sec: Number((item.sumSec / item.total).toFixed(1))
+      }));
+
+      finalReportText = `【數學測驗回報】Day 20（積木建築師） | ` + parts.join(' | ');
+
+      if (window.LinglingReport) {
+        window.LinglingReport.save('數學探索島', 'Maths Day 20（積木建築師）', finalReportText, {
+          term: 'K2-T1',
+          skill_stats: skillStats
+        });
+      }
+
+      speakCantonese('嘩！玲玲完成晒十題積木建築師挑戰喇，真係超級叻女！');
+    }
+
+    function copyReportCode() {
+      if (!finalReportText) return;
+      const btn = document.getElementById('copyBtn');
+      const doneUI = () => {
+        btn.textContent = '✅ 已複製進度暗號！';
+        setTimeout(() => { btn.textContent = '📋 一鍵複製進度暗號俾 Anna 老師'; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(finalReportText).then(doneUI).catch(() => fallbackCopy(doneUI));
+      } else {
+        fallbackCopy(doneUI);
+      }
+    }
+
+    function fallbackCopy(cb) {
+      const ta = document.createElement('textarea');
+      ta.value = finalReportText;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    // 初始渲染頂部圓點
+    renderDots();
+  </script>
+</body>
+</html>
