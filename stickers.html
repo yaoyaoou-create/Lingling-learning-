@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>魔法貼紙圖鑑</title>
+  <style>
+    :root {
+      --ink: #4a2e1f;
+      --gold: #ffcf56;
+      --gold-dark: #d98218;
+      --book-cover: #4c9be8;
+      --book-cover-dark: #2f72b8;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top left, #ffd59e 0%, #ffb77c 45%, #ffa27a 100%);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 12px 24px;
+      overflow-x: hidden;
+    }
+
+    /* 頂部導航列 */
+    .topbar {
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .nav-btn {
+      background: linear-gradient(180deg, #fff8ee 0%, #f5cfa0 100%);
+      border: 3px solid #7d4d32;
+      border-radius: 16px;
+      padding: 8px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #5b321d;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #7d4d32;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .nav-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7d4d32; }
+
+    .header-center {
+      text-align: center;
+      flex: 1;
+    }
+
+    .main-title {
+      margin: 0;
+      font-size: clamp(22px, 3.6vw, 34px);
+      font-weight: 900;
+      color: #ffe26a;
+      text-shadow:
+        -2px -2px 0 #6b3e1f,
+         2px -2px 0 #6b3e1f,
+        -2px  2px 0 #6b3e1f,
+         2px  2px 0 #6b3e1f,
+         0px  4px 0 #6b3e1f;
+      letter-spacing: 2px;
+    }
+
+    .total-pill {
+      display: inline-block;
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #8a5638;
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #5b321d;
+    }
+
+    /* 書本外框 + 右側分頁書籤 */
+    .book-stage {
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      align-items: stretch;
+      position: relative;
+      perspective: 1600px;
+    }
+
+    .book-cover {
+      flex: 1;
+      background: linear-gradient(180deg, #5daeff 0%, #3d88d6 100%);
+      border: 4px solid #2b5f99;
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: 0 14px 30px rgba(82, 42, 16, 0.28), inset 0 2px 0 rgba(255,255,255,0.4);
+      position: relative;
+      z-index: 2;
+    }
+
+    .book-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 520px;
+      box-shadow: inset 0 0 0 2px rgba(74, 46, 31, 0.14);
+      position: relative;
+      transition: transform 0.32s ease, opacity 0.22s ease;
+      transform-style: preserve-3d;
+    }
+
+    .book-spread.flipping {
+      transform: rotateY(-14deg) scale(0.985);
+      opacity: 0.72;
+    }
+
+    /* 書脊中縫陰影 */
+    .book-spread::after {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 34px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(74,46,31,0.14) 50%, rgba(0,0,0,0) 100%);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .page {
+      padding: 18px 18px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 四大主題頁面底色與裝飾 */
+    .theme-cn .page {
+      background:
+        radial-gradient(circle at 20% 22%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 26%),
+        radial-gradient(circle at 82% 76%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 28%),
+        linear-gradient(180deg, #dff4ff 0%, #bfe8ff 100%);
+    }
+    .theme-en .page {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 25%),
+        radial-gradient(circle at 80% 80%, rgba(255,224,244,0.72) 0%, rgba(255,255,255,0) 30%),
+        linear-gradient(180deg, #fae8ff 0%, #f1d4ff 100%);
+    }
+    .theme-math .page {
+      background:
+        radial-gradient(circle at 82% 20%, rgba(255,255,220,0.55) 0%, rgba(255,255,255,0) 24%),
+        linear-gradient(180deg, #e2f9e1 0%, #c1eec3 100%);
+    }
+    .theme-mystery .page {
+      background:
+        radial-gradient(circle at 22% 20%, rgba(255,214,242,0.55) 0%, rgba(255,255,255,0) 26%),
+        linear-gradient(180deg, #efe2ff 0%, #d8bdfc 100%);
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 12px;
+      z-index: 2;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: clamp(18px, 2.3vw, 24px);
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .page-count {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #6b4b38;
+    }
+
+    /* 神秘頁專用進度條 */
+    .mystery-banner {
+      background: rgba(255, 255, 255, 0.82);
+      border: 2px dashed #9b6be8;
+      border-radius: 16px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      z-index: 2;
+    }
+    .mystery-bar-bg {
+      height: 12px;
+      background: #e9d9ff;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .mystery-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #b87aff, #ff7eb6);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .open-box-btn {
+      margin-top: 8px;
+      background: linear-gradient(180deg, #b06cf7 0%, #7f3fd1 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #552494;
+      animation: pulseBtn 1.4s infinite;
+    }
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    /* 每頁 5 張貼紙：採用自然錯落網格（上 2、中 1 或 3、下 2） */
+    .sticker-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      align-items: center;
+      justify-items: center;
+      z-index: 2;
+    }
+
+    .sticker-slot {
+      width: 100%;
+      max-width: 175px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      border-radius: 20px;
+      padding: 6px;
+      transition: transform 0.18s ease;
+    }
+
+    /* 第 5 格橫跨兩欄居中，視覺最似貼紙簿排版 */
+    .sticker-slot:nth-child(5) {
+      grid-column: 1 / -1;
+    }
+
+    .sticker-slot.unlocked:hover { transform: scale(1.06) rotate(-2deg); }
+    .sticker-slot.unlocked:active { transform: scale(0.95); }
+
+    .sticker-img {
+      width: 100%;
+      height: 100%;
+      max-width: 138px;
+      max-height: 138px;
+      object-fit: contain;
+      transition: filter 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* 未解鎖：精準灰色剪影效果 */
+    .sticker-slot.locked .sticker-img {
+      filter: brightness(0) opacity(0.22);
+    }
+
+    /* 已解鎖：高清大白邊貼紙立體陰影 */
+    .sticker-slot.unlocked .sticker-img {
+      filter: drop-shadow(0 5px 8px rgba(74, 46, 31, 0.2));
+    }
+
+    .sticker-slot.bounce .sticker-img {
+      animation: stickerBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes stickerBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.24) rotate(-6deg); }
+      70% { transform: scale(0.94) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .sticker-label {
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .sticker-slot.locked .sticker-label {
+      background: rgba(255, 255, 255, 0.45);
+      color: #8a7b72;
+    }
+
+    /* 右側四色書籤標籤 */
+    .tabs-rail {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      margin-left: -6px;
+      z-index: 3;
+      padding: 24px 0;
+    }
+
+    .tab-btn {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      letter-spacing: 3px;
+      border: 3px solid #6b3e1f;
+      border-left: none;
+      border-radius: 0 18px 18px 0;
+      padding: 16px 10px;
+      font-size: 17px;
+      font-weight: 900;
+      color: #4a2e1f;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 rgba(74, 46, 31, 0.22);
+      transition: transform 0.16s ease, padding-right 0.16s ease;
+      position: relative;
+    }
+
+    .tab-btn[data-tab="cn"] { background: #8ed5ff; }
+    .tab-btn[data-tab="en"] { background: #e8b0ff; }
+    .tab-btn[data-tab="math"] { background: #9be89d; }
+    .tab-btn[data-tab="mystery"] { background: #c59cff; }
+
+    .tab-btn.active {
+      padding-right: 16px;
+      transform: translateX(4px);
+      box-shadow: 6px 5px 0 rgba(74, 46, 31, 0.28);
+    }
+
+    .tab-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ff4769;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      writing-mode: horizontal-tb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    /* 家長工具彈窗 */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(34, 24, 52, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fffdf9;
+      border: 4px solid #7d4d32;
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.3);
+    }
+    .modal-box h3 { margin: 0 0 12px; font-size: 20px; }
+    .tool-section {
+      background: #fff5e8;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .tool-section p { margin: 0 0 8px; font-size: 13px; color: #6e4e3a; }
+    .tool-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tool-btn {
+      border: 2px solid #7d4d32;
+      background: #fff;
+      color: #4a2e1f;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tool-btn.primary { background: #ffcf56; }
+    .tool-btn.danger { background: #ffe3e6; color: #b81d38; border-color: #b81d38; }
+    textarea.backup-input {
+      width: 100%; height: 68px; border-radius: 10px;
+      border: 2px solid #d6bfa8; padding: 8px; font-size: 12px;
+      margin-bottom: 8px; resize: none;
+    }
+
+    /* 星星飄落特效 */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      z-index: 99999;
+      animation: sparkleFly 0.85s ease-out forwards;
+    }
+    @keyframes sparkleFly {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.3); opacity: 0; }
+    }
+
+    /* 直屏 / 手機版自動排成上下書頁 */
+    @media (max-width: 780px) {
+      .book-stage { flex-direction: column; }
+      .tabs-rail {
+        flex-direction: row;
+        margin-left: 0;
+        margin-bottom: -6px;
+        padding: 0 12px;
+        order: -1;
+        gap: 6px;
+      }
+      .tab-btn {
+        writing-mode: horizontal-tb;
+        border: 3px solid #6b3e1f;
+        border-bottom: none;
+        border-radius: 14px 14px 0 0;
+        padding: 10px 14px;
+        font-size: 15px;
+        letter-spacing: 1px;
+        flex: 1;
+        text-align: center;
+      }
+      .tab-btn.active {
+        padding-right: 14px;
+        transform: translateY(-4px);
+      }
+      .book-spread {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .book-spread::after { display: none; }
+      .page + .page {
+        border-top: 2px dashed rgba(74, 46, 31, 0.16);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="index.html" class="nav-btn">⬅️ 返回</a>
+    <div class="header-center">
+      <h1 class="main-title">✨ 魔法貼紙圖鑑</h1>
+      <div class="total-pill" id="total-progress">已收集 0 / 40 張貼紙</div>
+    </div>
+    <button class="nav-btn" id="open-parent-tools">⚙️ 家長工具</button>
+  </div>
+
+  <div class="book-stage">
+    <div class="book-cover">
+      <div class="book-spread theme-cn" id="book-spread">
+        <div class="page" id="left-page"></div>
+        <div class="page" id="right-page"></div>
+      </div>
+    </div>
+
+    <div class="tabs-rail" id="tabs-rail">
+      <button class="tab-btn active" data-tab="cn">中文</button>
+      <button class="tab-btn" data-tab="en">英文</button>
+      <button class="tab-btn" data-tab="math">數學</button>
+      <button class="tab-btn" data-tab="mystery">
+        神秘頁
+        <span class="tab-badge" id="mystery-badge" style="display:none;">0</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 家長工具彈窗 -->
+  <div class="modal-backdrop" id="parent-modal">
+    <div class="modal-box">
+      <h3>⚙️ 家長管理與備份</h3>
+
+      <div class="tool-section">
+        <p><strong>🎁 試玩／手動補發貼紙</strong>（測試過關效果，或補發實體功課獎勵）：</p>
+        <div class="tool-row">
+          <button class="tool-btn primary" onclick="demoReward('cn')">＋中文貼紙</button>
+          <button class="tool-btn primary" onclick="demoReward('en')">＋英文貼紙</button>
+          <button class="tool-btn primary" onclick="demoReward('math')">＋數學貼紙</button>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <p><strong>💾 備份／還原貼紙進度</strong>（防止清瀏覽器紀錄遺失）：</p>
+        <textarea class="backup-input" id="backup-textarea" placeholder="按「複製備份碼」保存，或貼上舊備份碼後按「還原進度」"></textarea>
+        <div class="tool-row">
+          <button class="tool-btn" onclick="copyBackup()">📋 產生並複製備份碼</button>
+          <button class="tool-btn" onclick="restoreBackup()">📥 還原進度</button>
+        </div>
+      </div>
+
+      <div class="tool-row" style="justify-content: space-between; margin-top: 14px;">
+        <button class="tool-btn danger" onclick="confirmReset()">🗑️ 清空重來</button>
+        <button class="tool-btn" onclick="closeParentModal()">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sticker-engine.js"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      let currentTab = ['cn', 'en', 'math', 'mystery'].includes(params.get('tab'))
+        ? params.get('tab')
+        : 'cn';
+
+      const spreadEl = document.getElementById('book-spread');
+      const leftPageEl = document.getElementById('left-page');
+      const rightPageEl = document.getElementById('right-page');
+      const totalEl = document.getElementById('total-progress');
+      const badgeEl = document.getElementById('mystery-badge');
+      const tabBtns = document.querySelectorAll('.tab-btn');
+
+      function spawnSparkles(x, y) {
+        const icons = ['✨', '⭐', '💖', '🌟'];
+        for (let i = 0; i < 6; i++) {
+          const el = document.createElement('div');
+          el.className = 'sparkle';
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+          const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4);
+          const dist = 42 + Math.random() * 35;
+          el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+          el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 880);
+        }
+      }
+
+      function renderBook(animate) {
+        if (animate) {
+          StickerEngine.playFlipSound();
+          spreadEl.classList.add('flipping');
+          setTimeout(() => {
+            drawCurrentTab();
+            spreadEl.classList.remove('flipping');
+          }, 170);
+        } else {
+          drawCurrentTab();
+        }
+      }
+
+      function drawCurrentTab() {
+        const state = StickerEngine.getState();
+        const unlockedSet = new Set(state.unlocked);
+        const progress = StickerEngine.getProgress();
+        const cat = StickerEngine.CATALOG[currentTab];
+
+        // 更新頂部總數與神秘盲盒紅點
+        totalEl.textContent = `已收集 ${progress.total} / ${progress.maxTotal} 張貼紙`;
+        if (progress.pendingMysteryBoxes > 0) {
+          badgeEl.textContent = progress.pendingMysteryBoxes;
+          badgeEl.style.display = 'flex';
+        } else {
+          badgeEl.style.display = 'none';
+        }
+
+        // 更新主題樣式與書籤狀態
+        spreadEl.className = 'book-spread theme-' + currentTab;
+        tabBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === currentTab);
+        });
+
+        const collectedInCat = cat.items.filter(i => unlockedSet.has(i.id)).length;
+        const leftItems = cat.items.slice(0, 5);
+        const rightItems = cat.items.slice(5, 10);
+
+        // 左頁內容
+        let leftHeader = `
+          <div class="page-header">
+            <h2 class="page-title">${cat.title}</h2>
+            <div class="page-count">已收集 ${collectedInCat} / 10 張（第 1 頁）</div>
+          </div>
+        `;
+        if (currentTab === 'mystery') {
+          const pct = Math.min(100, (progress.currentBarCount / StickerEngine.MYSTERY_THRESHOLD) * 100);
+          leftHeader += `
+            <div class="mystery-banner">
+              <div style="font-size:13px; font-weight:800; color:#5c2d91;">
+                每儲滿 9 張普通科貼紙送 1 個盲盒（目前 ${progress.currentBarCount}/9，仲差 ${progress.nextMysteryIn} 張）
+              </div>
+              <div class="mystery-bar-bg"><div class="mystery-bar-fill" style="width:${pct}%"></div></div>
+              ${progress.pendingMysteryBoxes > 0
+                ? `<button class="open-box-btn" id="page-open-mystery">🎁 你有 ${progress.pendingMysteryBoxes} 個神秘盲盒！即刻撳開</button>`
+                : ''
+              }
+            </div>
+          `;
+        }
+
+        leftPageEl.innerHTML = leftHeader + buildGridHtml(leftItems, unlockedSet);
+
+        // 右頁內容
+        rightPageEl.innerHTML = `
+          <div class="page-header">
+            <h2 class="page-title">${cat.shortTitle}貼紙區</h2>
+            <div class="page-count">第 2 頁</div>
+          </div>
+          ${buildGridHtml(rightItems, unlockedSet)}
+        `;
+
+        // 綁定神秘盲盒按鈕
+        const openMysteryBtn = document.getElementById('page-open-mystery');
+        if (openMysteryBtn) {
+          openMysteryBtn.onclick = function () {
+            StickerEngine.showMysteryBoxModal({
+              onClose: () => renderBook(false)
+            });
+          };
+        }
+
+        // 綁定每個貼紙點擊互動
+        document.querySelectorAll('.sticker-slot').forEach(slot => {
+          slot.onclick = function (e) {
+            const isUnlocked = slot.classList.contains('unlocked');
+            const name = slot.dataset.name;
+            if (isUnlocked) {
+              StickerEngine.playPopSound();
+              StickerEngine.speakCantonese(name);
+              slot.classList.remove('bounce');
+              void slot.offsetWidth;
+              slot.classList.add('bounce');
+              spawnSparkles(e.clientX, e.clientY);
+            } else {
+              StickerEngine.speakCantonese(
+                currentTab === 'mystery'
+                  ? '儲滿九張普通科貼紙，就可以開神秘盲盒拎呢張貼紙啦！'
+                  : '做完單元測試就可以解鎖呢張貼紙啦！'
+              );
+            }
+          };
+        });
+      }
+
+      function buildGridHtml(items, unlockedSet) {
+        return `<div class="sticker-grid">` + items.map(item => {
+          const isUnlocked = unlockedSet.has(item.id);
+          return `
+            <div class="sticker-slot ${isUnlocked ? 'unlocked' : 'locked'}" data-name="${item.name}">
+              <img class="sticker-img" src="${item.img}" alt="${item.name}" loading="lazy" />
+              <div class="sticker-label">${isUnlocked ? item.name : '未解鎖'}</div>
+            </div>
+          `;
+        }).join('') + `</div>`;
+      }
+
+      // 分頁書籤點擊
+      tabBtns.forEach(btn => {
+        btn.onclick = function () {
+          if (btn.dataset.tab === currentTab) return;
+          currentTab = btn.dataset.tab;
+          renderBook(true);
+        };
+      });
+
+      // iPad 左右滑動翻頁
+      let touchStartX = 0;
+      const tabOrder = ['cn', 'en', 'math', 'mystery'];
+      spreadEl.addEventListener('touchstart', e => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      spreadEl.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) < 60) return;
+        const idx = tabOrder.indexOf(currentTab);
+        if (dx < 0 && idx < tabOrder.length - 1) {
+          currentTab = tabOrder[idx + 1];
+          renderBook(true);
+        } else if (dx > 0 && idx > 0) {
+          currentTab = tabOrder[idx - 1];
+          renderBook(true);
+        }
+      }, { passive: true });
+
+      // 家長工具邏輯
+      const parentModal = document.getElementById('parent-modal');
+      document.getElementById('open-parent-tools').onclick = () => {
+        document.getElementById('backup-textarea').value = StickerEngine.exportBackupCode();
+        parentModal.classList.add('open');
+      };
+      window.closeParentModal = () => parentModal.classList.remove('open');
+
+      window.demoReward = (subj) => {
+        closeParentModal();
+        currentTab = subj;
+        renderBook(false);
+        StickerEngine.reward(subj, {
+          onClose: () => renderBook(false)
+        });
+      };
+
+      window.copyBackup = () => {
+        const box = document.getElementById('backup-textarea');
+        box.value = StickerEngine.exportBackupCode();
+        box.select();
+        navigator.clipboard?.writeText(box.value).then(() => {
+          alert('已複製備份碼！可以貼去備忘錄保存。');
+        }).catch(() => {
+          alert('備份碼已顯示在方格內，請長按全選複製。');
+        });
+      };
+
+      window.restoreBackup = () => {
+        const code = document.getElementById('backup-textarea').value;
+        if (!code.trim()) return alert('請先貼上備份碼！');
+        if (StickerEngine.importBackupCode(code)) {
+          alert('貼紙進度還原成功！');
+          closeParentModal();
+          renderBook(false);
+        } else {
+          alert('備份碼格式不正確，請檢查有冇複製漏字。');
+        }
+      };
+
+      window.confirmReset = () => {
+        if (confirm('確定要清空所有已收集嘅貼紙進度重新開始嗎？')) {
+          StickerEngine.resetAll();
+          closeParentModal();
+          renderBook(false);
+        }
+      };
+
+      renderBook(false);
+    })();
+  </script>
+</body>
+</html>
