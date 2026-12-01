@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>中文 AI 課堂｜P.5-9 Day 1 身體與高矮拆字</title>
+  <link rel="stylesheet" href="theme.css?v=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(160deg, #FFF7ED 0%, #FEF3C7 55%, #ECFDF5 100%);
+      color: #1F2937;
+    }
+    .page-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 14px 28px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* 頂部標題行與圓點行分離 */
+    .top-bar {
+      background: #FFFFFF;
+      border: 3px solid #FDE68A;
+      border-bottom-width: 6px;
+      border-radius: 22px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.12);
+      margin-bottom: 12px;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 14px;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .back-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .lesson-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #B45309;
+      text-align: center;
+      flex: 1;
+      line-height: 1.25;
+    }
+    .replay-btn {
+      padding: 8px 14px;
+      background: #DBEAFE;
+      color: #1D4ED8;
+      border: 2px solid #3B82F6;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .replay-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .step-dot {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 2px solid #CBD5E1;
+      border-bottom-width: 4px;
+      background: #F8FAFC;
+      color: #64748B;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .step-dot.current {
+      background: #FEF08A;
+      border-color: #EAB308;
+      color: #854D0E;
+      transform: scale(1.05);
+    }
+    .step-dot.done {
+      background: #DCFCE7;
+      border-color: #22C55E;
+      color: #166534;
+    }
+    /* 主互動卡片：豎屏緊湊置中 */
+    .stage-card {
+      flex: 1;
+      background: #FFFFFF;
+      border: 3px solid #FCD34D;
+      border-bottom-width: 7px;
+      border-radius: 26px;
+      padding: 18px 16px 22px;
+      box-shadow: 0 10px 24px rgba(217, 119, 6, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+    .hidden {
+      display: none !important;
+    }
+    /* 固定回饋欄：永遠在題目上方，不遮擋選項 */
+    .feedback-slot {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      background: #F8FAFC;
+      color: #475569;
+      border: 2px dashed #CBD5E1;
+      transition: all 0.2s ease;
+    }
+    .feedback-slot.ok {
+      background: #DCFCE7;
+      color: #166534;
+      border: 2px solid #22C55E;
+    }
+    .feedback-slot.hint {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+    }
+    /* 封面啟動頁 */
+    .start-hero {
+      font-size: 4rem;
+      line-height: 1;
+    }
+    .start-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #B45309;
+      text-align: center;
+    }
+    .start-sub {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #4B5563;
+      text-align: center;
+      line-height: 1.6;
+      max-width: 520px;
+    }
+    .primary-btn {
+      padding: 14px 32px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
+      border: 3px solid #B45309;
+      border-bottom-width: 6px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.25);
+    }
+    .primary-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+    }
+    .secondary-btn {
+      padding: 12px 24px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #166534;
+      background: #DCFCE7;
+      border: 2px solid #22C55E;
+      border-bottom-width: 5px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .secondary-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 3px;
+    }
+    /* 場景指示 */
+    .stage-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      background: #FEF3C7;
+      color: #92400E;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .teacher-bar {
+      width: 100%;
+      background: #FFFBEB;
+      border: 2px solid #FDE68A;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #78350F;
+      line-height: 1.45;
+    }
+    .teacher-avatar {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+    /* 盲聽選項網格 */
+    .scene-emoji {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin: 2px 0;
+    }
+    .options-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 520px;
+    }
+    .opt-card {
+      min-height: 92px;
+      padding: 14px 10px;
+      background: #FFFFFF;
+      border: 3px solid #93C5FD;
+      border-bottom-width: 7px;
+      border-radius: 22px;
+      font-size: 2.35rem;
+      font-weight: 900;
+      color: #1E3A8A;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .opt-card:active {
+      transform: translateY(3px);
+      border-bottom-width: 4px;
+    }
+    .opt-card.correct {
+      background: #DCFCE7;
+      border-color: #22C55E;
+      color: #166534;
+    }
+    .opt-card.wrong {
+      background: #FEE2E2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    /* 視覺拆字卡 */
+    .morph-box {
+      width: 100%;
+      max-width: 560px;
+      background: #F0FDF4;
+      border: 3px solid #86EFAC;
+      border-radius: 24px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .morph-char {
+      font-size: 4.8rem;
+      font-weight: 900;
+      color: #065F46;
+      line-height: 1.05;
+    }
+    .morph-word {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #047857;
+      background: #D1FAE5;
+      padding: 6px 18px;
+      border-radius: 999px;
+    }
+    .morph-parts {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .part-chip {
+      background: #FFFFFF;
+      border: 2px solid #34D399;
+      border-bottom-width: 4px;
+      border-radius: 16px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 105px;
+    }
+    .part-big {
+      display: block;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #0F766E;
+    }
+    .part-desc {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .part-plus {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #10B981;
+    }
+    .morph-story {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1F2937;
+      text-align: center;
+      line-height: 1.55;
+      margin: 0;
+    }
+    .morph-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    /* 靜音紅圈認字牆 */
+    .silent-note {
+      background: #FEF2F2;
+      border: 2px solid #FCA5A5;
+      color: #991B1B;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      text-align: center;
+    }
+    .char-wall {
+      width: 100%;
+      max-width: 560px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .wall-cell {
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      border-bottom-width: 6px;
+      border-radius: 20px;
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: #1F2937;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wall-cell:active {
+      transform: scale(0.96);
+    }
+    .wall-cell.circled {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #B91C1C;
+    }
+    .wall-cell.circled::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 5px solid #EF4444;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    /* 結算畫面 */
+    .result-box {
+      width: 100%;
+      max-width: 560px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .sync-banner {
+      background: #DCFCE7;
+      border: 2px solid #22C55E;
+      color: #166534;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.98rem;
+      width: 100%;
+    }
+    .report-preview {
+      width: 100%;
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.9rem;
+      color: #334155;
+      text-align: left;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+    @media (max-width: 480px) {
+      .opt-card { font-size: 2rem; min-height: 82px; }
+      .wall-cell { font-size: 1.95rem; }
+      .morph-char { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="top-bar">
+      <div class="top-row">
+        <a href="cn-comparing.html?v=1" class="back-btn" onclick="stopAllAudioAndTimers()">⬅️ 返回單元</a>
+        <h1 class="lesson-title">P.5-9 Day 1｜身體與高矮拆字</h1>
+        <button id="replayBtn" class="replay-btn" type="button" onclick="replayCurrentPrompt()">🔊 聽題目</button>
+      </div>
+      <div id="stepDots" class="step-dots" aria-label="關卡進度導航"></div>
+    </header>
+
+    <main class="stage-card">
+      <!-- 啟動封面 -->
+      <section id="startScreen" class="result-box">
+        <div class="start-hero">👀🦶</div>
+        <h2 class="start-title">新單元開波！身體與高矮魔法課</h2>
+        <p class="start-sub">
+          今日 Anna 老師同玲玲玩 4 個小任務：<br>
+          ① 熟字熱身 ➔ ② 5 個新字拆字魔法（腳、頭、矮、睛、朵）➔ ③ 盲聽尋寶 ➔ ④ 靜音紅圈認字！
+        </p>
+        <button class="primary-btn" type="button" onclick="startLesson()">🚀 開始上堂</button>
+      </section>
+
+      <!-- 互動主區域 -->
+      <section id="lessonArea" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;">
+        <div id="feedbackSlot" class="feedback-slot">準備好未呀？一齊聽 Anna 老師講題目啦！</div>
+        <div id="stageBadge" class="stage-badge">第 1 關</div>
+        <div class="teacher-bar">
+          <span class="teacher-avatar">👩‍🏫</span>
+          <span id="teacherText">Anna 老師準備緊題目...</span>
+        </div>
+
+        <!-- 盲聽選項區 (第 1 關 & 第 3 關共用) -->
+        <div id="quizZone" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:12px;">
+          <div id="sceneEmoji" class="scene-emoji">✨</div>
+          <div id="optionsGrid" class="options-grid"></div>
+        </div>
+
+        <!-- 視覺拆字區 (第 2 關) -->
+        <div id="morphZone" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:12px;">
+          <div class="morph-box">
+            <div id="morphChar" class="morph-char">腳</div>
+            <div id="morphWord" class="morph-word">🦶 雙腳</div>
+            <div id="morphParts" class="morph-parts"></div>
+            <p id="morphStory" class="morph-story"></p>
+          </div>
+          <div class="morph-actions">
+            <button class="secondary-btn" type="button" onclick="replayCurrentPrompt()">🔊 再聽一次口訣</button>
+            <button id="morphNextBtn" class="primary-btn" type="button" onclick="nextMorphCard()">記住喇！下一個 ➡️</button>
+          </div>
+        </div>
+
+        <!-- 靜音紅圈認字牆 (第 4 關) -->
+        <div id="circleZone" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:12px;">
+          <div class="silent-note">🤫 靜音自讀模式：點中識得嘅字會畫紅圈 ⭕（系統唔會讀出聲，由玲玲自己大聲讀出嚟！）</div>
+          <div id="charWall" class="char-wall"></div>
+          <button class="primary-btn" type="button" onclick="finishLesson()">🏆 圈完喇！睇今日成績</button>
+        </div>
+      </section>
+
+      <!-- 結算畫面 -->
+      <section id="resultScreen" class="result-box hidden">
+        <div class="start-hero">🎉🏆</div>
+        <h2 class="start-title">玲玲大成功！Day 1 滿分完成！</h2>
+        <div class="sync-banner">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
+        <div id="reportPreview" class="report-preview"></div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+          <button id="copyBtn" class="secondary-btn" type="button" onclick="copyReport()">📋 一鍵複製進度暗號</button>
+          <a href="cn-comparing.html?v=1" class="primary-btn" style="text-decoration:none; display:inline-block;">🏠 返回單元頁</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="report-hub.js?v=4"></script>
+  <script>
+    // ========= 課程題庫資料 =========
+    const STAGES = [
+      { id: 0, label: '1.熱身' },
+      { id: 1, label: '2.拆字' },
+      { id: 2, label: '3.盲聽' },
+      { id: 3, label: '4.紅圈' }
+    ];
+
+    // 第 1 關：熟字熱身（零劇透盲聽，考已學熟字：口、手、高、鼻）
+    const WARMUP_QS = [
+      {
+        target: '口',
+        emoji: '👄',
+        options: ['口', '耳', '手', '眼'],
+        speech: '請玲玲搵出，嘴巴個口字！',
+        praise: '答啱喇！呢個就係口字，好叻呀！'
+      },
+      {
+        target: '手',
+        emoji: '✋',
+        options: ['鼻', '手', '高', '口'],
+        speech: '請玲玲搵出，一雙手嘅手字！',
+        praise: '好快手！呢個就係手字！'
+      },
+      {
+        target: '高',
+        emoji: '🦒',
+        options: ['高', '眼', '耳', '手'],
+        speech: '請玲玲搵出，長頸鹿好高嘅高字！',
+        praise: '好醒目！呢個就係高字！'
+      },
+      {
+        target: '鼻',
+        emoji: '👃',
+        options: ['耳', '口', '鼻', '高'],
+        speech: '請玲玲搵出，鼻子嘅鼻字！',
+        praise: '滿分熱身！呢個就係鼻字！'
+      }
+    ];
+
+    // 第 2 關：視覺拆字魔法（專攻 5 個新字：腳、頭、矮、睛、朵）
+    const MORPH_CARDS = [
+      {
+        char: '腳',
+        word: '🦶 雙腳',
+        parts: [
+          { big: '月', desc: '身體肉肉旁' },
+          { big: '却', desc: '右邊好朋友' }
+        ],
+        story: '左邊係月字旁，代表身體嘅肉肉；喺身體最下面用來行路同跑步嘅，就係腳字！',
+        speech: '第一個新字係腳，雙腳嘅腳。左邊係月字旁，代表身體嘅肉肉，喺身體最下面用來行路跑步嘅，就係腳字！'
+      },
+      {
+        char: '頭',
+        word: '👦 頭頂',
+        parts: [
+          { big: '豆', desc: '圓碌碌豆豆' },
+          { big: '頁', desc: '代表人嘅腦袋' }
+        ],
+        story: '左邊係一粒圓碌碌嘅豆豆，右邊係頁字代表腦袋，圓碌碌喺最上面就係頭字！',
+        speech: '第二個新字係頭，頭頂嘅頭。左邊係圓碌碌嘅豆字，右邊係頁字代表腦袋，圓碌碌喺身體最上面，就係頭字！'
+      },
+      {
+        char: '矮',
+        word: '📏 高矮',
+        parts: [
+          { big: '矢', desc: '一支箭比高低' },
+          { big: '委', desc: '細細粒坐低' }
+        ],
+        story: '左邊似一支箭用來量度高度，同高字相反，細細粒無咁高嘅，就係矮字！',
+        speech: '第三個新字係矮，高矮嘅矮。左邊係一支箭用來度高，同高字相反，細細粒無咁高嘅，就係矮字！'
+      },
+      {
+        char: '睛',
+        word: '👀 眼睛',
+        parts: [
+          { big: '目', desc: '亮晶晶眼珠' },
+          { big: '青', desc: '青色嘅青' }
+        ],
+        story: '左邊係目字旁，好似隻眼仔；加埋右邊個青字，亮晶晶睇嘢嘅眼睛，就係呢個睛字！',
+        speech: '第四個新字係睛，眼睛嘅睛。左邊係目字旁，好似隻眼仔，加埋右邊個青字，亮晶晶睇嘢嘅眼睛，就係睛字！'
+      },
+      {
+        char: '朵',
+        word: '👂 耳朵',
+        parts: [
+          { big: '几', desc: '彎彎耳仔形' },
+          { big: '木', desc: '下面一棵樹' }
+        ],
+        story: '上面彎彎哋好似耳仔或者花瓣，下面係一棵木字，合埋就係耳朵嘅朵字！',
+        speech: '第五個新字係朵，耳朵嘅朵。上面彎彎哋好似耳仔，下面係一棵木字，合埋就係耳朵嘅朵字！'
+      }
+    ];
+
+    // 第 3 關：零劇透盲聽辨詞（5 個本課新字詞）
+    const BLIND_QS = [
+      {
+        target: '腳',
+        emoji: '🦶',
+        options: ['腳', '頭', '矮', '手'],
+        speech: '請玲玲聽清楚，搵出，行路用嘅腳字！',
+        praise: '好叻呀！呢個就係腳字，左邊有個月份嘅月字旁！'
+      },
+      {
+        target: '眼睛',
+        emoji: '👀',
+        options: ['耳朵', '眼睛', '鼻子', '高矮'],
+        speech: '請玲玲搵出，亮晶晶睇嘢嘅，眼睛！',
+        praise: '一次答對！呢個就係眼睛！'
+      },
+      {
+        target: '頭',
+        emoji: '👦',
+        options: ['矮', '口', '頭', '腳'],
+        speech: '請玲玲搵出，左邊有粒豆豆嘅，頭字！',
+        praise: '完全正確！呢個就係頭字！'
+      },
+      {
+        target: '耳朵',
+        emoji: '👂',
+        options: ['眼睛', '耳朵', '嘴巴', '鼻子'],
+        speech: '請玲玲搵出，用來聽聲音嘅，耳朵！',
+        praise: '聽得好準呀！呢個就係耳朵！'
+      },
+      {
+        target: '矮',
+        emoji: '📏',
+        options: ['高', '頭', '矮', '腳'],
+        speech: '最後一題！請玲玲搵出，同高相反嘅，矮字！',
+        praise: '太犀利喇！全部盲聽過關，呢個就係矮字！'
+      }
+    ];
+
+    // 第 4 關：靜音紅圈認字牆（5 個新字 + 7 個相關熟字）
+    const NEW_CHARS = ['腳', '頭', '矮', '睛', '朵'];
+    const OLD_CHARS = ['口', '手', '高', '眼', '耳', '鼻', '子'];
+    const WALL_CHARS = ['口', '手', '腳', '頭', '高', '矮', '眼', '睛', '耳', '朵', '鼻', '子'];
+
+    // ========= 全域狀態與語音場次鎖 =========
+    let currentStage = -1;
+    let stageDone = [false, false, false, false];
+    let qIndex = 0;
+    let morphIndex = 0;
+    let isLocked = false;
+    let currentPromptText = '';
+    let circledSet = new Set();
+    let finalReportText = '';
+    let reportSent = false;
+
+    // 語音與計時器入池管理
+    let speakToken = 0;
+    let speakDelayTimer = null;
+    let fallbackTimer = null;
+    let nextStepTimer = null;
+    let selectedCantoneseVoice = null;
+    let audioCtx = null;
+
+    // 數據統計
+    const stats = {
+      warmup: { start: 0, sec: 0, total: WARMUP_QS.length, firstTryOk: 0, wrongThisQ: false },
+      morph: { start: 0, sec: 0, viewed: new Set() },
+      blind: { start: 0, sec: 0, total: BLIND_QS.length, firstTryOk: 0, wrongThisQ: false },
+      circle: { start: 0, sec: 0 }
+    };
+    const errorWords = new Set();
+
+    // ========= 語音與音效工具 =========
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      selectedCantoneseVoice =
+        voices.find(v => /zh[-_]?HK/i.test(v.lang) && /Sinji|Tracy|HiuGaai|HiuMaan/i.test(v.name)) ||
+        voices.find(v => /zh[-_]?HK/i.test(v.lang)) ||
+        voices.find(v => /Cantonese|廣東話/i.test(v.name)) ||
+        voices.find(v => /zh[-_]?TW/i.test(v.lang)) ||
+        null;
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function stopAllAudioAndTimers() {
+      speakToken++;
+      if (speakDelayTimer) { clearTimeout(speakDelayTimer); speakDelayTimer = null; }
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if (nextStepTimer) { clearTimeout(nextStepTimer); nextStepTimer = null; }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakCantonese(text, onEndCallback) {
+      stopAllAudioAndTimers();
+      const myToken = speakToken;
+      if (!text || !('speechSynthesis' in window)) {
+        if (typeof onEndCallback === 'function') {
+          nextStepTimer = setTimeout(() => {
+            if (myToken === speakToken) onEndCallback();
+          }, 500);
+        }
+        return;
+      }
+
+      const runDone = () => {
+        if (myToken !== speakToken) return;
+        if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+        if (typeof onEndCallback === 'function') onEndCallback();
+      };
+
+      speakDelayTimer = setTimeout(() => {
+        if (myToken !== speakToken) return;
+        loadVoices();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'zh-HK';
+        if (selectedCantoneseVoice) u.voice = selectedCantoneseVoice;
+        u.rate = 0.78;
+        u.pitch = 1.05;
+
+        let settled = false;
+        const finishOnce = () => {
+          if (myToken !== speakToken || settled) return;
+          settled = true;
+          runDone();
+        };
+
+        u.onend = function () {
+          if (myToken !== speakToken) return;
+          finishOnce();
+        };
+        u.onerror = function () {
+          if (myToken !== speakToken) return;
+          finishOnce();
+        };
+
+        // 動態保險秒數公式：確保長句讚美 100% 播完不被切斷
+        const safeMs = Math.max(12000, text.length * 480 + 3000);
+        fallbackTimer = setTimeout(finishOnce, safeMs);
+
+        try {
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          finishOnce();
+        }
+      }, 90);
+    }
+
+    function playTapPop() {
+      try {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) audioCtx = new AudioCtor();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(840, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    // ========= 頂部進度圓點：初始化一次生成，絕不重建 DOM =========
+    function initStepDots() {
+      const wrap = document.getElementById('stepDots');
+      wrap.innerHTML = '';
+      STAGES.forEach((st) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'step-dot';
+        btn.id = 'dot-' + st.id;
+        btn.textContent = st.label;
+        btn.onclick = () => jumpToStage(st.id);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function updateStepDotsUI() {
+      STAGES.forEach((st) => {
+        const el = document.getElementById('dot-' + st.id);
+        if (!el) return;
+        el.classList.toggle('current', currentStage === st.id);
+        el.classList.toggle('done', stageDone[st.id] && currentStage !== st.id);
+      });
+    }
+
+    function setFeedback(msg, type) {
+      const slot = document.getElementById('feedbackSlot');
+      slot.textContent = msg;
+      slot.className = 'feedback-slot' + (type ? ' ' + type : '');
+    }
+
+    function replayCurrentPrompt() {
+      if (!currentPromptText) return;
+      speakCantonese(currentPromptText);
+    }
+
+    // ========= 啟動與關卡切換 =========
+    function startLesson() {
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('lessonArea').classList.remove('hidden');
+      jumpToStage(0);
+    }
+
+    function recordStageDuration(prevStage) {
+      const now = Date.now();
+      if (prevStage === 0 && stats.warmup.start) {
+        stats.warmup.sec += Math.max(1, Math.round((now - stats.warmup.start) / 1000));
+        stats.warmup.start = 0;
+      } else if (prevStage === 1 && stats.morph.start) {
+        stats.morph.sec += Math.max(1, Math.round((now - stats.morph.start) / 1000));
+        stats.morph.start = 0;
+      } else if (prevStage === 2 && stats.blind.start) {
+        stats.blind.sec += Math.max(1, Math.round((now - stats.blind.start) / 1000));
+        stats.blind.start = 0;
+      } else if (prevStage === 3 && stats.circle.start) {
+        stats.circle.sec += Math.max(1, Math.round((now - stats.circle.start) / 1000));
+        stats.circle.start = 0;
+      }
+    }
+
+    function jumpToStage(stageId) {
+      stopAllAudioAndTimers();
+      isLocked = false;
+      recordStageDuration(currentStage);
+
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('lessonArea').classList.remove('hidden');
+
+      currentStage = stageId;
+      updateStepDotsUI();
+
+      document.getElementById('quizZone').classList.add('hidden');
+      document.getElementById('morphZone').classList.add('hidden');
+      document.getElementById('circleZone').classList.add('hidden');
+
+      if (stageId === 0) {
+        qIndex = 0;
+        stats.warmup.start = Date.now();
+        document.getElementById('quizZone').classList.remove('hidden');
+        renderQuizQuestion(true);
+      } else if (stageId === 1) {
+        morphIndex = 0;
+        stats.morph.start = Date.now();
+        document.getElementById('morphZone').classList.remove('hidden');
+        renderMorphCard(true);
+      } else if (stageId === 2) {
+        qIndex = 0;
+        stats.blind.start = Date.now();
+        document.getElementById('quizZone').classList.remove('hidden');
+        renderQuizQuestion(true);
+      } else if (stageId === 3) {
+        stats.circle.start = Date.now();
+        document.getElementById('circleZone').classList.remove('hidden');
+        renderCircleWall();
+      }
+    }
+
+    // ========= 第 1 關（熱身）與 第 3 關（盲聽）共用邏輯 =========
+    function renderQuizQuestion(isFirstInStage) {
+      const isWarmup = currentStage === 0;
+      const list = isWarmup ? WARMUP_QS : BLIND_QS;
+      const item = list[qIndex];
+      const tracker = isWarmup ? stats.warmup : stats.blind;
+      tracker.wrongThisQ = false;
+      isLocked = false;
+
+      document.getElementById('stageBadge').textContent = isWarmup
+        ? `第 1 關：熟字熱身（第 ${qIndex + 1} / ${list.length} 題）`
+        : `第 3 關：盲聽尋寶（第 ${qIndex + 1} / ${list.length} 題）`;
+
+      // 零劇透：畫面絕不顯示目標答案文字
+      document.getElementById('teacherText').textContent = isWarmup
+        ? '請細心聽 Anna 老師讀出嚟嘅字，喺下面揀出正確字卡！'
+        : '請細心聽 Anna 老師讀出嚟嘅詞語，幫小圖案搵返啱嘅字卡！';
+      document.getElementById('sceneEmoji').textContent = item.emoji;
+      setFeedback('👂 豎起耳仔聽題目，揀出正確字卡！', '');
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+      item.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-card';
+        btn.textContent = opt;
+        btn.onclick = () => handleQuizChoice(btn, opt, item, isWarmup);
+        grid.appendChild(btn);
+      });
+
+      const intro = isFirstInStage
+        ? (isWarmup ? '第一關，熟字熱身！' : '第三關，盲聽尋寶！')
+        : '';
+      // 重聽鍵保留原題語音，不混入關卡開場白亦不被答錯提示覆蓋
+      currentPromptText = item.speech;
+      speakCantonese(intro + item.speech);
+    }
+
+    function handleQuizChoice(btn, chosen, item, isWarmup) {
+      if (isLocked) return;
+      const tracker = isWarmup ? stats.warmup : stats.blind;
+
+      if (chosen === item.target) {
+        isLocked = true;
+        playTapPop();
+        btn.classList.add('correct');
+        if (!tracker.wrongThisQ) tracker.firstTryOk++;
+
+        // 答對後才在固定回饋欄揭曉完整詞語
+        setFeedback(`🌟 答啱喇！正確答案係「${item.target}」！`, 'ok');
+
+        const myToken = speakToken + 1;
+        speakCantonese(item.praise, () => {
+          nextStepTimer = setTimeout(() => {
+            if (myToken !== speakToken) return;
+            const list = isWarmup ? WARMUP_QS : BLIND_QS;
+            if (qIndex + 1 < list.length) {
+              qIndex++;
+              renderQuizQuestion(false);
+            } else {
+              stageDone[currentStage] = true;
+              updateStepDotsUI();
+              jumpToStage(currentStage + 1);
+            }
+          }, 700);
+        });
+      } else {
+        tracker.wrongThisQ = true;
+        errorWords.add((isWarmup ? '熱身:' : '盲聽:') + item.target);
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        // 零劇透答錯提示：不印出答案字詞，不覆蓋 currentPromptText
+        setFeedback('💡 差少少咋！再細心聽一次，或者按右上角「🔊 聽題目」再試！', 'hint');
+        speakCantonese('唔緊要呀，再細心聽多次，試下揀另一個啦！');
+      }
+    }
+
+    // ========= 第 2 關：視覺拆字魔法 =========
+    function renderMorphCard(isFirstInStage) {
+      const card = MORPH_CARDS[morphIndex];
+      stats.morph.viewed.add(card.char);
+
+      document.getElementById('stageBadge').textContent = `第 2 關：視覺拆字魔法（第 ${morphIndex + 1} / ${MORPH_CARDS.length} 字）`;
+      document.getElementById('teacherText').textContent = '睇下呢個字由邊兩塊積木拼埋，跟住 Anna 老師大聲讀一次！';
+      setFeedback(`✨ 今日新朋友：「${card.char}」（${card.word}）`, 'ok');
+
+      document.getElementById('morphChar').textContent = card.char;
+      document.getElementById('morphWord').textContent = card.word;
+      document.getElementById('morphStory').textContent = card.story;
+
+      const partsEl = document.getElementById('morphParts');
+      partsEl.innerHTML = '';
+      card.parts.forEach((p, idx) => {
+        if (idx > 0) {
+          const plus = document.createElement('span');
+          plus.className = 'part-plus';
+          plus.textContent = '＋';
+          partsEl.appendChild(plus);
+        }
+        const chip = document.createElement('div');
+        chip.className = 'part-chip';
+        chip.innerHTML = `<span class="part-big">${p.big}</span><span class="part-desc">${p.desc}</span>`;
+        partsEl.appendChild(chip);
+      });
+
+      const nextBtn = document.getElementById('morphNextBtn');
+      nextBtn.textContent = morphIndex + 1 < MORPH_CARDS.length ? '記住喇！下一個 ➡️' : '全部記住喇！去盲聽尋寶 ➡️';
+
+      const intro = isFirstInStage ? '第二關，視覺拆字魔法！今日一齊認識五個新朋友！' : '';
+      currentPromptText = card.speech;
+      speakCantonese(intro + card.speech);
+    }
+
+    function nextMorphCard() {
+      playTapPop();
+      if (morphIndex + 1 < MORPH_CARDS.length) {
+        morphIndex++;
+        renderMorphCard(false);
+      } else {
+        stageDone[1] = true;
+        updateStepDotsUI();
+        jumpToStage(2);
+      }
+    }
+
+    // ========= 第 4 關：靜音紅圈認字牆 =========
+    function renderCircleWall() {
+      document.getElementById('stageBadge').textContent = '第 4 關：靜音紅圈自讀尋寶';
+      document.getElementById('teacherText').textContent = '邊個字係玲玲自己識讀嘅呢？讀出嚟再點佢畫個紅圈 ⭕！';
+      setFeedback('⭕ 已圈出 ' + circledSet.size + ' / ' + WALL_CHARS.length + ' 個字', '');
+
+      const wall = document.getElementById('charWall');
+      wall.innerHTML = '';
+      WALL_CHARS.forEach((ch) => {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'wall-cell' + (circledSet.has(ch) ? ' circled' : '');
+        cell.textContent = ch;
+        // 嚴格靜音：只畫紅圈與輕快點擊音效，絕不讀出該字
+        cell.onclick = () => {
+          playTapPop();
+          if (circledSet.has(ch)) {
+            circledSet.delete(ch);
+            cell.classList.remove('circled');
+          } else {
+            circledSet.add(ch);
+            cell.classList.add('circled');
+          }
+          setFeedback('⭕ 已圈出 ' + circledSet.size + ' / ' + WALL_CHARS.length + ' 個字', circledSet.size > 0 ? 'ok' : '');
+        };
+        wall.appendChild(cell);
+      });
+
+      const speech = '第四關，靜音紅圈大挑戰！而家系統唔會讀出聲，請玲玲自己大聲讀出識得嘅字，再用手仔點佢畫個紅圈啦！';
+      currentPromptText = speech;
+      speakCantonese(speech);
+    }
+
+    // ========= 結算與雲端戰報自動上報 =========
+    function finishLesson() {
+      stopAllAudioAndTimers();
+      recordStageDuration(currentStage);
+      stageDone[3] = true;
+      updateStepDotsUI();
+
+      document.getElementById('lessonArea').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      const circledArr = WALL_CHARS.filter(ch => circledSet.has(ch));
+      const newCircledCount = NEW_CHARS.filter(ch => circledSet.has(ch)).length;
+      const oldCircledCount = OLD_CHARS.filter(ch => circledSet.has(ch)).length;
+      const errArr = Array.from(errorWords);
+
+      const warmupSec = Math.max(1, stats.warmup.sec);
+      const morphSec = Math.max(1, stats.morph.sec);
+      const blindSec = Math.max(1, stats.blind.sec);
+      const circleSec = Math.max(1, stats.circle.sec);
+
+      const totalLis = stats.warmup.total + stats.blind.total;
+      const correctLis = Math.min(totalLis, stats.warmup.firstTryOk + stats.blind.firstTryOk);
+      const avgLisSec = Number(((warmupSec + blindSec) / totalLis).toFixed(1));
+      const avgMorSec = Number((morphSec / MORPH_CARDS.length).toFixed(1));
+      const avgRecSec = Number((circleSec / WALL_CHARS.length).toFixed(1));
+
+      const skillStats = [
+        { dim: 'LIS', skill_id: 'CN-LIS-1', level: 'L1', total: totalLis, correct: correctLis, avg_sec: avgLisSec },
+        { dim: 'MOR', skill_id: 'CN-MOR-1', level: 'L1', total: MORPH_CARDS.length, correct: Math.max(1, stats.morph.viewed.size), avg_sec: avgMorSec },
+        { dim: 'REC', skill_id: 'CN-REC-2', level: 'L1', total: NEW_CHARS.length, correct: newCircledCount, avg_sec: avgRecSec },
+        { dim: 'REC', skill_id: 'CN-REC-3', level: 'L2', total: OLD_CHARS.length, correct: oldCircledCount, avg_sec: avgRecSec }
+      ];
+
+      const warmupLabel = stats.warmup.firstTryOk === stats.warmup.total ? '1次答對' : `首答${stats.warmup.firstTryOk}/${stats.warmup.total}`;
+      const blindLabel = stats.blind.firstTryOk === stats.blind.total ? '1次答對' : `首答${stats.blind.firstTryOk}/${stats.blind.total}`;
+      const circledText = circledArr.length > 0 ? circledArr.join('、') : '未圈選';
+      const errText = errArr.length > 0 ? ` | 錯誤字詞: ${errArr.join(', ')}` : '';
+
+      finalReportText =
+        `【中文課堂回報】P.5-9 Day 1 (cn-p5-p9-d1.html)` +
+        ` | 熟字熱身: ${warmupSec}s(${warmupLabel})` +
+        ` | 拆字魔法: ${morphSec}s` +
+        ` | 盲聽辨詞: ${blindSec}s(${blindLabel})` +
+        ` | 靜音圈字: ${circleSec}s(圈出${circledArr.length}字)` +
+        ` | 圈出識字清單: ${circledText}${errText}`;
+
+      document.getElementById('reportPreview').textContent = finalReportText;
+
+      if (!reportSent && window.LinglingReport && typeof window.LinglingReport.save === 'function') {
+        reportSent = true;
+        window.LinglingReport.save('中文AI課堂', 'P.5-9 Day 1', finalReportText, {
+          term: 'K2-T1',
+          skill_stats: skillStats,
+          circled_chars: circledArr,
+          error_words: errArr
+        });
+      }
+
+      speakCantonese('恭喜玲玲！今日成功學識咗腳、頭、矮、眼睛同耳朵，仲自己圈出咁多識讀嘅字，真係超級叻呀！');
+    }
+
+    function copyReport() {
+      if (!finalReportText) return;
+      const btn = document.getElementById('copyBtn');
+      const done = () => {
+        btn.textContent = '✅ 已複製暗號！';
+        setTimeout(() => { btn.textContent = '📋 一鍵複製進度暗號'; }, 2200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(finalReportText).then(done).catch(() => fallbackCopy(finalReportText, done));
+      } else {
+        fallbackCopy(finalReportText, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    // 初始化進度圓點
+    initStepDots();
+  </script>
+</body>
+</html>
