@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 21：🍦 雪糕車小老闆｜玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=1">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=1"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: linear-gradient(160deg, #FDF2F8 0%, #FEF3C7 52%, #E0F2FE 100%);
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: #1E293B;
+      overflow-x: hidden;
+    }
+    .app-shell {
+      max-width: 780px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 10px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    /* 頂部導航：標題行與圓點行分離，絕不切字 */
+    .top-nav {
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #F9A8D4;
+      border-bottom: 6px solid #EC4899;
+      border-radius: 20px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 14px rgba(236, 72, 153, 0.14);
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #FDF2F8;
+      color: #BE185D;
+      border: 2px solid #F9A8D4;
+      border-bottom: 4px solid #DB2777;
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-home:active { transform: translateY(2px); }
+    .day-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #9D174D;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* 頂部進度圓點：40px × 40px 真機觸控熱區 */
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .step-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      border-bottom: 4px solid #94A3B8;
+      background: #F8FAFC;
+      color: #475569;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+    .step-dot:active { transform: scale(0.92); }
+    .step-dot.current {
+      background: #EC4899;
+      border-color: #DB2777;
+      border-bottom-color: #9D174D;
+      color: #FFFFFF;
+      transform: scale(1.08);
+    }
+    .step-dot.done-ok {
+      background: #34D399;
+      border-color: #10B981;
+      border-bottom-color: #059669;
+      color: #FFFFFF;
+    }
+    .step-dot.done-hint {
+      background: #FBBF24;
+      border-color: #F59E0B;
+      border-bottom-color: #D97706;
+      color: #FFFFFF;
+    }
+    /* 主互動卡片：iPad 豎屏緊湊置中 */
+    .stage-card {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.97);
+      border: 3px solid #FBCFE8;
+      border-bottom: 8px solid #F472B6;
+      border-radius: 26px;
+      padding: 16px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+    .hidden { display: none !important; }
+    /* 封面啟動畫面 */
+    .start-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 10px 6px;
+    }
+    .hero-emoji { font-size: 4.2rem; line-height: 1.05; }
+    .start-heading {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #BE185D;
+    }
+    .start-desc {
+      margin: 0;
+      font-size: 1.04rem;
+      color: #475569;
+      line-height: 1.6;
+      max-width: 520px;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #EC4899 0%, #DB2777 100%);
+      color: #FFFFFF;
+      border: 3px solid #BE185D;
+      border-bottom: 6px solid #9D174D;
+      border-radius: 999px;
+      padding: 14px 36px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(219, 39, 119, 0.25);
+    }
+    .btn-primary:active { transform: translateY(3px); border-bottom-width: 3px; }
+    /* 題目上方專屬回饋區（絕不遮擋選項） */
+    .feedback-slot {
+      width: 100%;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .praise-banner {
+      width: 100%;
+      background: #DCFCE7;
+      border: 2px solid #4ADE80;
+      border-radius: 16px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #166534;
+      animation: popIn 0.22s ease;
+    }
+    .gentle-hint-box {
+      width: 100%;
+      background: #FEF9C3;
+      border: 2px solid #FACC15;
+      border-radius: 16px;
+      padding: 8px 14px;
+      text-align: center;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #854D0E;
+      animation: popIn 0.22s ease;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .wrong-shake {
+      animation: shakeX 0.35s ease;
+      background: #FEE2E2 !important;
+      border-color: #EF4444 !important;
+    }
+    /* Anna 老師題目橫幅 */
+    .teacher-bar {
+      width: 100%;
+      background: #FFFBEB;
+      border: 2px solid #FDE68A;
+      border-radius: 18px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .teacher-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .teacher-avatar { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #78350F;
+      line-height: 1.38;
+    }
+    .btn-speak {
+      background: #F59E0B;
+      color: #FFFFFF;
+      border: 2px solid #D97706;
+      border-bottom: 5px solid #B45309;
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-speak:active { transform: translateY(2px); }
+    /* 視覺舞台 */
+    .visual-box {
+      width: 100%;
+      min-height: 190px;
+      background: #FFF8FB;
+      border: 2px dashed #F9A8D4;
+      border-radius: 22px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .tap-tip {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #64748B;
+      text-align: center;
+    }
+    /* 靜音可點數實物（無數字標籤） */
+    .count-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .count-block {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 3px solid #FBCFE8;
+      border-bottom-width: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .count-block.lit {
+      background: #FEF08A;
+      border-color: #EAB308;
+      transform: scale(1.1);
+      box-shadow: 0 0 12px rgba(234, 179, 8, 0.45);
+    }
+    .count-block.taken {
+      opacity: 0.34;
+      border-style: dashed;
+      border-color: #94A3B8;
+      transform: scale(0.92);
+      cursor: default;
+    }
+    .plus-sign {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #EC4899;
+      padding: 0 4px;
+    }
+    /* 十格陣（10 的組成） */
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, 56px);
+      gap: 8px;
+      background: #FFFFFF;
+      padding: 12px;
+      border-radius: 18px;
+      border: 3px solid #F9A8D4;
+    }
+    .tf-cell {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 2px dashed #CBD5E1;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.95rem;
+    }
+    .tf-cell.filled {
+      border-style: solid;
+      border-color: #F472B6;
+      background: #FDF2F8;
+      cursor: pointer;
+    }
+    .tf-cell.filled.lit {
+      background: #FEF08A;
+      border-color: #EAB308;
+      transform: scale(1.08);
+    }
+    .tf-cell.empty-slot {
+      border-color: #F59E0B;
+      background: #FFFBEB;
+      color: #D97706;
+      font-size: 1.4rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .tf-cell.empty-slot.lit {
+      background: #FEF08A;
+      transform: scale(1.08);
+    }
+    /* 跳數泡泡、序列分組與比較對齊 */
+    .seq-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    .num-pill {
+      min-width: 62px;
+      height: 62px;
+      padding: 0 12px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 3px solid #60A5FA;
+      border-bottom-width: 6px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #1D4ED8;
+    }
+    .num-pill.blank {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      color: #B45309;
+    }
+    .pattern-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border: 2px dashed #A78BFA;
+      border-radius: 16px;
+      font-size: 2rem;
+    }
+    .compare-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .compare-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .compare-tag {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #475569;
+      min-width: 56px;
+    }
+    .dir-bar {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #0369A1;
+      padding: 0 10px;
+    }
+    .shelf-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+    }
+    .shelf-item {
+      width: 84px;
+      height: 84px;
+      background: #FFFFFF;
+      border: 3px solid #7DD3FC;
+      border-bottom-width: 6px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.7rem;
+    }
+    .shelf-item.center {
+      border-color: #F472B6;
+      background: #FDF2F8;
+    }
+    /* 選項網格 */
+    .options-grid {
+      width: 100%;
+      max-width: 540px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .opt-btn {
+      min-height: 76px;
+      background: #FFFFFF;
+      border: 3px solid #93C5FD;
+      border-bottom: 7px solid #3B82F6;
+      border-radius: 20px;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #1E3A8A;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      transition: transform 0.12s ease;
+    }
+    .opt-btn:active { transform: translateY(3px); border-bottom-width: 4px; }
+    .opt-btn.correct {
+      background: #DCFCE7;
+      border-color: #22C55E;
+      color: #166534;
+    }
+    /* 結算畫面 */
+    .result-card {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .sync-note {
+      width: 100%;
+      background: #DCFCE7;
+      border: 2px solid #22C55E;
+      color: #166534;
+      border-radius: 14px;
+      padding: 10px 14px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #E2E8F0;
+    }
+    .report-table th, .report-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+    }
+    .report-table th {
+      background: #FDF2F8;
+      color: #9D174D;
+      font-weight: 900;
+    }
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-copy {
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      border-bottom: 5px solid #D97706;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-copy:active { transform: translateY(2px); }
+    @media (max-width: 480px) {
+      .ten-frame { grid-template-columns: repeat(5, 48px); gap: 6px; }
+      .tf-cell { width: 48px; height: 48px; font-size: 1.65rem; }
+      .count-block { width: 48px; height: 48px; font-size: 1.75rem; }
+      .opt-btn { font-size: 1.75rem; min-height: 68px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-nav">
+      <div class="top-row">
+        <a href="index.html?v=4" class="btn-home" onclick="stopAllAudioAndTimers()">🏠 返回主頁</a>
+        <div class="day-title">Maths Day 21｜🍦 雪糕車小老闆</div>
+      </div>
+      <div id="stepDots" class="step-dots" aria-label="題目進度導航"></div>
+    </header>
+
+    <main class="stage-card">
+      <!-- 啟動畫面 -->
+      <section id="startScreen" class="start-box">
+        <div class="hero-emoji">🍦🍧💰</div>
+        <h1 class="start-heading">Maths Day 21：雪糕車小老闆！</h1>
+        <p class="start-desc">
+          玲玲今日做雪糕車小老闆，挑戰 10 條趣味數學題！<br>
+          有生活加減聽題、香港硬幣找數、10 嘅組成同雙數跳數，仲可以用手指點下雪糕慢慢數！
+        </p>
+        <button class="btn-primary" type="button" onclick="startQuiz()">🚀 開始開舖挑戰</button>
+      </section>
+
+      <!-- 測驗主區 -->
+      <section id="quizSection" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;">
+        <div id="feedbackSlot" class="feedback-slot"></div>
+
+        <div class="teacher-bar">
+          <div class="teacher-left">
+            <span class="teacher-avatar">👩‍🏫</span>
+            <div id="qText" class="question-text">準備題目中...</div>
+          </div>
+          <button class="btn-speak" type="button" onclick="replayCurrentQuestion()">🔊 聽多次</button>
+        </div>
+
+        <div id="visualBox" class="visual-box"></div>
+        <div id="optionsGrid" class="options-grid"></div>
+      </section>
+
+      <!-- 結算畫面 -->
+      <section id="resultCard" class="result-card hidden">
+        <div class="hero-emoji">🏆🍦🎉</div>
+        <h2 class="start-heading">雪糕車小老闆大滿貫！</h2>
+        <div class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>題目</th>
+              <th>表現</th>
+              <th>用時</th>
+            </tr>
+          </thead>
+          <tbody id="reportTbody"></tbody>
+        </table>
+        <div class="result-actions">
+          <button id="copyBtn" class="btn-copy" type="button" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+          <a href="index.html?v=4" class="btn-primary" style="text-decoration:none; display:inline-block;" onclick="stopAllAudioAndTimers()">🏠 返回主頁</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ========= 視覺元件輔助函數 =========
+    function renderTapItems(emoji, count, extraClass) {
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const cls = extraClass ? `count-block ${extraClass}` : 'count-block';
+        const handler = extraClass === 'taken' ? '' : ' onclick="toggleBlockLit(this)"';
+        html += `<span class="${cls}"${handler}>${emoji}</span>`;
+      }
+      return html;
+    }
+
+    function renderTenFrame(emoji, filledCount) {
+      let cells = '';
+      for (let i = 0; i < 10; i++) {
+        if (i < filledCount) {
+          cells += `<span class="tf-cell filled" onclick="toggleBlockLit(this)">${emoji}</span>`;
+        } else {
+          cells += `<span class="tf-cell empty-slot" onclick="toggleBlockLit(this)">？</span>`;
+        }
+      }
+      return `
+        <div class="ten-frame">${cells}</div>
+        <div class="tap-tip">👆 可以用手仔點下空格，數下仲差幾多個先夠 10 個！</div>
+      `;
+    }
+
+    function renderHKCoins() {
+      // 清晰 SVG 繪製香港 $2 波浪邊硬幣 + $1 銀色圓幣
+      return `
+        <div class="count-row" style="gap:18px;">
+          <svg width="96" height="96" viewBox="0 0 100 100" aria-label="香港兩蚊硬幣">
+            <path d="M50 4 L58 10 L68 7 L73 16 L83 18 L84 28 L93 34 L90 44 L96 52 L90 60 L93 70 L84 76 L83 86 L73 88 L68 97 L58 94 L50 100 L42 94 L32 97 L27 88 L17 86 L16 76 L7 70 L10 60 L4 52 L10 44 L7 34 L16 28 L17 18 L27 16 L32 7 L42 10 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="3.5"/>
+            <circle cx="50" cy="52" r="34" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+            <text x="50" y="62" text-anchor="middle" font-size="30" font-weight="900" fill="#1E293B">$2</text>
+          </svg>
+          <span class="plus-sign">＋</span>
+          <svg width="86" height="86" viewBox="0 0 100 100" aria-label="香港一蚊硬幣">
+            <circle cx="50" cy="50" r="44" fill="#E2E8F0" stroke="#64748B" stroke-width="4"/>
+            <circle cx="50" cy="50" r="35" fill="#F8FAFC" stroke="#94A3B8" stroke-width="2"/>
+            <text x="50" y="61" text-anchor="middle" font-size="30" font-weight="900" fill="#1E293B">$1</text>
+          </svg>
+        </div>
+        <div class="tap-tip">💰 兩蚊波浪邊硬幣，加多一個一蚊硬幣，夾埋有幾多蚊呢？</div>
+      `;
+    }
+
+    // ========= 方案 B：六大維度全覆蓋 10 題題庫 =========
+    const quizData = [
+      {
+        dim: 'APP',
+        skill_id: 'APP-4',
+        level: 'L2',
+        reportLabel: '一步加減生活聽題應用(3+2)',
+        text: '雪糕車頭先賣咗 3 支甜筒，又賣咗 2 支新地，一共賣咗幾多支雪糕？',
+        speech: '第一題！雪糕車頭先賣咗三支甜筒，又賣咗兩支新地，一共賣咗幾多支雪糕呀？',
+        hint: '用手仔逐支點下所有雪糕，一齊數下有幾多支啦！',
+        praise: '好叻呀！三加二等於五，一共賣咗五支雪糕！',
+        options: ['4', '5', '6'],
+        answer: '5',
+        render: () => `
+          <div class="count-row">
+            ${renderTapItems('🍦', 3)}
+            <span class="plus-sign">＋</span>
+            ${renderTapItems('🍨', 2)}
+          </div>
+          <div class="tap-tip">👆 點下雪糕幫小老闆數一數！</div>
+        `
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-1',
+        level: 'L1',
+        reportLabel: '5至10分合(10的組成)',
+        text: '雪糕盒要放滿 10 個雪糕球，而家已經有 6 個，仲差幾多個先夠 10 個？',
+        speech: '第二題！雪糕盒要放滿十個雪糕球，而家已經有六個，仲差幾多個先夠十個呢？',
+        hint: '數下仲有幾多個黃色問號空格，就知仲差幾多個喇！',
+        praise: '好醒目呀！六加四等於十，仲差四個雪糕球！',
+        options: ['3', '4', '5'],
+        answer: '4',
+        render: () => renderTenFrame('🍨', 6)
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '香港硬幣($2+$1)',
+        text: '小朋友俾咗 1 個 $2 硬幣同 1 個 $1 硬幣買雪糕，夾埋一共係幾多蚊？',
+        speech: '第三題！小朋友俾咗一個兩蚊硬幣同一個一蚊硬幣買雪糕，夾埋一共係幾多蚊呢？',
+        hint: '兩蚊再加多一蚊，二加一等於幾多呢？',
+        praise: '收錢好準呀！兩蚊加一蚊，一共係三蚊！',
+        options: ['$2', '$3', '$4'],
+        answer: '$3',
+        render: () => renderHKCoins()
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-3',
+        level: 'L2',
+        reportLabel: '雙數跳數(2個一數)',
+        text: '雪糕杯 2 個 2 個咁數：2、4、6、（ ？ ）、10，問號應該係幾多？',
+        speech: '第四題！我哋兩個兩個咁跳住數：二、四、六、問號、十，中間問號應該係幾多呀？',
+        hint: '六之後加多兩個，數下六、七、八，應該係邊個數字呢？',
+        praise: '雙數跳數好流暢！二、四、六、八、十，答案係八！',
+        options: ['7', '8', '9'],
+        answer: '8',
+        render: () => `
+          <div class="seq-row">
+            <div class="num-pill">2</div>
+            <div class="num-pill">4</div>
+            <div class="num-pill">6</div>
+            <div class="num-pill blank">？</div>
+            <div class="num-pill">10</div>
+          </div>
+          <div class="tap-tip">🍦 每次多 2 支雪糕，估下中間係邊個數字！</div>
+        `
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(7-3)',
+        text: '雪糕櫃原本有 7 條雪條，賣走咗 3 條，仲剩返幾多條雪條？',
+        speech: '第五題！雪糕櫃原本有七條雪條，賣走咗三條，仲剩返幾多條雪條呀？',
+        hint: '點下仲留喺度、無變淺色嗰啲雪條，慢慢數下有幾多條！',
+        praise: '答啱喇！七減三等於四，仲剩返四條雪條！',
+        options: ['3', '4', '5'],
+        answer: '4',
+        render: () => `
+          <div class="count-row">
+            ${renderTapItems('🍧', 4)}
+            ${renderTapItems('🍧', 3, 'taken')}
+          </div>
+          <div class="tap-tip">👆 淺色嗰 3 條賣走咗喇，點下仲剩返幾多條！</div>
+        `
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        text: '睇下雪糕車甜品架，邊一樣甜品放喺中間雪糕 🍦 嘅「右邊」？',
+        speech: '第六題！睇下甜品架，中間係雪糕，邊一樣甜品放喺雪糕嘅右邊呀？',
+        hint: '望下上面藍色箭嘴，向右邊指住嗰格係邊一樣甜品呢？',
+        praise: '方向感好準！杯子蛋糕就放喺雪糕嘅右邊！',
+        options: ['🍩', '🍦', '🧁'],
+        answer: '🧁',
+        render: () => `
+          <div class="dir-bar">
+            <span>⬅️ 左邊</span>
+            <span>中間</span>
+            <span>右邊 ➡️</span>
+          </div>
+          <div class="shelf-row">
+            <div class="shelf-item">🍩</div>
+            <div class="shelf-item center">🍦</div>
+            <div class="shelf-item">🧁</div>
+          </div>
+        `
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-3',
+        level: 'L2',
+        reportLabel: '進階序列(ABC規律)',
+        text: '雪糕口味排好咗規律，最後一個問號應該排邊隻味？',
+        speech: '第七題！睇下雪糕口味嘅排列規律：士多啤梨、朱古力、檸檬，咁最後問號應該係邊隻味呀？',
+        hint: '三個一組睇清楚：第一組係士多啤梨、朱古力、檸檬，最後一組差邊一個？',
+        praise: '規律小專家！下一個就係黃色嘅檸檬味！',
+        options: ['🍓', '🍫', '🍋'],
+        answer: '🍋',
+        render: () => `
+          <div class="seq-row">
+            <div class="pattern-group"><span>🍓</span><span>🍫</span><span>🍋</span></div>
+            <div class="pattern-group"><span>🍓</span><span>🍫</span><span>🍋</span></div>
+            <div class="pattern-group"><span>🍓</span><span>🍫</span><span style="color:#D97706;font-weight:900;">？</span></div>
+          </div>
+        `
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-4',
+        level: 'L2',
+        reportLabel: '一步加減生活聽題應用(6-2)',
+        text: '玲玲整咗 6 杯新地，有 2 個小朋友買走咗，枱面仲剩返幾多杯？',
+        speech: '第八題！玲玲整咗六杯新地，有兩個小朋友買走咗，枱面仲剩返幾多杯新地呢？',
+        hint: '數下仲留喺枱面、無變淺色嗰幾杯新地有幾多杯！',
+        praise: '生活應用題滿分！六減二等於四，仲剩返四杯新地！',
+        options: ['3', '4', '5'],
+        answer: '4',
+        render: () => `
+          <div class="count-row">
+            ${renderTapItems('🍨', 4)}
+            ${renderTapItems('🍨', 2, 'taken')}
+          </div>
+          <div class="tap-tip">👆 淺色嗰 2 杯買走咗喇，點下仲剩返幾多杯！</div>
+        `
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-1',
+        level: 'L1',
+        reportLabel: '5至10分合(10的組成)',
+        text: '10 粒彩糖裝滿一盒，已經有 7 粒彩糖，仲要加幾多粒先夠 10 粒？',
+        speech: '第九題！十粒彩糖裝滿一盒，已經放咗七粒彩糖，仲要加幾多粒先夠十粒呀？',
+        hint: '用手仔點下黃色問號空格，數下仲有幾多個空位！',
+        praise: '十嘅組成完全掌握！七加三等於十，仲要加三粒彩糖！',
+        options: ['2', '3', '4'],
+        answer: '3',
+        render: () => renderTenFrame('🍬', 7)
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-3',
+        level: 'L2',
+        reportLabel: '比較相差(多幾個)',
+        text: '上排甜筒有 6 支，下排雪條有 4 支，甜筒比雪條多幾多支？',
+        speech: '最後一題！上排甜筒有六支，下排雪條有四支，睇下對齊之後，甜筒比雪條多幾多支呀？',
+        hint: '上下一對一拍齊，數下上排多出嚟無拍檔嘅甜筒有幾多支！',
+        praise: '滿分收爐！六比四多二，甜筒比雪條多兩支！',
+        options: ['1', '2', '3'],
+        answer: '2',
+        render: () => `
+          <div class="compare-wrap">
+            <div class="compare-line">
+              <span class="compare-tag">甜筒</span>
+              ${renderTapItems('🍦', 6)}
+            </div>
+            <div class="compare-line">
+              <span class="compare-tag">雪條</span>
+              ${renderTapItems('🍧', 4)}
+            </div>
+          </div>
+          <div class="tap-tip">👆 睇下上排尾端多出嚟嗰幾支甜筒，點一點數下有幾多支！</div>
+        `
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 21,
+      theme: '雪糕車小老闆',
+      term: 'K2-T1',
+      finishSpeech: '嘩！恭喜玲玲完成晒十題雪糕車小老闆挑戰喇，你係最叻嘅數學小專家！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
