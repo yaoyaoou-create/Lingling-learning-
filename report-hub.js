@@ -1,7 +1,8 @@
 /**
- * 玲玲學習樂園 — 全站雲端戰報箱與儀表板數據橋接腳本 (report-hub.js v3.0)
+ * 玲玲學習樂園 — 全站雲端戰報箱與儀表板數據橋接腳本 (report-hub.js v3.1)
  * 100% 向下相容舊版 3 參數呼叫：LinglingReport.save(subject, lesson, feedback)
  * 升級支援第 4 參數 meta：{ term, skill_stats, circled_chars, error_words, total_score, avg_sec }
+ * v3.1 新增：完成任何中文／英文 AI 課堂、闖關測驗或數學探索島時，自動派發對應主題貼紙並雲端備份！
  */
 (function () {
   var CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbwQ2ddWL9Fgq_cwA5F_WFp5dPQ-lr0mjQAga8rlSxX2jiVBBVn82xo9oR0TRkCQTchafA/exec";
@@ -61,6 +62,44 @@
     return out;
   }
 
+  // --- v3.1 新增：自動判斷科目並派發貼紙（支援課堂＋測驗＋數學探索島，略過系統測試） ---
+  function detectStickerSubject(subject) {
+    var s = String(subject || "");
+    if (!s || /系統測試|連線測試/.test(s)) return null;
+    if (/數學|math/i.test(s)) return "math";
+    if (/中文|cn/i.test(s)) return "cn";
+    if (/英文|en/i.test(s)) return "en";
+    return null;
+  }
+
+  function triggerStickerReward(subject, lesson, today) {
+    var subjCode = detectStickerSubject(subject);
+    if (!subjCode) return;
+    var lessonKey = today + "|" + String(subject || "") + "|" + String(lesson || "");
+
+    function runReward() {
+      if (window.StickerEngine && typeof window.StickerEngine.rewardForLesson === "function") {
+        setTimeout(function () {
+          window.StickerEngine.rewardForLesson(subjCode, lessonKey);
+        }, 650);
+      }
+    }
+
+    if (window.StickerEngine) {
+      runReward();
+    } else {
+      var existing = document.querySelector('script[src*="sticker-engine.js"]');
+      if (existing) {
+        existing.addEventListener("load", runReward);
+      } else {
+        var sc = document.createElement("script");
+        sc.src = "sticker-engine.js?v=2";
+        sc.onload = runReward;
+        document.body.appendChild(sc);
+      }
+    }
+  }
+
   // 全站課堂／測驗結算時呼叫：
   // LinglingReport.save('科目', '關卡名', '完整戰報文字', { term, skill_stats, circled_chars, error_words })
   function saveReport(subject, lesson, feedback, meta) {
@@ -72,7 +111,6 @@
 
     var finalFeedback = String(feedback || "");
 
-    // 雙保險：若呼叫端把圈出字或錯題放在 meta 但文字未帶入，自動補上確保儀表板完整讀取
     if (circledChars.length > 0 && finalFeedback.indexOf("圈出識字清單") === -1) {
       finalFeedback += (finalFeedback ? " | " : "") + "圈出識字清單: " + circledChars.join("、");
     }
@@ -101,7 +139,7 @@
     else list.unshift(record);
     saveLocalPending(list);
 
-    // 2. 背景自動同步到 Google Sheet（使用 text/plain 避開 CORS 預檢）
+    // 2. 背景自動同步到 Google Sheet
     if (CLOUD_API_URL && CLOUD_API_URL.indexOf("https://script.google.com/") === 0) {
       var payload = {
         action: "save",
@@ -122,6 +160,12 @@
         body: JSON.stringify(payload)
       }).catch(function () {});
     }
+
+    // 3. 自動觸發魔法貼紙獎勵（可透過 opts.skipSticker = true 關閉）
+    if (!opts.skipSticker) {
+      triggerStickerReward(record.subject, record.lesson, today);
+    }
+
     return true;
   }
 
@@ -230,7 +274,6 @@
     return lines.join("\n");
   }
 
-  // 在大門主頁自動掛載「📋 家長戰報箱」按鈕與 3D 彈窗
   function mountHomepageHub() {
     var header = document.querySelector("header");
     if (!header || document.getElementById("ll-report-bar")) return;
@@ -354,17 +397,16 @@
     });
 
     document.getElementById("ll-rm-test").addEventListener("click", function () {
-      saveReport("系統測試", "雲端連線測試", "【測試成功】玲玲學習樂園已成功接通 Google Sheet 雲端戰報系統！", { term: DEFAULT_TERM });
+      saveReport("系統測試", "雲端連線測試", "【測試成功】玲玲學習樂園已成功接通 Google Sheet 雲端戰報系統！", { term: DEFAULT_TERM, skipSticker: true });
       document.getElementById("ll-rm-status").textContent = "🚀 已發送測試戰報，2 秒後自動刷新...";
       setTimeout(refresh, 2000);
     });
 
-    // 載入主頁時背景讀取一次未讀數字
     fetchCloudPending().then(render);
   }
 
   window.LinglingReport = {
-    version: "3.0",
+    version: "3.1",
     save: saveReport,
     getApiUrl: function () { return CLOUD_API_URL; }
   };

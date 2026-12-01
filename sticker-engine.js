@@ -1,13 +1,15 @@
 /**
- * 玲玲學習樂園 - 魔法貼紙圖鑑共用引擎 (sticker-engine.js)
+ * 玲玲學習樂園 - 魔法貼紙圖鑑共用引擎 (sticker-engine.js v2.1 雲端自動備份版)
  * 支援：中文(肉桂狗10張)、英文(小馬寶莉10張)、數學(恐龍10張)、神秘獎勵頁(庫洛米10張)
  * 規則：每儲滿 9 張普通科貼紙，自動解鎖 1 個庫洛米神秘盲盒
+ * 升級：每次變更自動同步備份到 Google Drive（Google 試算表「貼紙圖鑑備份」分頁）
  */
 (function (global) {
   'use strict';
 
   const STORAGE_KEY = 'lingling_magic_stickers_v2';
   const MYSTERY_THRESHOLD = 9;
+  const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbwQ2ddWL9Fgq_cwA5F_WFp5dPQ-lr0mjQAga8rlSxX2jiVBBVn82xo9oR0TRkCQTchafA/exec';
 
   const CATALOG = {
     cn: {
@@ -89,7 +91,23 @@
       unlocked: [],
       mysteryEarnedCount: 0,
       pendingMysteryBoxes: 0,
-      history: []
+      history: [],
+      rewardedKeys: [],
+      updatedAt: ''
+    };
+  }
+
+  function normalizeState(raw) {
+    if (!raw || typeof raw !== 'object') return defaultState();
+    const uniqUnlocked = Array.from(new Set(Array.isArray(raw.unlocked) ? raw.unlocked : []));
+    const uniqKeys = Array.from(new Set(Array.isArray(raw.rewardedKeys) ? raw.rewardedKeys : [])).slice(-120);
+    return {
+      unlocked: uniqUnlocked,
+      mysteryEarnedCount: Number(raw.mysteryEarnedCount) || 0,
+      pendingMysteryBoxes: Number(raw.pendingMysteryBoxes) || 0,
+      history: Array.isArray(raw.history) ? raw.history.slice(-150) : [],
+      rewardedKeys: uniqKeys,
+      updatedAt: String(raw.updatedAt || '')
     };
   }
 
@@ -97,24 +115,130 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
-      const parsed = JSON.parse(raw);
-      return {
-        unlocked: Array.isArray(parsed.unlocked) ? parsed.unlocked : [],
-        mysteryEarnedCount: Number(parsed.mysteryEarnedCount) || 0,
-        pendingMysteryBoxes: Number(parsed.pendingMysteryBoxes) || 0,
-        history: Array.isArray(parsed.history) ? parsed.history : []
-      };
+      return normalizeState(JSON.parse(raw));
     } catch (e) {
       return defaultState();
     }
   }
 
-  function saveState(state) {
+  function syncToCloud(state) {
+    if (!CLOUD_API_URL || CLOUD_API_URL.indexOf('https://script.google.com/') !== 0) {
+      return Promise.resolve({ ok: false });
+    }
+    return fetch(CLOUD_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'saveStickers', state: state })
+    })
+      .then(r => r.json())
+      .catch(() => ({ ok: false }));
+  }
+
+  function saveState(state, skipCloud) {
+    const clean = normalizeState(state);
+    clean.updatedAt = new Date().toISOString();
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
     } catch (e) {
       console.warn('無法儲存貼紙進度:', e);
     }
+    if (!skipCloud) {
+      syncToCloud(clean);
+    }
+    return clean;
+  }
+
+  function fetchCloudStickersJsonp() {
+    return new Promise(function (resolve) {
+      const cbName = 'llStickerCb_' + Math.floor(Math.random() * 100000);
+      const script = document.createElement('script');
+      let done = false;
+      const timer = setTimeout(function () {
+        if (done) return;
+        done = true;
+        cleanup();
+        resolve({ ok: false });
+      }, 6500);
+
+      function cleanup() {
+        clearTimeout(timer);
+        try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        if (script.parentNode) script.parentNode.removeChild(script);
+      }
+
+      window[cbName] = function (data) {
+        if (done) return;
+        done = true;
+        cleanup();
+        resolve(data || { ok: false });
+      };
+      script.onerror = function () {
+        if (done) return;
+        done = true;
+        cleanup();
+        resolve({ ok: false });
+      };
+      script.src = CLOUD_API_URL + '?mode=stickers&t=' + Date.now() + '&callback=' + cbName;
+      document.body.appendChild(script);
+    });
+  }
+
+  function syncFromCloud() {
+    if (!CLOUD_API_URL || CLOUD_API_URL.indexOf('https://script.google.com/') !== 0) {
+      return Promise.resolve({ ok: false, source: 'local', state: getState() });
+    }
+    const url = CLOUD_API_URL + '?mode=stickers&t=' + Date.now();
+    return fetch(url)
+      .then(r => r.json())
+      .catch(() => fetchCloudStickersJsonp())
+      .then(function (data) {
+        if (!data || !data.ok) {
+          return { ok: false, source: 'local', state: getState() };
+        }
+        const local = getState();
+        if (!data.state || !Array.isArray(data.state.unlocked)) {
+          // 雲端仲未有紀錄，如果本機有貼紙就幫手自動上傳一次
+          if (local.unlocked.length > 0) {
+            syncToCloud(local);
+            return { ok: true, source: 'uploaded', updatedAt: '剛剛', state: local };
+          }
+          return { ok: true, source: 'cloud_empty', updatedAt: '', state: local };
+        }
+
+        const cloud = normalizeState(data.state);
+        // 合併本機同雲端已解鎖貼紙（取聯集，確保永唔會唔見貼紙）
+        const mergedUnlocked = Array.from(new Set([...cloud.unlocked, ...local.unlocked]));
+        const mergedKeys = Array.from(new Set([...cloud.rewardedKeys, ...local.rewardedKeys])).slice(-120);
+        const normalCount = mergedUnlocked.filter(id => !id.startsWith('mystery-')).length;
+        const mysteryUnlockedCount = mergedUnlocked.filter(id => id.startsWith('mystery-')).length;
+        const earnedBoxes = Math.max(cloud.mysteryEarnedCount, local.mysteryEarnedCount, Math.floor(normalCount / MYSTERY_THRESHOLD));
+        const pendingBoxes = Math.max(0, earnedBoxes - mysteryUnlockedCount);
+
+        const merged = {
+          unlocked: mergedUnlocked,
+          mysteryEarnedCount: earnedBoxes,
+          pendingMysteryBoxes: pendingBoxes,
+          history: (cloud.history.length >= local.history.length ? cloud.history : local.history).slice(-150),
+          rewardedKeys: mergedKeys,
+          updatedAt: cloud.updatedAt || local.updatedAt || new Date().toISOString()
+        };
+
+        // 如果本機有雲端未有嘅新貼紙，回寫一次去雲端
+        const needPushBack = mergedUnlocked.length > cloud.unlocked.length || pendingBoxes !== cloud.pendingMysteryBoxes;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        } catch (e) {}
+        if (needPushBack) {
+          syncToCloud(merged);
+        }
+
+        return {
+          ok: true,
+          source: needPushBack ? 'merged' : 'cloud',
+          updatedAt: data.updated_at || '剛剛',
+          state: merged
+        };
+      });
   }
 
   function findStickerById(id) {
@@ -239,16 +363,24 @@
   }
 
   // --- 解鎖核心邏輯 ---
-  function unlockNext(subject) {
+  function unlockNext(subject, lessonKey) {
     if (!CATALOG[subject]) return { ok: false, reason: 'invalid_subject' };
     const state = getState();
+    if (lessonKey && state.rewardedKeys.includes(lessonKey)) {
+      return { ok: false, reason: 'already_rewarded_today', subject };
+    }
     const set = new Set(state.unlocked);
     const nextItem = CATALOG[subject].items.find(i => !set.has(i.id));
     if (!nextItem) {
+      if (lessonKey) {
+        state.rewardedKeys.push(lessonKey);
+        saveState(state);
+      }
       return { ok: false, reason: 'all_collected', subject };
     }
 
     state.unlocked.push(nextItem.id);
+    if (lessonKey) state.rewardedKeys.push(lessonKey);
     state.history.push({ id: nextItem.id, time: new Date().toISOString() });
 
     let triggeredMystery = false;
@@ -284,7 +416,6 @@
       saveState(state);
       return { ok: false, reason: 'all_mystery_collected' };
     }
-    // 隨機抽一張未擁有的庫洛米貼紙，更有開盲盒驚喜感
     const picked = lockedMysteries[Math.floor(Math.random() * lockedMysteries.length)];
     state.unlocked.push(picked.id);
     state.pendingMysteryBoxes = Math.max(0, state.pendingMysteryBoxes - 1);
@@ -297,11 +428,10 @@
     };
   }
 
-  // --- 備份與還原 ---
+  // --- 備份與還原（保留手動備份作雙保險） ---
   function exportBackupCode() {
     const state = getState();
-    const json = JSON.stringify(state);
-    return btoa(unescape(encodeURIComponent(json)));
+    return btoa(unescape(encodeURIComponent(JSON.stringify(state))));
   }
 
   function importBackupCode(code) {
@@ -309,12 +439,7 @@
       const json = decodeURIComponent(escape(atob(code.trim())));
       const parsed = JSON.parse(json);
       if (!Array.isArray(parsed.unlocked)) return false;
-      saveState({
-        unlocked: parsed.unlocked,
-        mysteryEarnedCount: Number(parsed.mysteryEarnedCount) || 0,
-        pendingMysteryBoxes: Number(parsed.pendingMysteryBoxes) || 0,
-        history: Array.isArray(parsed.history) ? parsed.history : []
-      });
+      saveState(parsed, false);
       return true;
     } catch (e) {
       return false;
@@ -322,10 +447,10 @@
   }
 
   function resetAll() {
-    saveState(defaultState());
+    saveState(defaultState(), false);
   }
 
-  // --- 獨立彈窗（方便任何單元測試頁面 1 行代碼直接呼叫） ---
+  // --- 獨立彈窗 ---
   function ensureModalStyles() {
     if (document.getElementById('se-modal-styles')) return;
     const style = document.createElement('style');
@@ -403,14 +528,11 @@
     document.head.appendChild(style);
   }
 
-  /**
-   * 喺單元測試過關時呼叫：StickerEngine.reward('cn') / ('en') / ('math')
-   */
   function reward(subject, options) {
     options = options || {};
     const bookUrl = options.bookUrl || 'stickers.html';
     const basePath = options.basePath || '';
-    const res = unlockNext(subject);
+    const res = unlockNext(subject, options.lessonKey);
     ensureModalStyles();
 
     if (!res.ok) {
@@ -456,6 +578,11 @@
     };
 
     return res;
+  }
+
+  function rewardForLesson(subject, lessonKey, options) {
+    const opts = Object.assign({}, options || {}, { lessonKey: lessonKey });
+    return reward(subject, opts);
   }
 
   function showMysteryBoxModal(options) {
@@ -534,15 +661,19 @@
   }
 
   global.StickerEngine = {
+    version: '2.1',
     CATALOG,
     MYSTERY_THRESHOLD,
     getState,
     saveState,
+    syncToCloud,
+    syncFromCloud,
     getProgress,
     findStickerById,
     unlockNext,
     openMysteryBox,
     reward,
+    rewardForLesson,
     showMysteryBoxModal,
     exportBackupCode,
     importBackupCode,

@@ -29,7 +29,6 @@
       overflow-x: hidden;
     }
 
-    /* 頂部導航列 */
     .topbar {
       width: 100%;
       max-width: 1060px;
@@ -57,10 +56,7 @@
     }
     .nav-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7d4d32; }
 
-    .header-center {
-      text-align: center;
-      flex: 1;
-    }
+    .header-center { text-align: center; flex: 1; }
 
     .main-title {
       margin: 0;
@@ -76,19 +72,36 @@
       letter-spacing: 2px;
     }
 
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
     .total-pill {
       display: inline-block;
-      margin-top: 4px;
       background: rgba(255, 255, 255, 0.88);
       border: 2px solid #8a5638;
       border-radius: 999px;
       padding: 3px 14px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       color: #5b321d;
     }
 
-    /* 書本外框 + 右側分頁書籤 */
+    .cloud-pill {
+      display: inline-block;
+      background: rgba(236, 253, 245, 0.92);
+      border: 2px solid #10b981;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #065f46;
+    }
+
     .book-stage {
       width: 100%;
       max-width: 1060px;
@@ -126,7 +139,6 @@
       opacity: 0.72;
     }
 
-    /* 書脊中縫陰影 */
     .book-spread::after {
       content: "";
       position: absolute;
@@ -145,7 +157,6 @@
       flex-direction: column;
     }
 
-    /* 四大主題頁面底色與裝飾 */
     .theme-cn .page {
       background:
         radial-gradient(circle at 20% 22%, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 26%),
@@ -169,27 +180,10 @@
         linear-gradient(180deg, #efe2ff 0%, #d8bdfc 100%);
     }
 
-    .page-header {
-      text-align: center;
-      margin-bottom: 12px;
-      z-index: 2;
-    }
+    .page-header { text-align: center; margin-bottom: 12px; z-index: 2; }
+    .page-title { margin: 0; font-size: clamp(18px, 2.3vw, 24px); font-weight: 900; color: var(--ink); }
+    .page-count { margin-top: 4px; font-size: 14px; font-weight: 700; color: #6b4b38; }
 
-    .page-title {
-      margin: 0;
-      font-size: clamp(18px, 2.3vw, 24px);
-      font-weight: 900;
-      color: var(--ink);
-    }
-
-    .page-count {
-      margin-top: 4px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #6b4b38;
-    }
-
-    /* 神秘頁專用進度條 */
     .mystery-banner {
       background: rgba(255, 255, 255, 0.82);
       border: 2px dashed #9b6be8;
@@ -230,7 +224,6 @@
       50% { transform: scale(1.06); }
     }
 
-    /* 每頁 5 張貼紙：採用自然錯落網格（上 2、中 1 或 3、下 2） */
     .sticker-grid {
       flex: 1;
       display: grid;
@@ -256,11 +249,7 @@
       transition: transform 0.18s ease;
     }
 
-    /* 第 5 格橫跨兩欄居中，視覺最似貼紙簿排版 */
-    .sticker-slot:nth-child(5) {
-      grid-column: 1 / -1;
-    }
-
+    .sticker-slot:nth-child(5) { grid-column: 1 / -1; }
     .sticker-slot.unlocked:hover { transform: scale(1.06) rotate(-2deg); }
     .sticker-slot.unlocked:active { transform: scale(0.95); }
 
@@ -275,19 +264,10 @@
       -webkit-user-drag: none;
     }
 
-    /* 未解鎖：精準灰色剪影效果 */
-    .sticker-slot.locked .sticker-img {
-      filter: brightness(0) opacity(0.22);
-    }
+    .sticker-slot.locked .sticker-img { filter: brightness(0) opacity(0.22); }
+    .sticker-slot.unlocked .sticker-img { filter: drop-shadow(0 5px 8px rgba(74, 46, 31, 0.2)); }
 
-    /* 已解鎖：高清大白邊貼紙立體陰影 */
-    .sticker-slot.unlocked .sticker-img {
-      filter: drop-shadow(0 5px 8px rgba(74, 46, 31, 0.2));
-    }
-
-    .sticker-slot.bounce .sticker-img {
-      animation: stickerBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+    .sticker-slot.bounce .sticker-img { animation: stickerBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
     @keyframes stickerBounce {
       0% { transform: scale(1); }
       35% { transform: scale(1.24) rotate(-6deg); }
@@ -310,7 +290,6 @@
       color: #8a7b72;
     }
 
-    /* 右側四色書籤標籤 */
     .tabs-rail {
       display: flex;
       flex-direction: column;
@@ -367,7 +346,6 @@
       border: 2px solid #fff;
     }
 
-    /* 家長工具彈窗 */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 9999;
       background: rgba(34, 24, 52, 0.65);
@@ -407,14 +385,14 @@
       cursor: pointer;
     }
     .tool-btn.primary { background: #ffcf56; }
+    .tool-btn.cloud { background: #d1fae5; border-color: #059669; color: #065f46; }
     .tool-btn.danger { background: #ffe3e6; color: #b81d38; border-color: #b81d38; }
     textarea.backup-input {
-      width: 100%; height: 68px; border-radius: 10px;
+      width: 100%; height: 60px; border-radius: 10px;
       border: 2px solid #d6bfa8; padding: 8px; font-size: 12px;
       margin-bottom: 8px; resize: none;
     }
 
-    /* 星星飄落特效 */
     .sparkle {
       position: fixed;
       pointer-events: none;
@@ -427,7 +405,6 @@
       100% { transform: translate(var(--tx), var(--ty)) scale(1.3); opacity: 0; }
     }
 
-    /* 直屏 / 手機版自動排成上下書頁 */
     @media (max-width: 780px) {
       .book-stage { flex-direction: column; }
       .tabs-rail {
@@ -449,18 +426,10 @@
         flex: 1;
         text-align: center;
       }
-      .tab-btn.active {
-        padding-right: 14px;
-        transform: translateY(-4px);
-      }
-      .book-spread {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
+      .tab-btn.active { padding-right: 14px; transform: translateY(-4px); }
+      .book-spread { grid-template-columns: 1fr; min-height: auto; }
       .book-spread::after { display: none; }
-      .page + .page {
-        border-top: 2px dashed rgba(74, 46, 31, 0.16);
-      }
+      .page + .page { border-top: 2px dashed rgba(74, 46, 31, 0.16); }
     }
   </style>
 </head>
@@ -469,7 +438,10 @@
     <a href="index.html" class="nav-btn">⬅️ 返回</a>
     <div class="header-center">
       <h1 class="main-title">✨ 魔法貼紙圖鑑</h1>
-      <div class="total-pill" id="total-progress">已收集 0 / 40 張貼紙</div>
+      <div class="pill-row">
+        <div class="total-pill" id="total-progress">已收集 0 / 40 張貼紙</div>
+        <div class="cloud-pill" id="cloud-status">☁️ 正在同步雲端備份...</div>
+      </div>
     </div>
     <button class="nav-btn" id="open-parent-tools">⚙️ 家長工具</button>
   </div>
@@ -496,10 +468,10 @@
   <!-- 家長工具彈窗 -->
   <div class="modal-backdrop" id="parent-modal">
     <div class="modal-box">
-      <h3>⚙️ 家長管理與備份</h3>
+      <h3>⚙️ 家長管理與雲端備份</h3>
 
       <div class="tool-section">
-        <p><strong>🎁 試玩／手動補發貼紙</strong>（測試過關效果，或補發實體功課獎勵）：</p>
+        <p><strong>🎁 試玩／手動補發貼紙</strong>（補發實體功課獎勵或測試動畫）：</p>
         <div class="tool-row">
           <button class="tool-btn primary" onclick="demoReward('cn')">＋中文貼紙</button>
           <button class="tool-btn primary" onclick="demoReward('en')">＋英文貼紙</button>
@@ -508,11 +480,18 @@
       </div>
 
       <div class="tool-section">
-        <p><strong>💾 備份／還原貼紙進度</strong>（防止清瀏覽器紀錄遺失）：</p>
-        <textarea class="backup-input" id="backup-textarea" placeholder="按「複製備份碼」保存，或貼上舊備份碼後按「還原進度」"></textarea>
+        <p><strong>☁️ Google Drive 自動雲端備份</strong>（每次拎貼紙都會自動同步，毋須手動操作）：</p>
         <div class="tool-row">
-          <button class="tool-btn" onclick="copyBackup()">📋 產生並複製備份碼</button>
-          <button class="tool-btn" onclick="restoreBackup()">📥 還原進度</button>
+          <button class="tool-btn cloud" onclick="manualCloudSync()">🔄 立即從雲端同步進度</button>
+        </div>
+      </div>
+
+      <div class="tool-section">
+        <p><strong>💾 備用離線備份碼</strong>（額外雙重保險）：</p>
+        <textarea class="backup-input" id="backup-textarea" placeholder="平時已自動雲端備份，毋須理會"></textarea>
+        <div class="tool-row">
+          <button class="tool-btn" onclick="copyBackup()">📋 複製備份碼</button>
+          <button class="tool-btn" onclick="restoreBackup()">📥 還原備份碼</button>
         </div>
       </div>
 
@@ -523,7 +502,7 @@
     </div>
   </div>
 
-  <script src="sticker-engine.js"></script>
+  <script src="sticker-engine.js?v=2"></script>
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
@@ -535,6 +514,7 @@
       const leftPageEl = document.getElementById('left-page');
       const rightPageEl = document.getElementById('right-page');
       const totalEl = document.getElementById('total-progress');
+      const cloudStatusEl = document.getElementById('cloud-status');
       const badgeEl = document.getElementById('mystery-badge');
       const tabBtns = document.querySelectorAll('.tab-btn');
 
@@ -574,7 +554,6 @@
         const progress = StickerEngine.getProgress();
         const cat = StickerEngine.CATALOG[currentTab];
 
-        // 更新頂部總數與神秘盲盒紅點
         totalEl.textContent = `已收集 ${progress.total} / ${progress.maxTotal} 張貼紙`;
         if (progress.pendingMysteryBoxes > 0) {
           badgeEl.textContent = progress.pendingMysteryBoxes;
@@ -583,7 +562,6 @@
           badgeEl.style.display = 'none';
         }
 
-        // 更新主題樣式與書籤狀態
         spreadEl.className = 'book-spread theme-' + currentTab;
         tabBtns.forEach(btn => {
           btn.classList.toggle('active', btn.dataset.tab === currentTab);
@@ -593,7 +571,6 @@
         const leftItems = cat.items.slice(0, 5);
         const rightItems = cat.items.slice(5, 10);
 
-        // 左頁內容
         let leftHeader = `
           <div class="page-header">
             <h2 class="page-title">${cat.title}</h2>
@@ -617,8 +594,6 @@
         }
 
         leftPageEl.innerHTML = leftHeader + buildGridHtml(leftItems, unlockedSet);
-
-        // 右頁內容
         rightPageEl.innerHTML = `
           <div class="page-header">
             <h2 class="page-title">${cat.shortTitle}貼紙區</h2>
@@ -627,17 +602,18 @@
           ${buildGridHtml(rightItems, unlockedSet)}
         `;
 
-        // 綁定神秘盲盒按鈕
         const openMysteryBtn = document.getElementById('page-open-mystery');
         if (openMysteryBtn) {
           openMysteryBtn.onclick = function () {
             StickerEngine.showMysteryBoxModal({
-              onClose: () => renderBook(false)
+              onClose: () => {
+                renderBook(false);
+                cloudStatusEl.textContent = '☁️ 已自動備份至 Google Drive';
+              }
             });
           };
         }
 
-        // 綁定每個貼紙點擊互動
         document.querySelectorAll('.sticker-slot').forEach(slot => {
           slot.onclick = function (e) {
             const isUnlocked = slot.classList.contains('unlocked');
@@ -653,7 +629,7 @@
               StickerEngine.speakCantonese(
                 currentTab === 'mystery'
                   ? '儲滿九張普通科貼紙，就可以開神秘盲盒拎呢張貼紙啦！'
-                  : '做完單元測試就可以解鎖呢張貼紙啦！'
+                  : '完成課堂或者單元測試就可以解鎖呢張貼紙啦！'
               );
             }
           };
@@ -672,7 +648,20 @@
         }).join('') + `</div>`;
       }
 
-      // 分頁書籤點擊
+      function runCloudSync(showAlert) {
+        cloudStatusEl.textContent = '☁️ 正在同步雲端備份...';
+        StickerEngine.syncFromCloud().then(res => {
+          if (res.ok) {
+            cloudStatusEl.textContent = '☁️ 已自動備份至 Google Drive';
+            renderBook(false);
+            if (showAlert) alert('☁️ 已經與 Google Drive 完成同步！');
+          } else {
+            cloudStatusEl.textContent = '📱 離線模式（連線後自動備份）';
+            if (showAlert) alert('暫時未能連線雲端，請確認 Apps Script 已更新並重新部署。');
+          }
+        });
+      }
+
       tabBtns.forEach(btn => {
         btn.onclick = function () {
           if (btn.dataset.tab === currentTab) return;
@@ -681,7 +670,6 @@
         };
       });
 
-      // iPad 左右滑動翻頁
       let touchStartX = 0;
       const tabOrder = ['cn', 'en', 'math', 'mystery'];
       spreadEl.addEventListener('touchstart', e => {
@@ -700,7 +688,6 @@
         }
       }, { passive: true });
 
-      // 家長工具邏輯
       const parentModal = document.getElementById('parent-modal');
       document.getElementById('open-parent-tools').onclick = () => {
         document.getElementById('backup-textarea').value = StickerEngine.exportBackupCode();
@@ -713,8 +700,16 @@
         currentTab = subj;
         renderBook(false);
         StickerEngine.reward(subj, {
-          onClose: () => renderBook(false)
+          onClose: () => {
+            renderBook(false);
+            cloudStatusEl.textContent = '☁️ 已自動備份至 Google Drive';
+          }
         });
+      };
+
+      window.manualCloudSync = () => {
+        closeParentModal();
+        runCloudSync(true);
       };
 
       window.copyBackup = () => {
@@ -722,7 +717,7 @@
         box.value = StickerEngine.exportBackupCode();
         box.select();
         navigator.clipboard?.writeText(box.value).then(() => {
-          alert('已複製備份碼！可以貼去備忘錄保存。');
+          alert('已複製備份碼！');
         }).catch(() => {
           alert('備份碼已顯示在方格內，請長按全選複製。');
         });
@@ -732,7 +727,7 @@
         const code = document.getElementById('backup-textarea').value;
         if (!code.trim()) return alert('請先貼上備份碼！');
         if (StickerEngine.importBackupCode(code)) {
-          alert('貼紙進度還原成功！');
+          alert('貼紙進度還原成功，並已同步到雲端！');
           closeParentModal();
           renderBook(false);
         } else {
@@ -741,14 +736,16 @@
       };
 
       window.confirmReset = () => {
-        if (confirm('確定要清空所有已收集嘅貼紙進度重新開始嗎？')) {
+        if (confirm('確定要清空所有已收集嘅貼紙進度（連同雲端備份）重新開始嗎？')) {
           StickerEngine.resetAll();
           closeParentModal();
           renderBook(false);
+          cloudStatusEl.textContent = '☁️ 已重置並同步至雲端';
         }
       };
 
       renderBook(false);
+      runCloudSync(false);
     })();
   </script>
 </body>
