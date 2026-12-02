@@ -1,159 +1,224 @@
 /**
- * 玲玲學習樂園 - 魔法貼紙圖鑑共用引擎 (sticker-engine.js v2.1 雲端自動備份版)
- * 支援：中文(肉桂狗10張)、英文(小馬寶莉10張)、數學(恐龍10張)、神秘獎勵頁(庫洛米10張)
- * 規則：每儲滿 9 張普通科貼紙，自動解鎖 1 個庫洛米神秘盲盒
- * 升級：每次變更自動同步備份到 Google Drive（Google 試算表「貼紙圖鑑備份」分頁）
+ * 玲玲學習樂園 — 魔法貼紙圖鑑共用引擎 (sticker-engine.js v3.0)
+ * 升級功能：
+ * 1. 多季分冊架構（第 1 季永久保留於 stickers/，第 2 季起放 stickers/s2/、s3/...）
+ * 2. 單科自動接力派發（某科儲滿第 1 季後，自動接力派發第 2 季新貼紙）
+ * 3. 儲滿 10 張自動彈出「🎟️ 魔法許願券」彈窗（廣東話語音＋大圖示點菜＋自訂許願）
+ * 4. 100% 向下相容 report-hub.js v3.1 與 AppsScript_v2.2（自動備份至 Google Drive「貼紙圖鑑備份」分頁）
  */
-(function (global) {
-  'use strict';
+(function () {
+  var CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbwQ2ddWL9Fgq_cwA5F_WFp5dPQ-lr0mjQAga8rlSxX2jiVBBVn82xo9oR0TRkCQTchafA/exec";
+  var STORAGE_KEY = "lingling_stickers_v2";
 
-  const STORAGE_KEY = 'lingling_magic_stickers_v2';
-  const MYSTERY_THRESHOLD = 9;
-  const CLOUD_API_URL = 'https://script.google.com/macros/s/AKfycbwQ2ddWL9Fgq_cwA5F_WFp5dPQ-lr0mjQAga8rlSxX2jiVBBVn82xo9oR0TRkCQTchafA/exec';
-
-  const CATALOG = {
-    cn: {
-      key: 'cn',
-      title: '中文科（肉桂狗風格）',
-      shortTitle: '中文',
-      themeColor: '#69c2f7',
-      items: [
-        { id: 'cn-1', name: '讀書小狗', img: 'stickers/cn-1.png' },
-        { id: 'cn-2', name: '毛筆小畫家', img: 'stickers/cn-2.png' },
-        { id: 'cn-3', name: '雲朵下午茶', img: 'stickers/cn-3.png' },
-        { id: 'cn-4', name: '星星鉛筆小狗', img: 'stickers/cn-4.png' },
-        { id: 'cn-5', name: '月亮晚安小狗', img: 'stickers/cn-5.png' },
-        { id: 'cn-6', name: '蝴蝶結小狗', img: 'stickers/cn-6.png' },
-        { id: 'cn-7', name: '草莓蛋糕小狗', img: 'stickers/cn-7.png' },
-        { id: 'cn-8', name: '彩虹氣球小狗', img: 'stickers/cn-8.png' },
-        { id: 'cn-9', name: '小花冠小狗', img: 'stickers/cn-9.png' },
-        { id: 'cn-10', name: '金星學霸小狗', img: 'stickers/cn-10.png' }
-      ]
-    },
-    en: {
-      key: 'en',
-      title: '英文科（小馬寶莉風格）',
-      shortTitle: '英文',
-      themeColor: '#d78ce8',
-      items: [
-        { id: 'en-1', name: '彩虹獨角小馬', img: 'stickers/en-1.png' },
-        { id: 'en-2', name: '飛翔粉紅天馬', img: 'stickers/en-2.png' },
-        { id: 'en-3', name: '星星魔法小馬', img: 'stickers/en-3.png' },
-        { id: 'en-4', name: '皇冠公主小馬', img: 'stickers/en-4.png' },
-        { id: 'en-5', name: '讀書聰明小馬', img: 'stickers/en-5.png' },
-        { id: 'en-6', name: '蝴蝶結蝴蝶小馬', img: 'stickers/en-6.png' },
-        { id: 'en-7', name: '雲朵彩虹小馬', img: 'stickers/en-7.png' },
-        { id: 'en-8', name: '音樂唱歌小馬', img: 'stickers/en-8.png' },
-        { id: 'en-9', name: '紙杯蛋糕小馬', img: 'stickers/en-9.png' },
-        { id: 'en-10', name: '月亮晚安小馬', img: 'stickers/en-10.png' }
-      ]
-    },
-    math: {
-      key: 'math',
-      title: '數學科（恐龍風格）',
-      shortTitle: '數學',
-      themeColor: '#6dd18c',
-      items: [
-        { id: 'math-1', name: '放大鏡探險暴龍', img: 'stickers/math-1.png' },
-        { id: 'math-2', name: '博士帽星星恐龍', img: 'stickers/math-2.png' },
-        { id: 'math-3', name: '積木三角龍', img: 'stickers/math-3.png' },
-        { id: 'math-4', name: '間尺劍龍', img: 'stickers/math-4.png' },
-        { id: 'math-5', name: '嫩葉長頸龍', img: 'stickers/math-5.png' },
-        { id: 'math-6', name: '送星星翼龍', img: 'stickers/math-6.png' },
-        { id: 'math-7', name: '破殼小恐龍', img: 'stickers/math-7.png' },
-        { id: 'math-8', name: '眼鏡讀書暴龍', img: 'stickers/math-8.png' },
-        { id: 'math-9', name: '彩色氣球恐龍', img: 'stickers/math-9.png' },
-        { id: 'math-10', name: '月亮晚安恐龍', img: 'stickers/math-10.png' }
-      ]
-    },
-    mystery: {
-      key: 'mystery',
-      title: '神秘獎勵頁（庫洛米風格）',
-      shortTitle: '神秘頁',
-      themeColor: '#9b6be8',
-      items: [
-        { id: 'mystery-1', name: '開盲盒小兔', img: 'stickers/mystery-1.png' },
-        { id: 'mystery-2', name: '魔法藥水', img: 'stickers/mystery-2.png' },
-        { id: 'mystery-3', name: '神秘寶箱', img: 'stickers/mystery-3.png' },
-        { id: 'mystery-4', name: '星星權杖', img: 'stickers/mystery-4.png' },
-        { id: 'mystery-5', name: '甜酷愛心', img: 'stickers/mystery-5.png' },
-        { id: 'mystery-6', name: '吃紙杯蛋糕', img: 'stickers/mystery-6.png' },
-        { id: 'mystery-7', name: '晚安月亮', img: 'stickers/mystery-7.png' },
-        { id: 'mystery-8', name: '讀魔法書', img: 'stickers/mystery-8.png' },
-        { id: 'mystery-9', name: '探險偵探', img: 'stickers/mystery-9.png' },
-        { id: 'mystery-10', name: '快樂撒花', img: 'stickers/mystery-10.png' }
+  // ==================== 多季貼紙資料庫 ====================
+  // 註：新增第 2 季時，保留 s1 並在此陣列尾端加入 s2 物件即可（神秘貼紙 ID 維持以 mystery- 開頭以相容 AppsScript v2.2）
+  var SEASONS = [
+    {
+      id: "s1",
+      title: "第 1 季",
+      subtitle: "夢幻初登場",
+      folder: "stickers",
+      themes: {
+        cn: { name: "中文", themeName: "肉桂狗", icon: "☁️", color: "#0284C7", bg: "#E0F2FE", border: "#7DD3FC" },
+        en: { name: "英文", themeName: "小馬寶莉", icon: "🦄", color: "#DB2777", bg: "#FCE7F3", border: "#F9A8D4" },
+        math: { name: "數學", themeName: "小恐龍", icon: "🦕", color: "#059669", bg: "#D1FAE5", border: "#6EE7B7" },
+        mystery: { name: "神秘盲盒", themeName: "庫洛米", icon: "🎁", color: "#7C3AED", bg: "#EDE9FE", border: "#C4B5FD" }
+      },
+      stickers: [
+        // 中文：肉桂狗 (10)
+        { id: "cn-1", subject: "cn", label: "飛天肉桂狗", img: "stickers/cn-1.png" },
+        { id: "cn-2", subject: "cn", label: "睇書肉桂狗", img: "stickers/cn-2.png" },
+        { id: "cn-3", subject: "cn", label: "食雪糕肉桂狗", img: "stickers/cn-3.png" },
+        { id: "cn-4", subject: "cn", label: "星星肉桂狗", img: "stickers/cn-4.png" },
+        { id: "cn-5", subject: "cn", label: "彩虹肉桂狗", img: "stickers/cn-5.png" },
+        { id: "cn-6", subject: "cn", label: "畫畫肉桂狗", img: "stickers/cn-6.png" },
+        { id: "cn-7", subject: "cn", label: "唱歌肉桂狗", img: "stickers/cn-7.png" },
+        { id: "cn-8", subject: "cn", label: "派對肉桂狗", img: "stickers/cn-8.png" },
+        { id: "cn-9", subject: "cn", label: "雲朵肉桂狗", img: "stickers/cn-9.png" },
+        { id: "cn-10", subject: "cn", label: "皇冠肉桂狗", img: "stickers/cn-10.png" },
+        // 英文：小馬寶莉 (10)
+        { id: "en-1", subject: "en", label: "彩虹小馬", img: "stickers/en-1.png" },
+        { id: "en-2", subject: "en", label: "紫悅公主", img: "stickers/en-2.png" },
+        { id: "en-3", subject: "en", label: "碧琪派對馬", img: "stickers/en-3.png" },
+        { id: "en-4", subject: "en", label: "柔柔小馬", img: "stickers/en-4.png" },
+        { id: "en-5", subject: "en", label: "珍奇小馬", img: "stickers/en-5.png" },
+        { id: "en-6", subject: "en", label: "蘋果嘉兒", img: "stickers/en-6.png" },
+        { id: "en-7", subject: "en", label: "雲寶飛馬", img: "stickers/en-7.png" },
+        { id: "en-8", subject: "en", label: "星光小馬", img: "stickers/en-8.png" },
+        { id: "en-9", subject: "en", label: "魔法獨角馬", img: "stickers/en-9.png" },
+        { id: "en-10", subject: "en", label: "月亮公主馬", img: "stickers/en-10.png" },
+        // 數學：小恐龍 (10)
+        { id: "math-1", subject: "math", label: "開心暴龍仔", img: "stickers/math-1.png" },
+        { id: "math-2", subject: "math", label: "長頸小恐龍", img: "stickers/math-2.png" },
+        { id: "math-3", subject: "math", label: "三角龍寶寶", img: "stickers/math-3.png" },
+        { id: "math-4", subject: "math", label: "劍龍小博士", img: "stickers/math-4.png" },
+        { id: "math-5", subject: "math", label: "飛天翼龍仔", img: "stickers/math-5.png" },
+        { id: "math-6", subject: "math", label: "蛋殼小恐龍", img: "stickers/math-6.png" },
+        { id: "math-7", subject: "math", label: "數數小恐龍", img: "stickers/math-7.png" },
+        { id: "math-8", subject: "math", label: "踩滑板恐龍", img: "stickers/math-8.png" },
+        { id: "math-9", subject: "math", label: "太空小恐龍", img: "stickers/math-9.png" },
+        { id: "math-10", subject: "math", label: "冠軍金恐龍", img: "stickers/math-10.png" },
+        // 神秘盲盒：庫洛米 (10)
+        { id: "mystery-1", subject: "mystery", label: "魔法庫洛米", img: "stickers/mystery-1.png" },
+        { id: "mystery-2", subject: "mystery", label: "蝴蝶結庫洛米", img: "stickers/mystery-2.png" },
+        { id: "mystery-3", subject: "mystery", label: "甜品庫洛米", img: "stickers/mystery-3.png" },
+        { id: "mystery-4", subject: "mystery", label: "星星庫洛米", img: "stickers/mystery-4.png" },
+        { id: "mystery-5", subject: "mystery", label: "搖滾庫洛米", img: "stickers/mystery-5.png" },
+        { id: "mystery-6", subject: "mystery", label: "公主庫洛米", img: "stickers/mystery-6.png" },
+        { id: "mystery-7", subject: "mystery", label: "氣球庫洛米", img: "stickers/mystery-7.png" },
+        { id: "mystery-8", subject: "mystery", label: "愛心庫洛米", img: "stickers/mystery-8.png" },
+        { id: "mystery-9", subject: "mystery", label: "彩虹庫洛米", img: "stickers/mystery-9.png" },
+        { id: "mystery-10", subject: "mystery", label: "閃耀女王庫洛米", img: "stickers/mystery-10.png" }
       ]
     }
+  ];
+
+  // 魔法許願券預設熱門公仔靈感
+  var WISH_PRESETS = [
+    { emoji: "🎀", name: "Hello Kitty", bg: "#FFE4E6", border: "#FB7185", color: "#BE123C" },
+    { emoji: "❄️", name: "冰雪奇緣 Frozen", bg: "#E0F2FE", border: "#38BDF8", color: "#0369A1" },
+    { emoji: "🍮", name: "布丁狗", bg: "#FEF3C7", border: "#FBBF24", color: "#B45309" },
+    { emoji: "🐰", name: "Chiikawa", bg: "#FCE7F3", border: "#F472B6", color: "#BE185D" },
+    { emoji: "🦄", name: "夢幻獨角獸", bg: "#F3E8FF", border: "#C084FC", color: "#7E22CE" },
+    { emoji: "🌸", name: "美樂蒂 Melody", bg: "#FDF2F8", border: "#F9A8D4", color: "#9D174D" }
+  ];
+
+  var SUBJECT_LABELS = {
+    cn: "中文",
+    en: "英文",
+    math: "數學",
+    mystery: "神秘盲盒"
   };
+
+  function formatNow() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, "0"); };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " +
+           p(d.getHours()) + ":" + p(d.getMinutes());
+  }
 
   function defaultState() {
     return {
       unlocked: [],
-      mysteryEarnedCount: 0,
       pendingMysteryBoxes: 0,
-      history: [],
-      rewardedKeys: [],
-      updatedAt: ''
+      mysteryMilestones: 0,
+      rewardedLessons: {},
+      wishes: [],
+      wishTriggeredKeys: {},
+      updatedAt: ""
     };
   }
 
   function normalizeState(raw) {
-    if (!raw || typeof raw !== 'object') return defaultState();
-    const uniqUnlocked = Array.from(new Set(Array.isArray(raw.unlocked) ? raw.unlocked : []));
-    const uniqKeys = Array.from(new Set(Array.isArray(raw.rewardedKeys) ? raw.rewardedKeys : [])).slice(-120);
-    return {
-      unlocked: uniqUnlocked,
-      mysteryEarnedCount: Number(raw.mysteryEarnedCount) || 0,
-      pendingMysteryBoxes: Number(raw.pendingMysteryBoxes) || 0,
-      history: Array.isArray(raw.history) ? raw.history.slice(-150) : [],
-      rewardedKeys: uniqKeys,
-      updatedAt: String(raw.updatedAt || '')
-    };
+    var base = defaultState();
+    if (!raw || typeof raw !== "object") return base;
+    if (Array.isArray(raw.unlocked)) {
+      var seen = {};
+      raw.unlocked.forEach(function (id) {
+        var s = String(id || "").trim();
+        if (s && !seen[s]) {
+          seen[s] = true;
+          base.unlocked.push(s);
+        }
+      });
+    }
+    base.pendingMysteryBoxes = Math.max(0, Number(raw.pendingMysteryBoxes) || 0);
+    base.mysteryMilestones = Math.max(0, Number(raw.mysteryMilestones) || 0);
+    if (raw.rewardedLessons && typeof raw.rewardedLessons === "object") {
+      base.rewardedLessons = Object.assign({}, raw.rewardedLessons);
+    }
+    if (Array.isArray(raw.wishes)) {
+      base.wishes = raw.wishes.slice();
+    }
+    if (raw.wishTriggeredKeys && typeof raw.wishTriggeredKeys === "object") {
+      base.wishTriggeredKeys = Object.assign({}, raw.wishTriggeredKeys);
+    }
+    base.updatedAt = String(raw.updatedAt || "");
+    if (raw.resetAt) base.resetAt = String(raw.resetAt);
+    return base;
   }
 
   function getState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
-      return normalizeState(JSON.parse(raw));
+      var str = localStorage.getItem(STORAGE_KEY);
+      return normalizeState(str ? JSON.parse(str) : null);
     } catch (e) {
       return defaultState();
     }
   }
 
-  function syncToCloud(state) {
-    if (!CLOUD_API_URL || CLOUD_API_URL.indexOf('https://script.google.com/') !== 0) {
-      return Promise.resolve({ ok: false });
+  function saveLocalState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function saveToCloud(state) {
+    if (!CLOUD_API_URL || CLOUD_API_URL.indexOf("https://script.google.com/") !== 0) {
+      return Promise.resolve({ ok: false, offline: true });
     }
     return fetch(CLOUD_API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'saveStickers', state: state })
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "saveStickers", state: state })
     })
-      .then(r => r.json())
-      .catch(() => ({ ok: false }));
+      .then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false }; });
   }
 
   function saveState(state, skipCloud) {
-    const clean = normalizeState(state);
-    clean.updatedAt = new Date().toISOString();
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(clean));
-    } catch (e) {
-      console.warn('無法儲存貼紙進度:', e);
-    }
+    state.updatedAt = formatNow();
+    saveLocalState(state);
     if (!skipCloud) {
-      syncToCloud(clean);
+      saveToCloud(state);
     }
-    return clean;
+    return state;
   }
 
-  function fetchCloudStickersJsonp() {
+  function mergeStates(localSt, cloudSt) {
+    if (!cloudSt) return localSt;
+    // 若雲端執行過清空重來且時間較新，以雲端為準
+    if (cloudSt.resetAt && (!localSt.updatedAt || cloudSt.resetAt >= localSt.updatedAt)) {
+      return cloudSt;
+    }
+    if (localSt.resetAt && (!cloudSt.updatedAt || localSt.resetAt >= cloudSt.updatedAt)) {
+      return localSt;
+    }
+
+    var merged = defaultState();
+    var seen = {};
+    (cloudSt.unlocked || []).concat(localSt.unlocked || []).forEach(function (id) {
+      if (id && !seen[id]) {
+        seen[id] = true;
+        merged.unlocked.push(id);
+      }
+    });
+
+    merged.mysteryMilestones = Math.max(localSt.mysteryMilestones || 0, cloudSt.mysteryMilestones || 0);
+    merged.pendingMysteryBoxes = Math.max(localSt.pendingMysteryBoxes || 0, cloudSt.pendingMysteryBoxes || 0);
+    merged.rewardedLessons = Object.assign({}, cloudSt.rewardedLessons || {}, localSt.rewardedLessons || {});
+    merged.wishTriggeredKeys = Object.assign({}, cloudSt.wishTriggeredKeys || {}, localSt.wishTriggeredKeys || {});
+
+    // 合併許願單（以 id 去重，保留較新狀態）
+    var wishMap = {};
+    (cloudSt.wishes || []).concat(localSt.wishes || []).forEach(function (w) {
+      if (w && w.id) {
+        if (!wishMap[w.id] || w.fulfilled) wishMap[w.id] = w;
+      }
+    });
+    merged.wishes = Object.keys(wishMap).map(function (k) { return wishMap[k]; });
+    merged.wishes.sort(function (a, b) { return String(b.time || "").localeCompare(String(a.time || "")); });
+
+    merged.updatedAt = (localSt.updatedAt >= cloudSt.updatedAt) ? localSt.updatedAt : cloudSt.updatedAt;
+    return merged;
+  }
+
+  function fetchCloudJsonp() {
     return new Promise(function (resolve) {
-      const cbName = 'llStickerCb_' + Math.floor(Math.random() * 100000);
-      const script = document.createElement('script');
-      let done = false;
-      const timer = setTimeout(function () {
+      var cbName = "llStickerCb_" + Math.floor(Math.random() * 100000);
+      var sc = document.createElement("script");
+      var done = false;
+      var timer = setTimeout(function () {
         if (done) return;
         done = true;
         cleanup();
@@ -163,7 +228,7 @@
       function cleanup() {
         clearTimeout(timer);
         try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-        if (script.parentNode) script.parentNode.removeChild(script);
+        if (sc.parentNode) sc.parentNode.removeChild(sc);
       }
 
       window[cbName] = function (data) {
@@ -172,515 +237,469 @@
         cleanup();
         resolve(data || { ok: false });
       };
-      script.onerror = function () {
+      sc.onerror = function () {
         if (done) return;
         done = true;
         cleanup();
         resolve({ ok: false });
       };
-      script.src = CLOUD_API_URL + '?mode=stickers&t=' + Date.now() + '&callback=' + cbName;
-      document.body.appendChild(script);
+      sc.src = CLOUD_API_URL + "?mode=stickers&t=" + Date.now() + "&callback=" + cbName;
+      document.body.appendChild(sc);
     });
   }
 
   function syncFromCloud() {
-    if (!CLOUD_API_URL || CLOUD_API_URL.indexOf('https://script.google.com/') !== 0) {
-      return Promise.resolve({ ok: false, source: 'local', state: getState() });
+    var localSt = getState();
+    if (!CLOUD_API_URL || CLOUD_API_URL.indexOf("https://script.google.com/") !== 0) {
+      return Promise.resolve({ source: "local", state: localSt });
     }
-    const url = CLOUD_API_URL + '?mode=stickers&t=' + Date.now();
-    return fetch(url)
-      .then(r => r.json())
-      .catch(() => fetchCloudStickersJsonp())
+    return fetch(CLOUD_API_URL + "?mode=stickers&t=" + Date.now())
+      .then(function (r) { return r.json(); })
+      .catch(function () { return fetchCloudJsonp(); })
       .then(function (data) {
-        if (!data || !data.ok) {
-          return { ok: false, source: 'local', state: getState() };
-        }
-        const local = getState();
-        if (!data.state || !Array.isArray(data.state.unlocked)) {
-          // 雲端仲未有紀錄，如果本機有貼紙就幫手自動上傳一次
-          if (local.unlocked.length > 0) {
-            syncToCloud(local);
-            return { ok: true, source: 'uploaded', updatedAt: '剛剛', state: local };
+        if (data && data.ok && data.mode === "stickers") {
+          var cloudSt = data.state ? normalizeState(data.state) : null;
+          var merged = mergeStates(localSt, cloudSt);
+          saveLocalState(merged);
+          // 若本機有雲端未有嘅新紀錄，順手補傳一次
+          if (cloudSt && (merged.unlocked.length > cloudSt.unlocked.length || merged.wishes.length > cloudSt.wishes.length)) {
+            saveToCloud(merged);
+          } else if (!cloudSt && (merged.unlocked.length > 0 || merged.wishes.length > 0)) {
+            saveToCloud(merged);
           }
-          return { ok: true, source: 'cloud_empty', updatedAt: '', state: local };
+          return { source: "cloud", state: merged, updatedAt: data.updated_at || merged.updatedAt };
         }
-
-        const cloud = normalizeState(data.state);
-        // 合併本機同雲端已解鎖貼紙（取聯集，確保永唔會唔見貼紙）
-        const mergedUnlocked = Array.from(new Set([...cloud.unlocked, ...local.unlocked]));
-        const mergedKeys = Array.from(new Set([...cloud.rewardedKeys, ...local.rewardedKeys])).slice(-120);
-        const normalCount = mergedUnlocked.filter(id => !id.startsWith('mystery-')).length;
-        const mysteryUnlockedCount = mergedUnlocked.filter(id => id.startsWith('mystery-')).length;
-        const earnedBoxes = Math.max(cloud.mysteryEarnedCount, local.mysteryEarnedCount, Math.floor(normalCount / MYSTERY_THRESHOLD));
-        const pendingBoxes = Math.max(0, earnedBoxes - mysteryUnlockedCount);
-
-        const merged = {
-          unlocked: mergedUnlocked,
-          mysteryEarnedCount: earnedBoxes,
-          pendingMysteryBoxes: pendingBoxes,
-          history: (cloud.history.length >= local.history.length ? cloud.history : local.history).slice(-150),
-          rewardedKeys: mergedKeys,
-          updatedAt: cloud.updatedAt || local.updatedAt || new Date().toISOString()
-        };
-
-        // 如果本機有雲端未有嘅新貼紙，回寫一次去雲端
-        const needPushBack = mergedUnlocked.length > cloud.unlocked.length || pendingBoxes !== cloud.pendingMysteryBoxes;
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
-        } catch (e) {}
-        if (needPushBack) {
-          syncToCloud(merged);
-        }
-
-        return {
-          ok: true,
-          source: needPushBack ? 'merged' : 'cloud',
-          updatedAt: data.updated_at || '剛剛',
-          state: merged
-        };
+        return { source: "local", state: localSt };
+      })
+      .catch(function () {
+        return { source: "local", state: localSt };
       });
   }
 
+  // ==================== 查詢與輔助函式 ====================
+  function getAllStickers() {
+    var list = [];
+    SEASONS.forEach(function (season) {
+      season.stickers.forEach(function (st) {
+        list.push(Object.assign({ seasonId: season.id, seasonTitle: season.title }, st));
+      });
+    });
+    return list;
+  }
+
+  function getSeasonById(seasonId) {
+    for (var i = 0; i < SEASONS.length; i++) {
+      if (SEASONS[i].id === seasonId) return SEASONS[i];
+    }
+    return SEASONS[0];
+  }
+
   function findStickerById(id) {
-    for (const key of Object.keys(CATALOG)) {
-      const found = CATALOG[key].items.find(item => item.id === id);
-      if (found) return { ...found, subject: key };
+    var all = getAllStickers();
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].id === id) return all[i];
     }
     return null;
   }
 
-  function getProgress() {
-    const state = getState();
-    const set = new Set(state.unlocked);
-    const cn = CATALOG.cn.items.filter(i => set.has(i.id)).length;
-    const en = CATALOG.en.items.filter(i => set.has(i.id)).length;
-    const math = CATALOG.math.items.filter(i => set.has(i.id)).length;
-    const mystery = CATALOG.mystery.items.filter(i => set.has(i.id)).length;
-    const normalTotal = cn + en + math;
-    const remainder = normalTotal % MYSTERY_THRESHOLD;
-    const nextMysteryIn = remainder === 0 && normalTotal > 0 ? MYSTERY_THRESHOLD : (MYSTERY_THRESHOLD - remainder);
-    return {
-      cn, en, math, mystery,
-      normalTotal,
-      total: cn + en + math + mystery,
-      maxTotal: 40,
-      pendingMysteryBoxes: state.pendingMysteryBoxes,
-      nextMysteryIn,
-      currentBarCount: remainder
-    };
+  function countNormalUnlocked(state) {
+    var count = 0;
+    (state.unlocked || []).forEach(function (id) {
+      if (String(id).indexOf("mystery-") !== 0) count++;
+    });
+    return count;
   }
 
-  // --- Web Audio API 輕量音效 ---
-  let audioCtx = null;
-  function getAudioCtx() {
-    if (!audioCtx) {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (Ctx) audioCtx = new Ctx();
-    }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
-    }
-    return audioCtx;
+  function isSubjectCompleteInSeason(state, seasonId, subjCode) {
+    var season = getSeasonById(seasonId);
+    var items = season.stickers.filter(function (s) { return s.subject === subjCode; });
+    if (!items.length) return false;
+    return items.every(function (s) { return state.unlocked.indexOf(s.id) !== -1; });
   }
 
-  function playFlipSound() {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      const duration = 0.16;
-      const bufferSize = ctx.sampleRate * duration;
-      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        const env = Math.sin((i / bufferSize) * Math.PI);
-        data[i] = (Math.random() * 2 - 1) * env * 0.25;
-      }
-      const noise = ctx.createBufferSource();
-      noise.buffer = buffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(1400, ctx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + duration);
-      noise.connect(filter);
-      filter.connect(ctx.destination);
-      noise.start();
-    } catch (e) {}
+  function isSeasonComplete(state, seasonId) {
+    var season = getSeasonById(seasonId);
+    return season.stickers.every(function (s) { return state.unlocked.indexOf(s.id) !== -1; });
   }
 
-  function playPopSound() {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(520, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(980, ctx.currentTime + 0.12);
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.17);
-    } catch (e) {}
-  }
-
-  function playFanfareSound() {
-    const ctx = getAudioCtx();
-    if (!ctx) return;
-    try {
-      const notes = [523.25, 659.25, 783.99, 1046.5];
-      notes.forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        const start = ctx.currentTime + idx * 0.09;
-        osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(0.22, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(start);
-        osc.stop(start + 0.36);
+  // 單科自動接力：由第 1 季起搵第一個仲有未解鎖貼紙嘅季度
+  function pickNextLockedSticker(state, subjCode) {
+    for (var i = 0; i < SEASONS.length; i++) {
+      var season = SEASONS[i];
+      var locked = season.stickers.filter(function (s) {
+        return s.subject === subjCode && state.unlocked.indexOf(s.id) === -1;
       });
-    } catch (e) {}
+      if (locked.length > 0) {
+        var picked = locked[Math.floor(Math.random() * locked.length)];
+        return { sticker: picked, season: season };
+      }
+    }
+    return null;
   }
 
+  // 檢查是否剛儲滿最新一季的某科（10/10）而觸發魔法許願券
+  function checkNewWishEligibility(state, seasonId, subjCode) {
+    if (subjCode === "mystery") return false;
+    var latestSeason = SEASONS[SEASONS.length - 1];
+    if (seasonId !== latestSeason.id) return false;
+    if (!isSubjectCompleteInSeason(state, seasonId, subjCode)) return false;
+    var key = seasonId + "|" + subjCode;
+    return !state.wishTriggeredKeys[key];
+  }
+
+  // ==================== 廣東話語音 ====================
   function speakCantonese(text) {
     try {
-      if (!('speechSynthesis' in window)) return;
+      if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'zh-HK';
-      utter.rate = 0.95;
-      utter.pitch = 1.1;
-      const voices = window.speechSynthesis.getVoices();
-      const hkVoice = voices.find(v => v.lang && (v.lang.includes('zh-HK') || v.lang.includes('yue')));
-      if (hkVoice) utter.voice = hkVoice;
-      window.speechSynthesis.speak(utter);
+      var u = new SpeechSynthesisUtterance(String(text || ""));
+      u.lang = "zh-HK";
+      u.rate = 0.95;
+      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      var hk = voices.find(function (v) { return /zh[-_]?hk/i.test(v.lang); });
+      if (hk) u.voice = hk;
+      window.speechSynthesis.speak(u);
     } catch (e) {}
   }
 
-  // --- 解鎖核心邏輯 ---
-  function unlockNext(subject, lessonKey) {
-    if (!CATALOG[subject]) return { ok: false, reason: 'invalid_subject' };
-    const state = getState();
-    if (lessonKey && state.rewardedKeys.includes(lessonKey)) {
-      return { ok: false, reason: 'already_rewarded_today', subject };
-    }
-    const set = new Set(state.unlocked);
-    const nextItem = CATALOG[subject].items.find(i => !set.has(i.id));
-    if (!nextItem) {
-      if (lessonKey) {
-        state.rewardedKeys.push(lessonKey);
-        saveState(state);
-      }
-      return { ok: false, reason: 'all_collected', subject };
-    }
-
-    state.unlocked.push(nextItem.id);
-    if (lessonKey) state.rewardedKeys.push(lessonKey);
-    state.history.push({ id: nextItem.id, time: new Date().toISOString() });
-
-    let triggeredMystery = false;
-    if (subject !== 'mystery') {
-      const normalCount = state.unlocked.filter(id => !id.startsWith('mystery-')).length;
-      const totalEarned = Math.floor(normalCount / MYSTERY_THRESHOLD);
-      if (totalEarned > state.mysteryEarnedCount) {
-        const newlyEarned = totalEarned - state.mysteryEarnedCount;
-        state.pendingMysteryBoxes += newlyEarned;
-        state.mysteryEarnedCount = totalEarned;
-        triggeredMystery = true;
-      }
-    }
-
-    saveState(state);
-    return {
-      ok: true,
-      sticker: { ...nextItem, subject },
-      triggeredMystery,
-      progress: getProgress()
-    };
-  }
-
-  function openMysteryBox() {
-    const state = getState();
-    if (state.pendingMysteryBoxes <= 0) {
-      return { ok: false, reason: 'no_box' };
-    }
-    const set = new Set(state.unlocked);
-    const lockedMysteries = CATALOG.mystery.items.filter(i => !set.has(i.id));
-    if (lockedMysteries.length === 0) {
-      state.pendingMysteryBoxes = Math.max(0, state.pendingMysteryBoxes - 1);
-      saveState(state);
-      return { ok: false, reason: 'all_mystery_collected' };
-    }
-    const picked = lockedMysteries[Math.floor(Math.random() * lockedMysteries.length)];
-    state.unlocked.push(picked.id);
-    state.pendingMysteryBoxes = Math.max(0, state.pendingMysteryBoxes - 1);
-    state.history.push({ id: picked.id, time: new Date().toISOString() });
-    saveState(state);
-    return {
-      ok: true,
-      sticker: { ...picked, subject: 'mystery' },
-      progress: getProgress()
-    };
-  }
-
-  // --- 備份與還原（保留手動備份作雙保險） ---
-  function exportBackupCode() {
-    const state = getState();
-    return btoa(unescape(encodeURIComponent(JSON.stringify(state))));
-  }
-
-  function importBackupCode(code) {
-    try {
-      const json = decodeURIComponent(escape(atob(code.trim())));
-      const parsed = JSON.parse(json);
-      if (!Array.isArray(parsed.unlocked)) return false;
-      saveState(parsed, false);
-      return true;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  function resetAll() {
-    saveState(defaultState(), false);
-  }
-
-  // --- 獨立彈窗 ---
-  function ensureModalStyles() {
-    if (document.getElementById('se-modal-styles')) return;
-    const style = document.createElement('style');
-    style.id = 'se-modal-styles';
-    style.textContent = `
-      .se-overlay {
-        position: fixed; inset: 0; z-index: 99999;
-        background: rgba(34, 24, 52, 0.72);
-        backdrop-filter: blur(6px);
-        display: flex; align-items: center; justify-content: center;
-        padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", sans-serif;
-        animation: seFadeIn 0.25s ease;
-      }
-      .se-card {
-        background: linear-gradient(180deg, #fffdf9 0%, #fff4e8 100%);
-        border: 5px solid #ffcf6e; border-radius: 30px;
-        max-width: 400px; width: 100%; padding: 28px 22px;
-        text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
-        animation: sePopIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-      .se-card.se-mystery {
-        background: linear-gradient(180deg, #faf3ff 0%, #eedbff 100%);
-        border-color: #b784f5;
-      }
-      .se-title { font-size: 24px; font-weight: 800; color: #5b3a29; margin: 0 0 8px; }
-      .se-subtitle { font-size: 15px; color: #8c6652; margin: 0 0 18px; }
-      .se-img-wrap {
-        width: 190px; height: 190px; margin: 0 auto 14px;
-        display: flex; align-items: center; justify-content: center;
-        background: radial-gradient(circle, rgba(255,235,168,0.65) 0%, rgba(255,255,255,0) 72%);
-      }
-      .se-img-wrap img {
-        max-width: 175px; max-height: 175px; object-fit: contain;
-        filter: drop-shadow(0 8px 12px rgba(74,46,31,0.22));
-        animation: seFloat 2.2s ease-in-out infinite;
-      }
-      .se-name {
-        display: inline-block; background: #fff; border: 2px solid #f0d7b8;
-        border-radius: 999px; padding: 6px 18px; font-size: 18px; font-weight: 700;
-        color: #5b3a29; margin-bottom: 18px;
-      }
-      .se-btn {
-        display: block; width: 100%; border: none; border-radius: 999px;
-        padding: 14px 20px; font-size: 18px; font-weight: 800; cursor: pointer;
-        color: #fff; background: linear-gradient(180deg, #ff9b54 0%, #ff7733 100%);
-        box-shadow: 0 5px 0 #d45318; margin-bottom: 10px;
-        transition: transform 0.1s;
-      }
-      .se-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #d45318; }
-      .se-btn-purple {
-        background: linear-gradient(180deg, #a76df2 0%, #7d42cc 100%);
-        box-shadow: 0 5px 0 #582899;
-      }
-      .se-btn-purple:active { box-shadow: 0 2px 0 #582899; }
-      .se-btn-sub {
-        background: transparent; color: #7a5c4b; box-shadow: none;
-        font-size: 15px; padding: 8px; margin-bottom: 0; font-weight: 700;
-      }
-      .se-gift-box {
-        font-size: 96px; cursor: pointer; user-select: none;
-        animation: seShake 1.2s ease-in-out infinite;
-        display: inline-block; margin: 10px 0;
-      }
-      @keyframes seFadeIn { from { opacity: 0; } to { opacity: 1; } }
-      @keyframes sePopIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-      @keyframes seFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-      @keyframes seShake {
-        0%,100% { transform: rotate(0deg) scale(1); }
-        20% { transform: rotate(-10deg) scale(1.06); }
-        40% { transform: rotate(10deg) scale(1.06); }
-        60% { transform: rotate(-6deg) scale(1.03); }
-        80% { transform: rotate(6deg) scale(1.03); }
-      }
-    `;
+  // ==================== 共用彈窗樣式注入 ====================
+  function injectModalStyles() {
+    if (document.getElementById("ll-sticker-engine-css")) return;
+    var style = document.createElement("style");
+    style.id = "ll-sticker-engine-css";
+    style.textContent = [
+      ".ll-st-overlay{position:fixed;inset:0;background:rgba(15,23,42,0.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px;font-family:-apple-system,BlinkMacSystemFont,'PingFang HK','Microsoft JhengHei',sans-serif;touch-action:manipulation;}",
+      ".ll-st-card{background:linear-gradient(180deg,#FFFDF7 0%,#FFF7E6 100%);width:100%;max-width:440px;border-radius:30px;padding:24px 20px;border:5px solid #FBBF24;border-bottom-width:11px;border-bottom-color:#D97706;text-align:center;position:relative;box-shadow:0 20px 50px rgba(0,0,0,0.3);animation:llStPop .38s cubic-bezier(.34,1.56,.64,1);max-height:92vh;overflow-y:auto;}",
+      ".ll-st-card.wish-card{background:linear-gradient(180deg,#FFF5FA 0%,#FEF3C7 100%);border-color:#F472B6;border-bottom-color:#DB2777;max-width:500px;}",
+      "@keyframes llStPop{0%{transform:scale(.65);opacity:0}100%{transform:scale(1);opacity:1}}",
+      "@keyframes llStFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}",
+      ".ll-st-badge{display:inline-block;background:#FEF3C7;color:#B45309;border:2px solid #F59E0B;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:900;margin-bottom:8px;}",
+      ".ll-st-title{margin:0 0 6px;font-size:24px;font-weight:900;color:#92400E;}",
+      ".ll-st-sub{margin:0 0 14px;font-size:15px;font-weight:700;color:#64748B;line-height:1.45;}",
+      ".ll-st-img-wrap{width:170px;height:170px;margin:8px auto 12px;border-radius:26px;background:radial-gradient(circle,#FFFFFF 35%,#FEF3C7 100%);border:4px dashed #FCD34D;display:flex;align-items:center;justify-content:center;padding:10px;}",
+      ".ll-st-img-wrap img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.16));animation:llStFloat 2.4s ease-in-out infinite;}",
+      ".ll-st-name{font-size:21px;font-weight:900;color:#1E293B;margin-bottom:14px;}",
+      ".ll-st-bonus{background:#EDE9FE;color:#6D28D9;border:2px solid #C4B5FD;border-radius:16px;padding:10px 12px;font-size:14px;font-weight:900;margin-bottom:14px;}",
+      ".ll-st-btns{display:flex;flex-direction:column;gap:10px;}",
+      ".ll-st-btn{width:100%;border:none;border-radius:18px;padding:13px 16px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;border-bottom:5px solid rgba(0,0,0,0.18);touch-action:manipulation;text-decoration:none;display:inline-block;box-sizing:border-box;}",
+      ".ll-st-btn:active{transform:translateY(3px);border-bottom-width:2px;}",
+      ".ll-st-btn-primary{background:linear-gradient(135deg,#F59E0B,#F97316);color:#fff;}",
+      ".ll-st-btn-pink{background:linear-gradient(135deg,#EC4899,#F43F5E);color:#fff;}",
+      ".ll-st-btn-secondary{background:#EEF2FF;color:#4338CA;border:2px solid #C7D2FE;border-bottom-width:5px;}",
+      ".ll-wish-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}",
+      ".ll-wish-opt{border-radius:18px;padding:12px 8px;border:3px solid #F9A8D4;border-bottom-width:6px;font-weight:900;font-size:15px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;touch-action:manipulation;font-family:inherit;}",
+      ".ll-wish-opt:active{transform:translateY(3px);border-bottom-width:3px;}",
+      ".ll-wish-emoji{font-size:32px;line-height:1.1;}",
+      ".ll-wish-custom-box{margin-top:10px;background:#fff;border:3px dashed #F472B6;border-radius:18px;padding:12px;display:none;}",
+      ".ll-wish-custom-box.show{display:block;}",
+      ".ll-wish-input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:2px solid #CBD5E1;font-size:16px;font-weight:700;margin-bottom:8px;font-family:inherit;}",
+      ".ll-wish-stamp{display:inline-block;border:4px solid #EC4899;color:#BE185D;background:#FFF1F2;border-radius:18px;padding:10px 18px;font-size:20px;font-weight:900;transform:rotate(-4deg);margin:14px 0;box-shadow:0 6px 14px rgba(236,72,153,0.2);}"
+    ].join("");
     document.head.appendChild(style);
   }
 
-  function reward(subject, options) {
-    options = options || {};
-    const bookUrl = options.bookUrl || 'stickers.html';
-    const basePath = options.basePath || '';
-    const res = unlockNext(subject, options.lessonKey);
-    ensureModalStyles();
+  function showRewardModal(opts) {
+    injectModalStyles();
+    var old = document.getElementById("ll-st-reward-modal");
+    if (old) old.remove();
 
-    if (!res.ok) {
-      if (res.reason === 'all_collected') {
-        playFanfareSound();
-        speakCantonese('哇！呢一科嘅貼紙你已經全部儲齊晒啦，真係超級叻呀！');
-        showSimpleModal('🌟 呢科貼紙已儲齊！', '你已經收集晒全部 10 張貼紙，真係好犀利呀！', bookUrl, options.onClose);
+    var sticker = opts.sticker;
+    var season = opts.season;
+    var unlockedBox = opts.unlockedBox;
+    var triggerWish = opts.triggerWish;
+    var onClose = opts.onClose;
+    var subjTheme = season.themes[sticker.subject] || { name: "貼紙", icon: "✨" };
+
+    var overlay = document.createElement("div");
+    overlay.id = "ll-st-reward-modal";
+    overlay.className = "ll-st-overlay";
+    overlay.innerHTML = [
+      '<div class="ll-st-card">',
+      '  <div class="ll-st-badge">' + season.title + ' · ' + subjTheme.icon + ' ' + subjTheme.name + '</div>',
+      '  <h2 class="ll-st-title">🎉 恭喜獲得新貼紙！</h2>',
+      '  <div class="ll-st-img-wrap"><img src="' + sticker.img + '" alt="' + sticker.label + '"></div>',
+      '  <div class="ll-st-name">✨ ' + sticker.label + ' ✨</div>',
+      unlockedBox ? '<div class="ll-st-bonus">🎁 嘩！儲滿 9 張貼紙，額外送你 1 個神秘盲盒！</div>' : '',
+      triggerWish ? '<div class="ll-st-bonus" style="background:#FCE7F3;color:#BE185D;border-color:#F9A8D4;">🎟️ 嘩！' + subjTheme.name + ' 儲滿 10 張啦！仲有一張「魔法許願券」等緊你！</div>' : '',
+      '  <div class="ll-st-btns">',
+      '    <button type="button" id="ll-st-ok-btn" class="ll-st-btn ll-st-btn-primary">' + (triggerWish ? '🎟️ 即刻拆開魔法許願券！' : '✨ 貼落貼紙簿！') + '</button>',
+      '    <a href="stickers.html?v=3" class="ll-st-btn ll-st-btn-secondary">📖 去睇我的魔法貼紙圖鑑</a>',
+      '  </div>',
+      '</div>'
+    ].join("");
+    document.body.appendChild(overlay);
+
+    var speech = "嘩！恭喜玲玲獲得新貼紙，" + sticker.label + "！";
+    if (unlockedBox) speech += "仲額外獲得一個神秘盲盒呀！";
+    if (triggerWish) speech += "而且" + subjTheme.name + "儲滿十張啦，你得到一張魔法許願券呀！";
+    speakCantonese(speech);
+
+    document.getElementById("ll-st-ok-btn").addEventListener("click", function () {
+      overlay.remove();
+      if (triggerWish) {
+        openWishModal(sticker.subject, season.id, false, onClose);
+      } else if (typeof onClose === "function") {
+        onClose();
       }
-      return res;
+    });
+  }
+
+  // ==================== 🎟️ 魔法許願券彈窗 ====================
+  function openWishModal(subjCode, seasonId, isPreview, onDone) {
+    injectModalStyles();
+    var old = document.getElementById("ll-st-wish-modal");
+    if (old) old.remove();
+
+    var subjName = SUBJECT_LABELS[subjCode] || "今次";
+    var season = getSeasonById(seasonId || SEASONS[SEASONS.length - 1].id);
+
+    var overlay = document.createElement("div");
+    overlay.id = "ll-st-wish-modal";
+    overlay.className = "ll-st-overlay";
+
+    var gridHtml = WISH_PRESETS.map(function (p, idx) {
+      return '<button type="button" class="ll-wish-opt" data-idx="' + idx + '" style="background:' + p.bg + ';border-color:' + p.border + ';color:' + p.color + ';">' +
+        '<span class="ll-wish-emoji">' + p.emoji + '</span><span>' + p.name + '</span></button>';
+    }).join("");
+
+    overlay.innerHTML = [
+      '<div class="ll-st-card wish-card" id="ll-wish-card-body">',
+      '  <div class="ll-st-badge" style="background:#FCE7F3;color:#BE185D;border-color:#F472B6;">🎟️ 隱藏大獎 · 魔法許願券' + (isPreview ? '（家長預覽）' : '') + '</div>',
+      '  <h2 class="ll-st-title" style="color:#BE185D;">👑 ' + subjName + '儲滿 10 張貼紙啦！</h2>',
+      '  <p class="ll-st-sub">玲玲好叻呀！下一季嘅<strong>' + subjName + '貼紙</strong>，你想魔法師幫你畫咩公仔呢？</p>',
+      '  <div class="ll-wish-grid">' + gridHtml + '</div>',
+      '  <div class="ll-st-btns">',
+      '    <button type="button" id="ll-wish-custom-toggle" class="ll-st-btn ll-st-btn-pink">🎤 話畀媽媽聽我想畫其他公仔</button>',
+      '    <div class="ll-wish-custom-box" id="ll-wish-custom-box">',
+      '      <input type="text" id="ll-wish-custom-input" class="ll-wish-input" placeholder="例如：汪汪隊、佩佩豬、玉桂狗朋友...">',
+      '      <button type="button" id="ll-wish-custom-submit" class="ll-st-btn ll-st-btn-primary">✨ 送出我的特別願望</button>',
+      '    </div>',
+      '    <button type="button" id="ll-wish-later" class="ll-st-btn ll-st-btn-secondary" style="font-size:14px;padding:10px;">遲啲再諗（稍後可喺貼紙簿打開）</button>',
+      '  </div>',
+      '</div>'
+    ].join("");
+    document.body.appendChild(overlay);
+
+    speakCantonese("嘩！玲玲好叻呀，" + subjName + "儲滿十張貼紙啦！你獲得一張魔法許願券，快啲揀下或者話畀媽媽聽，下一季你想畫咩公仔啦！");
+
+    function finishWish(themeName, emoji) {
+      if (!isPreview) {
+        var st = getState();
+        st.wishTriggeredKeys[season.id + "|" + subjCode] = true;
+        st.wishes.unshift({
+          id: "wish-" + Date.now(),
+          seasonId: season.id,
+          subject: subjCode,
+          subjectName: subjName,
+          theme: themeName,
+          emoji: emoji || "🌟",
+          time: formatNow(),
+          fulfilled: false
+        });
+        saveState(st);
+      }
+
+      var card = document.getElementById("ll-wish-card-body");
+      card.innerHTML = [
+        '<div class="ll-st-badge" style="background:#FCE7F3;color:#BE185D;border-color:#F472B6;">🎟️ 魔法許願券</div>',
+        '<div style="font-size:56px;margin:6px 0;">' + (emoji || "🌟") + '</div>',
+        '<h2 class="ll-st-title" style="color:#BE185D;">收到你的願望啦！</h2>',
+        '<div class="ll-wish-stamp">✨ 許願成功！等魔法師畫緊俾你 🎨</div>',
+        '<p class="ll-st-sub">下一季<strong>' + subjName + '貼紙</strong>已點菜：<strong>' + themeName + '</strong>' + (isPreview ? '<br><span style="color:#94A3B8;font-size:12px;">（預覽模式唔會寫入正式許願單）</span>' : '<br>媽媽可以喺「⚙️ 家長工具」隨時睇到你嘅願望！') + '</p>',
+        '<button type="button" id="ll-wish-done-btn" class="ll-st-btn ll-st-btn-primary">💖 好期待呀！</button>'
+      ].join("");
+
+      speakCantonese("許願成功！我哋已經將" + themeName + "記低咗啦，等魔法師幫你畫新貼紙啦！");
+
+      document.getElementById("ll-wish-done-btn").addEventListener("click", function () {
+        overlay.remove();
+        if (typeof onDone === "function") onDone();
+      });
     }
 
-    playFanfareSound();
-    speakCantonese('恭喜你獲得新貼紙：' + res.sticker.name + '！');
-
-    const overlay = document.createElement('div');
-    overlay.className = 'se-overlay';
-    overlay.innerHTML = `
-      <div class="se-card">
-        <div class="se-title">🎉 恭喜獲得新貼紙！</div>
-        <div class="se-subtitle">${CATALOG[subject].title}</div>
-        <div class="se-img-wrap">
-          <img src="${basePath}${res.sticker.img}" alt="${res.sticker.name}">
-        </div>
-        <div class="se-name">✨ ${res.sticker.name}</div>
-        <button class="se-btn" id="se-stick-btn">✨ 貼落貼紙簿！</button>
-        <button class="se-btn se-btn-sub" id="se-goto-book">📖 去睇我的貼紙圖鑑</button>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-
-    overlay.querySelector('#se-stick-btn').onclick = function () {
-      playPopSound();
-      overlay.remove();
-      if (res.triggeredMystery) {
-        showMysteryBoxModal({ basePath, bookUrl, onClose: options.onClose });
-      } else if (typeof options.onClose === 'function') {
-        options.onClose(res);
-      }
-    };
-
-    overlay.querySelector('#se-goto-book').onclick = function () {
-      window.location.href = bookUrl + '?tab=' + encodeURIComponent(subject);
-    };
-
-    return res;
-  }
-
-  function rewardForLesson(subject, lessonKey, options) {
-    const opts = Object.assign({}, options || {}, { lessonKey: lessonKey });
-    return reward(subject, opts);
-  }
-
-  function showMysteryBoxModal(options) {
-    options = options || {};
-    const basePath = options.basePath || '';
-    const bookUrl = options.bookUrl || 'stickers.html';
-    ensureModalStyles();
-    playFanfareSound();
-    speakCantonese('嘩！你已經儲滿九張貼紙，獲得一個庫洛米神秘盲盒呀！快啲撳開佢啦！');
-
-    const overlay = document.createElement('div');
-    overlay.className = 'se-overlay';
-    overlay.innerHTML = `
-      <div class="se-card se-mystery" id="se-mystery-card">
-        <div class="se-title" style="color:#5c2d91;">🔮 神秘盲盒出現啦！</div>
-        <div class="se-subtitle" style="color:#7c52ab;">儲滿 9 張普通貼紙嘅特別驚喜</div>
-        <div class="se-gift-box" id="se-open-box">🎁</div>
-        <button class="se-btn se-btn-purple" id="se-open-btn">✨ 撳開神秘盲盒！</button>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-
-    function triggerOpen() {
-      const mRes = openMysteryBox();
-      if (!mRes.ok) {
-        overlay.remove();
-        if (typeof options.onClose === 'function') options.onClose(mRes);
-        return;
-      }
-      playFanfareSound();
-      speakCantonese('恭喜你抽到神秘貼紙：' + mRes.sticker.name + '！');
-      const card = overlay.querySelector('#se-mystery-card');
-      card.innerHTML = `
-        <div class="se-title" style="color:#5c2d91;">💜 抽到神秘限定貼紙！</div>
-        <div class="se-subtitle" style="color:#7c52ab;">庫洛米神秘獎勵頁</div>
-        <div class="se-img-wrap">
-          <img src="${basePath}${mRes.sticker.img}" alt="${mRes.sticker.name}">
-        </div>
-        <div class="se-name" style="border-color:#d4b3ff; color:#5c2d91;">✨ ${mRes.sticker.name}</div>
-        <button class="se-btn se-btn-purple" id="se-mystery-done">💜 收落神秘頁！</button>
-        <button class="se-btn se-btn-sub" id="se-goto-mystery">📖 去睇神秘獎勵頁</button>
-      `;
-      card.querySelector('#se-mystery-done').onclick = function () {
-        playPopSound();
-        overlay.remove();
-        if (typeof options.onClose === 'function') options.onClose(mRes);
-      };
-      card.querySelector('#se-goto-mystery').onclick = function () {
-        window.location.href = bookUrl + '?tab=mystery';
-      };
+    var opts = overlay.querySelectorAll(".ll-wish-opt");
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].addEventListener("click", function () {
+        var idx = Number(this.getAttribute("data-idx"));
+        var p = WISH_PRESETS[idx];
+        finishWish(p.name, p.emoji);
+      });
     }
 
-    overlay.querySelector('#se-open-box').onclick = triggerOpen;
-    overlay.querySelector('#se-open-btn').onclick = triggerOpen;
-  }
+    document.getElementById("ll-wish-custom-toggle").addEventListener("click", function () {
+      var box = document.getElementById("ll-wish-custom-box");
+      box.classList.toggle("show");
+      if (box.classList.contains("show")) {
+        document.getElementById("ll-wish-custom-input").focus();
+      }
+    });
 
-  function showSimpleModal(title, msg, bookUrl, onClose) {
-    const overlay = document.createElement('div');
-    overlay.className = 'se-overlay';
-    overlay.innerHTML = `
-      <div class="se-card">
-        <div class="se-title">${title}</div>
-        <div class="se-subtitle">${msg}</div>
-        <button class="se-btn" id="se-ok-btn">好耶！</button>
-        <button class="se-btn se-btn-sub" id="se-ok-book">📖 去睇貼紙圖鑑</button>
-      </div>
-    `;
-    document.body.appendChild(overlay);
-    overlay.querySelector('#se-ok-btn').onclick = function () {
+    document.getElementById("ll-wish-custom-submit").addEventListener("click", function () {
+      var val = String(document.getElementById("ll-wish-custom-input").value || "").trim();
+      if (!val) {
+        finishWish("玲玲親口話畀媽媽聽嘅神秘公仔", "🎤");
+      } else {
+        finishWish(val, "🎤");
+      }
+    });
+
+    document.getElementById("ll-wish-later").addEventListener("click", function () {
       overlay.remove();
-      if (typeof onClose === 'function') onClose();
-    };
-    overlay.querySelector('#se-ok-book').onclick = function () {
-      window.location.href = bookUrl;
-    };
+      if (typeof onDone === "function") onDone();
+    });
   }
 
-  global.StickerEngine = {
-    version: '2.1',
-    CATALOG,
-    MYSTERY_THRESHOLD,
-    getState,
-    saveState,
-    syncToCloud,
-    syncFromCloud,
-    getProgress,
-    findStickerById,
-    unlockNext,
-    openMysteryBox,
-    reward,
-    rewardForLesson,
-    showMysteryBoxModal,
-    exportBackupCode,
-    importBackupCode,
-    resetAll,
-    playFlipSound,
-    playPopSound,
-    playFanfareSound,
-    speakCantonese
+  // ==================== 核心派發邏輯 ====================
+  function grantSticker(subjCode, lessonKey, isTest, onClose) {
+    var state = getState();
+    if (!isTest && lessonKey && state.rewardedLessons[lessonKey]) {
+      return { granted: false, reason: "already_rewarded_today" };
+    }
+
+    var pickedObj = pickNextLockedSticker(state, subjCode);
+    if (!pickedObj) {
+      // 如果該科所有現有季度都已經儲滿，檢查有冇未許願，順便打開許願券
+      var latest = SEASONS[SEASONS.length - 1];
+      if (!isTest) {
+        openWishModal(subjCode, latest.id, false, onClose);
+      }
+      return { granted: false, reason: "all_collected" };
+    }
+
+    var sticker = pickedObj.sticker;
+    var season = pickedObj.season;
+    state.unlocked.push(sticker.id);
+    if (!isTest && lessonKey) {
+      state.rewardedLessons[lessonKey] = sticker.id;
+    }
+
+    // 檢查是否每集滿 9 張普通貼紙解鎖 1 個神秘盲盒
+    var unlockedBox = false;
+    if (subjCode !== "mystery") {
+      var normalCount = countNormalUnlocked(state);
+      var targetMilestones = Math.floor(normalCount / 9);
+      if (targetMilestones > state.mysteryMilestones) {
+        var diff = targetMilestones - state.mysteryMilestones;
+        state.pendingMysteryBoxes += diff;
+        state.mysteryMilestones = targetMilestones;
+        unlockedBox = true;
+      }
+    }
+
+    // 檢查是否剛好儲滿最新一季的該科 10/10 -> 觸發魔法許願券
+    var triggerWish = checkNewWishEligibility(state, season.id, subjCode);
+    saveState(state);
+
+    showRewardModal({
+      sticker: sticker,
+      season: season,
+      unlockedBox: unlockedBox,
+      triggerWish: triggerWish,
+      onClose: onClose
+    });
+
+    return { granted: true, sticker: sticker, season: season, unlockedBox: unlockedBox, triggerWish: triggerWish };
+  }
+
+  function openMysteryBox(onClose) {
+    var state = getState();
+    if (state.pendingMysteryBoxes <= 0) {
+      alert("目前仲未有待開嘅神秘盲盒喔！每儲滿 9 張普通貼紙就會自動送 1 個！");
+      return { granted: false };
+    }
+    var pickedObj = pickNextLockedSticker(state, "mystery");
+    if (!pickedObj) {
+      alert("嘩！你已經儲齊晒全部神秘盲盒貼紙啦！等魔法師出新一季啦 ✨");
+      return { granted: false };
+    }
+    state.pendingMysteryBoxes = Math.max(0, state.pendingMysteryBoxes - 1);
+    state.unlocked.push(pickedObj.sticker.id);
+    saveState(state);
+
+    showRewardModal({
+      sticker: pickedObj.sticker,
+      season: pickedObj.season,
+      unlockedBox: false,
+      triggerWish: false,
+      onClose: onClose
+    });
+    return { granted: true, sticker: pickedObj.sticker };
+  }
+
+  function grantTestMysteryBox(onClose) {
+    var state = getState();
+    state.pendingMysteryBoxes += 1;
+    saveState(state);
+    if (typeof onClose === "function") onClose();
+    return state;
+  }
+
+  function fulfillWish(wishId) {
+    var state = getState();
+    state.wishes.forEach(function (w) {
+      if (w.id === wishId) w.fulfilled = true;
+    });
+    saveState(state);
+    return state;
+  }
+
+  function deleteWish(wishId) {
+    var state = getState();
+    state.wishes = state.wishes.filter(function (w) { return w.id !== wishId; });
+    saveState(state);
+    return state;
+  }
+
+  function resetAll() {
+    var empty = defaultState();
+    empty.resetAt = formatNow();
+    empty.updatedAt = empty.resetAt;
+    saveLocalState(empty);
+    return saveToCloud(empty).then(function () { return empty; });
+  }
+
+  // 取得最新一季中「已儲滿 10/10 但未許願」的科目清單
+  function getPendingWishSubjects(state) {
+    var latest = SEASONS[SEASONS.length - 1];
+    var out = [];
+    ["cn", "en", "math"].forEach(function (subj) {
+      if (isSubjectCompleteInSeason(state, latest.id, subj)) {
+        var key = latest.id + "|" + subj;
+        if (!state.wishTriggeredKeys[key]) {
+          out.push({ seasonId: latest.id, subject: subj, subjectName: SUBJECT_LABELS[subj] });
+        }
+      }
+    });
+    return out;
+  }
+
+  window.StickerEngine = {
+    version: "3.0",
+    SEASONS: SEASONS,
+    WISH_PRESETS: WISH_PRESETS,
+    SUBJECT_LABELS: SUBJECT_LABELS,
+    getState: getState,
+    saveState: saveState,
+    syncFromCloud: syncFromCloud,
+    getAllStickers: getAllStickers,
+    getSeasonById: getSeasonById,
+    findStickerById: findStickerById,
+    countNormalUnlocked: countNormalUnlocked,
+    isSubjectCompleteInSeason: isSubjectCompleteInSeason,
+    isSeasonComplete: isSeasonComplete,
+    getPendingWishSubjects: getPendingWishSubjects,
+    rewardForLesson: function (subjCode, lessonKey) {
+      return grantSticker(subjCode, lessonKey, false);
+    },
+    testReward: function (subjCode, onClose) {
+      return grantSticker(subjCode, null, true, onClose);
+    },
+    openMysteryBox: openMysteryBox,
+    grantTestMysteryBox: grantTestMysteryBox,
+    openWishModal: openWishModal,
+    fulfillWish: fulfillWish,
+    deleteWish: deleteWish,
+    resetAll: resetAll,
+    speakCantonese: speakCantonese
   };
-})(window);
+})();
