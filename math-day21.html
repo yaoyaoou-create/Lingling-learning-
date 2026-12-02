@@ -136,7 +136,16 @@
       gap: 14px;
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
     }
-    .hidden { display: none !important; }
+    #startScreen, #quizSection, #resultCard {
+      width: 100%;
+    }
+    .quiz-inner, .result-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
     /* 封面啟動畫面 */
     .start-box {
       width: 100%;
@@ -452,7 +461,7 @@
       border-color: #F472B6;
       background: #FDF2F8;
     }
-    /* 選項網格 */
+    /* 選項網格（相容 math-engine.js 所有按鈕 Class） */
     .options-grid {
       width: 100%;
       max-width: 540px;
@@ -460,7 +469,9 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
-    .opt-btn {
+    .options-grid button,
+    .opt-btn,
+    .option-btn {
       min-height: 76px;
       background: #FFFFFF;
       border: 3px solid #93C5FD;
@@ -476,20 +487,20 @@
       padding: 10px;
       transition: transform 0.12s ease;
     }
-    .opt-btn:active { transform: translateY(3px); border-bottom-width: 4px; }
-    .opt-btn.correct {
+    .options-grid button:active,
+    .opt-btn:active,
+    .option-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 4px;
+    }
+    .options-grid button.correct,
+    .opt-btn.correct,
+    .option-btn.correct {
       background: #DCFCE7;
       border-color: #22C55E;
       color: #166534;
     }
     /* 結算畫面 */
-    .result-card {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
     .sync-note {
       width: 100%;
       background: #DCFCE7;
@@ -542,7 +553,7 @@
       .ten-frame { grid-template-columns: repeat(5, 48px); gap: 6px; }
       .tf-cell { width: 48px; height: 48px; font-size: 1.65rem; }
       .count-block { width: 48px; height: 48px; font-size: 1.75rem; }
-      .opt-btn { font-size: 1.75rem; min-height: 68px; }
+      .options-grid button, .opt-btn, .option-btn { font-size: 1.75rem; min-height: 68px; }
     }
   </style>
 </head>
@@ -568,40 +579,44 @@
         <button class="btn-primary" type="button" onclick="startQuiz()">🚀 開始開舖挑戰</button>
       </section>
 
-      <!-- 測驗主區 -->
-      <section id="quizSection" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;">
-        <div id="feedbackSlot" class="feedback-slot"></div>
+      <!-- 測驗主區（使用標準 inline display:none 讓 math-engine.js 直接切換） -->
+      <section id="quizSection" style="display:none;">
+        <div class="quiz-inner">
+          <div id="feedbackSlot" class="feedback-slot"></div>
 
-        <div class="teacher-bar">
-          <div class="teacher-left">
-            <span class="teacher-avatar">👩‍🏫</span>
-            <div id="qText" class="question-text">準備題目中...</div>
+          <div class="teacher-bar">
+            <div class="teacher-left">
+              <span class="teacher-avatar">👩‍🏫</span>
+              <div id="qText" class="question-text">準備題目中...</div>
+            </div>
+            <button class="btn-speak" type="button" onclick="replayCurrentQuestion()">🔊 聽多次</button>
           </div>
-          <button class="btn-speak" type="button" onclick="replayCurrentQuestion()">🔊 聽多次</button>
-        </div>
 
-        <div id="visualBox" class="visual-box"></div>
-        <div id="optionsGrid" class="options-grid"></div>
+          <div id="visualBox" class="visual-box"></div>
+          <div id="optionsGrid" class="options-grid"></div>
+        </div>
       </section>
 
       <!-- 結算畫面 -->
-      <section id="resultCard" class="result-card hidden">
-        <div class="hero-emoji">🏆🍦🎉</div>
-        <h2 class="start-heading">雪糕車小老闆大滿貫！</h2>
-        <div class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
-        <table class="report-table">
-          <thead>
-            <tr>
-              <th>題目</th>
-              <th>表現</th>
-              <th>用時</th>
-            </tr>
-          </thead>
-          <tbody id="reportTbody"></tbody>
-        </table>
-        <div class="result-actions">
-          <button id="copyBtn" class="btn-copy" type="button" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
-          <a href="index.html?v=4" class="btn-primary" style="text-decoration:none; display:inline-block;" onclick="stopAllAudioAndTimers()">🏠 返回主頁</a>
+      <section id="resultCard" style="display:none;">
+        <div class="result-inner">
+          <div class="hero-emoji">🏆🍦🎉</div>
+          <h2 class="start-heading">雪糕車小老闆大滿貫！</h2>
+          <div class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>題目</th>
+                <th>表現</th>
+                <th>用時</th>
+              </tr>
+            </thead>
+            <tbody id="reportTbody"></tbody>
+          </table>
+          <div class="result-actions">
+            <button id="copyBtn" class="btn-copy" type="button" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+            <a href="index.html?v=4" class="btn-primary" style="text-decoration:none; display:inline-block;" onclick="stopAllAudioAndTimers()">🏠 返回主頁</a>
+          </div>
         </div>
       </section>
     </main>
@@ -635,7 +650,6 @@
     }
 
     function renderHKCoins() {
-      // 清晰 SVG 繪製香港 $2 波浪邊硬幣 + $1 銀色圓幣
       return `
         <div class="count-row" style="gap:18px;">
           <svg width="96" height="96" viewBox="0 0 100 100" aria-label="香港兩蚊硬幣">
