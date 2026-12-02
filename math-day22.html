@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🌌 Maths Day 22：雙數太空船</title>
+  <link rel="stylesheet" href="theme.css?v=1" />
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=1"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      display: block !important;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'PingFang HK', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 52%, #312e81 100%);
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 14px 28px;
+    }
+
+    /* 頂部導航：標題行與進度圓點行分離，防 iPad 切字 */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #312e81;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 15px;
+      padding: 8px 14px;
+      min-height: 42px;
+      border-radius: 18px;
+      border: 3px solid #c7d2fe;
+      border-bottom: 6px solid #818cf8;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .home-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+    }
+
+    .day-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef08a;
+      border: 2px solid rgba(254, 240, 138, 0.55);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 900;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    /* 頂部 40px 隨按即跳圓點列 */
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-dot {
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 50%;
+      border: 3px solid #a5b4fc;
+      border-bottom: 5px solid #6366f1;
+      background: rgba(255, 255, 255, 0.92);
+      color: #312e81;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s;
+    }
+
+    .step-dot:active {
+      transform: translateY(2px);
+    }
+
+    .step-dot.current {
+      background: #fde047;
+      color: #713f12;
+      border-color: #fef08a;
+      border-bottom-color: #ca8a04;
+      transform: scale(1.08);
+    }
+
+    .step-dot.done-ok {
+      background: #86efac;
+      color: #14532d;
+      border-color: #bbf7d0;
+      border-bottom-color: #16a34a;
+    }
+
+    .step-dot.done-hint {
+      background: #fed7aa;
+      color: #9a3412;
+      border-color: #ffedd5;
+      border-bottom-color: #ea580c;
+    }
+
+    /* 主舞台 3D 卡片（緊湊置中，防豎屏留白） */
+    .stage-card {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      border: 5px solid #c7d2fe;
+      border-bottom: 10px solid #6366f1;
+      border-radius: 30px;
+      padding: 18px 16px;
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.35);
+      min-height: 500px;
+    }
+
+    #startScreen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      min-height: 460px;
+    }
+
+    .start-hero {
+      font-size: 68px;
+      line-height: 1;
+    }
+
+    .start-title {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      color: #312e81;
+    }
+
+    .start-desc {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.55;
+      max-width: 440px;
+    }
+
+    .start-btn {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      border: 4px solid #86efac;
+      border-bottom: 8px solid #15803d;
+      border-radius: 24px;
+      padding: 15px 34px;
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.25);
+    }
+
+    .start-btn:active {
+      transform: translateY(4px);
+      border-bottom-width: 4px;
+    }
+
+    /* 測驗主區（外層絕不加 .hidden !important，內層用 .quiz-inner 置中） */
+    #quizSection {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .question-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, #fef9c3, #fde047);
+      border: 4px solid #facc15;
+      border-bottom: 7px solid #ca8a04;
+      border-radius: 22px;
+      padding: 12px 14px;
+    }
+
+    #qText {
+      flex: 1;
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: #713f12;
+      line-height: 1.4;
+    }
+
+    .replay-btn {
+      flex-shrink: 0;
+      background: #ffffff;
+      color: #b45309;
+      border: 3px solid #fde68a;
+      border-bottom: 5px solid #d97706;
+      border-radius: 16px;
+      padding: 8px 12px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .replay-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 3px;
+    }
+
+    /* 回饋槽固定在視覺區上方，絕不遮擋選項 */
+    #feedbackSlot {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .praise-banner {
+      width: 100%;
+      background: #dcfce7;
+      border: 3px solid #4ade80;
+      color: #166534;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 17px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .gentle-hint-box {
+      width: 100%;
+      background: #ffedd5;
+      border: 3px solid #fb923c;
+      color: #9a3412;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    /* 視覺互動舞台 */
+    .visual-box {
+      width: 100%;
+      background: #ffffff;
+      border: 4px solid #e0e7ff;
+      border-radius: 24px;
+      padding: 16px 12px;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .tap-tip {
+      font-size: 13px;
+      font-weight: 800;
+      color: #6366f1;
+      background: #eef2ff;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* 靜音自主點數實物（點擊發光彈跳，嚴禁報數與數字角標） */
+    .count-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      font-size: 36px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.14s, background 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+
+    .count-item.lit {
+      background: #fef08a;
+      border-color: #f59e0b;
+      transform: scale(1.12);
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35);
+    }
+
+    /* 選項區：必寫 .options-grid button 咬合 math-engine.js */
+    .options-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      max-width: 560px;
+    }
+
+    .options-grid button,
+    .opt-btn {
+      background: #ffffff;
+      color: #1e3a8a;
+      border: 4px solid #93c5fd;
+      border-bottom: 8px solid #3b82f6;
+      border-radius: 22px;
+      padding: 16px 12px;
+      font-size: 26px;
+      font-weight: 900;
+      cursor: pointer;
+      min-height: 76px;
+      font-family: inherit;
+      transition: transform 0.1s;
+    }
+
+    .options-grid button:active {
+      transform: translateY(4px);
+      border-bottom-width: 4px;
+    }
+
+    .options-grid button.correct {
+      background: #bbf7d0 !important;
+      border-color: #22c55e !important;
+      border-bottom-color: #15803d !important;
+      color: #14532d !important;
+    }
+
+    .options-grid button.wrong-shake {
+      background: #fee2e2 !important;
+      border-color: #fca5a5 !important;
+      animation: shake 0.35s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    /* 題型專用元件樣式 */
+    .ten-pack-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .ten-box {
+      background: #ecfeff;
+      border: 4px solid #22d3ee;
+      border-radius: 20px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ten-box-label {
+      font-size: 14px;
+      font-weight: 900;
+      color: #0e7490;
+      background: #cffafe;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .ten-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .ones-box {
+      background: #fffbeb;
+      border: 3px dashed #f59e0b;
+      border-radius: 20px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ones-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .spa-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 500px;
+      align-items: center;
+    }
+
+    .spa-cell {
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 12px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spa-cell.center {
+      background: #eef2ff;
+      border: 4px solid #6366f1;
+    }
+
+    .spa-dir-tag {
+      font-size: 13px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .dir-left { background: #e0f2fe; color: #0369a1; }
+    .dir-mid { background: #e0e7ff; color: #3730a3; }
+    .dir-right { background: #fce7f3; color: #be185d; }
+
+    .sub-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .gone-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      font-size: 34px;
+      border-radius: 16px;
+      background: #f1f5f9;
+      border: 3px dashed #94a3b8;
+      opacity: 0.42;
+      position: relative;
+    }
+
+    .gone-item::after {
+      content: '';
+      position: absolute;
+      width: 44px;
+      height: 4px;
+      background: #ef4444;
+      border-radius: 4px;
+      transform: rotate(-32deg);
+    }
+
+    .skip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .skip-car {
+      background: #eef2ff;
+      border: 3px solid #818cf8;
+      border-radius: 18px;
+      padding: 10px 14px;
+      min-width: 68px;
+      text-align: center;
+    }
+
+    .skip-car.blank {
+      background: #fef08a;
+      border: 4px dashed #ca8a04;
+    }
+
+    .skip-num {
+      font-size: 28px;
+      font-weight: 900;
+      color: #312e81;
+      line-height: 1.1;
+    }
+
+    .pattern-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .pat-chip {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 3px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+
+    .pat-chip.blank {
+      background: #fef08a;
+      border: 4px dashed #d97706;
+      color: #b45309;
+      font-weight: 900;
+      font-size: 26px;
+    }
+
+    /* 結算畫面 */
+    #resultCard {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .result-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .sync-note {
+      background: #dcfce7;
+      border: 2px solid #4ade80;
+      color: #166534;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      width: 100%;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+
+    .report-table th,
+    .report-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .report-table th {
+      background: #e0e7ff;
+      color: #312e81;
+      font-weight: 900;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .copy-btn {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #ffffff;
+      border: 3px solid #c7d2fe;
+      border-bottom: 6px solid #3730a3;
+      border-radius: 18px;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .copy-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+    }
+
+    @media (max-width: 520px) {
+      #qText { font-size: 17px; }
+      .options-grid button { font-size: 22px; min-height: 68px; }
+      .count-item, .gone-item { width: 48px; height: 48px; font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 頂部返回與標題 -->
+    <div class="top-header">
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回主頁</a>
+      <div class="day-badge">🌌 Maths Day 22 · 雙數太空船</div>
+    </div>
+
+    <!-- 頂部 40px 隨按即跳圓點（由 math-engine.js 初始化生成） -->
+    <div id="stepDots" class="step-dots"></div>
+
+    <!-- 主舞台 -->
+    <div class="stage-card">
+      <!-- 啟動畫面 -->
+      <div id="startScreen">
+        <div class="start-hero">🌌🚀✨</div>
+        <h1 class="start-title">Maths Day 22：雙數太空船</h1>
+        <p class="start-desc">
+          今日一齊登上雙數太空船！<br />
+          挑戰新技能「十位同個位」、兩個一數、半點時鐘，仲有太空方位同星星減法大冒險！
+        </p>
+        <button type="button" class="start-btn" onclick="startQuiz()">🚀 開始太空出發！</button>
+      </div>
+
+      <!-- 測驗主區（標準內聯 display:none，絕不加 .hidden !important） -->
+      <div id="quizSection" style="display:none;">
+        <div class="quiz-inner">
+          <div class="question-bar">
+            <p id="qText"></p>
+            <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+          </div>
+          <div id="feedbackSlot"></div>
+          <div id="visualBox" class="visual-box"></div>
+          <div id="optionsGrid" class="options-grid"></div>
+        </div>
+      </div>
+
+      <!-- 結算成績畫面 -->
+      <div id="resultCard" style="display:none;">
+        <div class="result-inner">
+          <div style="font-size:64px; line-height:1;">🏆🌌🎉</div>
+          <h2 style="margin:0; font-size:26px; font-weight:900; color:#312e81;">雙數太空船 10 關大滿貫！</h2>
+          <div class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>題號</th>
+                <th>能力項目</th>
+                <th>表現</th>
+                <th>耗時</th>
+              </tr>
+            </thead>
+            <tbody id="reportTbody"></tbody>
+          </table>
+          <div class="result-actions">
+            <button type="button" id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+            <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 生成清晰半點鐘面 SVG（例：4點半 -> hourAngle=135°, minAngle=180°）
+    function renderHalfClockSVG(hourNum) {
+      const hourAngle = (hourNum % 12) * 30 + 15; // 過咗正點半格
+      const minAngle = 180; // 指住 6
+      let nums = '';
+      for (let n = 1; n <= 12; n++) {
+        const rad = ((n * 30 - 90) * Math.PI) / 180;
+        const x = 100 + Math.cos(rad) * 72;
+        const y = 100 + Math.sin(rad) * 72 + 6;
+        nums += `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="16" font-weight="900" fill="#1e293b">${n}</text>`;
+      }
+      return `
+        <svg viewBox="0 0 200 200" width="168" height="168" aria-label="半點時鐘">
+          <circle cx="100" cy="100" r="92" fill="#ffffff" stroke="#6366f1" stroke-width="8" />
+          <circle cx="100" cy="100" r="84" fill="#f8fafc" />
+          ${nums}
+          <!-- 短針（時針） -->
+          <line x1="100" y1="100" x2="100" y2="54" stroke="#ef4444" stroke-width="7" stroke-linecap="round" transform="rotate(${hourAngle} 100 100)" />
+          <!-- 長針（分針指住6） -->
+          <line x1="100" y1="100" x2="100" y2="32" stroke="#2563eb" stroke-width="5" stroke-linecap="round" transform="rotate(${minAngle} 100 100)" />
+          <circle cx="100" cy="100" r="7" fill="#1e293b" />
+        </svg>
+      `;
+    }
+
+    function renderTapItems(emoji, count) {
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        html += `<div class="count-item" onclick="toggleBlockLit(this)">${emoji}</div>`;
+      }
+      return html;
+    }
+
+    function renderGoneItems(emoji, count) {
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        html += `<div class="gone-item">${emoji}</div>`;
+      }
+      return html;
+    }
+
+    // =========================================================
+    // 方案 B（10 題六維全覆蓋）：
+    // 新解鎖 NUM-4（2題）＋ NUM-3 雙數跳數 ＋ APP-3 半點鐘面
+    // 補漏加權：SUB-1 10以內減法（2題）＋ SPA-1 右邊方位（2題）
+    // 保底：ADD-2 加法（1題）＋ LOG-1 基礎規律（1題）
+    // =========================================================
+    const quizData = [
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(12)',
+        text: '太空船有一盒 10 粒電池，再加旁邊幾粒散電池，一共係幾多粒呀？',
+        speech: '第一題！太空船有一盒十粒能量電池，再加旁邊嘅散裝電池，你可以點一下散裝電池自己數下，合埋一共係幾多粒呀？',
+        hint: '盒入面已經有 10 粒喇，由 10 開始向後數埋旁邊 2 粒：11、12！',
+        praise: '好叻呀！10 加 2 就係 12 粒，新技能一學就明！',
+        options: ['11', '12', '13', '14'],
+        answer: '12',
+        render: () => `
+          <div class="tap-tip">👆 可以點散裝電池發光自己數下喔</div>
+          <div class="ten-pack-wrap">
+            <div class="ten-box">
+              <div class="ten-box-label">📦 一盒 10 粒</div>
+              <div class="ten-grid">${'🔋'.repeat(10).split(/(?=🔋)/).map(() => '<span>🔋</span>').join('')}</div>
+            </div>
+            <div style="font-size:28px; font-weight:900; color:#6366f1;">＋</div>
+            <div class="ones-box">
+              <div class="ten-box-label" style="background:#fef3c7; color:#92400e;">散裝電池</div>
+              <div class="ones-row">${renderTapItems('🔋', 2)}</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        text: '睇下中間嘅太空人，佢「右邊」係邊一樣嘢呀？',
+        speech: '第二題！睇下中間嘅太空人，佢右邊箭嘴指住嗰一邊，係邊一樣嘢呀？',
+        hint: '搵下寫住「右邊」同向右箭嘴嗰一格，睇下入面係邊樣太空嘢！',
+        praise: '醒目晒！右邊箭嘴指住嘅就係星球，分得好清楚呀！',
+        options: ['🌙 月亮', '🪐 星球', '🚀 火箭', '⭐ 星星'],
+        answer: '🪐 星球',
+        render: () => `
+          <div class="spa-row">
+            <div class="spa-cell">
+              <span class="spa-dir-tag dir-left">⬅️ 左邊</span>
+              <span style="font-size:50px; line-height:1;">🌙</span>
+            </div>
+            <div class="spa-cell center">
+              <span class="spa-dir-tag dir-mid">中間</span>
+              <span style="font-size:52px; line-height:1;">👨‍🚀</span>
+            </div>
+            <div class="spa-cell">
+              <span class="spa-dir-tag dir-right">右邊 ➡️</span>
+              <span style="font-size:50px; line-height:1;">🪐</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(6-2)',
+        text: '本來有 6 粒星星，飛走咗 2 粒，仲剩低幾多粒呀？',
+        speech: '第三題！天空本來有六粒星星，有兩粒劃咗紅線飛走咗，你可以點一下剩低嘅星星自己數，仲有幾多粒呀？',
+        hint: '唔使數劃咗線飛走嗰 2 粒，慢慢點亮剩低嗰啲星星數一次啦！',
+        praise: '答啱晒！6 減 2 剩低 4 粒星星，好穩陣呀！',
+        options: ['3', '4', '5', '6'],
+        answer: '4',
+        render: () => `
+          <div class="tap-tip">👆 點一下剩低嘅星星發光自己數下（飛走咗 2 粒）</div>
+          <div class="sub-wrap">
+            ${renderTapItems('⭐', 4)}
+            ${renderGoneItems('⭐', 2)}
+          </div>
+        `
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-3',
+        level: 'L2',
+        reportLabel: '雙數跳數(2個一數)',
+        text: '太空船兩個兩個咁數上去：2、4、6、？、10，問號係幾多呀？',
+        speech: '第四題！雙數太空船起飛喇，我哋兩個兩個咁跳住數：2、4、6，下一個係幾多呀？',
+        hint: '6 再加多 2 步，數下：6、7、8！所以問號係幾多呢？',
+        praise: '好順口呀！2、4、6、8、10，雙數跳數好犀利！',
+        options: ['7', '8', '9', '10'],
+        answer: '8',
+        render: () => `
+          <div class="skip-row">
+            <div class="skip-car"><div class="skip-num">2</div><div>⭐⭐</div></div>
+            <div style="font-size:20px; font-weight:900; color:#6366f1;">➔</div>
+            <div class="skip-car"><div class="skip-num">4</div><div>⭐⭐<br>⭐⭐</div></div>
+            <div style="font-size:20px; font-weight:900; color:#6366f1;">➔</div>
+            <div class="skip-car"><div class="skip-num">6</div><div>⭐⭐⭐<br>⭐⭐⭐</div></div>
+            <div style="font-size:20px; font-weight:900; color:#6366f1;">➔</div>
+            <div class="skip-car blank"><div class="skip-num" style="color:#b45309;">?</div><div style="font-size:13px; font-weight:900; color:#b45309;">+2</div></div>
+            <div style="font-size:20px; font-weight:900; color:#6366f1;">➔</div>
+            <div class="skip-car"><div class="skip-num">10</div><div style="font-size:14px;">🚀</div></div>
+          </div>
+        `
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(4點半)',
+        text: '睇下太空船嘅時鐘，依家係幾點鐘呀？',
+        speech: '第五題！睇下太空船大時鐘，藍色長針指住 6，紅色短針啱啱過咗 4，依家係幾點鐘呀？',
+        hint: '長針指住 6 就係「半」，短針過咗 4 未到 5，所以係幾點半呢？',
+        praise: '好叻女呀！長針指住 6、短針過咗 4，就係 4 點半！',
+        options: ['4點鐘', '4點半', '5點半', '6點鐘'],
+        answer: '4點半',
+        render: () => renderHalfClockSVG(4)
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-2',
+        level: 'L1',
+        reportLabel: '10以內基礎加法(5+3)',
+        text: '左邊有 5 粒流星，右邊有 3 粒流星，合埋一共係幾多粒呀？',
+        speech: '第六題！左邊有五粒流星，右邊有三粒流星，你可以點一下流星自己數，合埋一共係幾多粒呀？',
+        hint: '左邊已經有 5 粒，由 5 繼續向後數埋右邊 3 粒：6、7、8！',
+        praise: '計得啱晒！5 加 3 等於 8 粒流星，好有耐性呀！',
+        options: ['6', '7', '8', '9'],
+        answer: '8',
+        render: () => `
+          <div class="tap-tip">👆 點一下流星發光自己數下</div>
+          <div class="ten-pack-wrap">
+            <div class="ones-box" style="border-color:#38bdf8; background:#f0f9ff;">
+              <div class="ones-row">${renderTapItems('🌠', 5)}</div>
+            </div>
+            <div style="font-size:28px; font-weight:900; color:#6366f1;">＋</div>
+            <div class="ones-box" style="border-color:#facc15; background:#fefce8;">
+              <div class="ones-row">${renderTapItems('☄️', 3)}</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-1',
+        level: 'L1',
+        reportLabel: '基礎圖形規律(AABB)',
+        text: '睇下太空艦隊嘅排列規律，最後問號應該係邊一款飛船呀？',
+        speech: '第七題！搵規律呀：火箭、火箭、飛碟、飛碟、火箭、火箭、飛碟，最後問號應該係邊一款呢？',
+        hint: '每款飛船都係兩個一組咁排隊，飛碟後面仲差多一架咩呢？',
+        praise: '眼神好尖呀！兩架火箭跟兩架飛碟，答啱晒！',
+        options: ['🚀 火箭', '🛸 飛碟', '🌙 月亮', '🪐 星球'],
+        answer: '🛸 飛碟',
+        render: () => `
+          <div class="pattern-row">
+            <div class="pat-chip">🚀</div>
+            <div class="pat-chip">🚀</div>
+            <div class="pat-chip">🛸</div>
+            <div class="pat-chip">🛸</div>
+            <div class="pat-chip">🚀</div>
+            <div class="pat-chip">🚀</div>
+            <div class="pat-chip">🛸</div>
+            <div class="pat-chip blank">?</div>
+          </div>
+        `
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(14)',
+        text: '有一捆 10 支太空光劍，加埋旁邊嘅散裝光劍，一共係幾多支呀？',
+        speech: '第八題！再試下十位同個位：左邊有一捆十支光劍，加埋旁邊嘅散裝光劍，一共係幾多支呀？',
+        hint: '左邊一捆已經係 10 支，由 10 開始向後數埋右邊 4 支：11、12、13、14！',
+        praise: '超叻呀！10 加 4 就係 14 支光劍，完全掌握十位同個位喇！',
+        options: ['12', '13', '14', '15'],
+        answer: '14',
+        render: () => `
+          <div class="tap-tip">👆 點一下右邊散裝光劍發光自己數下</div>
+          <div class="ten-pack-wrap">
+            <div class="ten-box">
+              <div class="ten-box-label">⚡ 一捆 10 支</div>
+              <div class="ten-grid">${'🪄'.repeat(10).split(/(?=🪄)/).map(() => '<span>🪄</span>').join('')}</div>
+            </div>
+            <div style="font-size:28px; font-weight:900; color:#6366f1;">＋</div>
+            <div class="ones-box">
+              <div class="ten-box-label" style="background:#fef3c7; color:#92400e;">散裝光劍</div>
+              <div class="ones-row">${renderTapItems('🪄', 4)}</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(5-2)',
+        text: '碟入面本來有 5 塊太空餅乾，食咗 2 塊，仲剩低幾多塊呀？',
+        speech: '第九題！碟入面本來有五塊太空餅乾，小外星人食咗兩塊，仲剩低幾多塊呀？',
+        hint: '點一下未食嗰幾塊餅乾慢慢數，一、二、三！',
+        praise: '好快好準！5 減 2 等於 3 塊餅乾，減法進步好多呀！',
+        options: ['2', '3', '4', '5'],
+        answer: '3',
+        render: () => `
+          <div class="tap-tip">👆 點一下剩低嘅餅乾發光自己數下（食咗 2 塊）</div>
+          <div class="sub-wrap">
+            ${renderTapItems('🍪', 3)}
+            ${renderGoneItems('🍪', 2)}
+          </div>
+        `
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        text: '最後一題！睇下中間架飛碟，佢「右邊」係邊一個呀？',
+        speech: '第十題最後一關！睇下中間架飛碟，佢右邊箭嘴嗰一格係邊一個呀？',
+        hint: '搵下寫住「右邊」同向右箭嘴嗰一格，入面係咩嚟㗎？',
+        praise: '滿分收官！飛碟右邊就係彗星，左右方位難你唔到喇！',
+        options: ['🤖 機械人', '🛸 飛碟', '☄️ 彗星', '👨‍🚀 太空人'],
+        answer: '☄️ 彗星',
+        render: () => `
+          <div class="spa-row">
+            <div class="spa-cell">
+              <span class="spa-dir-tag dir-left">⬅️ 左邊</span>
+              <span style="font-size:50px; line-height:1;">🤖</span>
+            </div>
+            <div class="spa-cell center">
+              <span class="spa-dir-tag dir-mid">中間</span>
+              <span style="font-size:52px; line-height:1;">🛸</span>
+            </div>
+            <div class="spa-cell">
+              <span class="spa-dir-tag dir-right">右邊 ➡️</span>
+              <span style="font-size:50px; line-height:1;">☄️</span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 22,
+      theme: '雙數太空船',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲完成晒十題雙數太空船大挑戰喇，十位同個位、減法同右邊方位全部過關，真係超級太空數學小博士！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
