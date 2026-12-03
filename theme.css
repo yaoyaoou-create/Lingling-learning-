@@ -1,8 +1,10 @@
-/* =========================================
-   Lingling's K2 Learning Park - Global 3D UI
-   ========================================= */
+/* =========================================================
+   Lingling's K2 Learning Park - Global 3D UI (theme.css v2.0)
+   100% 向下相容 v1.0，舊課件無需修改、絕不破版
+   v2.0 新增：全站共用課堂／測驗精簡排版元件 (.ll-*)
+   ========================================================= */
 
-/* 全域變數：3D 質感與馬卡龍色系 */
+/* 全域變數：3D 質感與馬卡龍色系 (v1.0 完整保留) */
 :root {
     --bg-dots: #FFFDF9;
     --pink-light: #FFF5F5;
@@ -13,17 +15,26 @@
     --green-dark: #2ECC71;
     --blue-light: #E0F2FE;
     --blue-dark: #3498DB;
+
+    /* v2.0 課堂主題可覆寫變數（單頁只需改呢幾行配色） */
+    --ll-page-bg: linear-gradient(135deg, #E0F2FE 0%, #F0F9FF 100%);
+    --ll-card-bg: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+    --ll-card-border: #BAE6FD;
+    --ll-card-shadow: #38BDF8;
+    --ll-accent: #0284C7;
+    --ll-accent-soft: #E0F2FE;
 }
 
-* { 
-    box-sizing: border-box; 
-    user-select: none; 
-    -webkit-user-select: none; 
+* {
+    box-sizing: border-box;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
-    font-family: "PingFang HK", "Microsoft JhengHei", "Chalkboard SE", sans-serif; 
+    font-family: "PingFang HK", "Microsoft JhengHei", "Chalkboard SE", sans-serif;
 }
 
-/* 1. 滿版點點背景 (預設共用) */
+/* 1. 滿版點點背景 (v1.0 完整保留) */
 body {
     margin: 0;
     padding: 16px;
@@ -38,7 +49,7 @@ body {
     justify-content: center;
 }
 
-/* 2. 核心 3D 彈跳積木按鈕 (闖關選項、導航鈕共用) */
+/* 2. 核心 3D 彈跳積木按鈕 (v1.0 完整保留) */
 .btn-3d {
     cursor: pointer;
     border-radius: 18px;
@@ -56,7 +67,7 @@ body {
     border-bottom-width: 4px;
 }
 
-/* 3. 專屬按鈕配色 */
+/* 3. 專屬按鈕配色 (v1.0 完整保留) */
 .nav-btn-pink {
     background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%);
     border-color: #FDA4AF;
@@ -78,10 +89,10 @@ body {
     color: white;
 }
 
-/* 4. Anna 老師專屬面板 */
+/* 4. Anna 老師專屬面板 (v1.0 完整保留) */
 .tutor-banner-3d {
     background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
-    border: 4px solid #FCD34D; 
+    border: 4px solid #FCD34D;
     border-bottom-width: 8px;
     border-bottom-color: #F59E0B;
     border-radius: 24px;
@@ -90,14 +101,14 @@ body {
 
 .stage-box-3d {
     background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%);
-    border: 4px solid #FDA4AF; 
+    border: 4px solid #FDA4AF;
     border-bottom-width: 10px;
     border-bottom-color: #F43F5E;
     border-radius: 36px;
     box-shadow: 0 12px 24px rgba(244, 63, 94, 0.15);
 }
 
-/* 5. 電子書 3D 浮動喇叭與箭頭 */
+/* 5. 電子書 3D 浮動喇叭與箭頭 (v1.0 完整保留) */
 .speaker-3d {
     position: absolute;
     width: 48px;
@@ -114,7 +125,7 @@ body {
     justify-content: center;
     cursor: pointer;
     transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     z-index: 10;
 }
 
@@ -127,7 +138,7 @@ body {
     transform: scale(1.1);
 }
 
-/* 6. 進場驚喜動畫 (Bounce In) */
+/* 6. 進場驚喜動畫 (v1.0 完整保留) */
 .animate-bounce-in {
     animation: bounceIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
@@ -135,4 +146,730 @@ body {
 @keyframes bounceIn {
     0% { opacity: 0; transform: scale(0.8) translateY(20px); }
     100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* =========================================================
+   v2.0 共用瘦身課件系統 (.ll-*)
+   專為 iPad Safari 豎屏緊湊置中、40px 圓點導航、零遮擋設計
+   ========================================================= */
+
+body.ll-app {
+    background: var(--ll-page-bg);
+    justify-content: flex-start;
+    padding: 12px 14px 28px;
+    color: #1E293B;
+}
+
+.ll-shell {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* 頂部導航：標題行與圓點行分離，絕不切字 */
+.ll-topbar {
+    background: rgba(255, 255, 255, 0.92);
+    border: 3px solid var(--ll-card-border);
+    border-bottom-width: 6px;
+    border-bottom-color: var(--ll-card-shadow);
+    border-radius: 22px;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+}
+
+.ll-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ll-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #334155;
+    border: 3px solid #CBD5E1;
+    border-bottom-width: 6px;
+    font-weight: 900;
+    font-size: 0.92rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ll-back-btn:active {
+    transform: translateY(3px);
+    border-bottom-width: 3px;
+}
+
+.ll-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--ll-accent);
+    text-align: center;
+    flex: 1;
+    min-width: 140px;
+}
+
+.ll-aux-btn {
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 3px solid #FCD34D;
+    border-bottom-width: 5px;
+    font-weight: 900;
+    font-size: 0.86rem;
+    cursor: pointer;
+}
+
+.ll-aux-btn:active {
+    transform: translateY(2px);
+    border-bottom-width: 3px;
+}
+
+/* 40px 隨按即跳圓點列 */
+.ll-dots-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ll-dot {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 3px solid #CBD5E1;
+    border-bottom-width: 5px;
+    background: #F8FAFC;
+    color: #475569;
+    font-weight: 900;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease;
+}
+
+.ll-dot:active {
+    transform: translateY(2px);
+}
+
+.ll-dot.current {
+    background: var(--ll-accent);
+    border-color: var(--ll-accent);
+    border-bottom-color: #0F172A;
+    color: #FFFFFF;
+    transform: scale(1.06);
+}
+
+.ll-dot.done-ok {
+    background: #DCFCE7;
+    border-color: #22C55E;
+    color: #166534;
+}
+
+.ll-dot.done-hint {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+    color: #92400E;
+}
+
+/* Anna 老師常駐黃色橫幅（點擊可隨時重聽題目） */
+.ll-anna-banner {
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    border: 4px solid #FCD34D;
+    border-bottom-width: 7px;
+    border-bottom-color: #F59E0B;
+    border-radius: 22px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(245, 158, 11, 0.12);
+}
+
+.ll-anna-banner:active {
+    transform: translateY(2px);
+}
+
+.ll-anna-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    flex: 1;
+}
+
+.ll-anna-avatar {
+    font-size: 2rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.ll-anna-text {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #78350F;
+    line-height: 1.38;
+}
+
+.ll-replay-pill {
+    flex-shrink: 0;
+    background: #FFFFFF;
+    color: #B45309;
+    border: 2px solid #F59E0B;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.88rem;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* 主互動舞台卡片：緊湊置中，嚴禁 space-between 造成大留白 */
+.ll-stage-card {
+    background: var(--ll-card-bg);
+    border: 4px solid var(--ll-card-border);
+    border-bottom-width: 9px;
+    border-bottom-color: var(--ll-card-shadow);
+    border-radius: 28px;
+    padding: 18px 16px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+    width: 100%;
+    text-align: center;
+}
+
+/* 題目上方固定回饋槽（絕不遮擋選項） */
+.ll-feedback-slot {
+    min-height: 36px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ll-feedback-pill {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.98rem;
+    font-weight: 900;
+    animation: bounceIn 0.25s ease;
+}
+
+.ll-feedback-pill.ok {
+    background: #DCFCE7;
+    color: #166534;
+    border: 2px solid #22C55E;
+}
+
+.ll-feedback-pill.hint {
+    background: #FEF3C7;
+    color: #92400E;
+    border: 2px solid #F59E0B;
+}
+
+/* 啟動解鎖畫面（iPad 首次點擊解鎖音頻） */
+.ll-start-card {
+    background: #FFFFFF;
+    border: 4px solid var(--ll-card-border);
+    border-bottom-width: 10px;
+    border-bottom-color: var(--ll-card-shadow);
+    border-radius: 30px;
+    padding: 32px 22px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
+}
+
+.ll-start-emoji {
+    font-size: 4rem;
+    line-height: 1;
+}
+
+.ll-start-title {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #0F172A;
+}
+
+.ll-start-sub {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #64748B;
+}
+
+.ll-primary-btn {
+    padding: 14px 32px;
+    font-size: 1.25rem;
+    border-radius: 22px;
+    border: 3px solid #059669;
+    border-bottom-width: 8px;
+    border-bottom-color: #047857;
+    background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+    color: #FFFFFF;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.ll-primary-btn:active {
+    transform: translateY(4px);
+    border-bottom-width: 4px;
+}
+
+/* 呼吸光暈發音大掣（零死角互動） */
+.ll-pulse-btn {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 112px;
+    min-height: 104px;
+    padding: 12px 22px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #FEF9C3 0%, #FDE68A 100%);
+    border: 4px solid #F59E0B;
+    border-bottom-width: 8px;
+    border-bottom-color: #D97706;
+    color: #78350F;
+    font-weight: 900;
+    cursor: pointer;
+    animation: llPulseGlow 2s infinite;
+}
+
+.ll-pulse-btn:active {
+    transform: translateY(4px);
+    border-bottom-width: 4px;
+}
+
+.ll-pulse-icon {
+    font-size: 2.8rem;
+    line-height: 1;
+}
+
+.ll-pulse-label {
+    font-size: 0.9rem;
+}
+
+@keyframes llPulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+    50% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+}
+
+/* 響應式選項網格 */
+.ll-grid-2 {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ll-grid-3 {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ll-grid-4 {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+/* 3D 選項卡片按鈕 */
+.ll-opt-btn {
+    background: #FFFFFF;
+    border: 4px solid #93C5FD;
+    border-bottom-width: 8px;
+    border-bottom-color: #3B82F6;
+    border-radius: 22px;
+    padding: 14px 10px;
+    min-height: 92px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    color: #1E293B;
+    font-weight: 900;
+    font-size: 1.35rem;
+    transition: transform 0.1s ease;
+}
+
+.ll-opt-btn:active {
+    transform: translateY(4px);
+    border-bottom-width: 4px;
+}
+
+.ll-opt-emoji {
+    font-size: 2.6rem;
+    line-height: 1;
+}
+
+.ll-opt-sub {
+    font-size: 0.95rem;
+    color: #64748B;
+    font-weight: 700;
+}
+
+.ll-opt-btn.correct-pop {
+    background: #DCFCE7 !important;
+    border-color: #22C55E !important;
+    border-bottom-color: #15803D !important;
+    color: #14532D !important;
+    transform: scale(1.04);
+}
+
+.ll-opt-btn.wrong-shake {
+    animation: llShake 0.4s ease;
+    background: #FEF3C7 !important;
+    border-color: #F59E0B !important;
+}
+
+.ll-opt-btn.selected-lit {
+    background: #FEF08A;
+    border-color: #EAB308;
+    border-bottom-color: #CA8A04;
+}
+
+@keyframes llShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-7px); }
+    75% { transform: translateX(7px); }
+}
+
+/* 兩粒口語純事實按鈕（兩粒均即時放煙花） */
+.ll-speak-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 6px;
+}
+
+.ll-fact-btn-self {
+    padding: 14px 12px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+    border: 3px solid #059669;
+    border-bottom-width: 7px;
+    border-bottom-color: #047857;
+    color: #FFFFFF;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.ll-fact-btn-mom {
+    padding: 14px 12px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #60A5FA 0%, #3B82F6 100%);
+    border: 3px solid #2563EB;
+    border-bottom-width: 7px;
+    border-bottom-color: #1D4ED8;
+    color: #FFFFFF;
+    font-size: 1.1rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.ll-fact-btn-self:active,
+.ll-fact-btn-mom:active {
+    transform: translateY(3px);
+    border-bottom-width: 4px;
+}
+
+/* Phonics 3 拍發光節奏鼓 */
+.ll-drum-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.ll-drum-tab {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 3px solid #CBD5E1;
+    border-bottom-width: 5px;
+    background: #FFFFFF;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.ll-drum-tab.active {
+    background: #DBEAFE;
+    border-color: #3B82F6;
+    color: #1D4ED8;
+}
+
+.ll-drum-pad {
+    background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+    border: 4px solid #FB923C;
+    border-bottom-width: 9px;
+    border-bottom-color: #EA580C;
+    border-radius: 24px;
+    padding: 16px 8px;
+    min-height: 118px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    font-weight: 900;
+    color: #9A3412;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.ll-drum-pad.beat-lit {
+    background: linear-gradient(135deg, #FEF08A 0%, #FDE047 100%);
+    border-color: #EAB308;
+    transform: scale(1.09);
+    box-shadow: 0 0 22px rgba(234, 179, 8, 0.75);
+}
+
+/* 中文兒歌逐句跟讀列 */
+.ll-poem-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ll-poem-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #FFFBEB;
+    border: 3px solid #FDE68A;
+    border-radius: 18px;
+    padding: 10px 14px;
+    text-align: left;
+}
+
+.ll-poem-text {
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #1E293B;
+    line-height: 1.4;
+}
+
+.ll-poem-speak-btn {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 3px solid #F59E0B;
+    border-bottom-width: 5px;
+    color: #B45309;
+    font-weight: 900;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.ll-poem-speak-btn:active {
+    transform: translateY(2px);
+}
+
+/* 中文靜音紅圈認字方格牆 */
+.ll-char-wall {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+    gap: 10px;
+}
+
+.ll-char-cell {
+    position: relative;
+    height: 68px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    border: 3px solid #CBD5E1;
+    border-bottom-width: 6px;
+    font-size: 1.85rem;
+    font-weight: 900;
+    color: #0F172A;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ll-char-cell.circled {
+    background: #FFF1F2;
+    border-color: #EF4444;
+    color: #B91C1C;
+    box-shadow: inset 0 0 0 4px #EF4444;
+}
+
+.ll-char-cell.circled::after {
+    content: "⭕";
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    font-size: 1.1rem;
+}
+
+/* 積木拼句 / 英文拼寫槽 */
+.ll-slot-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 10px;
+    width: 100%;
+    background: #F8FAFC;
+    border: 3px dashed #94A3B8;
+    border-radius: 20px;
+}
+
+.ll-tile-btn {
+    padding: 10px 16px;
+    min-width: 52px;
+    border-radius: 16px;
+    background: #FEF9C3;
+    border: 3px solid #FACC15;
+    border-bottom-width: 6px;
+    border-bottom-color: #CA8A04;
+    color: #713F12;
+    font-size: 1.3rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.ll-tile-btn:active {
+    transform: translateY(3px);
+    border-bottom-width: 3px;
+}
+
+.ll-tile-btn.used {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.ll-slot-chip {
+    padding: 8px 14px;
+    min-width: 44px;
+    border-radius: 14px;
+    background: #DBEAFE;
+    border: 3px solid #3B82F6;
+    color: #1E3A8A;
+    font-size: 1.25rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* 結算畫面與暗號區 */
+.ll-result-card {
+    background: #FFFFFF;
+    border: 4px solid #FCD34D;
+    border-bottom-width: 10px;
+    border-bottom-color: #F59E0B;
+    border-radius: 30px;
+    padding: 24px 18px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.ll-cloud-badge {
+    display: inline-block;
+    background: #DCFCE7;
+    color: #166534;
+    border: 2px solid #86EFAC;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    font-weight: 900;
+}
+
+.ll-report-box {
+    width: 100%;
+    text-align: left;
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #334155;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.ll-copy-btn {
+    padding: 12px 24px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
+    border: 3px solid #0369A1;
+    border-bottom-width: 7px;
+    color: #FFFFFF;
+    font-size: 1.05rem;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.ll-copy-btn:active {
+    transform: translateY(3px);
+    border-bottom-width: 4px;
+}
+
+/* 煙花粒子層 */
+.ll-confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.ll-confetti-piece {
+    position: absolute;
+    top: -20px;
+    font-size: 1.6rem;
+    animation: llConfettiFall 1.3s ease-out forwards;
+}
+
+@keyframes llConfettiFall {
+    0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 1; }
+    100% { transform: translateY(85vh) rotate(360deg) scale(1.2); opacity: 0; }
 }
