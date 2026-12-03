@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 23：嘉年華大挑戰 🎢</title>
+  <link rel="stylesheet" href="theme.css?v=2">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=1"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(160deg, #FFF7ED 0%, #FEF3C7 48%, #FCE7F3 100%);
+      color: #431407;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 14px 24px;
+    }
+
+    .top-nav {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid #FDBA74;
+      border-radius: 22px;
+      padding: 10px 14px;
+      box-shadow: 0 6px 0 #FED7AA;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .home-btn {
+      text-decoration: none;
+      background: #FFF7ED;
+      color: #C2410C;
+      border: 2px solid #FDBA74;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 0 #FED7AA;
+      white-space: nowrap;
+    }
+
+    .home-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #FED7AA;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #9A3412;
+      text-align: right;
+    }
+
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .step-dot {
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 999px;
+      border: 2px solid #FDBA74;
+      background: #FFFFFF;
+      color: #9A3412;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #FED7AA;
+      transition: transform 0.12s ease;
+    }
+
+    .step-dot:active {
+      transform: scale(0.94);
+    }
+
+    .step-dot.current {
+      background: #F97316;
+      color: #FFFFFF;
+      border-color: #EA580C;
+      box-shadow: 0 3px 0 #C2410C;
+      transform: scale(1.08);
+    }
+
+    .step-dot.done-ok {
+      background: #22C55E;
+      color: #FFFFFF;
+      border-color: #16A34A;
+      box-shadow: 0 3px 0 #15803D;
+    }
+
+    .step-dot.done-hint {
+      background: #FACC15;
+      color: #713F12;
+      border-color: #EAB308;
+      box-shadow: 0 3px 0 #CA8A04;
+    }
+
+    .stage-card {
+      width: 100%;
+      max-width: 760px;
+      background: #FFFFFF;
+      border: 4px solid #FDBA74;
+      border-radius: 28px;
+      padding: 20px 18px;
+      box-shadow: 0 10px 0 #FED7AA;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .start-inner,
+    .quiz-inner,
+    .result-inner {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .hero-badge {
+      font-size: 4rem;
+      line-height: 1.1;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #C2410C;
+      text-align: center;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 1.08rem;
+      color: #7C2D12;
+      text-align: center;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .primary-btn {
+      background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 36px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #9A3412;
+    }
+
+    .primary-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #9A3412;
+    }
+
+    #feedbackSlot {
+      width: 100%;
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .praise-banner {
+      width: 100%;
+      background: #DCFCE7;
+      border: 3px solid #4ADE80;
+      color: #166534;
+      border-radius: 18px;
+      padding: 10px 14px;
+      font-size: 1.1rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .gentle-hint-box {
+      width: 100%;
+      background: #FEF9C3;
+      border: 3px solid #FACC15;
+      color: #854D0E;
+      border-radius: 18px;
+      padding: 10px 14px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .q-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFF7ED;
+      border: 2px solid #FED7AA;
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+
+    .q-text {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #7C2D12;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .replay-btn {
+      background: #F97316;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #C2410C;
+      white-space: nowrap;
+    }
+
+    .replay-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #C2410C;
+    }
+
+    .visual-box {
+      width: 100%;
+      min-height: 175px;
+      background: #FFFBEB;
+      border: 3px dashed #FDBA74;
+      border-radius: 22px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .options-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .options-grid button,
+    .opt-btn {
+      background: #FFFFFF;
+      color: #9A3412;
+      border: 3px solid #FB923C;
+      border-radius: 20px;
+      padding: 16px 10px;
+      font-size: 1.45rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #FDBA74;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .options-grid button:active,
+    .opt-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #FDBA74;
+    }
+
+    .options-grid button.correct,
+    .opt-btn.correct {
+      background: #22C55E;
+      color: #FFFFFF;
+      border-color: #16A34A;
+      box-shadow: 0 6px 0 #15803D;
+    }
+
+    .options-grid button.wrong-shake,
+    .opt-btn.wrong-shake {
+      animation: shake 0.35s ease;
+      background: #FEF3C7;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* 靜音自主點數實物（絕不顯示數字、絕不報數） */
+    .tap-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      font-size: 2.3rem;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2px solid #FED7AA;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .tap-item.lit {
+      background: #FEF08A;
+      border-color: #EAB308;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.38);
+      transform: scale(1.12);
+    }
+
+    .tap-item.gone {
+      opacity: 0.35;
+      background: #F3F4F6;
+      border-style: dashed;
+      position: relative;
+    }
+
+    .tap-item.gone::after {
+      content: "";
+      position: absolute;
+      width: 44px;
+      height: 4px;
+      background: #EF4444;
+      border-radius: 4px;
+      transform: rotate(-35deg);
+    }
+
+    .tap-tip {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #B45309;
+      background: #FEF3C7;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* 方位箭頭視覺輔助 */
+    .dir-guide {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .dir-pill-left {
+      background: #DBEAFE;
+      color: #1D4ED8;
+      border: 2px solid #93C5FD;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .dir-pill-right {
+      background: #FCE7F3;
+      color: #BE185D;
+      border: 2px solid #F9A8D4;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .dir-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .dir-card {
+      background: #FFFFFF;
+      border: 3px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 12px 16px;
+      min-width: 98px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dir-card.center {
+      border-color: #F59E0B;
+      background: #FEF3C7;
+      transform: scale(1.05);
+    }
+
+    .dir-emoji {
+      font-size: 2.7rem;
+      line-height: 1.1;
+    }
+
+    .dir-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    /* 規律分組框 */
+    .pattern-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pattern-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 18px;
+      border: 3px dashed #F97316;
+      background: #FFFFFF;
+    }
+
+    .pattern-group.g2 {
+      border-color: #EC4899;
+      background: #FDF2F8;
+    }
+
+    .pattern-icon {
+      font-size: 2.2rem;
+    }
+
+    .pattern-q {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #FEF08A;
+      border: 3px solid #EAB308;
+      color: #B45309;
+      font-size: 1.6rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 十位與個位 */
+    .ten-ones-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .ten-bundle {
+      background: #DBEAFE;
+      border: 3px solid #3B82F6;
+      border-radius: 20px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ten-bundle-tag {
+      background: #2563EB;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .ten-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      font-size: 1.55rem;
+    }
+
+    .plus-sign {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #EA580C;
+    }
+
+    .ones-box {
+      background: #FFFFFF;
+      border: 3px dashed #F59E0B;
+      border-radius: 20px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 220px;
+    }
+
+    /* 十格陣（湊十加法 9+2） */
+    .ten-frame-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .ten-frame-box {
+      background: #FFFFFF;
+      border: 3px solid #EF4444;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ten-frame-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 44px);
+      gap: 6px;
+    }
+
+    .tf-cell {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid #FCA5A5;
+      background: #FEF2F2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+    }
+
+    .tf-cell.empty-slot {
+      border: 3px dashed #F97316;
+      background: #FFF7ED;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #EA580C;
+    }
+
+    .tf-label {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #B91C1C;
+    }
+
+    /* 比較相差對齊列 */
+    .compare-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .compare-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 結算表格 */
+    .result-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: #FFFBEB;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .result-table th,
+    .result-table td {
+      border-bottom: 1px solid #FED7AA;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .result-table th {
+      background: #FFEDD5;
+      color: #9A3412;
+      font-weight: 900;
+    }
+
+    .sync-note {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #15803D;
+      background: #DCFCE7;
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .copy-btn {
+      background: #2563EB;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #1D4ED8;
+    }
+
+    .copy-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 #1D4ED8;
+    }
+
+    @media (max-width: 520px) {
+      .options-grid button,
+      .opt-btn {
+        font-size: 1.25rem;
+        padding: 14px 6px;
+      }
+      .q-text {
+        font-size: 1.12rem;
+      }
+      .tap-item {
+        width: 46px;
+        height: 46px;
+        font-size: 1.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-nav">
+    <div class="top-row">
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回主頁</a>
+      <h1 class="page-title">🎢 Maths Day 23：嘉年華大挑戰</h1>
+    </div>
+    <div id="stepDots" class="step-dots"></div>
+  </header>
+
+  <main class="stage-card">
+    <section id="startScreen" class="start-inner">
+      <div class="hero-badge">🎢🎪🎟️</div>
+      <h2 class="hero-title">歡迎嚟到嘉年華大挑戰！</h2>
+      <p class="hero-sub">
+        今日 Anna 老師帶玲玲去嘉年華玩 10 個數學小遊戲：<br>
+        搵右邊公仔、睇半點鐘、數一捆十張獎券，仲有得意嘅「湊十波波池」試玩呀！
+      </p>
+      <button type="button" class="primary-btn" onclick="startQuiz()">🚀 開始嘉年華挑戰</button>
+    </section>
+
+    <section id="quizSection" style="display:none; width:100%;">
+      <div class="quiz-inner">
+        <div id="feedbackSlot"></div>
+        <div class="q-header">
+          <p id="qText" class="q-text"></p>
+          <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+        </div>
+        <div id="visualBox" class="visual-box"></div>
+        <div id="optionsGrid" class="options-grid"></div>
+      </div>
+    </section>
+
+    <section id="resultCard" style="display:none; width:100%;">
+      <div class="result-inner">
+        <div class="hero-badge">🏆🎉🎢</div>
+        <h2 class="hero-title">嘉年華大挑戰圓滿通關！</h2>
+        <p class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</p>
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th>題號</th>
+              <th>技能項目</th>
+              <th>表現</th>
+              <th>耗時</th>
+            </tr>
+          </thead>
+          <tbody id="reportTbody"></tbody>
+        </table>
+        <button id="copyBtn" type="button" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+        <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回主頁睇貼紙</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function renderTapItems(emoji, count, goneCount) {
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const isGone = i >= (count - (goneCount || 0));
+        if (isGone) {
+          html += '<span class="tap-item gone">' + emoji + '</span>';
+        } else {
+          html += '<button type="button" class="tap-item" onclick="toggleBlockLit(this)">' + emoji + '</button>';
+        }
+      }
+      return html;
+    }
+
+    function renderHalfClock(hour) {
+      const cx = 100;
+      const cy = 100;
+      const hourAngleDeg = ((hour + 0.5) / 12) * 360 - 90;
+      const hourRad = hourAngleDeg * Math.PI / 180;
+      const hx = (cx + 42 * Math.cos(hourRad)).toFixed(1);
+      const hy = (cy + 42 * Math.sin(hourRad)).toFixed(1);
+
+      let nums = '';
+      for (let n = 1; n <= 12; n++) {
+        const deg = (n / 12) * 360 - 90;
+        const rad = deg * Math.PI / 180;
+        const nx = (cx + 72 * Math.cos(rad)).toFixed(1);
+        const ny = (cy + 72 * Math.sin(rad) + 6).toFixed(1);
+        const fill = (n === 6) ? '#2563EB' : (n === hour ? '#DC2626' : '#475569');
+        const fw = (n === 6 || n === hour) ? '900' : '700';
+        nums += '<text x="' + nx + '" y="' + ny + '" text-anchor="middle" font-size="16" font-weight="' + fw + '" fill="' + fill + '">' + n + '</text>';
+      }
+
+      return (
+        '<svg width="190" height="190" viewBox="0 0 200 200" aria-label="半點鐘面">' +
+          '<circle cx="100" cy="100" r="92" fill="#FFFFFF" stroke="#F97316" stroke-width="8"/>' +
+          '<circle cx="100" cy="100" r="84" fill="#FFFBEB"/>' +
+          nums +
+          '<rect x="115" y="158" width="28" height="18" rx="8" fill="#DBEAFE"/>' +
+          '<text x="129" y="171" text-anchor="middle" font-size="11" font-weight="900" fill="#1D4ED8">半</text>' +
+          '<line x1="100" y1="100" x2="100" y2="156" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>' +
+          '<line x1="100" y1="100" x2="' + hx + '" y2="' + hy + '" stroke="#DC2626" stroke-width="8" stroke-linecap="round"/>' +
+          '<circle cx="100" cy="100" r="7" fill="#7C2D12"/>' +
+        '</svg>' +
+        '<div class="tap-tip">💡 藍色長針指住 6 就係「半」，紅色短針啱啱行過幾號呀？</div>'
+      );
+    }
+
+    function renderTenOnes(emoji, onesCount, bundleLabel) {
+      let tenIcons = '';
+      for (let i = 0; i < 10; i++) {
+        tenIcons += '<span>' + emoji + '</span>';
+      }
+      return (
+        '<div class="ten-ones-wrap">' +
+          '<div class="ten-bundle">' +
+            '<div class="ten-bundle-tag">' + bundleLabel + '（10）</div>' +
+            '<div class="ten-grid">' + tenIcons + '</div>' +
+          '</div>' +
+          '<div class="plus-sign">＋</div>' +
+          '<div class="ones-box">' + renderTapItems(emoji, onesCount, 0) + '</div>' +
+        '</div>' +
+        '<div class="tap-tip">👆 可以輕輕撳右邊散裝物品自己點數呀</div>'
+      );
+    }
+
+    const quizData = [
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        text: '邊個公仔喺摩天輪嘅「右邊」？',
+        speech: '第一題！嘉年華摩天輪好靚呀，望下左右箭頭，邊個公仔喺摩天輪嘅右邊呀？',
+        hint: '搵下粉紅色「右邊」箭頭嗰邊，摩天輪右手邊坐住邊個公仔呢？',
+        praise: '答啱晒！兔仔就喺摩天輪嘅右邊，搵得好準呀！',
+        options: ['🧸 熊仔', '🎡 摩天輪', '🐰 兔仔'],
+        answer: '🐰 兔仔',
+        render: function () {
+          return (
+            '<div class="dir-guide">' +
+              '<span class="dir-pill-left">⬅️ 左邊</span>' +
+              '<span class="dir-pill-right">右邊 ➡️</span>' +
+            '</div>' +
+            '<div class="dir-row">' +
+              '<div class="dir-card"><span class="dir-emoji">🧸</span><span class="dir-label">熊仔</span></div>' +
+              '<div class="dir-card center"><span class="dir-emoji">🎡</span><span class="dir-label">摩天輪</span></div>' +
+              '<div class="dir-card"><span class="dir-emoji">🐰</span><span class="dir-label">兔仔</span></div>' +
+            '</div>'
+          );
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(2點半)',
+        text: '嘉年華巡遊開始喇！依家係幾點鐘？',
+        speech: '第二題！嘉年華巡遊開始喇，睇下時鐘，藍色長針指住 6，紅色短針行過咗 2 仲未到 3，依家係幾點鐘呀？',
+        hint: '長針指住 6 就係半點，短針啱啱過咗 2，即係幾點半呀？',
+        praise: '好叻女呀！長針指住 6、短針過咗 2，就係 2 點半！',
+        options: ['2點鐘', '2點半', '6點鐘'],
+        answer: '2點半',
+        render: function () {
+          return renderHalfClock(2);
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-1',
+        level: 'L1',
+        reportLabel: '基礎圖形規律(AABB)',
+        text: '睇下兩組彩旗規律，問號要掛邊個？',
+        speech: '第三題！嘉年華掛彩旗，第一組係氣球、氣球、星星、星星，第二組係氣球、氣球、星星，下一個問號要掛邊個呀？',
+        hint: '一齊念下規律：氣球、氣球、星星、星星！依家星星得一個，差多一個咩呢？',
+        praise: '超級醒目！兩個氣球配兩個星星，下一個就係星星！',
+        options: ['🎈 氣球', '⭐ 星星', '🍭 糖果'],
+        answer: '⭐ 星星',
+        render: function () {
+          return (
+            '<div class="pattern-wrap">' +
+              '<div class="pattern-group">' +
+                '<span class="pattern-icon">🎈</span>' +
+                '<span class="pattern-icon">🎈</span>' +
+                '<span class="pattern-icon">⭐</span>' +
+                '<span class="pattern-icon">⭐</span>' +
+              '</div>' +
+              '<div class="pattern-group g2">' +
+                '<span class="pattern-icon">🎈</span>' +
+                '<span class="pattern-icon">🎈</span>' +
+                '<span class="pattern-icon">⭐</span>' +
+                '<span class="pattern-q">?</span>' +
+              '</div>' +
+            '</div>'
+          );
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(13)',
+        text: '左邊一捆 10 張獎券，加埋右邊散裝，一共有幾多張？',
+        speech: '第四題！玲玲贏咗好多獎券呀！左邊一捆有 10 張，右邊仲有幾張散裝，一齊數下，10 之後接著數，一共有幾多張呀？',
+        hint: '左邊已經係 10，試下撳右邊散裝獎券，由 10 接著數：11、12……',
+        praise: '太棒喇！10 加 3 就係 13 張獎券！',
+        options: ['12', '13', '14'],
+        answer: '13',
+        render: function () {
+          return renderTenOnes('🎟️', 3, '一捆獎券');
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-3',
+        level: 'L2',
+        reportLabel: '20以內湊十加法(9+2)',
+        text: '波波池有 9 個紅波再加 2 個黃波，9 + 2 等於幾多？',
+        speech: '第五題！今日試玩新魔法：湊十波波池！左邊盒子有 9 個紅波，爭 1 個就滿 10 格。右邊有 2 個黃波，搬 1 個入去湊滿 10，出面仲剩 1 個，9 加 2 一共有幾多個波呀？',
+        hint: '諗下搬 1 個黃波填滿 10 格，滿咗 10 再加多 1 個，就係幾多呀？',
+        praise: '嘩！玲玲第一次玩湊十加法就識答！9 加 1 變 10，再加 1 就係 11，超犀利！',
+        options: ['10', '11', '12'],
+        answer: '11',
+        render: function () {
+          let cells = '';
+          for (let i = 0; i < 9; i++) {
+            cells += '<div class="tf-cell">🔴</div>';
+          }
+          cells += '<div class="tf-cell empty-slot">缺1</div>';
+          return (
+            '<div class="ten-frame-area">' +
+              '<div class="ten-frame-box">' +
+                '<div class="tf-label">十格盒（9 個紅波）</div>' +
+                '<div class="ten-frame-grid">' + cells + '</div>' +
+              '</div>' +
+              '<div class="plus-sign">＋</div>' +
+              '<div class="ones-box">' + renderTapItems('🟡', 2, 0) + '</div>' +
+            '</div>' +
+            '<div class="tap-tip">✨ 魔法小貼士：搬 1 個黃波去「缺1」湊滿 10，再加剩低嗰 1 個！</div>'
+          );
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(7-2)',
+        text: '攤位原本有 7 個氣球，飛走咗 2 個，仲剩低幾多個？',
+        speech: '第六題！嘉年華原本有 7 個氣球，有 2 個劃咗紅線飛上天喇，數下仲剩低幾多個氣球呀？',
+        hint: '試下用手指逐個撳無劃線嘅氣球，慢慢數一次！',
+        praise: '數得又快又準！7 減 2 仲剩低 5 個氣球！',
+        options: ['4', '5', '6'],
+        answer: '5',
+        render: function () {
+          return (
+            '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:360px;">' +
+              renderTapItems('🎈', 7, 2) +
+            '</div>' +
+            '<div class="tap-tip">👆 撳亮無飛走嘅氣球數一數</div>'
+          );
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(15)',
+        text: '一盒 10 支棉花糖，加埋右邊散裝，一共有幾多支？',
+        speech: '第七題！棉花糖小車開檔喇！左邊一盒有 10 支，右邊仲有幾支散裝，由 10 接著數，一共有幾多支棉花糖呀？',
+        hint: '左邊係 10 支，用手指逐支撳右邊散裝由 11 開始數落去呀！',
+        praise: '好叻女！10 加 5 就係 15 支棉花糖！',
+        options: ['14', '15', '16'],
+        answer: '15',
+        render: function () {
+          return renderTenOnes('🍡', 5, '一盒棉花糖');
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(5點半)',
+        text: '魔術表演開始喇！睇下時鐘依家係幾點鐘？',
+        speech: '第八題！嘉年華魔術表演開始喇！睇下時鐘，藍色長針指住 6，紅色短針啱啱過咗 5，依家係幾點鐘呀？',
+        hint: '長針指住 6 就係半點，望實紅色短針過咗 5 仲未到 6 呀！',
+        praise: '完全掌握半點鐘面喇！答啱係 5 點半！',
+        options: ['5點鐘', '5點半', '6點半'],
+        answer: '5點半',
+        render: function () {
+          return renderHalfClock(5);
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        text: '小食檔開張！邊樣小食喺帳篷嘅「右邊」？',
+        speech: '第九題！行到肚餓喇，望下左右箭頭，邊樣小食喺中間帳篷嘅右邊呀？',
+        hint: '望下粉紅色「右邊」箭頭嗰邊，帳篷右手邊係咩小食呢？',
+        praise: '叻爆！雪糕就喺帳篷嘅右邊，左右方位越嚟越穩固喇！',
+        options: ['🍿 爆谷', '🎪 帳篷', '🍦 雪糕'],
+        answer: '🍦 雪糕',
+        render: function () {
+          return (
+            '<div class="dir-guide">' +
+              '<span class="dir-pill-left">⬅️ 左邊</span>' +
+              '<span class="dir-pill-right">右邊 ➡️</span>' +
+            '</div>' +
+            '<div class="dir-row">' +
+              '<div class="dir-card"><span class="dir-emoji">🍿</span><span class="dir-label">爆谷</span></div>' +
+              '<div class="dir-card center"><span class="dir-emoji">🎪</span><span class="dir-label">帳篷</span></div>' +
+              '<div class="dir-card"><span class="dir-emoji">🍦</span><span class="dir-label">雪糕</span></div>' +
+            '</div>'
+          );
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-3',
+        level: 'L2',
+        reportLabel: '比較相差(多幾個)',
+        text: '黃鴨仔比青蛙仔「多幾多隻」？',
+        speech: '最後一題！嘉年華獎品架上面有 6 隻黃鴨仔，下面有 4 隻青蛙仔，佢哋已經一對一排齊晒，睇下黃鴨仔多出嚟幾多隻呀？',
+        hint: '前面 4 隻鴨仔同青蛙仔都排成一對，數下後面凸出嚟無配對嘅黃鴨仔有幾多隻呀？',
+        praise: '滿分壓軸！6 隻比 4 隻多出 2 隻黃鴨仔，玲玲真係嘉年華小博士！',
+        options: ['1', '2', '3'],
+        answer: '2',
+        render: function () {
+          return (
+            '<div class="compare-box">' +
+              '<div class="compare-row">' + renderTapItems('🦆', 6, 0) + '</div>' +
+              '<div class="compare-row">' + renderTapItems('🐸', 4, 0) + '</div>' +
+            '</div>' +
+            '<div class="tap-tip">👆 數下右邊多出嚟嘅黃鴨仔有幾多隻</div>'
+          );
+        }
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 23,
+      theme: '嘉年華大挑戰',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲完成晒十題嘉年華大挑戰，仲成功試玩湊十波波池，真係超級叻女！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
