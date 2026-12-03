@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文 AI 課堂｜P.5–9 Day 3：兒歌《我長大了》🌱</title>
+  <link rel="stylesheet" href="theme.css?v=2">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=1"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(155deg, #ECFDF5 0%, #FEF9C3 55%, #FFEDD5 100%);
+      --ll-card-bg: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+      --ll-card-border: #86EFAC;
+      --ll-card-shadow: #22C55E;
+      --ll-accent: #15803D;
+      --ll-accent-soft: #DCFCE7;
+    }
+  </style>
+</head>
+<body>
+  <div id="cnApp"></div>
+
+  <script>
+    window.LinglingCnEngine.init({
+      subject: '中文AI課堂',
+      lesson: 'P.5-9 Day 3',
+      term: 'K2-T1',
+      title: 'P.5–9 Day 3：兒歌《我長大了》',
+      subtitle: '今日同 Anna 老師一齊聽音熱身、重溫句式積木，再學讀可愛嘅兒歌《我長大了》同玩靜音紅圈尋寶！',
+      heroEmoji: '🌱',
+      startBtnText: '🔊 開始今日中文課！',
+      backUrl: 'cn-comparing.html?v=1',
+      rate: 0.76,
+      pitch: 1.05,
+      finishSpeech: '嘩！玲玲今日完成晒兒歌我長大了同全部關卡，真係大個女又叻女呀！',
+      stages: [
+        {
+          type: 'listen_pick',
+          dotLabel: '1',
+          dim: 'LIS',
+          skill_id: 'CN-LIS-1',
+          level: 'L1',
+          stageIntro: '第一關：聽音熱身！',
+          questions: [
+            {
+              sceneEmoji: '🦒',
+              bannerText: '留心聽 Anna 老師讀邊個字，點出啱嘅字卡！',
+              speech: '請玲玲搵出，長高嘅「高」字！',
+              options: ['高', '矮', '頭'],
+              answer: '高',
+              hint: '諗下長頸鹿高高嘅個樣，望下邊個字好似一座高樓大廈咁呀！',
+              praise: '答啱咗！呢個就係長高嘅「高」字，好眼力呀！'
+            },
+            {
+              sceneEmoji: '👟',
+              bannerText: '再留心聽一聽，搵出啱嘅詞語卡！',
+              speech: '請玲玲搵出，「雙腳」！',
+              options: ['雙腳', '雙手', '耳朵'],
+              answer: '雙腳',
+              hint: '諗下我哋用咩嚟行路同跑步，搵返有「腳」字嗰張卡啦！',
+              praise: '好叻女呀！呢個就係「雙腳」！'
+            },
+            {
+              sceneEmoji: '👀',
+              bannerText: '最後一題熱身，留心聽清楚！',
+              speech: '請玲玲搵出，「眼睛」！',
+              options: ['眼睛', '鼻子', '嘴巴'],
+              answer: '眼睛',
+              hint: '我哋用嚟睇書、睇世界，有兩個「目」字旁嗰張卡就係喇！',
+              praise: '熱身全對！呢個就係亮晶晶嘅「眼睛」！'
+            }
+          ]
+        },
+        {
+          type: 'sentence_blocks',
+          dotLabel: '2',
+          dim: 'SEN',
+          skill_id: 'CN-SEN-2',
+          level: 'L2',
+          questions: [
+            {
+              bannerText: '留心聽 Anna 老師讀句子，按次序排好積木！',
+              speech: '第二關：句式積木重溫！請玲玲聽清楚，排好呢一句：我的雙腳會跑步。',
+              blocks: ['我的', '雙腳', '會', '跑步。'],
+              praise: '好犀利呀！句子係：我的雙腳會跑步。今日一排就啱！'
+            },
+            {
+              bannerText: '再排多一句！留心聽清楚再按次序點積木！',
+              speech: '下一句：我的眼睛會看書。',
+              blocks: ['我的', '眼睛', '會', '看書。'],
+              praise: '滿分通關！句子係：我的眼睛會看書。玲玲越嚟越叻喇！'
+            }
+          ]
+        },
+        {
+          type: 'poem_read',
+          dotLabel: '3',
+          dim: 'CTX',
+          skill_id: 'CN-CTX-1',
+          level: 'L1',
+          introZh: '第三關：兒歌《我長大了》！可以撳「聽全首兒歌」，或者逐句撳右邊喇叭慢慢跟住讀呀！',
+          lines: [
+            '刷牙、穿衣和走路，',
+            '嬰兒的我不會做，',
+            '現在的我已長高，',
+            '全部一一能做到！'
+          ],
+          nextLabel: '讀完兒歌喇，去紅圈尋寶 ➡️'
+        },
+        {
+          type: 'red_circle',
+          dotLabel: '4',
+          dim: 'REC',
+          skill_id: 'CN-REC-3',
+          level: 'L2',
+          introZh: '最後一關：靜音紅圈認字牆！睇下《我長大了》入面邊啲字你認得，自己大聲讀出嚟再點佢畫個紅圈！',
+          chars: [
+            '刷', '牙', '穿', '衣', '和', '走',
+            '路', '嬰', '兒', '的', '我', '不',
+            '會', '做', '現', '在', '已', '長',
+            '高', '全', '部', '一', '能', '到'
+          ],
+          nextLabel: '圈好晒，完成今日中文課！🏆'
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
