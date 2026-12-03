@@ -3,128 +3,1158 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>中文 AI 課堂｜P.5–9 Day 3：兒歌《我長大了》🌱</title>
+  <title>中文 AI 課堂｜P.5–9 Day 3：句式開口講 ＋ 兒歌《我長大了》🌱</title>
   <link rel="stylesheet" href="theme.css?v=2">
   <script src="report-hub.js?v=4"></script>
-  <script src="cn-engine.js?v=1"></script>
   <style>
-    :root {
-      --ll-page-bg: linear-gradient(155deg, #ECFDF5 0%, #FEF9C3 55%, #FFEDD5 100%);
-      --ll-card-bg: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
-      --ll-card-border: #86EFAC;
-      --ll-card-shadow: #22C55E;
-      --ll-accent: #15803D;
-      --ll-accent-soft: #DCFCE7;
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(155deg, #ECFDF5 0%, #FEF9C3 52%, #FFEDD5 100%);
+      color: #1E293B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 12px 14px 28px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 頂部導航：標題行與 40px 圓點行分離 */
+    .top-bar {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #86EFAC;
+      border-bottom-width: 6px;
+      border-bottom-color: #22C55E;
+      border-radius: 22px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.08);
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-btn {
+      text-decoration: none;
+      background: #F0FDF4;
+      color: #15803D;
+      border: 2px solid #86EFAC;
+      border-bottom-width: 4px;
+      border-bottom-color: #22C55E;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    .back-btn:active {
+      transform: translateY(2px);
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #166534;
+      text-align: right;
+    }
+
+    .step-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-dot {
+      min-width: 40px;
+      min-height: 40px;
+      border-radius: 999px;
+      border: 2px solid #86EFAC;
+      background: #FFFFFF;
+      color: #166534;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #BBF7D0;
+      padding: 0 12px;
+    }
+
+    .step-dot.current {
+      background: #22C55E;
+      color: #FFFFFF;
+      border-color: #16A34A;
+      box-shadow: 0 3px 0 #15803D;
+      transform: scale(1.06);
+    }
+
+    .step-dot.done-ok {
+      background: #FACC15;
+      color: #713F12;
+      border-color: #EAB308;
+      box-shadow: 0 3px 0 #CA8A04;
+    }
+
+    /* Anna 老師常駐橫幅 */
+    .anna-banner {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 3px solid #FCD34D;
+      border-bottom-width: 6px;
+      border-bottom-color: #F59E0B;
+      border-radius: 22px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .anna-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .anna-avatar {
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .anna-text {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #92400E;
+      line-height: 1.4;
+    }
+
+    .replay-pill {
+      background: #F59E0B;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 8px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 #B45309;
+    }
+
+    /* 主舞台卡片（豎屏緊湊置中） */
+    .stage-card {
+      background: #FFFFFF;
+      border: 4px solid #86EFAC;
+      border-bottom-width: 8px;
+      border-bottom-color: #22C55E;
+      border-radius: 28px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.08);
+    }
+
+    .start-wrap,
+    .result-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .hero-emoji {
+      font-size: 4rem;
+      line-height: 1.1;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #166534;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.55;
+    }
+
+    .primary-btn {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 34px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #047857;
+    }
+
+    .primary-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #047857;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    /* 回饋槽固定於題目上方 */
+    .feedback-slot {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feedback-ok {
+      background: #DCFCE7;
+      border: 3px solid #4ADE80;
+      color: #166534;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      animation: popIn 0.3s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* 課本風格句式填空列 */
+    .progress-tag {
+      background: #FEF3C7;
+      color: #B45309;
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .sentence-board {
+      width: 100%;
+      background: #FFFBEB;
+      border: 3px solid #FDE68A;
+      border-radius: 22px;
+      padding: 16px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #1E293B;
+      line-height: 1.4;
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      height: 58px;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 4px dashed #F59E0B;
+      background: #FFFFFF;
+      color: #D97706;
+      font-size: 1.7rem;
+      font-weight: 900;
+      transition: all 0.25s ease;
+    }
+
+    .blank-slot.revealed {
+      border-style: solid;
+      border-color: #16A34A;
+      background: #DCFCE7;
+      color: #15803D;
+      font-size: 2rem;
+      transform: scale(1.08);
+      box-shadow: 0 4px 0 #86EFAC;
+    }
+
+    /* 課本插圖展示框 */
+    .picture-card {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%);
+      border: 4px solid #7DD3FC;
+      border-bottom-width: 8px;
+      border-bottom-color: #38BDF8;
+      border-radius: 26px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .picture-scene {
+      font-size: 5.2rem;
+      line-height: 1.15;
+      filter: drop-shadow(0 6px 8px rgba(15, 23, 42, 0.1));
+    }
+
+    .picture-hint {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0369A1;
+      background: #E0F2FE;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .speak-done-btn {
+      background: linear-gradient(180deg, #FB923C 0%, #F97316 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 32px;
+      font-size: 1.32rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #C2410C;
+    }
+
+    .speak-done-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #C2410C;
+    }
+
+    /* 第 3 關：兒歌《我長大了》逐句跟讀 */
+    .poem-header-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #FEF3C7;
+      border: 3px solid #FCD34D;
+      border-radius: 20px;
+      padding: 12px 16px;
+    }
+
+    .poem-title-txt {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #92400E;
+    }
+
+    .play-all-btn {
+      background: #2563EB;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #1D4ED8;
+    }
+
+    .play-all-btn:active {
+      transform: translateY(2px);
+    }
+
+    .poem-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .poem-line {
+      width: 100%;
+      background: #FFFDF7;
+      border: 3px solid #BBF7D0;
+      border-radius: 20px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .poem-line-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .poem-icon {
+      font-size: 1.9rem;
+    }
+
+    .poem-txt {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #1E293B;
+      letter-spacing: 1px;
+    }
+
+    .line-speak-btn {
+      background: #10B981;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #047857;
+      white-space: nowrap;
+    }
+
+    .line-speak-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* 第 4 關：靜音紅圈認字方格牆 */
+    .wall-tip {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #B45309;
+      background: #FEF3C7;
+      padding: 6px 16px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    .char-wall {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .char-cell {
+      position: relative;
+      height: 68px;
+      border-radius: 18px;
+      border: 3px solid #CBD5E1;
+      border-bottom-width: 6px;
+      background: #FFFFFF;
+      color: #1E293B;
+      font-size: 2rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .char-cell.circled {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #B91C1C;
+    }
+
+    .char-cell.circled::after {
+      content: "⭕";
+      position: absolute;
+      font-size: 2.8rem;
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    /* 結算畫面 */
+    .cloud-badge {
+      background: #DCFCE7;
+      color: #15803D;
+      font-weight: 900;
+      font-size: 0.98rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    .report-box {
+      width: 100%;
+      background: #FFFBEB;
+      border: 2px solid #FDE68A;
+      border-radius: 18px;
+      padding: 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #78350F;
+      white-space: pre-wrap;
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .copy-btn {
+      background: #2563EB;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 26px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #1D4ED8;
+    }
+
+    .copy-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* 煙花層 */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -40px;
+      font-size: 2rem;
+      animation: fallDown 1.3s ease-in forwards;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media (max-width: 520px) {
+      .sentence-board { font-size: 1.6rem; }
+      .blank-slot { min-width: 78px; height: 50px; font-size: 1.45rem; }
+      .poem-txt { font-size: 1.2rem; }
+      .char-wall { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
 </head>
 <body>
-  <div id="cnApp"></div>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-row">
+        <a href="cn-comparing.html?v=1" class="back-btn" onclick="stopAllAudioAndTimers()">🏠 返回單元頁</a>
+        <h1 class="page-title">🌱 P.5–9 Day 3：句式開口講 ＋ 兒歌</h1>
+      </div>
+      <div id="stepDots" class="step-dots"></div>
+    </header>
+
+    <section id="startScreen" class="stage-card">
+      <div class="start-wrap">
+        <div class="hero-emoji">👐🏃‍♀️🌱</div>
+        <h2 class="hero-title">P.5–9 Day 3：我長大了！</h2>
+        <p class="hero-sub">
+          今日跟住課本 P.6 同 P.7 玩四個遊戲：<br>
+          ① 睇圖大聲講「我有一雙……」<br>
+          ② 睇圖答「我的什麼會做什麼？」<br>
+          ③ 逐句跟讀兒歌《我長大了》 ＋ ④ 靜音紅圈認字！
+        </p>
+        <button type="button" class="primary-btn" onclick="startLesson(0)">🔊 開始今日中文課！</button>
+      </div>
+    </section>
+
+    <div id="mainWrap" style="display:none; flex-direction:column; gap:12px;">
+      <div class="anna-banner" onclick="replayCurrentSpeech()">
+        <div class="anna-left">
+          <span class="anna-avatar">👩‍🏫</span>
+          <div id="annaText" class="anna-text">準備好未呀？</div>
+        </div>
+        <span class="replay-pill">🔊 重聽</span>
+      </div>
+
+      <main class="stage-card">
+        <div id="feedbackSlot" class="feedback-slot"></div>
+        <div id="stageBody" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;"></div>
+      </main>
+    </div>
+
+    <section id="resultCard" class="stage-card" style="display:none;">
+      <div class="result-wrap">
+        <div class="hero-emoji">🏆🎉🌱</div>
+        <h2 class="hero-title">好叻女呀！今日中文大成功！</h2>
+        <span class="cloud-badge">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</span>
+        <div id="reportBox" class="report-box"></div>
+        <button id="copyBtn" type="button" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號</button>
+        <a href="cn-comparing.html?v=1" class="back-btn" onclick="stopAllAudioAndTimers()">🏠 返回單元頁</a>
+      </div>
+    </section>
+  </div>
 
   <script>
-    window.LinglingCnEngine.init({
-      subject: '中文AI課堂',
-      lesson: 'P.5-9 Day 3',
-      term: 'K2-T1',
-      title: 'P.5–9 Day 3：兒歌《我長大了》',
-      subtitle: '今日同 Anna 老師一齊聽音熱身、重溫句式積木，再學讀可愛嘅兒歌《我長大了》同玩靜音紅圈尋寶！',
-      heroEmoji: '🌱',
-      startBtnText: '🔊 開始今日中文課！',
-      backUrl: 'cn-comparing.html?v=1',
-      rate: 0.76,
-      pitch: 1.05,
-      finishSpeech: '嘩！玲玲今日完成晒兒歌我長大了同全部關卡，真係大個女又叻女呀！',
-      stages: [
-        {
-          type: 'listen_pick',
-          dotLabel: '1',
-          dim: 'LIS',
-          skill_id: 'CN-LIS-1',
-          level: 'L1',
-          stageIntro: '第一關：聽音熱身！',
-          questions: [
-            {
-              sceneEmoji: '🦒',
-              bannerText: '留心聽 Anna 老師讀邊個字，點出啱嘅字卡！',
-              speech: '請玲玲搵出，長高嘅「高」字！',
-              options: ['高', '矮', '頭'],
-              answer: '高',
-              hint: '諗下長頸鹿高高嘅個樣，望下邊個字好似一座高樓大廈咁呀！',
-              praise: '答啱咗！呢個就係長高嘅「高」字，好眼力呀！'
-            },
-            {
-              sceneEmoji: '👟',
-              bannerText: '再留心聽一聽，搵出啱嘅詞語卡！',
-              speech: '請玲玲搵出，「雙腳」！',
-              options: ['雙腳', '雙手', '耳朵'],
-              answer: '雙腳',
-              hint: '諗下我哋用咩嚟行路同跑步，搵返有「腳」字嗰張卡啦！',
-              praise: '好叻女呀！呢個就係「雙腳」！'
-            },
-            {
-              sceneEmoji: '👀',
-              bannerText: '最後一題熱身，留心聽清楚！',
-              speech: '請玲玲搵出，「眼睛」！',
-              options: ['眼睛', '鼻子', '嘴巴'],
-              answer: '眼睛',
-              hint: '我哋用嚟睇書、睇世界，有兩個「目」字旁嗰張卡就係喇！',
-              praise: '熱身全對！呢個就係亮晶晶嘅「眼睛」！'
-            }
-          ]
-        },
-        {
-          type: 'sentence_blocks',
-          dotLabel: '2',
-          dim: 'SEN',
-          skill_id: 'CN-SEN-2',
-          level: 'L2',
-          questions: [
-            {
-              bannerText: '留心聽 Anna 老師讀句子，按次序排好積木！',
-              speech: '第二關：句式積木重溫！請玲玲聽清楚，排好呢一句：我的雙腳會跑步。',
-              blocks: ['我的', '雙腳', '會', '跑步。'],
-              praise: '好犀利呀！句子係：我的雙腳會跑步。今日一排就啱！'
-            },
-            {
-              bannerText: '再排多一句！留心聽清楚再按次序點積木！',
-              speech: '下一句：我的眼睛會看書。',
-              blocks: ['我的', '眼睛', '會', '看書。'],
-              praise: '滿分通關！句子係：我的眼睛會看書。玲玲越嚟越叻喇！'
-            }
-          ]
-        },
-        {
-          type: 'poem_read',
-          dotLabel: '3',
-          dim: 'CTX',
-          skill_id: 'CN-CTX-1',
-          level: 'L1',
-          introZh: '第三關：兒歌《我長大了》！可以撳「聽全首兒歌」，或者逐句撳右邊喇叭慢慢跟住讀呀！',
-          lines: [
-            '刷牙、穿衣和走路，',
-            '嬰兒的我不會做，',
-            '現在的我已長高，',
-            '全部一一能做到！'
-          ],
-          nextLabel: '讀完兒歌喇，去紅圈尋寶 ➡️'
-        },
-        {
-          type: 'red_circle',
-          dotLabel: '4',
-          dim: 'REC',
-          skill_id: 'CN-REC-3',
-          level: 'L2',
-          introZh: '最後一關：靜音紅圈認字牆！睇下《我長大了》入面邊啲字你認得，自己大聲讀出嚟再點佢畫個紅圈！',
-          chars: [
-            '刷', '牙', '穿', '衣', '和', '走',
-            '路', '嬰', '兒', '的', '我', '不',
-            '會', '做', '現', '在', '已', '長',
-            '高', '全', '部', '一', '能', '到'
-          ],
-          nextLabel: '圈好晒，完成今日中文課！🏆'
+    // 防 iPad Safari 垃圾回收語音池 + 場次隔離鎖
+    window.utterancePool = window.utterancePool || [];
+
+    let speakToken = 0;
+    let speakDelayTimer = null;
+    let activeTimer = null;
+    let fallbackTimer = null;
+
+    let started = false;
+    let stageIdx = 0;
+    let subIdx = 0;
+    let locked = false;
+    let stageStartMs = 0;
+    let originalSpeech = '';
+    let finalReportText = '';
+    let dotButtons = [];
+
+    const stageDone = [false, false, false, false];
+    const circledSet = {};
+    const stageTimes = { s1: 0, s2: 0, s3: 0, s4: 0 };
+
+    // 輕快點擊音效（靜音紅圈認字用，絕不讀字）
+    let audioCtx = null;
+    function playTapPop() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(560, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(840, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.11, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.09);
+      } catch (e) {}
+    }
+
+    function stopAllAudioAndTimers() {
+      speakToken++;
+      if (speakDelayTimer) { clearTimeout(speakDelayTimer); speakDelayTimer = null; }
+      if (activeTimer) { clearTimeout(activeTimer); activeTimer = null; }
+      if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakCantonese(text, onDone, customRate) {
+      stopAllAudioAndTimers();
+      const myToken = speakToken;
+      const safeText = String(text || '');
+      if (!window.speechSynthesis || !safeText) {
+        if (onDone) {
+          activeTimer = setTimeout(function () {
+            activeTimer = null;
+            if (myToken !== speakToken) return;
+            onDone();
+          }, 800);
         }
-      ]
+        return;
+      }
+
+      // 動態保險秒數公式，確保長句 100% 播完不被截斷
+      const fallbackMs = Math.max(12000, safeText.length * 480 + 3000);
+
+      speakDelayTimer = setTimeout(function () {
+        speakDelayTimer = null;
+        if (myToken !== speakToken) return;
+
+        const u = new SpeechSynthesisUtterance(safeText);
+        u.lang = 'zh-HK';
+        u.rate = typeof customRate === 'number' ? customRate : 0.76;
+        u.pitch = 1.05;
+
+        const voices = window.speechSynthesis.getVoices();
+        const hk = voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('zh-hk') !== -1; }) ||
+                   voices.find(function (v) { return v.lang && v.lang.toLowerCase().indexOf('yue') !== -1; });
+        if (hk) u.voice = hk;
+
+        window.utterancePool.push(u);
+        if (window.utterancePool.length > 20) window.utterancePool.shift();
+
+        let finished = false;
+        function doneOnce() {
+          if (myToken !== speakToken || finished) return;
+          finished = true;
+          if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+          if (onDone) {
+            activeTimer = setTimeout(function () {
+              activeTimer = null;
+              if (myToken !== speakToken) return;
+              onDone();
+            }, 700);
+          }
+        }
+
+        u.onend = doneOnce;
+        u.onerror = doneOnce;
+        if (onDone) fallbackTimer = setTimeout(doneOnce, fallbackMs);
+
+        try { window.speechSynthesis.speak(u); } catch (e) { doneOnce(); }
+      }, 90);
+    }
+
+    function replayCurrentSpeech() {
+      if (originalSpeech) speakCantonese(originalSpeech);
+    }
+
+    function launchFireworks() {
+      let layer = document.getElementById('confettiLayer');
+      if (!layer) {
+        layer = document.createElement('div');
+        layer.id = 'confettiLayer';
+        layer.className = 'confetti-layer';
+        document.body.appendChild(layer);
+      }
+      const icons = ['🌟', '🎉', '✨', '🌱', '💖', '🎊'];
+      for (let i = 0; i < 16; i++) {
+        const sp = document.createElement('span');
+        sp.className = 'confetti-piece';
+        sp.textContent = icons[i % icons.length];
+        sp.style.left = (6 + Math.random() * 88) + '%';
+        sp.style.animationDelay = (Math.random() * 0.25) + 's';
+        layer.appendChild(sp);
+        setTimeout(function () { sp.remove(); }, 1500);
+      }
+    }
+
+    // 課本 P.6 句式 1 數據：我有一雙（身體部份）。
+    const stage1Items = [
+      {
+        scene: '👐',
+        hint: '睇下下面幅圖，大聲講出完整句子！',
+        answer: '手',
+        questionSpeech: '睇下下面幅圖，我有一雙咩呀？玲玲自己大聲講出嚟，講完就撳下面粒大掣！',
+        revealSpeech: '手！我有一雙手！好叻女呀！'
+      },
+      {
+        scene: '👀',
+        hint: '睇下呢幅圖，我有一雙咩呀？',
+        answer: '眼睛',
+        questionSpeech: '下一幅圖！我有一雙咩呀？大聲讀出嚟啦！',
+        revealSpeech: '眼睛！我有一雙眼睛！讀得好大聲呀！'
+      },
+      {
+        scene: '🦶🦶',
+        hint: '最後一幅圖，大聲講出嚟啦！',
+        answer: '腳',
+        questionSpeech: '最後一幅圖！我有一雙咩呀？自己大聲講出嚟啦！',
+        revealSpeech: '腳！我有一雙腳！全部都讀得好準呀！'
+      }
+    ];
+
+    // 課本 P.6 句式 2 數據：我的（身體部份）會（動作）。
+    const stage2Items = [
+      {
+        scene: '🏃‍♀️💨',
+        hint: '睇下小朋友做緊咩動作？大聲答出嚟！',
+        blank1: '雙腳',
+        blank2: '跑步',
+        questionSpeech: '睇下幅圖，小朋友跑得好快呀！我嘅咩嘢會做咩呀？玲玲自己答出嚟，答完就撳大掣睇答案！',
+        revealSpeech: '公佈答案！我的雙腳會跑步！答啱晒，好犀利呀！'
+      },
+      {
+        scene: '🤸‍♀️⬆️',
+        hint: '睇下小朋友跳到好高！大聲答出嚟！',
+        blank1: '雙腳',
+        blank2: '跳高',
+        questionSpeech: '下一幅圖！小朋友跳到好高呀，我嘅咩嘢會做咩呀？自己答出嚟啦！',
+        revealSpeech: '公佈答案！我的雙腳會跳高！好叻女呀！'
+      },
+      {
+        scene: '👧📖',
+        hint: '睇下小朋友坐定定睇書！大聲答出嚟！',
+        blank1: '眼睛',
+        blank2: '看書',
+        questionSpeech: '最後一幅圖！小朋友好專心睇緊書呀，我嘅咩嘢會做咩呀？大聲答出嚟啦！',
+        revealSpeech: '公佈答案！我的眼睛會看書！三幅圖全部答晒，太棒喇！'
+      }
+    ];
+
+    // 課本 P.7 兒歌《我長大了》
+    const poemLines = [
+      { icon: '🪥👕🚶‍♀️', text: '刷牙、穿衣和走路，' },
+      { icon: '👶🍼', text: '嬰兒的我不會做，' },
+      { icon: '📏🦒', text: '現在的我已長高，' },
+      { icon: '🌟💪', text: '全部一一能做到！' }
+    ];
+
+    // 課本 P.7 靜音紅圈認字牆（含標題「大、了」及全首兒歌不重複漢字）
+    const redCircleChars = [
+      '大', '我', '長', '高', '不',
+      '一', '和', '的', '會', '走',
+      '路', '衣', '穿', '刷', '牙',
+      '嬰', '兒', '做', '現', '在',
+      '已', '全', '部', '能', '到', '了'
+    ];
+
+    // 頂部進度圓點：初始化只建一次 DOM，絕不重建
+    function initDots() {
+      const container = document.getElementById('stepDots');
+      const labels = ['1 句式一', '2 句式二', '3 兒歌', '4 紅圈'];
+      container.innerHTML = '';
+      dotButtons = [];
+      labels.forEach(function (lbl, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'step-dot';
+        btn.textContent = lbl;
+        btn.addEventListener('click', function () {
+          if (!started) startLesson(idx);
+          else jumpToStage(idx);
+        });
+        container.appendChild(btn);
+        dotButtons.push(btn);
+      });
+      updateDots();
+    }
+
+    function updateDots() {
+      const inResult = document.getElementById('resultCard').style.display === 'flex';
+      dotButtons.forEach(function (btn, idx) {
+        btn.classList.remove('current', 'done-ok');
+        if (started && !inResult && idx === stageIdx) btn.classList.add('current');
+        else if (stageDone[idx]) btn.classList.add('done-ok');
+      });
+    }
+
+    function startLesson(idx) {
+      started = true;
+      document.getElementById('startScreen').style.display = 'none';
+      document.getElementById('resultCard').style.display = 'none';
+      document.getElementById('mainWrap').style.display = 'flex';
+      jumpToStage(typeof idx === 'number' ? idx : 0);
+    }
+
+    function jumpToStage(idx) {
+      stopAllAudioAndTimers();
+      locked = false;
+      if (idx >= 4) {
+        finishLesson();
+        return;
+      }
+      stageIdx = idx;
+      subIdx = 0;
+      stageStartMs = Date.now();
+      document.getElementById('feedbackSlot').innerHTML = '';
+      updateDots();
+      renderStage();
+    }
+
+    function setAnna(text, speech) {
+      document.getElementById('annaText').textContent = text;
+      originalSpeech = speech || text;
+    }
+
+    function renderStage() {
+      const body = document.getElementById('stageBody');
+      body.innerHTML = '';
+      document.getElementById('feedbackSlot').innerHTML = '';
+
+      if (stageIdx === 0) renderStage1(body);
+      else if (stageIdx === 1) renderStage2(body);
+      else if (stageIdx === 2) renderStage3(body);
+      else if (stageIdx === 3) renderStage4(body);
+    }
+
+    // 第 1 關：我有一雙 [   ] 。
+    function renderStage1(body) {
+      const item = stage1Items[subIdx];
+      const introPrefix = subIdx === 0 ? '第一關：睇圖講句子！' : '';
+      const fullSpeech = introPrefix + item.questionSpeech;
+      setAnna('睇下下面幅圖，大聲講出：「我有一雙……」', item.questionSpeech);
+      speakCantonese(fullSpeech);
+
+      body.innerHTML =
+        '<div class="progress-tag">第一關 · 第 ' + (subIdx + 1) + ' / ' + stage1Items.length + ' 題</div>' +
+        '<div class="sentence-board">' +
+          '<span>我有一雙</span>' +
+          '<span id="s1Blank" class="blank-slot">？</span>' +
+          '<span>。</span>' +
+        '</div>' +
+        '<div class="picture-card">' +
+          '<div class="picture-scene">' + item.scene + '</div>' +
+          '<div class="picture-hint">' + item.hint + '</div>' +
+        '</div>' +
+        '<button type="button" id="s1RevealBtn" class="speak-done-btn">🌟 我已經讀出嚟喇！</button>';
+
+      document.getElementById('s1RevealBtn').addEventListener('click', function () {
+        if (locked) return;
+        locked = true;
+        this.disabled = true;
+
+        const blank = document.getElementById('s1Blank');
+        blank.textContent = item.answer;
+        blank.classList.add('revealed');
+
+        document.getElementById('feedbackSlot').innerHTML =
+          '<div class="feedback-ok">🌟 我有一雙「' + item.answer + '」！</div>';
+        launchFireworks();
+
+        speakCantonese(item.revealSpeech, function () {
+          locked = false;
+          if (subIdx + 1 < stage1Items.length) {
+            subIdx++;
+            renderStage();
+          } else {
+            stageDone[0] = true;
+            stageTimes.s1 = Math.max(1, Math.round((Date.now() - stageStartMs) / 1000));
+            jumpToStage(1);
+          }
+        });
+      });
+    }
+
+    // 第 2 關：我的 [   ] 會 [   ] 。
+    function renderStage2(body) {
+      const item = stage2Items[subIdx];
+      const introPrefix = subIdx === 0 ? '第二關：睇圖答問題！' : '';
+      const fullSpeech = introPrefix + item.questionSpeech;
+      setAnna('睇下下面幅圖，我嘅咩嘢會做咩呀？', item.questionSpeech);
+      speakCantonese(fullSpeech);
+
+      body.innerHTML =
+        '<div class="progress-tag">第二關 · 第 ' + (subIdx + 1) + ' / ' + stage2Items.length + ' 題</div>' +
+        '<div class="sentence-board">' +
+          '<span>我的</span>' +
+          '<span id="s2Blank1" class="blank-slot">？</span>' +
+          '<span>會</span>' +
+          '<span id="s2Blank2" class="blank-slot">？</span>' +
+          '<span>。</span>' +
+        '</div>' +
+        '<div class="picture-card">' +
+          '<div class="picture-scene">' + item.scene + '</div>' +
+          '<div class="picture-hint">' + item.hint + '</div>' +
+        '</div>' +
+        '<button type="button" id="s2RevealBtn" class="speak-done-btn">🌟 我答咗出嚟喇！公佈答案</button>';
+
+      document.getElementById('s2RevealBtn').addEventListener('click', function () {
+        if (locked) return;
+        locked = true;
+        this.disabled = true;
+
+        const b1 = document.getElementById('s2Blank1');
+        const b2 = document.getElementById('s2Blank2');
+        b1.textContent = item.blank1;
+        b2.textContent = item.blank2;
+        b1.classList.add('revealed');
+        b2.classList.add('revealed');
+
+        document.getElementById('feedbackSlot').innerHTML =
+          '<div class="feedback-ok">🎉 我的「' + item.blank1 + '」會「' + item.blank2 + '」！</div>';
+        launchFireworks();
+
+        speakCantonese(item.revealSpeech, function () {
+          locked = false;
+          if (subIdx + 1 < stage2Items.length) {
+            subIdx++;
+            renderStage();
+          } else {
+            stageDone[1] = true;
+            stageTimes.s2 = Math.max(1, Math.round((Date.now() - stageStartMs) / 1000));
+            jumpToStage(2);
+          }
+        });
+      });
+    }
+
+    // 第 3 關：兒歌《我長大了》逐句跟讀
+    function renderStage3(body) {
+      const fullPoem = '我長大了。' + poemLines.map(function (l) { return l.text; }).join('');
+      const intro = '第三關：一齊學讀兒歌《我長大了》！可以撳聽全首，或者逐句撳右邊喇叭慢慢跟住讀呀！';
+      setAnna('撳「🎵 聽全首兒歌」，或者逐句撳右邊喇叭慢慢跟讀！', fullPoem);
+      speakCantonese(intro);
+
+      const header = document.createElement('div');
+      header.className = 'poem-header-bar';
+      header.innerHTML =
+        '<span class="poem-title-txt">🌱 兒歌：《我長大了》</span>' +
+        '<button type="button" class="play-all-btn" id="playAllPoemBtn">🎵 聽全首兒歌</button>';
+      body.appendChild(header);
+
+      document.getElementById('playAllPoemBtn').addEventListener('click', function () {
+        speakCantonese(fullPoem, null, 0.78);
+      });
+
+      const list = document.createElement('div');
+      list.className = 'poem-list';
+      poemLines.forEach(function (line) {
+        const row = document.createElement('div');
+        row.className = 'poem-line';
+        row.innerHTML =
+          '<div class="poem-line-left">' +
+            '<span class="poem-icon">' + line.icon + '</span>' +
+            '<span class="poem-txt">' + line.text + '</span>' +
+          '</div>';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'line-speak-btn';
+        btn.textContent = '🔊 聽呢句';
+        btn.addEventListener('click', function () {
+          speakCantonese(line.text, null, 0.78);
+        });
+        row.appendChild(btn);
+        list.appendChild(row);
+      });
+      body.appendChild(list);
+
+      const nextBtn = document.createElement('button');
+      nextBtn.type = 'button';
+      nextBtn.className = 'primary-btn';
+      nextBtn.textContent = '讀完兒歌喇，去紅圈尋寶 ➡️';
+      nextBtn.addEventListener('click', function () {
+        stageDone[2] = true;
+        stageTimes.s3 = Math.max(1, Math.round((Date.now() - stageStartMs) / 1000));
+        jumpToStage(3);
+      });
+      body.appendChild(nextBtn);
+    }
+
+    // 第 4 關：靜音紅圈認字牆（絕不發聲讀字）
+    function renderStage4(body) {
+      const intro = '最後一關：靜音紅圈認字牆！睇下《我長大了》入面邊啲字你認得，自己大聲讀出嚟再點佢畫個紅圈！';
+      setAnna('自己大聲讀出認得嘅字，再點佢畫紅圈 ⭕（再點可取消）', intro);
+      speakCantonese(intro);
+
+      const tip = document.createElement('div');
+      tip.className = 'wall-tip';
+      tip.textContent = '🤫 靜音自讀時間：識邊個字就圈邊個，零壓力呀！';
+      body.appendChild(tip);
+
+      const wall = document.createElement('div');
+      wall.className = 'char-wall';
+      redCircleChars.forEach(function (ch) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'char-cell' + (circledSet[ch] ? ' circled' : '');
+        cell.textContent = ch;
+        cell.addEventListener('click', function () {
+          playTapPop();
+          if (circledSet[ch]) {
+            delete circledSet[ch];
+            cell.classList.remove('circled');
+          } else {
+            circledSet[ch] = true;
+            cell.classList.add('circled');
+          }
+        });
+        wall.appendChild(cell);
+      });
+      body.appendChild(wall);
+
+      const doneBtn = document.createElement('button');
+      doneBtn.type = 'button';
+      doneBtn.className = 'primary-btn';
+      doneBtn.textContent = '圈好晒，完成今日中文課！🏆';
+      doneBtn.addEventListener('click', function () {
+        stageDone[3] = true;
+        stageTimes.s4 = Math.max(1, Math.round((Date.now() - stageStartMs) / 1000));
+        finishLesson();
+      });
+      body.appendChild(doneBtn);
+    }
+
+    function finishLesson() {
+      stopAllAudioAndTimers();
+      document.getElementById('mainWrap').style.display = 'none';
+      document.getElementById('resultCard').style.display = 'flex';
+      updateDots();
+      launchFireworks();
+
+      const circledArr = redCircleChars.filter(function (ch) { return !!circledSet[ch]; });
+      const s1Sec = stageTimes.s1 || 10;
+      const s2Sec = stageTimes.s2 || 10;
+      const s3Sec = stageTimes.s3 || 15;
+      const s4Sec = stageTimes.s4 || 15;
+
+      const skillStats = [
+        { dim: 'SEN', skill_id: 'CN-SEN-1', level: 'L1', total: 3, correct: 3, avg_sec: Number((s1Sec / 3).toFixed(1)) },
+        { dim: 'SEN', skill_id: 'CN-SEN-2', level: 'L2', total: 3, correct: 3, avg_sec: Number((s2Sec / 3).toFixed(1)) },
+        { dim: 'CTX', skill_id: 'CN-CTX-1', level: 'L1', total: 1, correct: 1, avg_sec: s3Sec },
+        { dim: 'REC', skill_id: 'CN-REC-3', level: 'L2', total: redCircleChars.length, correct: circledArr.length, avg_sec: Number((s4Sec / Math.max(1, circledArr.length)).toFixed(1)) }
+      ];
+
+      finalReportText =
+        '【中文課堂回報】P.5-9 Day 3 (cn-p5-p9-d3.html) | ' +
+        '句式一開口講: ' + s1Sec + 's(3/3完成) | ' +
+        '句式二睇圖答: ' + s2Sec + 's(3/3完成) | ' +
+        '兒歌《我長大了》跟讀: ' + s3Sec + 's | ' +
+        '靜音圈字: ' + s4Sec + 's(圈出' + circledArr.length + '字) | ' +
+        '圈出識字清單: ' + (circledArr.length ? circledArr.join('、') : '無');
+
+      document.getElementById('reportBox').textContent = finalReportText;
+
+      if (window.LinglingReport && typeof window.LinglingReport.save === 'function') {
+        window.LinglingReport.save(
+          '中文AI課堂',
+          'P.5-9 Day 3',
+          finalReportText,
+          {
+            term: 'K2-T1',
+            skill_stats: skillStats,
+            circled_chars: circledArr,
+            error_words: []
+          }
+        );
+      }
+
+      speakCantonese('嘩！玲玲今日好叻女呀，自己睇圖講晒全部句式，又讀完兒歌我長大了，超級棒！');
+    }
+
+    function copyReportCode() {
+      if (!finalReportText) return;
+      const btn = document.getElementById('copyBtn');
+      const done = function () {
+        btn.textContent = '✅ 已複製進度暗號！';
+        setTimeout(function () { btn.textContent = '📋 一鍵複製進度暗號'; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(finalReportText).then(done).catch(function () {});
+      }
+    }
+
+    window.addEventListener('pagehide', stopAllAudioAndTimers);
+    window.addEventListener('beforeunload', stopAllAudioAndTimers);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopAllAudioAndTimers();
     });
+
+    initDots();
   </script>
 </body>
 </html>
