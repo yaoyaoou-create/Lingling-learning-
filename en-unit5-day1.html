@@ -2,500 +2,1427 @@
 <html lang="zh-HK">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Unit 5 Day 1 · 冰火四季兒歌課 (summer / hot / winter / cold)</title>
-  <link rel="stylesheet" href="theme.css?v=3">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>玲玲學習樂園 — Unit 5 Day 1: 冰火四季兒歌課</title>
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
   <style>
-    * { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
-    body { display: block !important; }
-    .u5-song-grid {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    @media (max-width: 560px) {
-      .u5-song-grid { grid-template-columns: 1fr; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: "PingFang HK", "Noto Sans TC", "Rounded Mplus 1c", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #f0f9ff 100%);
+      color: #0f172a;
+      overflow-x: hidden;
     }
-    .u5-verse-card {
-      border-radius: 22px;
-      padding: 14px;
+
+    body {
+      display: block !important;
+      padding-bottom: 36px;
+    }
+
+    /* Start Overlay */
+    #startOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #0ea5e9 100%);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      border: 3px solid transparent;
-      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.08);
-    }
-    .u5-verse-card.summer {
-      background: linear-gradient(180deg, #FEF9C3 0%, #FFEDD5 100%);
-      border-color: #F59E0B;
-    }
-    .u5-verse-card.winter {
-      background: linear-gradient(180deg, #E0F2FE 0%, #DBEAFE 100%);
-      border-color: #38BDF8;
-    }
-    .u5-verse-head {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .u5-verse-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #0F172A;
-    }
-    .u5-action-tag {
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.85);
-      color: #334155;
-    }
-    .u5-lyric-btn {
-      width: 100%;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.92);
-      border: 2px solid rgba(148, 163, 184, 0.35);
-      border-radius: 14px;
-      padding: 9px 12px;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #0369A1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      transition: transform 0.12s ease;
-    }
-    .u5-lyric-btn:active { transform: scale(0.97); }
-    .u5-song-controls {
-      display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      color: #ffffff;
+    }
+
+    .overlay-card {
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      border-radius: 32px;
+      padding: 32px 24px;
+      max-width: 440px;
       width: 100%;
+      box-shadow: 0 18px 40px rgba(3, 105, 161, 0.35);
+      border: 4px solid #7dd3fc;
     }
-    .u5-stop-btn {
-      background: #F1F5F9;
-      color: #475569;
-      border: 2px solid #CBD5E1;
-      border-radius: 999px;
-      padding: 12px 20px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .u5-scene-badge {
-      font-size: 3.1rem;
+
+    .overlay-emoji {
+      font-size: 4.2rem;
       line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .overlay-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #0369a1;
+      margin: 0 0 8px;
+    }
+
+    .overlay-sub {
+      font-size: 1.05rem;
+      color: #475569;
+      margin: 0 0 24px;
+      line-height: 1.5;
+    }
+
+    /* 3D Buttons */
+    .btn-3d {
+      border: none;
+      border-radius: 22px;
+      font-weight: 900;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      font-family: inherit;
+    }
+
+    .btn-3d:active {
+      transform: translateY(4px);
+    }
+
+    .btn-start {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      color: #ffffff;
+      font-size: 1.45rem;
+      padding: 16px 36px;
+      width: 100%;
+      box-shadow: 0 7px 0 #b45309, 0 12px 20px rgba(245, 158, 11, 0.35);
+      text-shadow: 0 2px 2px rgba(180, 83, 9, 0.35);
+    }
+    .btn-start:active {
+      box-shadow: 0 3px 0 #b45309;
+    }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #ffffff;
+      padding: 13px 22px;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 0 #0369a1;
+    }
+    .btn-blue:active { box-shadow: 0 2px 0 #0369a1; }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      color: #ffffff;
+      padding: 14px 22px;
+      font-size: 1.12rem;
+      box-shadow: 0 6px 0 #15803d;
+    }
+    .btn-green:active { box-shadow: 0 2px 0 #15803d; }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      color: #ffffff;
+      padding: 14px 22px;
+      font-size: 1.12rem;
+      box-shadow: 0 6px 0 #92400e;
+    }
+    .btn-amber:active { box-shadow: 0 2px 0 #92400e; }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+      color: #ffffff;
+      padding: 13px 22px;
+      font-size: 1.08rem;
+      box-shadow: 0 6px 0 #9d174d;
+    }
+    .btn-pink:active { box-shadow: 0 2px 0 #9d174d; }
+
+    .btn-gray {
+      background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 100%);
+      color: #334155;
+      padding: 12px 20px;
+      font-size: 1.02rem;
+      box-shadow: 0 5px 0 #94a3b8;
+    }
+    .btn-gray:active { box-shadow: 0 2px 0 #94a3b8; }
+
+    /* Top Navigation Bar */
+    .top-bar {
+      background: linear-gradient(180deg, #0369a1 0%, #0c4a6e 100%);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 12px rgba(12, 74, 110, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-back {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .nav-back:active { transform: scale(0.96); }
+
+    .stage-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      flex: 1 1 auto;
+    }
+
+    .stage-pill {
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .stage-pill.active {
+      background: #fde047;
+      color: #0c4a6e;
+      border-color: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+      transform: scale(1.04);
+    }
+
+    .stage-pill.done {
+      background: #4ade80;
+      color: #052e16;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 14px 20px;
+    }
+
+    /* Anna Teacher Banner */
+    .anna-banner {
+      background: linear-gradient(180deg, #fef9c3 0%, #fef08a 100%);
+      border: 3px solid #facc15;
+      border-radius: 22px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 5px 0 rgba(234, 179, 8, 0.28);
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: transform 0.1s ease;
+    }
+    .anna-banner:active { transform: scale(0.985); }
+
+    .anna-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #713f12;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .anna-replay-tag {
+      background: #ffffff;
+      color: #a16207;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 2px solid #fde047;
+      white-space: nowrap;
+    }
+
+    /* Celebration Bar (above stage, never blocks cards) */
+    #celebrationBar {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .celeb-pill {
+      background: linear-gradient(90deg, #dcfce7 0%, #fef9c3 50%, #dcfce7 100%);
+      border: 3px solid #22c55e;
+      color: #166534;
+      font-size: 1.1rem;
+      font-weight: 900;
+      padding: 8px 20px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.22);
+      animation: popIn 0.25s ease;
+      text-align: center;
+    }
+
+    .celeb-pill.gentle {
+      background: #ffedd5;
+      border-color: #fb923c;
+      color: #9a3412;
+      box-shadow: 0 4px 12px rgba(251, 146, 60, 0.2);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Stage Card */
+    .stage-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #7dd3fc;
+      border-radius: 28px;
+      padding: 18px 16px;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.12);
+    }
+
+    .stage-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0369a1;
+      text-align: center;
+      margin: 0 0 14px;
+    }
+
+    /* Stage 1: Song */
+    .song-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .verses-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 560px) {
+      .verses-grid { grid-template-columns: 1fr; }
+    }
+
+    .verse-box {
+      border-radius: 22px;
+      padding: 14px;
+      border: 3px solid transparent;
+    }
+
+    .verse-box.summer {
+      background: linear-gradient(180deg, #fef9c3 0%, #ffedd5 100%);
+      border-color: #f59e0b;
+    }
+
+    .verse-box.winter {
+      background: linear-gradient(180deg, #e0f2fe 0%, #dbeafe 100%);
+      border-color: #38bdf8;
+    }
+
+    .verse-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .verse-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    .action-badge {
+      background: rgba(255, 255, 255, 0.9);
+      color: #334155;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .lyric-lines {
+      background: rgba(255, 255, 255, 0.82);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0369a1;
+      line-height: 1.65;
+    }
+
+    .lyric-hl-hot { color: #d97706; font-weight: 900; }
+    .lyric-hl-cold { color: #0284c7; font-weight: 900; }
+
+    /* Stage 2: Vocab 4 Cards */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .vocab-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+      border: 3px solid #bae6fd;
+      border-radius: 24px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #7dd3fc;
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .vocab-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #7dd3fc;
+    }
+
+    .vocab-card.active {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
+      border-color: #f59e0b;
+      box-shadow: 0 7px 0 #d97706;
+    }
+
+    .vocab-emoji {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .vocab-word {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #0c4a6e;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .vocab-mnemonic {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 12px;
+      padding: 6px 8px;
+      line-height: 1.35;
+    }
+
+    /* Stage 3: Phonics Letter Blocks */
+    .word-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .word-tab {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+      border-radius: 16px;
+      padding: 9px 16px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .word-tab.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0369a1;
+      box-shadow: 0 4px 0 #075985;
+    }
+
+    .blocks-stage {
+      text-align: center;
+      padding: 12px 6px 18px;
+    }
+
+    .blocks-emoji {
+      font-size: 3.6rem;
+      margin-bottom: 10px;
+    }
+
+    .letter-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 20px;
+    }
+
+    .letter-block {
+      width: 62px;
+      height: 68px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+      border: 3px solid #38bdf8;
+      color: #0369a1;
+      font-size: 2rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #0284c7;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .letter-block:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #0284c7;
+    }
+
+    .letter-block.lit {
+      background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+      border-color: #d97706;
+      color: #713f12;
+      box-shadow: 0 6px 0 #b45309;
+      transform: scale(1.08);
+    }
+
+    /* Stage 4: Speaking */
+    .speak-box {
+      text-align: center;
+      padding: 10px 8px;
+    }
+
+    .progress-sub {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .speak-emoji {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .speak-sentence {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #0c4a6e;
+      background: #f0f9ff;
+      border: 3px solid #bae6fd;
+      border-radius: 22px;
+      padding: 16px 14px;
+      margin: 0 auto 16px;
+      max-width: 540px;
+      line-height: 1.4;
+    }
+
+    .speak-reply {
+      display: block;
+      margin-top: 6px;
+      color: #15803d;
+      font-size: 1.45rem;
+    }
+
+    .speak-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Stage 5: Listening */
+    .listen-top {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .listen-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .listen-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 3px solid #bae6fd;
+      border-radius: 24px;
+      padding: 20px 12px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #7dd3fc;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .listen-card:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #7dd3fc;
+    }
+
+    .listen-card.correct {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%);
+      border-color: #22c55e;
+      box-shadow: 0 7px 0 #16a34a;
+    }
+
+    .listen-card.wrong {
+      background: #ffedd5;
+      border-color: #fb923c;
+      animation: shake 0.3s ease;
+    }
+
+    .listen-emoji {
+      font-size: 3.8rem;
+      line-height: 1.1;
+    }
+
+    .listen-reveal {
+      margin-top: 8px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #166534;
+      min-height: 26px;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    /* Final Summary */
+    .summary-box {
+      text-align: center;
+      padding: 12px 8px;
+    }
+
+    .summary-trophy {
+      font-size: 4.5rem;
+      margin-bottom: 8px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .stat-tile {
+      background: #f0f9ff;
+      border: 3px solid #bae6fd;
+      border-radius: 20px;
+      padding: 14px 10px;
+    }
+
+    .stat-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .stat-val {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #0369a1;
+      margin-top: 4px;
+    }
+
+    .sync-badge {
+      background: #dcfce7;
+      border: 2px solid #4ade80;
+      color: #166534;
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin: 14px 0 18px;
+      display: inline-block;
+    }
+
+    .stage-footer {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Confetti Container */
+    #confettiLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9000;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      animation: confettiFall 1.1s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) rotate(540deg) scale(0.7); opacity: 0; }
     }
   </style>
 </head>
 <body>
-  <div id="enApp"></div>
 
-  <script src="voice-engine.js?v=1"></script>
-  <script src="report-hub.js?v=4"></script>
-  <script src="en-engine.js?v=2"></script>
+  <!-- Start Overlay -->
+  <div id="startOverlay">
+    <div class="overlay-card">
+      <div class="overlay-emoji">☀️⛄</div>
+      <h1 class="overlay-title">Unit 5 Day 1 · 冰火四季兒歌課</h1>
+      <p class="overlay-sub">先唱 P.21 原版兒歌做動作，再學 <b>summer / hot / winter / cold</b> 同玩聽音尋寶！</p>
+      <button type="button" class="btn-3d btn-start" id="startBtn">🔊 開始上堂！</button>
+    </div>
+  </div>
+
+  <!-- Confetti Layer -->
+  <div id="confettiLayer"></div>
+
+  <!-- Deep-blue Top Navigation Bar -->
+  <header class="top-bar">
+    <button type="button" class="nav-back" id="backBtn">🏠 返回</button>
+    <div class="stage-pills" id="stagePills">
+      <button type="button" class="stage-pill" data-stage="1">🎵 1.兒歌</button>
+      <button type="button" class="stage-pill" data-stage="2">🖼️ 2.認讀</button>
+      <button type="button" class="stage-pill" data-stage="3">🧩 3.積木</button>
+      <button type="button" class="stage-pill" data-stage="4">🗣️ 4.開口</button>
+      <button type="button" class="stage-pill" data-stage="5">👂 5.尋寶</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Persistent Yellow Anna Teacher Banner -->
+    <div class="anna-banner" id="annaBanner" role="button" tabindex="0">
+      <div class="anna-text" id="annaText">👩‍🏫 Anna 老師：準備好就一齊開始今日嘅冰火四季課堂啦！</div>
+      <span class="anna-replay-tag">🔊 重播</span>
+    </div>
+
+    <!-- Celebration Bar (above stage, never blocks cards) -->
+    <div id="celebrationBar"></div>
+
+    <!-- Main Stage Area -->
+    <section class="stage-card" id="stageContainer"></section>
+  </main>
+
   <script>
-    window.LinglingEnEngine.init({
-      subject: '英文AI課堂',
-      lesson: 'Unit 5 Day 1',
-      title: 'Unit 5 Day 1 · 冰火四季兒歌課',
-      subtitle: '先唱 P.21 原版兒歌做動作，再認識 summer / hot / winter / cold！',
-      heroEmoji: '☀️⛄',
-      startBtnText: '🔊 開始上課！',
-      backUrl: 'en-unit5.html',
-      term: 'K2-T1',
-      finishSpeech: '嘩！玲玲今日學識晒 summer、hot、winter 同 cold，仲唱得好開心，超級叻女呀！',
-      audioMap: {
-        song: 'en-u5-song.mp3',
-        summer: 'en-summer.mp3',
-        hot: 'en-hot.mp3',
-        winter: 'en-winter.mp3',
-        cold: 'en-cold.mp3',
-        it_is_summer: 'en-it-is-summer.mp3',
-        it_is_hot: 'en-it-is-hot.mp3',
-        it_is_winter: 'en-it-is-winter.mp3',
-        it_is_cold: 'en-it-is-cold.mp3',
-        do_you_like_summer: 'en-do-you-like-summer.mp3',
-        do_you_like_winter: 'en-do-you-like-winter.mp3',
-        letter_c: 'en-c.mp3',
-        letter_d: 'en-d.mp3',
-        letter_e: 'en-e.mp3',
-        letter_h: 'en-h.mp3',
-        letter_i: 'en-i.mp3',
-        letter_l: 'en-l.mp3',
-        letter_m: 'en-m.mp3',
-        letter_n: 'en-n.mp3',
-        letter_o: 'en-o.mp3',
-        letter_r: 'en-r.mp3',
-        letter_s: 'en-s.mp3',
-        letter_t: 'en-t.mp3',
-        letter_u: 'en-u.mp3',
-        letter_w: 'en-w.mp3'
-      },
-      stages: [
-        {
-          type: 'custom',
-          dotLabel: '🎵',
-          render: function (body, api) {
-            var intro = '歡迎嚟到 Unit 5！先同媽媽一齊播 P.21 原版兒歌，一邊唱一邊做游水抹汗同打冷震動作啦！';
-            api.setAnna(intro, function () {
-              api.stop();
-              api.voice.playZh(intro);
-            });
-            api.voice.playZh(intro);
+    (function () {
+      'use strict';
 
-            var controls = document.createElement('div');
-            controls.className = 'u5-song-controls';
-
-            var playSongBtn = document.createElement('button');
-            playSongBtn.type = 'button';
-            playSongBtn.className = 'll-copy-btn';
-            playSongBtn.textContent = '🎵 播放 P.21 原版兒歌';
-            playSongBtn.addEventListener('click', function () {
-              api.stop();
-              api.setFeedback('🎵 播歌中！跟住節奏一齊唱同做動作！', 'ok');
-              api.voice.playMp3(api.audioFile('song'), function () {
-                api.fireworks();
-                api.setFeedback('🌟 唱得好棒呀！可以點下面句子再聽，或者去下一關！', 'ok');
-              });
-            });
-
-            var stopSongBtn = document.createElement('button');
-            stopSongBtn.type = 'button';
-            stopSongBtn.className = 'u5-stop-btn';
-            stopSongBtn.textContent = '⏹️ 停歌';
-            stopSongBtn.addEventListener('click', function () {
-              api.stop();
-              api.setFeedback('', '');
-            });
-
-            controls.appendChild(playSongBtn);
-            controls.appendChild(stopSongBtn);
-            body.appendChild(controls);
-
-            var grid = document.createElement('div');
-            grid.className = 'u5-song-grid';
-
-            var verses = [
-              {
-                cls: 'summer',
-                title: '☀️ Summer · Hot',
-                action: '動作：游水＋抹汗 🏊',
-                lines: [
-                  { text: 'It is summer.', audio: 'it_is_summer' },
-                  { text: 'It is hot.', audio: 'it_is_hot' },
-                  { text: 'Do you like summer? Yes, I do.', audio: 'do_you_like_summer' }
-                ]
-              },
-              {
-                cls: 'winter',
-                title: '❄️ Winter · Cold',
-                action: '動作：抱實打冷震 🥶',
-                lines: [
-                  { text: 'It is winter.', audio: 'it_is_winter' },
-                  { text: 'It is cold.', audio: 'it_is_cold' },
-                  { text: 'Do you like winter? Yes, I do.', audio: 'do_you_like_winter' }
-                ]
-              }
-            ];
-
-            verses.forEach(function (v) {
-              var card = document.createElement('div');
-              card.className = 'u5-verse-card ' + v.cls;
-              card.innerHTML =
-                '<div class="u5-verse-head">' +
-                  '<span class="u5-verse-title">' + v.title + '</span>' +
-                  '<span class="u5-action-tag">' + v.action + '</span>' +
-                '</div>';
-
-              v.lines.forEach(function (ln) {
-                var b = document.createElement('button');
-                b.type = 'button';
-                b.className = 'u5-lyric-btn';
-                b.innerHTML = '<span>' + ln.text + '</span><span>🔊</span>';
-                b.addEventListener('click', function () {
-                  api.stop();
-                  api.voice.playMp3(api.audioFile(ln.audio));
-                });
-                card.appendChild(b);
-              });
-
-              grid.appendChild(card);
-            });
-
-            body.appendChild(grid);
-
-            var nextBtn = document.createElement('button');
-            nextBtn.type = 'button';
-            nextBtn.className = 'll-primary-btn';
-            nextBtn.textContent = '唱完熱身歌，學新字 ➡️';
-            nextBtn.addEventListener('click', function () {
-              api.next(false);
-            });
-            body.appendChild(nextBtn);
+      // Safe wrapper for window.LinglingVoice (STRICTLY NO AudioContext / English speechSynthesis)
+      var Voice = {
+        unlock: function () {
+          if (window.LinglingVoice && typeof window.LinglingVoice.unlock === 'function') {
+            window.LinglingVoice.unlock();
           }
         },
-        {
-          type: 'vocab',
-          dotLabel: '1',
-          dim: 'VOC',
-          skill_id: 'EN-VOC-1',
-          level: 'L1',
-          introZh: '點一點下面四張冰火大圖卡，睇住字母形狀記住佢哋嘅英文！',
-          nextLabel: '記熟四個字，玩字母積木 ➡️',
-          items: [
-            {
-              word: 'summer',
-              sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>',
-              audio: 'summer',
-              mnemonic: 's 似海浪、中間 mm 似游水波浪',
-              tipZh: '夏天 summer！前面彎彎 s 好似海浪，中間兩個 m 好似游水嘅波浪咁！'
-            },
-            {
-              word: 'hot',
-              sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>',
-              audio: 'hot',
-              mnemonic: '中間圓圓 o 好似火辣辣大太陽',
-              tipZh: '好熱 hot！中間圓碌碌嘅 o 好似個火辣辣大太陽，熱到要抹汗呀！'
-            },
-            {
-              word: 'winter',
-              sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>',
-              audio: 'winter',
-              mnemonic: '開頭 w 好似兩座鋪滿雪嘅冰山',
-              tipZh: '冬天 winter！最前面個 w 好似兩座鋪滿白雪嘅冰山咁！'
-            },
-            {
-              word: 'cold',
-              sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>',
-              audio: 'cold',
-              mnemonic: '開頭彎彎 c 好似凍到縮埋一舊',
-              tipZh: '好凍 cold！開頭彎彎哋嘅 c 好似凍到縮埋一舊打冷震咁！'
-            }
-          ]
+        stop: function () {
+          if (window.LinglingVoice && typeof window.LinglingVoice.stop === 'function') {
+            window.LinglingVoice.stop();
+          }
         },
-        {
-          type: 'phonics_blocks',
-          dotLabel: '2',
-          dim: 'VOC',
-          skill_id: 'EN-VOC-1',
-          level: 'L1',
-          items: [
-            {
-              word: 'hot',
-              sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>',
-              audio: 'hot',
-              introZh: '逐粒點下 hot 嘅字母積木，聽下每個字母嘅聲音！',
-              letters: [
-                { char: 'h', audio: 'letter_h' },
-                { char: 'o', audio: 'letter_o' },
-                { char: 't', audio: 'letter_t' }
-              ]
-            },
-            {
-              word: 'cold',
-              sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>',
-              audio: 'cold',
-              introZh: '逐粒點下 cold 嘅字母積木，記住開頭彎彎嘅 c！',
-              letters: [
-                { char: 'c', audio: 'letter_c' },
-                { char: 'o', audio: 'letter_o' },
-                { char: 'l', audio: 'letter_l' },
-                { char: 'd', audio: 'letter_d' }
-              ]
-            },
-            {
-              word: 'summer',
-              sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>',
-              audio: 'summer',
-              introZh: '點下 summer 嘅字母積木，搵出中間兩個波浪 m！',
-              letters: [
-                { char: 's', audio: 'letter_s' },
-                { char: 'u', audio: 'letter_u' },
-                { char: 'm', audio: 'letter_m' },
-                { char: 'm', audio: 'letter_m' },
-                { char: 'e', audio: 'letter_e' },
-                { char: 'r', audio: 'letter_r' }
-              ]
-            },
-            {
-              word: 'winter',
-              sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>',
-              audio: 'winter',
-              introZh: '點下 winter 嘅字母積木，記住開頭兩座雪山 w！',
-              letters: [
-                { char: 'w', audio: 'letter_w' },
-                { char: 'i', audio: 'letter_i' },
-                { char: 'n', audio: 'letter_n' },
-                { char: 't', audio: 'letter_t' },
-                { char: 'e', audio: 'letter_e' },
-                { char: 'r', audio: 'letter_r' }
-              ]
-            }
-          ]
+        playZh: function (text, onEnd) {
+          if (window.LinglingVoice && typeof window.LinglingVoice.playZh === 'function') {
+            window.LinglingVoice.playZh(text, onEnd);
+          } else if (typeof onEnd === 'function') {
+            setTimeout(onEnd, 400);
+          }
         },
-        {
-          type: 'speaking',
-          dotLabel: '3',
-          dim: 'SPK',
-          skill_id: 'EN-SPK-2',
-          level: 'L2',
-          items: [
-            {
-              text: 'It is summer.',
-              sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>',
-              audio: 'it_is_summer',
-              skill_id: 'EN-SPK-2',
-              level: 'L2',
-              introZh: '微笑講嘢！聽完示範之後，大聲讀出呢一句畀媽媽聽！'
-            },
-            {
-              text: 'It is hot.',
-              sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>',
-              audio: 'it_is_hot',
-              skill_id: 'EN-SPK-2',
-              level: 'L2',
-              introZh: '一路做抹汗動作，一路大聲讀出嚟！'
-            },
-            {
-              text: 'Do you like summer? Yes, I do.',
-              sceneHtml: '<span class="u5-scene-badge">😊☀️</span>',
-              audio: 'do_you_like_summer',
-              skill_id: 'EN-SPK-2',
-              level: 'L2',
-              introZh: '微笑對答時間！聽完示範，同媽媽一問一答或者自己讀出嚟！'
-            },
-            {
-              text: 'It is winter.',
-              sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>',
-              audio: 'it_is_winter',
-              skill_id: 'EN-SPK-2',
-              level: 'L2',
-              introZh: '嚟到冬天喇！聽完示範，大聲讀出呢一句！'
-            },
-            {
-              text: 'It is cold.',
-              sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>',
-              audio: 'it_is_cold',
-              skill_id: 'EN-SPK-2',
-              level: 'L2',
-              introZh: '一路抱實身體打冷震，一路大聲讀出嚟！'
-            },
-            {
-              text: 'Do you like winter? Yes, I do.',
-              sceneHtml: '<span class="u5-scene-badge">😊❄️</span>',
-              audio: 'do_you_like_winter',
-              skill_id: 'EN-SPK-2',
-              level: 'L2',
-              introZh: '最後一句微笑對答！聽完示範，大聲讀畀媽媽聽！'
-            }
-          ]
+        playMp3: function (filename, onEnd) {
+          if (window.LinglingVoice && typeof window.LinglingVoice.playMp3 === 'function') {
+            window.LinglingVoice.playMp3(filename, onEnd);
+          } else if (typeof onEnd === 'function') {
+            setTimeout(onEnd, 400);
+          }
         },
-        {
-          type: 'listen_pick',
-          dotLabel: '4',
-          dim: 'LIS',
-          skill_id: 'EN-LIS-1',
-          level: 'L1',
-          questions: [
-            {
-              audio: 'summer',
-              answer: 'summer',
-              revealText: 'summer',
-              dim: 'LIS',
-              skill_id: 'EN-LIS-1',
-              level: 'L1',
-              promptZh: '留心聽下英文聲音，揀出啱嘅圖卡啦！',
-              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
-              options: [
-                { value: 'summer', sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>' },
-                { value: 'winter', sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>' }
-              ]
-            },
-            {
-              audio: 'cold',
-              answer: 'cold',
-              revealText: 'cold',
-              dim: 'LIS',
-              skill_id: 'EN-LIS-1',
-              level: 'L1',
-              promptZh: '留心聽下英文聲音，揀出啱嘅圖卡啦！',
-              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
-              options: [
-                { value: 'hot', sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>' },
-                { value: 'cold', sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>' }
-              ]
-            },
-            {
-              audio: 'hot',
-              answer: 'hot',
-              revealText: 'hot',
-              dim: 'LIS',
-              skill_id: 'EN-LIS-1',
-              level: 'L1',
-              promptZh: '留心聽下英文聲音，揀出啱嘅圖卡啦！',
-              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
-              options: [
-                { value: 'hot', sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>' },
-                { value: 'cold', sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>' }
-              ]
-            },
-            {
-              audio: 'winter',
-              answer: 'winter',
-              revealText: 'winter',
-              dim: 'LIS',
-              skill_id: 'EN-LIS-1',
-              level: 'L1',
-              promptZh: '留心聽下英文聲音，揀出啱嘅圖卡啦！',
-              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
-              options: [
-                { value: 'summer', sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>' },
-                { value: 'winter', sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>' }
-              ]
-            },
-            {
-              audio: 'it_is_summer',
-              answer: 'It is summer.',
-              revealText: 'It is summer.',
-              dim: 'QNA',
-              skill_id: 'EN-QNA-2',
-              level: 'L2',
-              promptZh: '留心聽下完整英文句子，揀出啱嘅場景圖卡啦！',
-              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
-              options: [
-                { value: 'It is winter.', sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>' },
-                { value: 'It is summer.', sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>' }
-              ]
-            },
-            {
-              audio: 'it_is_cold',
-              answer: 'It is cold.',
-              revealText: 'It is cold.',
-              dim: 'QNA',
-              skill_id: 'EN-QNA-2',
-              level: 'L2',
-              promptZh: '最後一題！留心聽下完整英文句子，揀出啱嘅場景圖卡啦！',
-              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
-              options: [
-                { value: 'It is cold.', sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>' },
-                { value: 'It is hot.', sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>' }
-              ]
-            }
-          ]
+        playHybrid: function (zhText, filename, onEnd) {
+          if (window.LinglingVoice && typeof window.LinglingVoice.playHybrid === 'function') {
+            window.LinglingVoice.playHybrid(zhText, filename, onEnd);
+          } else if (typeof onEnd === 'function') {
+            setTimeout(onEnd, 400);
+          }
+        },
+        playQueue: function (items, onEnd) {
+          if (window.LinglingVoice && typeof window.LinglingVoice.playQueue === 'function') {
+            window.LinglingVoice.playQueue(items, onEnd);
+          } else if (typeof onEnd === 'function') {
+            setTimeout(onEnd, 400);
+          }
         }
-      ]
-    });
+      };
+
+      // Core Lesson Data
+      var VOCAB_LIST = [
+        {
+          word: 'summer',
+          emoji: '☀️',
+          mp3: 'en-summer.mp3',
+          mnemonic: '兩個 m 好似熱辣辣嘅海浪',
+          zhTip: 'summer 係夏天！中間兩個 m 好似熱辣辣嘅海浪咁！'
+        },
+        {
+          word: 'hot',
+          emoji: '🥵',
+          mp3: 'en-hot.mp3',
+          mnemonic: '中間個 o 好似火辣辣大太陽',
+          zhTip: 'hot 係好熱！中間個 o 好似個火辣辣大太陽咁！'
+        },
+        {
+          word: 'winter',
+          emoji: '⛄',
+          mp3: 'en-winter.mp3',
+          mnemonic: '開頭個 w 好似雪山尖尖',
+          zhTip: 'winter 係冬天！開頭個 w 好似兩座雪山尖尖咁！'
+        },
+        {
+          word: 'cold',
+          emoji: '🥶',
+          mp3: 'en-cold.mp3',
+          mnemonic: '開頭個 c 好似凍到縮埋一舊',
+          zhTip: 'cold 係好凍！開頭個 c 好似凍到縮埋一舊咁！'
+        }
+      ];
+
+      var SPEAKING_ITEMS = [
+        {
+          text: 'It is summer.',
+          reply: '',
+          emoji: '☀️🏊',
+          queue: [{ type: 'mp3', file: 'en-it-is-summer.mp3' }],
+          zhGuide: '第一句！先聽示範，再微笑大聲讀出嚟畀媽媽聽！'
+        },
+        {
+          text: 'It is hot.',
+          reply: '',
+          emoji: '🥵🔥',
+          queue: [{ type: 'mp3', file: 'en-it-is-hot.mp3' }],
+          zhGuide: '第二句！一路做抹汗動作，一路讀出嚟！'
+        },
+        {
+          text: 'It is winter.',
+          reply: '',
+          emoji: '⛄❄️',
+          queue: [{ type: 'mp3', file: 'en-it-is-winter.mp3' }],
+          zhGuide: '第三句！嚟到冬天喇，聽完示範大聲讀出嚟！'
+        },
+        {
+          text: 'It is cold.',
+          reply: '',
+          emoji: '🥶🧥',
+          queue: [{ type: 'mp3', file: 'en-it-is-cold.mp3' }],
+          zhGuide: '第四句！一路抱實身體打冷震，一路讀出嚟！'
+        },
+        {
+          text: 'Do you like summer?',
+          reply: 'Yes, I do.',
+          emoji: '😊☀️',
+          queue: [
+            { type: 'mp3', file: 'en-do-you-like-summer.mp3' },
+            { type: 'mp3', file: 'en-yes-i-do.mp3' }
+          ],
+          zhGuide: '第五句！微笑對答時間，同媽媽一問一答或者自己讀晒兩句！'
+        },
+        {
+          text: 'Do you like winter?',
+          reply: 'Yes, I do.',
+          emoji: '😊❄️',
+          queue: [
+            { type: 'mp3', file: 'en-do-you-like-winter.mp3' },
+            { type: 'mp3', file: 'en-yes-i-do.mp3' }
+          ],
+          zhGuide: '最後一句微笑對答！聽完示範，大聲讀畀媽媽聽！'
+        }
+      ];
+
+      // Stage 5: STRICT ZERO SPOILER listening questions
+      var LISTEN_QUESTIONS = [
+        { key: 'summer', label: 'summer', mp3: 'en-summer.mp3', skill: 'EN-LIS-1' },
+        { key: 'hot', label: 'hot', mp3: 'en-hot.mp3', skill: 'EN-LIS-1' },
+        { key: 'winter', label: 'winter', mp3: 'en-winter.mp3', skill: 'EN-LIS-1' },
+        { key: 'cold', label: 'cold', mp3: 'en-cold.mp3', skill: 'EN-LIS-1' },
+        { key: 'summer', label: 'It is summer.', mp3: 'en-it-is-summer.mp3', skill: 'EN-QNA-2' },
+        { key: 'cold', label: 'It is cold.', mp3: 'en-it-is-cold.mp3', skill: 'EN-QNA-2' }
+      ];
+
+      var LISTEN_OPTIONS = [
+        { key: 'summer', emoji: '☀️🏊' },
+        { key: 'hot', emoji: '🥵🔥' },
+        { key: 'winter', emoji: '⛄❄️' },
+        { key: 'cold', emoji: '🥶🧥' }
+      ];
+
+      // App State
+      var state = {
+        stage: 1,
+        completedStages: {},
+        currentAnnaZh: '',
+        activeVocabWord: '',
+        blockWordIndex: 0,
+        speakIndex: 0,
+        speakIndependent: 0,
+        speakGuided: 0,
+        speakLocked: false,
+        listenIndex: 0,
+        listenScore: 0,
+        listenFirstTry: true,
+        listenLocked: false,
+        skillStats: {
+          'EN-SPK-2': { correct: 0, total: 6 },
+          'EN-LIS-1': { correct: 0, total: 4 },
+          'EN-QNA-2': { correct: 0, total: 2 }
+        },
+        errorWords: [],
+        reportSaved: false
+      };
+
+      // DOM References
+      var startOverlay = document.getElementById('startOverlay');
+      var startBtn = document.getElementById('startBtn');
+      var backBtn = document.getElementById('backBtn');
+      var stagePills = document.querySelectorAll('.stage-pill');
+      var annaBanner = document.getElementById('annaBanner');
+      var annaText = document.getElementById('annaText');
+      var celebrationBar = document.getElementById('celebrationBar');
+      var stageContainer = document.getElementById('stageContainer');
+      var confettiLayer = document.getElementById('confettiLayer');
+
+      // Helpers
+      function setAnna(text, autoPlay) {
+        state.currentAnnaZh = text;
+        annaText.textContent = '👩‍🏫 Anna 老師：' + text;
+        if (autoPlay) {
+          Voice.stop();
+          Voice.playZh(text);
+        }
+      }
+
+      function showCelebration(msg, isGentle) {
+        celebrationBar.innerHTML = '';
+        if (!msg) return;
+        var pill = document.createElement('div');
+        pill.className = 'celeb-pill' + (isGentle ? ' gentle' : '');
+        pill.textContent = msg;
+        celebrationBar.appendChild(pill);
+      }
+
+      function burstConfetti() {
+        var colors = ['#f59e0b', '#38bdf8', '#4ade80', '#f472b6', '#a855f7', '#fde047'];
+        var cx = window.innerWidth / 2;
+        var cy = Math.min(260, window.innerHeight * 0.32);
+        for (var i = 0; i < 28; i++) {
+          var el = document.createElement('div');
+          el.className = 'confetti-piece';
+          var angle = (Math.PI * 2 * i) / 28 + (Math.random() * 0.3);
+          var dist = 90 + Math.random() * 140;
+          el.style.left = cx + 'px';
+          el.style.top = cy + 'px';
+          el.style.background = colors[i % colors.length];
+          el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          el.style.setProperty('--dy', (Math.sin(angle) * dist + 70) + 'px');
+          confettiLayer.appendChild(el);
+          (function (node) {
+            setTimeout(function () {
+              if (node.parentNode) node.parentNode.removeChild(node);
+            }, 1150);
+          })(el);
+        }
+      }
+
+      function updatePills() {
+        stagePills.forEach(function (pill) {
+          var s = Number(pill.getAttribute('data-stage'));
+          pill.classList.remove('active', 'done');
+          if (state.stage === s) {
+            pill.classList.add('active');
+          } else if (state.completedStages[s]) {
+            pill.classList.add('done');
+          }
+        });
+      }
+
+      function goToStage(stageNum) {
+        Voice.stop();
+        showCelebration('', false);
+        state.stage = stageNum;
+        updatePills();
+        if (stageNum === 1) renderStage1();
+        else if (stageNum === 2) renderStage2();
+        else if (stageNum === 3) renderStage3();
+        else if (stageNum === 4) renderStage4();
+        else if (stageNum === 5) renderStage5();
+        else renderSummary();
+      }
+
+      // STAGE 1: Song Warm-up
+      function renderStage1() {
+        setAnna('歡迎嚟到第一關！撳大掣播 P.21 原版兒歌，同媽媽一齊一邊唱一邊做抹汗游水同打冷震動作啦！', true);
+
+        stageContainer.innerHTML =
+          '<h2 class="stage-title">🎵 第一關：P.21 冰火四季兒歌熱身</h2>' +
+          '<div class="song-controls">' +
+            '<button type="button" class="btn-3d btn-amber" id="playSongBtn">🎵 播放 / 重播原版兒歌</button>' +
+            '<button type="button" class="btn-3d btn-gray" id="stopSongBtn">⏹️ 停歌</button>' +
+          '</div>' +
+          '<div class="verses-grid">' +
+            '<div class="verse-box summer">' +
+              '<div class="verse-header">' +
+                '<span class="verse-name">☀️ Summer · Hot</span>' +
+                '<span class="action-badge">動作：抹汗游水 🏊</span>' +
+              '</div>' +
+              '<div class="lyric-lines">' +
+                'It is <span class="lyric-hl-hot">summer</span>. It is <span class="lyric-hl-hot">summer</span>.<br>' +
+                'It is <span class="lyric-hl-hot">hot</span>. It is <span class="lyric-hl-hot">hot</span>.<br>' +
+                'Do you like <span class="lyric-hl-hot">summer</span>? Do you like <span class="lyric-hl-hot">summer</span>?<br>' +
+                'Yes, I do. Yes, I do.' +
+              '</div>' +
+            '</div>' +
+            '<div class="verse-box winter">' +
+              '<div class="verse-header">' +
+                '<span class="verse-name">⛄ Winter · Cold</span>' +
+                '<span class="action-badge">動作：抱實打冷震 🥶</span>' +
+              '</div>' +
+              '<div class="lyric-lines">' +
+                'It is <span class="lyric-hl-cold">winter</span>. It is <span class="lyric-hl-cold">winter</span>.<br>' +
+                'It is <span class="lyric-hl-cold">cold</span>. It is <span class="lyric-hl-cold">cold</span>.<br>' +
+                'Do you like <span class="lyric-hl-cold">winter</span>? Do you like <span class="lyric-hl-cold">winter</span>?<br>' +
+                'Yes, I do. Yes, I do.' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="stage-footer">' +
+            '<button type="button" class="btn-3d btn-green" id="s1NextBtn">唱完熱身歌，去四詞認讀 ➡️</button>' +
+          '</div>';
+
+        document.getElementById('playSongBtn').addEventListener('click', function () {
+          Voice.stop();
+          showCelebration('🎵 播歌中！跟住節奏一齊唱同做動作！', false);
+          Voice.playMp3('en-unit5-song.mp3', function () {
+            burstConfetti();
+            showCelebration('🌟 唱得超級開心！可以再聽一次，或者去下一關！', false);
+          });
+        });
+
+        document.getElementById('stopSongBtn').addEventListener('click', function () {
+          Voice.stop();
+          showCelebration('', false);
+        });
+
+        document.getElementById('s1NextBtn').addEventListener('click', function () {
+          state.completedStages[1] = true;
+          goToStage(2);
+        });
+      }
+
+      // STAGE 2: 4 Words Vocab Cards
+      function renderStage2() {
+        setAnna('點一點下面四張大圖卡，聽下英文讀音，仲可以睇下字形口訣記住佢哋！', true);
+
+        var cardsHtml = VOCAB_LIST.map(function (item) {
+          var isAct = state.activeVocabWord === item.word ? ' active' : '';
+          return (
+            '<div class="vocab-card' + isAct + '" data-word="' + item.word + '">' +
+              '<div class="vocab-emoji">' + item.emoji + '</div>' +
+              '<div class="vocab-word">' + item.word + '</div>' +
+              '<div class="vocab-mnemonic">💡 ' + item.mnemonic + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        stageContainer.innerHTML =
+          '<h2 class="stage-title">🖼️ 第二關：冰火四詞認讀</h2>' +
+          '<div class="vocab-grid" id="vocabGrid">' + cardsHtml + '</div>' +
+          '<div class="stage-footer">' +
+            '<button type="button" class="btn-3d btn-green" id="s2NextBtn">記熟四個字，玩字母積木 ➡️</button>' +
+          '</div>';
+
+        stageContainer.querySelectorAll('.vocab-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            var w = card.getAttribute('data-word');
+            var found = VOCAB_LIST.find(function (x) { return x.word === w; });
+            if (!found) return;
+            state.activeVocabWord = w;
+            stageContainer.querySelectorAll('.vocab-card').forEach(function (c) {
+              c.classList.toggle('active', c.getAttribute('data-word') === w);
+            });
+            setAnna(found.zhTip, false);
+            showCelebration('🔊 ' + found.word + ' — ' + found.mnemonic, false);
+            Voice.stop();
+            Voice.playMp3(found.mp3);
+          });
+        });
+
+        document.getElementById('s2NextBtn').addEventListener('click', function () {
+          state.completedStages[2] = true;
+          goToStage(3);
+        });
+      }
+
+      // STAGE 3: Letter Blocks
+      function renderStage3() {
+        setAnna('逐粒點下字母積木聽下發音，再撳大掣聽成個英文單字點讀啦！', true);
+        drawBlocksContent();
+      }
+
+      function drawBlocksContent() {
+        var current = VOCAB_LIST[state.blockWordIndex];
+        var tabsHtml = VOCAB_LIST.map(function (item, idx) {
+          var cls = idx === state.blockWordIndex ? ' active' : '';
+          return '<button type="button" class="word-tab' + cls + '" data-idx="' + idx + '">' + item.emoji + ' ' + item.word + '</button>';
+        }).join('');
+
+        var lettersHtml = current.word.split('').map(function (ch, idx) {
+          return '<button type="button" class="letter-block" data-char="' + ch + '" data-lidx="' + idx + '">' + ch + '</button>';
+        }).join('');
+
+        stageContainer.innerHTML =
+          '<h2 class="stage-title">🧩 第三關：字母積木拼讀</h2>' +
+          '<div class="word-tabs">' + tabsHtml + '</div>' +
+          '<div class="blocks-stage">' +
+            '<div class="blocks-emoji">' + current.emoji + '</div>' +
+            '<div class="letter-row" id="letterRow">' + lettersHtml + '</div>' +
+            '<button type="button" class="btn-3d btn-blue" id="wholeWordBtn">🔊 聽成個字：' + current.word + '</button>' +
+          '</div>' +
+          '<div class="stage-footer">' +
+            '<button type="button" class="btn-3d btn-green" id="s3NextBtn">拼完積木，去微笑開口 ➡️</button>' +
+          '</div>';
+
+        stageContainer.querySelectorAll('.word-tab').forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            Voice.stop();
+            state.blockWordIndex = Number(tab.getAttribute('data-idx'));
+            showCelebration('', false);
+            drawBlocksContent();
+          });
+        });
+
+        stageContainer.querySelectorAll('.letter-block').forEach(function (blk) {
+          blk.addEventListener('click', function () {
+            var ch = blk.getAttribute('data-char').toLowerCase();
+            stageContainer.querySelectorAll('.letter-block').forEach(function (b) {
+              b.classList.remove('lit');
+            });
+            blk.classList.add('lit');
+            Voice.stop();
+            Voice.playMp3('en-' + ch + '.mp3', function () {
+              blk.classList.remove('lit');
+            });
+          });
+        });
+
+        document.getElementById('wholeWordBtn').addEventListener('click', function () {
+          Voice.stop();
+          var allBlocks = stageContainer.querySelectorAll('.letter-block');
+          allBlocks.forEach(function (b) { b.classList.add('lit'); });
+          Voice.playMp3(current.mp3, function () {
+            allBlocks.forEach(function (b) { b.classList.remove('lit'); });
+          });
+        });
+
+        document.getElementById('s3NextBtn').addEventListener('click', function () {
+          state.completedStages[3] = true;
+          goToStage(4);
+        });
+      }
+
+      // STAGE 4: Speaking Check-in
+      function renderStage4() {
+        state.speakIndex = 0;
+        state.speakIndependent = 0;
+        state.speakGuided = 0;
+        state.speakLocked = false;
+        drawSpeakItem();
+      }
+
+      function drawSpeakItem() {
+        var item = SPEAKING_ITEMS[state.speakIndex];
+        setAnna(item.zhGuide, true);
+        showCelebration('', false);
+
+        var replyHtml = item.reply ? '<span class="speak-reply">👉 ' + item.reply + '</span>' : '';
+
+        stageContainer.innerHTML =
+          '<h2 class="stage-title">🗣️ 第四關：微笑開口打卡</h2>' +
+          '<div class="speak-box">' +
+            '<div class="progress-sub">第 ' + (state.speakIndex + 1) + ' / ' + SPEAKING_ITEMS.length + ' 句</div>' +
+            '<div class="speak-emoji">' + item.emoji + '</div>' +
+            '<div class="speak-sentence">' + item.text + replyHtml + '</div>' +
+            '<div style="margin-bottom: 14px;">' +
+              '<button type="button" class="btn-3d btn-blue" id="speakDemoBtn">🔊 聽示範</button>' +
+            '</div>' +
+            '<div class="speak-actions">' +
+              '<button type="button" class="btn-3d btn-green" id="selfSpeakBtn">🌟 自己讀到</button>' +
+              '<button type="button" class="btn-3d btn-amber" id="momSpeakBtn">🌱 跟住媽媽讀</button>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('speakDemoBtn').addEventListener('click', function () {
+          if (state.speakLocked) return;
+          Voice.stop();
+          Voice.playQueue(item.queue);
+        });
+
+        function handleSpeakCheck(isIndependent) {
+          if (state.speakLocked) return;
+          state.speakLocked = true;
+          if (isIndependent) {
+            state.speakIndependent++;
+            state.skillStats['EN-SPK-2'].correct = state.speakIndependent;
+          } else {
+            state.speakGuided++;
+          }
+          burstConfetti();
+          var praise = isIndependent
+            ? '好犀利呀！自己讀到，抵讚！'
+            : '跟住媽媽一齊讀得好清晰，好叻女呀！';
+          showCelebration(isIndependent ? '🌟 自己讀到！超級叻女！' : '🌱 跟住媽媽讀得好好！', false);
+          Voice.stop();
+          Voice.playZh(praise, function () {
+            setTimeout(function () {
+              state.speakLocked = false;
+              if (state.speakIndex + 1 < SPEAKING_ITEMS.length) {
+                state.speakIndex++;
+                drawSpeakItem();
+              } else {
+                state.completedStages[4] = true;
+                goToStage(5);
+              }
+            }, 700);
+          });
+        }
+
+        document.getElementById('selfSpeakBtn').addEventListener('click', function () {
+          handleSpeakCheck(true);
+        });
+        document.getElementById('momSpeakBtn').addEventListener('click', function () {
+          handleSpeakCheck(false);
+        });
+      }
+
+      // STAGE 5: Pure Listening (STRICT ZERO SPOILER)
+      function renderStage5() {
+        state.listenIndex = 0;
+        state.listenScore = 0;
+        state.listenLocked = false;
+        state.skillStats['EN-LIS-1'].correct = 0;
+        state.skillStats['EN-QNA-2'].correct = 0;
+        state.errorWords = [];
+        drawListenQuestion();
+      }
+
+      function drawListenQuestion() {
+        var q = LISTEN_QUESTIONS[state.listenIndex];
+        state.listenFirstTry = true;
+        state.listenLocked = false;
+        showCelebration('', false);
+
+        // STRICTLY NEUTRAL Cantonese prompt — NEVER reveal Chinese meaning
+        var neutralPrompt = '留心聽下英文聲音，揀出啱嘅圖卡啦！';
+        setAnna(neutralPrompt, false);
+
+        var cardsHtml = LISTEN_OPTIONS.map(function (opt) {
+          return (
+            '<div class="listen-card" data-key="' + opt.key + '">' +
+              '<div class="listen-emoji">' + opt.emoji + '</div>' +
+              '<div class="listen-reveal" id="rev-' + opt.key + '"></div>' +
+            '</div>'
+          );
+        }).join('');
+
+        stageContainer.innerHTML =
+          '<h2 class="stage-title">👂 第五關：聽音尋寶大挑戰</h2>' +
+          '<div class="listen-top">' +
+            '<div class="progress-sub">第 ' + (state.listenIndex + 1) + ' / ' + LISTEN_QUESTIONS.length + ' 題</div>' +
+            '<button type="button" class="btn-3d btn-pink" id="replayListenBtn">🔊 再聽一次</button>' +
+          '</div>' +
+          '<div class="listen-grid">' + cardsHtml + '</div>';
+
+        // Play neutral prompt + target MP3
+        Voice.stop();
+        Voice.playQueue([
+          { type: 'zh', text: neutralPrompt },
+          { type: 'mp3', file: q.mp3 }
+        ]);
+
+        document.getElementById('replayListenBtn').addEventListener('click', function () {
+          if (state.listenLocked) return;
+          Voice.stop();
+          Voice.playMp3(q.mp3);
+        });
+
+        stageContainer.querySelectorAll('.listen-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            if (state.listenLocked) return;
+            var picked = card.getAttribute('data-key');
+
+            if (picked === q.key) {
+              state.listenLocked = true;
+              card.classList.add('correct');
+              var rev = document.getElementById('rev-' + picked);
+              if (rev) rev.textContent = q.label;
+
+              if (state.listenFirstTry) {
+                state.listenScore++;
+                state.skillStats[q.skill].correct++;
+              }
+
+              burstConfetti();
+              showCelebration('🎉 好叻呀！完全答啱：' + q.label, false);
+              Voice.stop();
+              Voice.playZh('好叻呀！完全答啱！', function () {
+                setTimeout(function () {
+                  if (state.listenIndex + 1 < LISTEN_QUESTIONS.length) {
+                    state.listenIndex++;
+                    drawListenQuestion();
+                  } else {
+                    state.completedStages[5] = true;
+                    goToStage(6);
+                  }
+                }, 700);
+              });
+            } else {
+              if (state.listenFirstTry) {
+                state.listenFirstTry = false;
+                if (state.errorWords.indexOf(q.label) === -1) {
+                  state.errorWords.push(q.label);
+                }
+              }
+              card.classList.remove('wrong');
+              void card.offsetWidth;
+              card.classList.add('wrong');
+              showCelebration('💡 試吓隔離嗰張圖卡啦！', true);
+              Voice.stop();
+              Voice.playZh('試吓隔離嗰張圖卡啦！');
+            }
+          });
+        });
+      }
+
+      // FINAL SUMMARY SCREEN
+      function renderSummary() {
+        burstConfetti();
+        setAnna('嘩！玲玲今日完成晒 Unit 5 Day 1 所有關卡，超級叻女呀！', true);
+        showCelebration('🏆 恭喜完成 Unit 5 Day 1 冰火四季兒歌課！', false);
+
+        var totalSpeak = SPEAKING_ITEMS.length;
+        var totalListen = LISTEN_QUESTIONS.length;
+        var reportText =
+          '【玲玲學習樂園｜英文AI課堂】Unit 5 Day 1 冰火四季兒歌課\n' +
+          '🗣️ 微笑開口：自己讀到 ' + state.speakIndependent + '/' + totalSpeak + '（跟媽媽讀 ' + state.speakGuided + '）\n' +
+          '👂 聽音尋寶：一次答啱 ' + state.listenScore + '/' + totalListen + '\n' +
+          (state.errorWords.length ? '📌 待重溫：' + state.errorWords.join(', ') : '🌟 全科表現超棒，無錯題！');
+
+        if (!state.reportSaved && window.LinglingReport && typeof window.LinglingReport.save === 'function') {
+          try {
+            window.LinglingReport.save('英文AI課堂', 'Unit 5 Day 1', reportText, {
+              term: 'K2-T1',
+              skill_stats: state.skillStats,
+              error_words: state.errorWords
+            });
+            state.reportSaved = true;
+          } catch (e) {}
+        }
+
+        stageContainer.innerHTML =
+          '<div class="summary-box">' +
+            '<div class="summary-trophy">🏆✨</div>' +
+            '<h2 class="stage-title">Unit 5 Day 1 完成戰報</h2>' +
+            '<div class="summary-stats">' +
+              '<div class="stat-tile">' +
+                '<div class="stat-label">👂 聽音尋寶得分</div>' +
+                '<div class="stat-val">' + state.listenScore + ' / ' + totalListen + '</div>' +
+              '</div>' +
+              '<div class="stat-tile">' +
+                '<div class="stat-label">🗣️ 微笑開口打卡</div>' +
+                '<div class="stat-val">自己讀到 ' + state.speakIndependent + '/' + totalSpeak + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="sync-badge">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>' +
+            '<div class="stage-footer">' +
+              '<button type="button" class="btn-3d btn-amber" id="copyReportBtn">📋 一鍵複製進度暗號</button>' +
+              '<button type="button" class="btn-3d btn-blue" id="finishBackBtn">🏠 返回單元目錄</button>' +
+            '</div>' +
+          '</div>';
+
+        document.getElementById('copyReportBtn').addEventListener('click', function () {
+          var ta = document.createElement('textarea');
+          ta.value = reportText;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showCelebration('✅ 已複製進度暗號，可以直接貼上！', false);
+          } catch (e) {
+            showCelebration('📋 請手動複製戰報內容', true);
+          }
+          document.body.removeChild(ta);
+        });
+
+        document.getElementById('finishBackBtn').addEventListener('click', function () {
+          Voice.stop();
+          window.location.href = 'en-unit5.html?v=1';
+        });
+      }
+
+      // Global Event Listeners
+      startBtn.addEventListener('click', function () {
+        Voice.unlock();
+        startOverlay.style.display = 'none';
+        goToStage(1);
+      });
+
+      backBtn.addEventListener('click', function () {
+        Voice.stop();
+        window.location.href = 'en-unit5.html?v=1';
+      });
+
+      annaBanner.addEventListener('click', function () {
+        if (!state.currentAnnaZh) return;
+        Voice.stop();
+        Voice.playZh(state.currentAnnaZh);
+      });
+
+      stagePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var target = Number(pill.getAttribute('data-stage'));
+          goToStage(target);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
