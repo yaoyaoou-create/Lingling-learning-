@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🏆 Maths Day 24 · 第三期超級數學大師總考</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=1"></script>
+  <style>
+    :root, body.ll-math {
+      --ll-page-bg: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 50%, #FFEDD5 100%);
+      --ll-card-border: #F59E0B;
+      --ll-card-shadow: 0 8px 0 #D97706, 0 14px 28px rgba(217, 119, 6, 0.18);
+      --ll-accent: #D97706;
+      --ll-accent-soft: #FEF3C7;
+      --ll-accent-dark: #92400E;
+    }
+
+    /* Q1: 雙數跳數火車 */
+    .train-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 4px;
+    }
+    .train-car {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #FDE68A, #F59E0B);
+      border: 3px solid #B45309;
+      color: #78350F;
+      font-size: 1.5rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 #B45309;
+    }
+    .train-car.missing {
+      background: #FFFBEB;
+      border: 3px dashed #D97706;
+      color: #D97706;
+      box-shadow: none;
+    }
+    .train-link {
+      font-size: 1.1rem;
+      color: #B45309;
+      font-weight: 900;
+    }
+
+    /* Q2: AABB 規律（無框純淨排列） */
+    .pattern-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: nowrap;
+      gap: 10px;
+      padding: 14px 6px;
+      font-size: clamp(1.9rem, 6.2vw, 2.7rem);
+      line-height: 1;
+    }
+    .pattern-qmark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #FEF3C7;
+      border: 3px dashed #D97706;
+      color: #D97706;
+      font-size: 1.6rem;
+      font-weight: 900;
+    }
+
+    /* Q4: 十位與個位 */
+    .place-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding: 6px;
+    }
+    .bundle-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #FFFBEB;
+      border: 3px solid #F59E0B;
+      border-radius: 18px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 0 #FDE68A;
+    }
+    .bundle-sticks {
+      display: flex;
+      gap: 2px;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      padding: 4px 8px;
+      background: #FEF3C7;
+      border-radius: 10px;
+      border: 2px solid #D97706;
+    }
+    .bundle-label {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #92400E;
+    }
+    .ones-group {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 8px;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 2px solid #FDE68A;
+    }
+
+    /* 共用可點擊點數物件 */
+    .tap-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tap-item.lit {
+      background: #FEF08A;
+      box-shadow: 0 0 0 3px #F59E0B;
+      transform: scale(1.12);
+    }
+
+    /* Q5: 立體積木 SVG */
+    .cube-svg {
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .cube-group {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+    .cube-group.lit {
+      filter: drop-shadow(0 0 8px #F59E0B) brightness(1.12);
+    }
+
+    /* Q6: 湊十法十格陣 */
+    .ten-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .ten-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .ten-frame {
+      display: grid;
+      grid-template-columns: repeat(5, 42px);
+      grid-template-rows: repeat(2, 42px);
+      gap: 4px;
+      padding: 6px;
+      background: #FFFBEB;
+      border: 3px solid #D97706;
+      border-radius: 14px;
+    }
+    .ten-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border: 2px solid #FDE68A;
+      border-radius: 8px;
+      font-size: 1.55rem;
+    }
+    .ten-cell.empty {
+      border: 2px dashed #F59E0B;
+      background: #FEF3C7;
+    }
+    .extra-apples {
+      display: flex;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #FFFFFF;
+      border: 2px solid #FDE68A;
+      border-radius: 14px;
+    }
+    .eq-pill {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #92400E;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      padding: 4px 18px;
+      border-radius: 999px;
+    }
+
+    /* Q7: 10以內減法 */
+    .sub-stars {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .star-gone {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      font-size: 2rem;
+      opacity: 0.35;
+    }
+    .star-gone::after {
+      content: "✕";
+      position: absolute;
+      color: #DC2626;
+      font-size: 1.9rem;
+      font-weight: 900;
+    }
+
+    /* Q8: 香港硬幣 */
+    .coin-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 6px;
+    }
+    .coin-plus {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #D97706;
+    }
+
+    /* Q9: 比較相差 */
+    .compare-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0 auto;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .compare-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .compare-slot {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.85rem;
+      border-radius: 10px;
+    }
+
+    /* Q10: 派對氣球 */
+    .party-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .balloon-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2px solid #FDE68A;
+    }
+    .blue-balloon {
+      filter: hue-rotate(210deg) saturate(1.4);
+    }
+  </style>
+</head>
+<body class="ll-math">
+  <header class="top-nav">
+    <div class="nav-row">
+      <a href="index.html" class="back-btn" onclick="stopAllAudioAndTimers()">🏠 返回主頁</a>
+      <h1 class="page-title">🏆 Maths Day 24 · 第三期超級數學大師總考</h1>
+    </div>
+    <div id="stepDots" class="step-dots"></div>
+  </header>
+
+  <main class="main-wrap">
+    <section id="startScreen" class="stage-card">
+      <div class="start-icon">🏆</div>
+      <h2 class="start-title">第三期超級數學大師總考</h2>
+      <p class="start-desc">準備好接受 10 題超級數學大師終極挑戰未呀？全部完成可以拎到閃亮大獎盃同魔法貼紙㗎！</p>
+      <button class="start-btn" onclick="startQuiz()">🚀 開始總考挑戰！</button>
+    </section>
+
+    <section id="quizSection" class="stage-card" style="display:none;">
+      <div class="quiz-inner">
+        <div id="feedbackSlot" class="feedback-slot"></div>
+        <div class="q-header">
+          <h2 id="qText" class="q-text"></h2>
+          <button class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽題目</button>
+        </div>
+        <div id="visualBox" class="visual-box"></div>
+        <div id="optionsGrid" class="options-grid"></div>
+      </div>
+    </section>
+
+    <section id="resultCard" class="stage-card" style="display:none;">
+      <div class="result-inner">
+        <div class="result-trophy">🏆</div>
+        <h2 class="result-title">🏆 恭喜玲玲成為第三期超級數學大師！</h2>
+        <div class="report-table-wrap">
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>題目</th>
+                <th>能力項目</th>
+                <th>表現</th>
+                <th>用時</th>
+              </tr>
+            </thead>
+            <tbody id="reportTbody"></tbody>
+          </table>
+        </div>
+        <div class="result-actions">
+          <button id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+          <a href="index.html" class="back-btn" onclick="stopAllAudioAndTimers()">🏠 返回主頁</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const quizData = [
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-3',
+        level: 'L2',
+        reportLabel: '雙數跳數(2個一數)',
+        question: '金色小火車兩個兩個跳住數：二、四、六、問號、十，問號應該係邊個數字呀？',
+        speech: '金色小火車兩個兩個跳住數：二、四、六、問號、十，問號應該係邊個數字呀？',
+        hint: '試下用手指兩個兩個數落去，六之後再加多兩個係幾多呢？',
+        praise: '好叻呀！二、四、六、八、十，雙數跳數完全考你唔到！',
+        visual: `
+          <div class="train-row">
+            <div class="train-car">2</div>
+            <span class="train-link">━</span>
+            <div class="train-car">4</div>
+            <span class="train-link">━</span>
+            <div class="train-car">6</div>
+            <span class="train-link">━</span>
+            <div class="train-car missing">?</div>
+            <span class="train-link">━</span>
+            <div class="train-car">10</div>
+          </div>
+        `,
+        options: ['7', '8', '9'],
+        answer: '8'
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-1',
+        level: 'L1',
+        reportLabel: '基礎圖形規律(AABB)',
+        question: '睇下呢排靚靚嘅星星同月亮，跟住落嚟問號應該排邊一個呀？',
+        speech: '睇下呢排靚靚嘅星星同月亮，跟住落嚟問號應該排邊一個呀？',
+        hint: '慢慢讀一次佢哋嘅次序：星星、星星、月亮、月亮、星星、星星，跟住輪到邊個呢？',
+        praise: '眼睛好雪亮呀！冇框框都一眼睇出係月亮，好犀利！',
+        visual: `
+          <div class="pattern-row" aria-label="星星 星星 月亮 月亮 星星 星星 問號">
+            <span>🌟</span>
+            <span>🌟</span>
+            <span>🌙</span>
+            <span>🌙</span>
+            <span>🌟</span>
+            <span>🌟</span>
+            <span class="pattern-qmark">?</span>
+          </div>
+        `,
+        options: ['🌟', '🌙', '☀️'],
+        answer: '🌙'
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(3點半)',
+        question: '睇下呢個金光閃閃嘅時鐘，依家係幾點鐘呀？',
+        speech: '睇下呢個金光閃閃嘅時鐘，依家係幾點鐘呀？',
+        hint: '藍色長針指住下面六字代表半點，紅色短針行過咗三字未到四字，係幾點半呢？',
+        praise: '答啱晒！三點半，睇半點時鐘越嚟越快手喇！',
+        visual: `
+          <svg viewBox="0 0 200 200" width="190" height="190" style="display:block;margin:0 auto;">
+            <circle cx="100" cy="100" r="90" fill="#FFFBEB" stroke="#D97706" stroke-width="8"/>
+            <circle cx="100" cy="100" r="80" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2"/>
+            <!-- 時鐘數字 -->
+            <text x="100" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#78350F">12</text>
+            <text x="135" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#78350F">1</text>
+            <text x="160" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#78350F">2</text>
+            <text x="170" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#DC2626">3</text>
+            <text x="160" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#78350F">4</text>
+            <text x="135" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#78350F">5</text>
+            <text x="100" y="176" text-anchor="middle" font-size="18" font-weight="900" fill="#2563EB">6</text>
+            <text x="65" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#78350F">7</text>
+            <text x="40" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#78350F">8</text>
+            <text x="30" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#78350F">9</text>
+            <text x="40" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#78350F">10</text>
+            <text x="65" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#78350F">11</text>
+            <!-- 半點小提示牌 -->
+            <rect x="114" y="162" width="22" height="18" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+            <text x="125" y="175" text-anchor="middle" font-size="11" font-weight="900" fill="#1D4ED8">半</text>
+            <!-- 藍色長分針指住 6 -->
+            <line x1="100" y1="100" x2="100" y2="156" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- 紅色短時針指住 3 同 4 中間 -->
+            <line x1="100" y1="100" x2="142" y2="111" stroke="#DC2626" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="6" fill="#78350F"/>
+          </svg>
+        `,
+        options: ['3點鐘', '3點半', '4點半'],
+        answer: '3點半'
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(16)',
+        question: '左邊有一捆十支鉛筆，右邊仲有幾支散開嘅鉛筆，夾埋一共有幾多支呀？',
+        speech: '左邊有一捆十支鉛筆，右邊仲有幾支散開嘅鉛筆，夾埋一共有幾多支呀？',
+        hint: '左邊已經有十支喇，試下點一點右邊嘅鉛筆，由十之後接著數落去啦！',
+        praise: '好叻呀！十加六等於十六，十位同個位你已經完全明白晒！',
+        visual: `
+          <div class="place-wrap">
+            <div class="bundle-box">
+              <div class="bundle-sticks">✏️✏️✏️✏️✏️<br>✏️✏️✏️✏️✏️</div>
+              <div class="bundle-label">10支一捆</div>
+            </div>
+            <div class="ones-group">
+              <span class="tap-item" onclick="toggleBlockLit(this)">✏️</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">✏️</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">✏️</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">✏️</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">✏️</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">✏️</span>
+            </div>
+          </div>
+        `,
+        options: ['14', '16', '18'],
+        answer: '16'
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-3',
+        level: 'L2',
+        reportLabel: '立體積木計數(4粒積木)',
+        question: '數下呢座金色小積木塔，一共有幾多粒立體積木呀？可以逐粒點住數㗎！',
+        speech: '數下呢座金色小積木塔，一共有幾多粒立體積木呀？可以逐粒點住數㗎！',
+        hint: '下面排住三粒積木，上面中間再疊多一粒，夾埋一共有幾多粒呢？',
+        praise: '好犀利！下面三粒加埋上面一粒，一共有四粒立體積木！',
+        visual: `
+          <svg class="cube-svg" viewBox="0 0 260 190" aria-label="4粒立體積木">
+            <!-- 積木 1 (下層左) -->
+            <g class="cube-group" onclick="toggleCubeLit(this)">
+              <polygon points="88,74 120,90 88,106 56,90" fill="#FDE68A" stroke="#B45309" stroke-width="2.5"/>
+              <polygon points="56,90 88,106 88,140 56,124" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+              <polygon points="120,90 88,106 88,140 120,124" fill="#D97706" stroke="#B45309" stroke-width="2.5"/>
+            </g>
+            <!-- 積木 2 (下層中) -->
+            <g class="cube-group" onclick="toggleCubeLit(this)">
+              <polygon points="120,90 152,106 120,122 88,106" fill="#FDE68A" stroke="#B45309" stroke-width="2.5"/>
+              <polygon points="88,106 120,122 120,156 88,140" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+              <polygon points="152,106 120,122 120,156 152,140" fill="#D97706" stroke="#B45309" stroke-width="2.5"/>
+            </g>
+            <!-- 積木 3 (下層右) -->
+            <g class="cube-group" onclick="toggleCubeLit(this)">
+              <polygon points="152,106 184,122 152,138 120,122" fill="#FDE68A" stroke="#B45309" stroke-width="2.5"/>
+              <polygon points="120,122 152,138 152,172 120,156" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+              <polygon points="184,122 152,138 152,172 184,156" fill="#D97706" stroke="#B45309" stroke-width="2.5"/>
+            </g>
+            <!-- 積木 4 (上層疊喺中間) -->
+            <g class="cube-group" onclick="toggleCubeLit(this)">
+              <polygon points="120,56 152,72 120,88 88,72" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/>
+              <polygon points="88,72 120,88 120,122 88,106" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+              <polygon points="152,72 120,88 120,122 152,106" fill="#D97706" stroke="#B45309" stroke-width="2.5"/>
+            </g>
+          </svg>
+        `,
+        options: ['3', '4', '5'],
+        answer: '4'
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-3',
+        level: 'L2',
+        reportLabel: '20以內湊十加法(9+3)',
+        question: '十格陣入面有九個紅蘋果，出面仲有三個，九加三一共係幾多個呀？',
+        speech: '十格陣入面有九個紅蘋果，出面仲有三個，九加三一共係幾多個呀？',
+        hint: '攞一個蘋果入去填滿十格陣變做十個，出面仲剩兩個，十加二係幾多呢？',
+        praise: '超勁呀！九加三等於十二，湊十法已經難唔到你喇！',
+        visual: `
+          <div class="ten-wrap">
+            <div class="ten-row">
+              <div class="ten-frame">
+                <div class="ten-cell">🍎</div>
+                <div class="ten-cell">🍎</div>
+                <div class="ten-cell">🍎</div>
+                <div class="ten-cell">🍎</div>
+                <div class="ten-cell">🍎</div>
+                <div class="ten-cell">🍎</div>
+                <div class="ten-cell">🍎</div>
+                <div class="ten-cell">🍎</div>
+                <div class="ten-cell">🍎</div>
+                <div class="ten-cell empty"></div>
+              </div>
+              <div class="extra-apples">
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍎</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍎</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍎</span>
+              </div>
+            </div>
+            <div class="eq-pill">9 + 3 = ?</div>
+          </div>
+        `,
+        options: ['11', '12', '13'],
+        answer: '12'
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(8-3)',
+        question: '本來有八粒金星星，拎走咗三粒，仲剩返幾多粒亮晶晶嘅星星呀？',
+        speech: '本來有八粒金星星，拎走咗三粒，仲剩返幾多粒亮晶晶嘅星星呀？',
+        hint: '點一點仲亮住嘅金星星，數下有幾多粒冇打交叉啦！',
+        praise: '好準呀！八減三等於五，減法反應好快！',
+        visual: `
+          <div class="ten-wrap">
+            <div class="sub-stars">
+              <span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>
+              <span class="star-gone">⭐</span>
+              <span class="star-gone">⭐</span>
+              <span class="star-gone">⭐</span>
+            </div>
+            <div class="eq-pill">8 - 3 = ?</div>
+          </div>
+        `,
+        options: ['4', '5', '6'],
+        answer: '5'
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '香港硬幣($5+$2)',
+        question: '一個五蚊銀加一個兩蚊銀，夾埋一共有幾多蚊呀？',
+        speech: '一個五蚊銀加一個兩蚊銀，夾埋一共有幾多蚊呀？',
+        hint: '心入面記住五蚊，再伸出兩隻手指接著數：六、七！',
+        praise: '叻女呀！五蚊加兩蚊等於七蚊，可以做小老闆喇！',
+        visual: `
+          <div class="coin-wrap">
+            <!-- 港幣 $5 銀色圓形硬幣 -->
+            <svg viewBox="0 0 110 110" width="94" height="94" aria-label="五蚊硬幣">
+              <circle cx="55" cy="55" r="50" fill="#E5E7EB" stroke="#6B7280" stroke-width="5"/>
+              <circle cx="55" cy="55" r="42" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="55" y="48" text-anchor="middle" font-size="28" font-weight="900" fill="#374151">$5</text>
+              <text x="55" y="76" text-anchor="middle" font-size="16" font-weight="800" fill="#4B5563">伍圓</text>
+            </svg>
+            <span class="coin-plus">+</span>
+            <!-- 港幣 $2 波浪形硬幣 -->
+            <svg viewBox="0 0 110 110" width="90" height="90" aria-label="兩蚊硬幣">
+              <path d="M55,6 C62,6 66,11 72,13 C79,15 84,13 89,18 C94,23 92,29 94,35 C96,41 102,45 102,52 C102,59 96,63 94,69 C92,75 94,81 89,86 C84,91 79,89 72,91 C66,93 62,99 55,99 C48,99 44,93 38,91 C31,89 26,91 21,86 C16,81 18,75 16,69 C14,63 8,59 8,52 C8,45 14,41 16,35 C18,29 16,23 21,18 C26,13 31,15 38,13 C44,11 48,6 55,6 Z" fill="#FDE68A" stroke="#B45309" stroke-width="4.5"/>
+              <text x="55" y="50" text-anchor="middle" font-size="26" font-weight="900" fill="#78350F">$2</text>
+              <text x="55" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#92400E">貳圓</text>
+            </svg>
+          </div>
+        `,
+        options: ['$6', '$7', '$8'],
+        answer: '$7'
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-3',
+        level: 'L2',
+        reportLabel: '比較相差(多幾個)',
+        question: '上面有七個金牌，下面有四個銀牌，金牌比銀牌多咗幾多個呀？',
+        speech: '上面有七個金牌，下面有四個銀牌，金牌比銀牌多咗幾多個呀？',
+        hint: '前面四個已經一對一排好晒，點一點後面突咗出嚟嘅金牌數下有幾多個啦！',
+        praise: '好清晰呀！金牌比銀牌多咗三個，一對一比較好容易睇到！',
+        visual: `
+          <div class="compare-box">
+            <div class="compare-row">
+              <span class="compare-slot">🥇</span>
+              <span class="compare-slot">🥇</span>
+              <span class="compare-slot">🥇</span>
+              <span class="compare-slot">🥇</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">🥇</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">🥇</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">🥇</span>
+            </div>
+            <div class="compare-row">
+              <span class="compare-slot">🥈</span>
+              <span class="compare-slot">🥈</span>
+              <span class="compare-slot">🥈</span>
+              <span class="compare-slot">🥈</span>
+            </div>
+          </div>
+        `,
+        options: ['2', '3', '4'],
+        answer: '3'
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-4',
+        level: 'L2',
+        reportLabel: '一步加減生活聽題(4+5)',
+        question: '頒獎派對準備咗四個紅氣球，老師再拎多五個藍氣球嚟，派對一共有幾多個氣球呀？',
+        speech: '頒獎派對準備咗四個紅氣球，老師再拎多五個藍氣球嚟，派對一共有幾多個氣球呀？',
+        hint: '把四個紅氣球同五個藍氣球夾埋一齊，逐個點住數下總共有幾多個啦！',
+        praise: '太棒喇！四加五等於九，十題超級數學大師總考全部搞掂！',
+        visual: `
+          <div class="party-wrap">
+            <div class="balloon-group">
+              <span class="tap-item" onclick="toggleBlockLit(this)">🎈</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">🎈</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">🎈</span>
+              <span class="tap-item" onclick="toggleBlockLit(this)">🎈</span>
+            </div>
+            <span class="coin-plus">+</span>
+            <div class="balloon-group">
+              <span class="tap-item blue-balloon" onclick="toggleBlockLit(this)">🎈</span>
+              <span class="tap-item blue-balloon" onclick="toggleBlockLit(this)">🎈</span>
+              <span class="tap-item blue-balloon" onclick="toggleBlockLit(this)">🎈</span>
+              <span class="tap-item blue-balloon" onclick="toggleBlockLit(this)">🎈</span>
+              <span class="tap-item blue-balloon" onclick="toggleBlockLit(this)">🎈</span>
+            </div>
+          </div>
+        `,
+        options: ['8', '9', '10'],
+        answer: '9'
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 24,
+      theme: '第三期超級數學大師總考',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲完成晒十題第三期超級數學大師總考喇，你真係超級叻女呀！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
