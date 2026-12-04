@@ -8,8 +8,8 @@
   <script src="report-hub.js?v=4"></script>
   <style>
     * {
-      box-sizing: border-box;
       touch-action: manipulation;
+      box-sizing: border-box;
       -webkit-user-select: none;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
@@ -111,7 +111,7 @@
       background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
       color: #ffffff;
       padding: 13px 22px;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       box-shadow: 0 6px 0 #0369a1;
     }
     .btn-blue:active { box-shadow: 0 2px 0 #0369a1; }
@@ -269,7 +269,7 @@
       background: linear-gradient(90deg, #dcfce7 0%, #fef9c3 50%, #dcfce7 100%);
       border: 3px solid #22c55e;
       color: #166534;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 900;
       padding: 8px 20px;
       border-radius: 999px;
@@ -307,13 +307,59 @@
       margin: 0 0 14px;
     }
 
-    /* Stage 1: Song */
+    /* Stage 1: Song Player */
+    .song-player-panel {
+      background: #f0f9ff;
+      border: 3px solid #bae6fd;
+      border-radius: 22px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
     .song-controls {
       display: flex;
       justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .song-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .song-slider {
+      flex: 1;
+      height: 10px;
+      -webkit-appearance: none;
+      appearance: none;
+      background: #cbd5e1;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .song-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.4);
+      cursor: pointer;
+    }
+
+    .song-time {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #0369a1;
+      min-width: 88px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
     }
 
     .verses-grid {
@@ -361,14 +407,14 @@
     .action-badge {
       background: rgba(255, 255, 255, 0.9);
       color: #334155;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
     }
 
     .lyric-lines {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.85);
       border-radius: 16px;
       padding: 10px 12px;
       font-size: 0.98rem;
@@ -397,6 +443,9 @@
       cursor: pointer;
       box-shadow: 0 7px 0 #7dd3fc;
       transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .vocab-card:active {
@@ -411,7 +460,7 @@
     }
 
     .vocab-emoji {
-      font-size: 3.4rem;
+      font-size: 3.1rem;
       line-height: 1.1;
       margin-bottom: 6px;
     }
@@ -420,19 +469,34 @@
       font-size: 1.75rem;
       font-weight: 900;
       color: #0c4a6e;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       letter-spacing: 0.02em;
     }
 
     .vocab-mnemonic {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: #475569;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       border-radius: 12px;
       padding: 6px 8px;
-      line-height: 1.35;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      width: 100%;
     }
+
+    .mnemonic-btn {
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #fbbf24;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .mnemonic-btn:active { transform: scale(0.95); }
 
     /* Stage 3: Phonics Letter Blocks */
     .word-tabs {
@@ -467,7 +531,7 @@
     }
 
     .blocks-emoji {
-      font-size: 3.6rem;
+      font-size: 3.5rem;
       margin-bottom: 10px;
     }
 
@@ -493,7 +557,7 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 6px 0 #0284c7;
-      transition: transform 0.1s ease, background 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
 
     .letter-block:active {
@@ -506,7 +570,13 @@
       border-color: #d97706;
       color: #713f12;
       box-shadow: 0 6px 0 #b45309;
-      transform: scale(1.08);
+      animation: bounceBlock 0.35s ease;
+    }
+
+    @keyframes bounceBlock {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16) translateY(-6px); }
+      100% { transform: scale(1.06) translateY(0); }
     }
 
     /* Stage 4: Speaking */
@@ -523,13 +593,13 @@
     }
 
     .speak-emoji {
-      font-size: 4rem;
+      font-size: 3.8rem;
       line-height: 1.1;
       margin-bottom: 10px;
     }
 
     .speak-sentence {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 900;
       color: #0c4a6e;
       background: #f0f9ff;
@@ -548,12 +618,20 @@
       font-size: 1.45rem;
     }
 
+    .demo-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
     .speak-actions {
       display: flex;
       justify-content: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 14px;
+      margin-top: 8px;
     }
 
     /* Stage 5: Listening */
@@ -572,7 +650,7 @@
       background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
       border: 3px solid #bae6fd;
       border-radius: 24px;
-      padding: 20px 12px;
+      padding: 22px 12px;
       text-align: center;
       cursor: pointer;
       box-shadow: 0 7px 0 #7dd3fc;
@@ -597,16 +675,16 @@
     }
 
     .listen-emoji {
-      font-size: 3.8rem;
+      font-size: 3.6rem;
       line-height: 1.1;
     }
 
     .listen-reveal {
       margin-top: 8px;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       font-weight: 900;
       color: #166534;
-      min-height: 26px;
+      min-height: 28px;
     }
 
     @keyframes shake {
@@ -647,7 +725,7 @@
     }
 
     .stat-val {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 900;
       color: #0369a1;
       margin-top: 4px;
@@ -698,6 +776,9 @@
 </head>
 <body>
 
+  <!-- Dedicated Native HTML5 Audio Element for True Pause / Resume -->
+  <audio id="songPlayer" src="audio/en-unit5-song.mp3" playsinline preload="auto"></audio>
+
   <!-- Start Overlay -->
   <div id="startOverlay">
     <div class="overlay-card">
@@ -741,7 +822,20 @@
     (function () {
       'use strict';
 
-      // Safe wrapper for window.LinglingVoice (STRICTLY NO AudioContext / English speechSynthesis)
+      // Dedicated song player reference
+      var songPlayer = document.getElementById('songPlayer');
+      var isDraggingSlider = false;
+
+      function pauseSongSafe() {
+        try {
+          if (songPlayer && !songPlayer.paused) {
+            songPlayer.pause();
+          }
+        } catch (e) {}
+        syncSongUI();
+      }
+
+      // Safe wrapper for window.LinglingVoice (NO AudioContext, NO en-engine.js)
       var Voice = {
         unlock: function () {
           if (window.LinglingVoice && typeof window.LinglingVoice.unlock === 'function') {
@@ -767,13 +861,6 @@
             setTimeout(onEnd, 400);
           }
         },
-        playHybrid: function (zhText, filename, onEnd) {
-          if (window.LinglingVoice && typeof window.LinglingVoice.playHybrid === 'function') {
-            window.LinglingVoice.playHybrid(zhText, filename, onEnd);
-          } else if (typeof onEnd === 'function') {
-            setTimeout(onEnd, 400);
-          }
-        },
         playQueue: function (items, onEnd) {
           if (window.LinglingVoice && typeof window.LinglingVoice.playQueue === 'function') {
             window.LinglingVoice.playQueue(items, onEnd);
@@ -783,103 +870,98 @@
         }
       };
 
-      // Core Lesson Data
+      // Stage 2 Core Vocab & Mnemonics
       var VOCAB_LIST = [
         {
           word: 'summer',
-          emoji: '☀️',
+          emoji: '☀️🏖️',
           mp3: 'en-summer.mp3',
-          mnemonic: '兩個 m 好似熱辣辣嘅海浪',
-          zhTip: 'summer 係夏天！中間兩個 m 好似熱辣辣嘅海浪咁！'
+          mnemonic: '開頭嘅 s 彎彎哋好似游水波浪，夏天好熱要游水！'
         },
         {
           word: 'hot',
-          emoji: '🥵',
+          emoji: '🔥🥵',
           mp3: 'en-hot.mp3',
-          mnemonic: '中間個 o 好似火辣辣大太陽',
-          zhTip: 'hot 係好熱！中間個 o 好似個火辣辣大太陽咁！'
+          mnemonic: '中間個 o 圓碌碌，好似火辣辣嘅大太陽！'
         },
         {
           word: 'winter',
-          emoji: '⛄',
+          emoji: '❄️⛄',
           mp3: 'en-winter.mp3',
-          mnemonic: '開頭個 w 好似雪山尖尖',
-          zhTip: 'winter 係冬天！開頭個 w 好似兩座雪山尖尖咁！'
+          mnemonic: '開頭個 w 尖尖哋，好似冬天嘅大雪山！'
         },
         {
           word: 'cold',
-          emoji: '🥶',
+          emoji: '🥶🧥',
           mp3: 'en-cold.mp3',
-          mnemonic: '開頭個 c 好似凍到縮埋一舊',
-          zhTip: 'cold 係好凍！開頭個 c 好似凍到縮埋一舊咁！'
+          mnemonic: '開頭個 c 彎埋一舊，好似凍到縮埋打冷震！'
         }
       ];
 
+      // Stage 4 Speaking Items (6 items)
       var SPEAKING_ITEMS = [
         {
           text: 'It is summer.',
           reply: '',
-          emoji: '☀️🏊',
-          queue: [{ type: 'mp3', file: 'en-it-is-summer.mp3' }],
+          emoji: '☀️🏖️',
+          buttons: [{ label: '🔊 聽示範', mp3: 'en-it-is-summer.mp3' }],
           zhGuide: '第一句！先聽示範，再微笑大聲讀出嚟畀媽媽聽！'
         },
         {
           text: 'It is hot.',
           reply: '',
-          emoji: '🥵🔥',
-          queue: [{ type: 'mp3', file: 'en-it-is-hot.mp3' }],
+          emoji: '🔥🥵',
+          buttons: [{ label: '🔊 聽示範', mp3: 'en-it-is-hot.mp3' }],
           zhGuide: '第二句！一路做抹汗動作，一路讀出嚟！'
         },
         {
           text: 'It is winter.',
           reply: '',
-          emoji: '⛄❄️',
-          queue: [{ type: 'mp3', file: 'en-it-is-winter.mp3' }],
+          emoji: '❄️⛄',
+          buttons: [{ label: '🔊 聽示範', mp3: 'en-it-is-winter.mp3' }],
           zhGuide: '第三句！嚟到冬天喇，聽完示範大聲讀出嚟！'
         },
         {
           text: 'It is cold.',
           reply: '',
           emoji: '🥶🧥',
-          queue: [{ type: 'mp3', file: 'en-it-is-cold.mp3' }],
+          buttons: [{ label: '🔊 聽示範', mp3: 'en-it-is-cold.mp3' }],
           zhGuide: '第四句！一路抱實身體打冷震，一路讀出嚟！'
         },
         {
           text: 'Do you like summer?',
           reply: 'Yes, I do.',
           emoji: '😊☀️',
-          queue: [
-            { type: 'mp3', file: 'en-do-you-like-summer.mp3' },
-            { type: 'mp3', file: 'en-yes-i-do.mp3' }
+          buttons: [
+            { label: '🔊 聽問題 (Do you like summer?)', mp3: 'en-do-you-like-summer.mp3' },
+            { label: '🔊 聽回答 (Yes, I do.)', mp3: 'en-yes-i-do.mp3' }
           ],
-          zhGuide: '第五句！微笑對答時間，同媽媽一問一答或者自己讀晒兩句！'
+          zhGuide: '第五句！微笑對答時間，可以同媽媽一問一答，或者自己讀晒兩句！'
         },
         {
           text: 'Do you like winter?',
           reply: 'Yes, I do.',
           emoji: '😊❄️',
-          queue: [
-            { type: 'mp3', file: 'en-do-you-like-winter.mp3' },
-            { type: 'mp3', file: 'en-yes-i-do.mp3' }
+          buttons: [
+            { label: '🔊 聽問題 (Do you like winter?)', mp3: 'en-do-you-like-winter.mp3' },
+            { label: '🔊 聽回答 (Yes, I do.)', mp3: 'en-yes-i-do.mp3' }
           ],
-          zhGuide: '最後一句微笑對答！聽完示範，大聲讀畀媽媽聽！'
+          zhGuide: '最後一句微笑對答！聽完示範，微笑大聲讀畀媽媽聽！'
         }
       ];
 
-      // Stage 5: STRICT ZERO SPOILER listening questions
+      // Stage 5: STRICT ZERO SPOILER (4 core words)
       var LISTEN_QUESTIONS = [
-        { key: 'summer', label: 'summer', mp3: 'en-summer.mp3', skill: 'EN-LIS-1' },
-        { key: 'hot', label: 'hot', mp3: 'en-hot.mp3', skill: 'EN-LIS-1' },
-        { key: 'winter', label: 'winter', mp3: 'en-winter.mp3', skill: 'EN-LIS-1' },
-        { key: 'cold', label: 'cold', mp3: 'en-cold.mp3', skill: 'EN-LIS-1' },
-        { key: 'summer', label: 'It is summer.', mp3: 'en-it-is-summer.mp3', skill: 'EN-QNA-2' },
-        { key: 'cold', label: 'It is cold.', mp3: 'en-it-is-cold.mp3', skill: 'EN-QNA-2' }
+        { key: 'summer', label: 'summer', mp3: 'en-summer.mp3' },
+        { key: 'hot', label: 'hot', mp3: 'en-hot.mp3' },
+        { key: 'winter', label: 'winter', mp3: 'en-winter.mp3' },
+        { key: 'cold', label: 'cold', mp3: 'en-cold.mp3' }
       ];
 
       var LISTEN_OPTIONS = [
-        { key: 'summer', emoji: '☀️🏊' },
-        { key: 'hot', emoji: '🥵🔥' },
-        { key: 'winter', emoji: '⛄❄️' },
+        { key: 'summer', emoji: '☀️🏖️' },
+        { key: 'hot', emoji: '🔥🥵' },
+        { key: 'winter', emoji: '❄️⛄' },
         { key: 'cold', emoji: '🥶🧥' }
       ];
 
@@ -899,9 +981,9 @@
         listenFirstTry: true,
         listenLocked: false,
         skillStats: {
-          'EN-SPK-2': { correct: 0, total: 6 },
-          'EN-LIS-1': { correct: 0, total: 4 },
-          'EN-QNA-2': { correct: 0, total: 2 }
+          'EN-SPK-1': { correct: 0, total: 4 },
+          'EN-SPK-2': { correct: 0, total: 2 },
+          'EN-LIS-1': { correct: 0, total: 4 }
         },
         errorWords: [],
         reportSaved: false
@@ -918,11 +1000,56 @@
       var stageContainer = document.getElementById('stageContainer');
       var confettiLayer = document.getElementById('confettiLayer');
 
-      // Helpers
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '0:00';
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' + s : s);
+      }
+
+      function syncSongUI() {
+        var playBtn = document.getElementById('songPlayToggleBtn');
+        var slider = document.getElementById('songSlider');
+        var timeEl = document.getElementById('songTimeDisplay');
+        if (!playBtn || !slider || !timeEl) return;
+
+        var dur = isFinite(songPlayer.duration) && songPlayer.duration > 0 ? songPlayer.duration : 0;
+        var cur = songPlayer.currentTime || 0;
+
+        if (!isDraggingSlider) {
+          slider.max = dur > 0 ? dur : 100;
+          slider.value = dur > 0 ? cur : 0;
+        }
+        timeEl.textContent = formatTime(cur) + ' / ' + formatTime(dur);
+
+        if (!songPlayer.paused && !songPlayer.ended) {
+          playBtn.textContent = '⏸️ 暫停';
+          playBtn.className = 'btn-3d btn-pink';
+        } else if (cur > 0 && !songPlayer.ended) {
+          playBtn.textContent = '▶️ 繼續唱';
+          playBtn.className = 'btn-3d btn-green';
+        } else {
+          playBtn.textContent = '▶️ 播放兒歌';
+          playBtn.className = 'btn-3d btn-amber';
+        }
+      }
+
+      // Bind native songPlayer events once
+      songPlayer.addEventListener('timeupdate', syncSongUI);
+      songPlayer.addEventListener('loadedmetadata', syncSongUI);
+      songPlayer.addEventListener('play', syncSongUI);
+      songPlayer.addEventListener('pause', syncSongUI);
+      songPlayer.addEventListener('ended', function () {
+        syncSongUI();
+        burstConfetti();
+        showCelebration('🌟 唱完晒成首歌啦！可以再聽一次，或者去下一關！', false);
+      });
+
       function setAnna(text, autoPlay) {
         state.currentAnnaZh = text;
         annaText.textContent = '👩‍🏫 Anna 老師：' + text;
         if (autoPlay) {
+          pauseSongSafe();
           Voice.stop();
           Voice.playZh(text);
         }
@@ -973,6 +1100,7 @@
       }
 
       function goToStage(stageNum) {
+        pauseSongSafe();
         Voice.stop();
         showCelebration('', false);
         state.stage = stageNum;
@@ -985,15 +1113,21 @@
         else renderSummary();
       }
 
-      // STAGE 1: Song Warm-up
+      // STAGE 1: Song Warm-up with True Pause / Resume
       function renderStage1() {
-        setAnna('歡迎嚟到第一關！撳大掣播 P.21 原版兒歌，同媽媽一齊一邊唱一邊做抹汗游水同打冷震動作啦！', true);
+        setAnna('歡迎嚟到第一關！撳大掣播 P.21 原版兒歌，唱完 Summer 可以先暫停，再撳「繼續唱」接住唱 Winter！', true);
 
         stageContainer.innerHTML =
           '<h2 class="stage-title">🎵 第一關：P.21 冰火四季兒歌熱身</h2>' +
-          '<div class="song-controls">' +
-            '<button type="button" class="btn-3d btn-amber" id="playSongBtn">🎵 播放 / 重播原版兒歌</button>' +
-            '<button type="button" class="btn-3d btn-gray" id="stopSongBtn">⏹️ 停歌</button>' +
+          '<div class="song-player-panel">' +
+            '<div class="song-controls">' +
+              '<button type="button" class="btn-3d btn-amber" id="songPlayToggleBtn">▶️ 播放兒歌</button>' +
+              '<button type="button" class="btn-3d btn-gray" id="songRestartBtn">🔄 由頭重播</button>' +
+            '</div>' +
+            '<div class="song-progress-wrap">' +
+              '<input type="range" id="songSlider" class="song-slider" min="0" max="100" step="0.1" value="0" aria-label="兒歌進度條">' +
+              '<span class="song-time" id="songTimeDisplay">0:00 / 0:00</span>' +
+            '</div>' +
           '</div>' +
           '<div class="verses-grid">' +
             '<div class="verse-box summer">' +
@@ -1010,7 +1144,7 @@
             '</div>' +
             '<div class="verse-box winter">' +
               '<div class="verse-header">' +
-                '<span class="verse-name">⛄ Winter · Cold</span>' +
+                '<span class="verse-name">❄️ Winter · Cold</span>' +
                 '<span class="action-badge">動作：抱實打冷震 🥶</span>' +
               '</div>' +
               '<div class="lyric-lines">' +
@@ -1025,29 +1159,64 @@
             '<button type="button" class="btn-3d btn-green" id="s1NextBtn">唱完熱身歌，去四詞認讀 ➡️</button>' +
           '</div>';
 
-        document.getElementById('playSongBtn').addEventListener('click', function () {
-          Voice.stop();
-          showCelebration('🎵 播歌中！跟住節奏一齊唱同做動作！', false);
-          Voice.playMp3('en-unit5-song.mp3', function () {
-            burstConfetti();
-            showCelebration('🌟 唱得超級開心！可以再聽一次，或者去下一關！', false);
-          });
+        var playToggleBtn = document.getElementById('songPlayToggleBtn');
+        var restartBtn = document.getElementById('songRestartBtn');
+        var slider = document.getElementById('songSlider');
+
+        playToggleBtn.addEventListener('click', function () {
+          if (!songPlayer.paused && !songPlayer.ended) {
+            songPlayer.pause();
+            showCelebration('⏸️ 已暫停！準備好撳「▶️ 繼續唱」就會由原位接住唱！', false);
+          } else {
+            Voice.stop();
+            if (songPlayer.ended) {
+              songPlayer.currentTime = 0;
+            }
+            var playPromise = songPlayer.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(function () {});
+            }
+            showCelebration('🎵 播歌中！跟住節奏一齊唱同做動作！', false);
+          }
+          syncSongUI();
         });
 
-        document.getElementById('stopSongBtn').addEventListener('click', function () {
+        restartBtn.addEventListener('click', function () {
           Voice.stop();
-          showCelebration('', false);
+          songPlayer.currentTime = 0;
+          var playPromise = songPlayer.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {});
+          }
+          showCelebration('🔄 由頭重播兒歌！', false);
+          syncSongUI();
+        });
+
+        slider.addEventListener('input', function () {
+          isDraggingSlider = true;
+          var val = Number(slider.value);
+          var dur = isFinite(songPlayer.duration) ? songPlayer.duration : 0;
+          var timeEl = document.getElementById('songTimeDisplay');
+          if (timeEl) timeEl.textContent = formatTime(val) + ' / ' + formatTime(dur);
+        });
+
+        slider.addEventListener('change', function () {
+          songPlayer.currentTime = Number(slider.value);
+          isDraggingSlider = false;
+          syncSongUI();
         });
 
         document.getElementById('s1NextBtn').addEventListener('click', function () {
           state.completedStages[1] = true;
           goToStage(2);
         });
+
+        syncSongUI();
       }
 
-      // STAGE 2: 4 Words Vocab Cards
+      // STAGE 2: 4 Words Vocab Cards + Visual Mnemonics
       function renderStage2() {
-        setAnna('點一點下面四張大圖卡，聽下英文讀音，仲可以睇下字形口訣記住佢哋！', true);
+        setAnna('點一點下面四張大圖卡聽英文讀音，亦可以撳黃色小掣聽 Anna 老師嘅字形口訣！', true);
 
         var cardsHtml = VOCAB_LIST.map(function (item) {
           var isAct = state.activeVocabWord === item.word ? ' active' : '';
@@ -1056,12 +1225,13 @@
               '<div class="vocab-emoji">' + item.emoji + '</div>' +
               '<div class="vocab-word">' + item.word + '</div>' +
               '<div class="vocab-mnemonic">💡 ' + item.mnemonic + '</div>' +
+              '<button type="button" class="mnemonic-btn" data-mword="' + item.word + '">🗣️ 聽口訣</button>' +
             '</div>'
           );
         }).join('');
 
         stageContainer.innerHTML =
-          '<h2 class="stage-title">🖼️ 第二關：冰火四詞認讀</h2>' +
+          '<h2 class="stage-title">🖼️ 第二關：四詞認讀＋視覺字形口訣</h2>' +
           '<div class="vocab-grid" id="vocabGrid">' + cardsHtml + '</div>' +
           '<div class="stage-footer">' +
             '<button type="button" class="btn-3d btn-green" id="s2NextBtn">記熟四個字，玩字母積木 ➡️</button>' +
@@ -1076,10 +1246,23 @@
             stageContainer.querySelectorAll('.vocab-card').forEach(function (c) {
               c.classList.toggle('active', c.getAttribute('data-word') === w);
             });
-            setAnna(found.zhTip, false);
             showCelebration('🔊 ' + found.word + ' — ' + found.mnemonic, false);
             Voice.stop();
             Voice.playMp3(found.mp3);
+          });
+        });
+
+        stageContainer.querySelectorAll('.mnemonic-btn').forEach(function (btn) {
+          btn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            var w = btn.getAttribute('data-mword');
+            var found = VOCAB_LIST.find(function (x) { return x.word === w; });
+            if (!found) return;
+            state.activeVocabWord = w;
+            stageContainer.querySelectorAll('.vocab-card').forEach(function (c) {
+              c.classList.toggle('active', c.getAttribute('data-word') === w);
+            });
+            setAnna(found.mnemonic, true);
           });
         });
 
@@ -1089,9 +1272,9 @@
         });
       }
 
-      // STAGE 3: Letter Blocks
+      // STAGE 3: Phonics Letter Blocks
       function renderStage3() {
-        setAnna('逐粒點下字母積木聽下發音，再撳大掣聽成個英文單字點讀啦！', true);
+        setAnna('逐粒點下字母積木聽下發音，再撳藍色大掣聽成個英文單字點讀啦！', true);
         drawBlocksContent();
       }
 
@@ -1133,6 +1316,7 @@
             stageContainer.querySelectorAll('.letter-block').forEach(function (b) {
               b.classList.remove('lit');
             });
+            void blk.offsetWidth;
             blk.classList.add('lit');
             Voice.stop();
             Voice.playMp3('en-' + ch + '.mp3', function () {
@@ -1156,12 +1340,14 @@
         });
       }
 
-      // STAGE 4: Speaking Check-in
+      // STAGE 4: Speaking Check-in (2 Factual Buttons, Zero Pressure)
       function renderStage4() {
         state.speakIndex = 0;
         state.speakIndependent = 0;
         state.speakGuided = 0;
         state.speakLocked = false;
+        state.skillStats['EN-SPK-1'].correct = 0;
+        state.skillStats['EN-SPK-2'].correct = 0;
         drawSpeakItem();
       }
 
@@ -1171,26 +1357,31 @@
         showCelebration('', false);
 
         var replyHtml = item.reply ? '<span class="speak-reply">👉 ' + item.reply + '</span>' : '';
+        var demoButtonsHtml = item.buttons.map(function (b, idx) {
+          return '<button type="button" class="btn-3d btn-blue speak-demo-btn" data-bidx="' + idx + '">' + b.label + '</button>';
+        }).join('');
 
         stageContainer.innerHTML =
-          '<h2 class="stage-title">🗣️ 第四關：微笑開口打卡</h2>' +
+          '<h2 class="stage-title">🗣️ 第四關：微笑開口對答</h2>' +
           '<div class="speak-box">' +
             '<div class="progress-sub">第 ' + (state.speakIndex + 1) + ' / ' + SPEAKING_ITEMS.length + ' 句</div>' +
             '<div class="speak-emoji">' + item.emoji + '</div>' +
             '<div class="speak-sentence">' + item.text + replyHtml + '</div>' +
-            '<div style="margin-bottom: 14px;">' +
-              '<button type="button" class="btn-3d btn-blue" id="speakDemoBtn">🔊 聽示範</button>' +
-            '</div>' +
+            '<div class="demo-row">' + demoButtonsHtml + '</div>' +
             '<div class="speak-actions">' +
               '<button type="button" class="btn-3d btn-green" id="selfSpeakBtn">🌟 自己讀到</button>' +
               '<button type="button" class="btn-3d btn-amber" id="momSpeakBtn">🌱 跟住媽媽讀</button>' +
             '</div>' +
           '</div>';
 
-        document.getElementById('speakDemoBtn').addEventListener('click', function () {
-          if (state.speakLocked) return;
-          Voice.stop();
-          Voice.playQueue(item.queue);
+        stageContainer.querySelectorAll('.speak-demo-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (state.speakLocked) return;
+            var bidx = Number(btn.getAttribute('data-bidx'));
+            var mp3File = item.buttons[bidx].mp3;
+            Voice.stop();
+            Voice.playMp3(mp3File);
+          });
         });
 
         function handleSpeakCheck(isIndependent) {
@@ -1198,7 +1389,11 @@
           state.speakLocked = true;
           if (isIndependent) {
             state.speakIndependent++;
-            state.skillStats['EN-SPK-2'].correct = state.speakIndependent;
+            if (state.speakIndex < 4) {
+              state.skillStats['EN-SPK-1'].correct++;
+            } else {
+              state.skillStats['EN-SPK-2'].correct++;
+            }
           } else {
             state.speakGuided++;
           }
@@ -1230,13 +1425,12 @@
         });
       }
 
-      // STAGE 5: Pure Listening (STRICT ZERO SPOILER)
+      // STAGE 5: Gentle Listening Review (STRICT ZERO SPOILER)
       function renderStage5() {
         state.listenIndex = 0;
         state.listenScore = 0;
         state.listenLocked = false;
         state.skillStats['EN-LIS-1'].correct = 0;
-        state.skillStats['EN-QNA-2'].correct = 0;
         state.errorWords = [];
         drawListenQuestion();
       }
@@ -1261,14 +1455,13 @@
         }).join('');
 
         stageContainer.innerHTML =
-          '<h2 class="stage-title">👂 第五關：聽音尋寶大挑戰</h2>' +
+          '<h2 class="stage-title">👂 第五關：零劇透聽音尋寶</h2>' +
           '<div class="listen-top">' +
             '<div class="progress-sub">第 ' + (state.listenIndex + 1) + ' / ' + LISTEN_QUESTIONS.length + ' 題</div>' +
             '<button type="button" class="btn-3d btn-pink" id="replayListenBtn">🔊 再聽一次</button>' +
           '</div>' +
           '<div class="listen-grid">' + cardsHtml + '</div>';
 
-        // Play neutral prompt + target MP3
         Voice.stop();
         Voice.playQueue([
           { type: 'zh', text: neutralPrompt },
@@ -1294,7 +1487,7 @@
 
               if (state.listenFirstTry) {
                 state.listenScore++;
-                state.skillStats[q.skill].correct++;
+                state.skillStats['EN-LIS-1'].correct++;
               }
 
               burstConfetti();
@@ -1393,6 +1586,7 @@
         });
 
         document.getElementById('finishBackBtn').addEventListener('click', function () {
+          pauseSongSafe();
           Voice.stop();
           window.location.href = 'en-unit5.html?v=1';
         });
@@ -1406,12 +1600,14 @@
       });
 
       backBtn.addEventListener('click', function () {
+        pauseSongSafe();
         Voice.stop();
         window.location.href = 'en-unit5.html?v=1';
       });
 
       annaBanner.addEventListener('click', function () {
         if (!state.currentAnnaZh) return;
+        pauseSongSafe();
         Voice.stop();
         Voice.playZh(state.currentAnnaZh);
       });
