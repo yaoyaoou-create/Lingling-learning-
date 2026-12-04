@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit 5 Day 1 · 冰火四季兒歌課 (summer / hot / winter / cold)</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <style>
+    * { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+    body { display: block !important; }
+    .u5-song-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 560px) {
+      .u5-song-grid { grid-template-columns: 1fr; }
+    }
+    .u5-verse-card {
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border: 3px solid transparent;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.08);
+    }
+    .u5-verse-card.summer {
+      background: linear-gradient(180deg, #FEF9C3 0%, #FFEDD5 100%);
+      border-color: #F59E0B;
+    }
+    .u5-verse-card.winter {
+      background: linear-gradient(180deg, #E0F2FE 0%, #DBEAFE 100%);
+      border-color: #38BDF8;
+    }
+    .u5-verse-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .u5-verse-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .u5-action-tag {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: #334155;
+    }
+    .u5-lyric-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0369A1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.12s ease;
+    }
+    .u5-lyric-btn:active { transform: scale(0.97); }
+    .u5-song-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+    .u5-stop-btn {
+      background: #F1F5F9;
+      color: #475569;
+      border: 2px solid #CBD5E1;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .u5-scene-badge {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="enApp"></div>
+
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script src="en-engine.js?v=2"></script>
+  <script>
+    window.LinglingEnEngine.init({
+      subject: '英文AI課堂',
+      lesson: 'Unit 5 Day 1',
+      title: 'Unit 5 Day 1 · 冰火四季兒歌課',
+      subtitle: '先唱 P.21 原版兒歌做動作，再認識 summer / hot / winter / cold！',
+      heroEmoji: '☀️⛄',
+      startBtnText: '🔊 開始上課！',
+      backUrl: 'en-unit5.html',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲今日學識晒 summer、hot、winter 同 cold，仲唱得好開心，超級叻女呀！',
+      audioMap: {
+        song: 'en-u5-song.mp3',
+        summer: 'en-summer.mp3',
+        hot: 'en-hot.mp3',
+        winter: 'en-winter.mp3',
+        cold: 'en-cold.mp3',
+        it_is_summer: 'en-it-is-summer.mp3',
+        it_is_hot: 'en-it-is-hot.mp3',
+        it_is_winter: 'en-it-is-winter.mp3',
+        it_is_cold: 'en-it-is-cold.mp3',
+        do_you_like_summer: 'en-do-you-like-summer.mp3',
+        do_you_like_winter: 'en-do-you-like-winter.mp3',
+        letter_c: 'en-c.mp3',
+        letter_d: 'en-d.mp3',
+        letter_e: 'en-e.mp3',
+        letter_h: 'en-h.mp3',
+        letter_i: 'en-i.mp3',
+        letter_l: 'en-l.mp3',
+        letter_m: 'en-m.mp3',
+        letter_n: 'en-n.mp3',
+        letter_o: 'en-o.mp3',
+        letter_r: 'en-r.mp3',
+        letter_s: 'en-s.mp3',
+        letter_t: 'en-t.mp3',
+        letter_u: 'en-u.mp3',
+        letter_w: 'en-w.mp3'
+      },
+      stages: [
+        {
+          type: 'custom',
+          dotLabel: '🎵',
+          render: function (body, api) {
+            var intro = '歡迎嚟到 Unit 5！先同媽媽一齊播 P.21 原版兒歌，一邊唱一邊做游水抹汗同打冷震動作啦！';
+            api.setAnna(intro, function () {
+              api.stop();
+              api.voice.playZh(intro);
+            });
+            api.voice.playZh(intro);
+
+            var controls = document.createElement('div');
+            controls.className = 'u5-song-controls';
+
+            var playSongBtn = document.createElement('button');
+            playSongBtn.type = 'button';
+            playSongBtn.className = 'll-copy-btn';
+            playSongBtn.textContent = '🎵 播放 P.21 原版兒歌';
+            playSongBtn.addEventListener('click', function () {
+              api.stop();
+              api.setFeedback('🎵 播歌中！跟住節奏一齊唱同做動作！', 'ok');
+              api.voice.playMp3(api.audioFile('song'), function () {
+                api.fireworks();
+                api.setFeedback('🌟 唱得好棒呀！可以點下面句子再聽，或者去下一關！', 'ok');
+              });
+            });
+
+            var stopSongBtn = document.createElement('button');
+            stopSongBtn.type = 'button';
+            stopSongBtn.className = 'u5-stop-btn';
+            stopSongBtn.textContent = '⏹️ 停歌';
+            stopSongBtn.addEventListener('click', function () {
+              api.stop();
+              api.setFeedback('', '');
+            });
+
+            controls.appendChild(playSongBtn);
+            controls.appendChild(stopSongBtn);
+            body.appendChild(controls);
+
+            var grid = document.createElement('div');
+            grid.className = 'u5-song-grid';
+
+            var verses = [
+              {
+                cls: 'summer',
+                title: '☀️ Summer · Hot',
+                action: '動作：游水＋抹汗 🏊',
+                lines: [
+                  { text: 'It is summer.', audio: 'it_is_summer' },
+                  { text: 'It is hot.', audio: 'it_is_hot' },
+                  { text: 'Do you like summer? Yes, I do.', audio: 'do_you_like_summer' }
+                ]
+              },
+              {
+                cls: 'winter',
+                title: '❄️ Winter · Cold',
+                action: '動作：抱實打冷震 🥶',
+                lines: [
+                  { text: 'It is winter.', audio: 'it_is_winter' },
+                  { text: 'It is cold.', audio: 'it_is_cold' },
+                  { text: 'Do you like winter? Yes, I do.', audio: 'do_you_like_winter' }
+                ]
+              }
+            ];
+
+            verses.forEach(function (v) {
+              var card = document.createElement('div');
+              card.className = 'u5-verse-card ' + v.cls;
+              card.innerHTML =
+                '<div class="u5-verse-head">' +
+                  '<span class="u5-verse-title">' + v.title + '</span>' +
+                  '<span class="u5-action-tag">' + v.action + '</span>' +
+                '</div>';
+
+              v.lines.forEach(function (ln) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'u5-lyric-btn';
+                b.innerHTML = '<span>' + ln.text + '</span><span>🔊</span>';
+                b.addEventListener('click', function () {
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(ln.audio));
+                });
+                card.appendChild(b);
+              });
+
+              grid.appendChild(card);
+            });
+
+            body.appendChild(grid);
+
+            var nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'll-primary-btn';
+            nextBtn.textContent = '唱完熱身歌，學新字 ➡️';
+            nextBtn.addEventListener('click', function () {
+              api.next(false);
+            });
+            body.appendChild(nextBtn);
+          }
+        },
+        {
+          type: 'vocab',
+          dotLabel: '1',
+          dim: 'VOC',
+          skill_id: 'EN-VOC-1',
+          level: 'L1',
+          introZh: '點一點下面四張冰火大圖卡，睇住字母形狀記住佢哋嘅英文！',
+          nextLabel: '記熟四個字，玩字母積木 ➡️',
+          items: [
+            {
+              word: 'summer',
+              sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>',
+              audio: 'summer',
+              mnemonic: 's 似海浪、中間 mm 似游水波浪',
+              tipZh: '夏天 summer！前面彎彎 s 好似海浪，中間兩個 m 好似游水嘅波浪咁！'
+            },
+            {
+              word: 'hot',
+              sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>',
+              audio: 'hot',
+              mnemonic: '中間圓圓 o 好似火辣辣大太陽',
+              tipZh: '好熱 hot！中間圓碌碌嘅 o 好似個火辣辣大太陽，熱到要抹汗呀！'
+            },
+            {
+              word: 'winter',
+              sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>',
+              audio: 'winter',
+              mnemonic: '開頭 w 好似兩座鋪滿雪嘅冰山',
+              tipZh: '冬天 winter！最前面個 w 好似兩座鋪滿白雪嘅冰山咁！'
+            },
+            {
+              word: 'cold',
+              sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>',
+              audio: 'cold',
+              mnemonic: '開頭彎彎 c 好似凍到縮埋一舊',
+              tipZh: '好凍 cold！開頭彎彎哋嘅 c 好似凍到縮埋一舊打冷震咁！'
+            }
+          ]
+        },
+        {
+          type: 'phonics_blocks',
+          dotLabel: '2',
+          dim: 'VOC',
+          skill_id: 'EN-VOC-1',
+          level: 'L1',
+          items: [
+            {
+              word: 'hot',
+              sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>',
+              audio: 'hot',
+              introZh: '逐粒點下 hot 嘅字母積木，聽下每個字母嘅聲音！',
+              letters: [
+                { char: 'h', audio: 'letter_h' },
+                { char: 'o', audio: 'letter_o' },
+                { char: 't', audio: 'letter_t' }
+              ]
+            },
+            {
+              word: 'cold',
+              sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>',
+              audio: 'cold',
+              introZh: '逐粒點下 cold 嘅字母積木，記住開頭彎彎嘅 c！',
+              letters: [
+                { char: 'c', audio: 'letter_c' },
+                { char: 'o', audio: 'letter_o' },
+                { char: 'l', audio: 'letter_l' },
+                { char: 'd', audio: 'letter_d' }
+              ]
+            },
+            {
+              word: 'summer',
+              sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>',
+              audio: 'summer',
+              introZh: '點下 summer 嘅字母積木，搵出中間兩個波浪 m！',
+              letters: [
+                { char: 's', audio: 'letter_s' },
+                { char: 'u', audio: 'letter_u' },
+                { char: 'm', audio: 'letter_m' },
+                { char: 'm', audio: 'letter_m' },
+                { char: 'e', audio: 'letter_e' },
+                { char: 'r', audio: 'letter_r' }
+              ]
+            },
+            {
+              word: 'winter',
+              sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>',
+              audio: 'winter',
+              introZh: '點下 winter 嘅字母積木，記住開頭兩座雪山 w！',
+              letters: [
+                { char: 'w', audio: 'letter_w' },
+                { char: 'i', audio: 'letter_i' },
+                { char: 'n', audio: 'letter_n' },
+                { char: 't', audio: 'letter_t' },
+                { char: 'e', audio: 'letter_e' },
+                { char: 'r', audio: 'letter_r' }
+              ]
+            }
+          ]
+        },
+        {
+          type: 'speaking',
+          dotLabel: '3',
+          dim: 'SPK',
+          skill_id: 'EN-SPK-2',
+          level: 'L2',
+          items: [
+            {
+              text: 'It is summer.',
+              sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>',
+              audio: 'it_is_summer',
+              skill_id: 'EN-SPK-2',
+              level: 'L2',
+              introZh: '微笑講嘢！聽完示範之後，大聲讀出呢一句畀媽媽聽！'
+            },
+            {
+              text: 'It is hot.',
+              sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>',
+              audio: 'it_is_hot',
+              skill_id: 'EN-SPK-2',
+              level: 'L2',
+              introZh: '一路做抹汗動作，一路大聲讀出嚟！'
+            },
+            {
+              text: 'Do you like summer? Yes, I do.',
+              sceneHtml: '<span class="u5-scene-badge">😊☀️</span>',
+              audio: 'do_you_like_summer',
+              skill_id: 'EN-SPK-2',
+              level: 'L2',
+              introZh: '微笑對答時間！聽完示範，同媽媽一問一答或者自己讀出嚟！'
+            },
+            {
+              text: 'It is winter.',
+              sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>',
+              audio: 'it_is_winter',
+              skill_id: 'EN-SPK-2',
+              level: 'L2',
+              introZh: '嚟到冬天喇！聽完示範，大聲讀出呢一句！'
+            },
+            {
+              text: 'It is cold.',
+              sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>',
+              audio: 'it_is_cold',
+              skill_id: 'EN-SPK-2',
+              level: 'L2',
+              introZh: '一路抱實身體打冷震，一路大聲讀出嚟！'
+            },
+            {
+              text: 'Do you like winter? Yes, I do.',
+              sceneHtml: '<span class="u5-scene-badge">😊❄️</span>',
+              audio: 'do_you_like_winter',
+              skill_id: 'EN-SPK-2',
+              level: 'L2',
+              introZh: '最後一句微笑對答！聽完示範，大聲讀畀媽媽聽！'
+            }
+          ]
+        },
+        {
+          type: 'listen_pick',
+          dotLabel: '4',
+          dim: 'LIS',
+          skill_id: 'EN-LIS-1',
+          level: 'L1',
+          questions: [
+            {
+              audio: 'summer',
+              answer: 'summer',
+              revealText: 'summer',
+              dim: 'LIS',
+              skill_id: 'EN-LIS-1',
+              level: 'L1',
+              promptZh: '留心聽下英文聲音，揀出啱嘅圖卡啦！',
+              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
+              options: [
+                { value: 'summer', sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>' },
+                { value: 'winter', sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>' }
+              ]
+            },
+            {
+              audio: 'cold',
+              answer: 'cold',
+              revealText: 'cold',
+              dim: 'LIS',
+              skill_id: 'EN-LIS-1',
+              level: 'L1',
+              promptZh: '留心聽下英文聲音，揀出啱嘅圖卡啦！',
+              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
+              options: [
+                { value: 'hot', sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>' },
+                { value: 'cold', sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>' }
+              ]
+            },
+            {
+              audio: 'hot',
+              answer: 'hot',
+              revealText: 'hot',
+              dim: 'LIS',
+              skill_id: 'EN-LIS-1',
+              level: 'L1',
+              promptZh: '留心聽下英文聲音，揀出啱嘅圖卡啦！',
+              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
+              options: [
+                { value: 'hot', sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>' },
+                { value: 'cold', sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>' }
+              ]
+            },
+            {
+              audio: 'winter',
+              answer: 'winter',
+              revealText: 'winter',
+              dim: 'LIS',
+              skill_id: 'EN-LIS-1',
+              level: 'L1',
+              promptZh: '留心聽下英文聲音，揀出啱嘅圖卡啦！',
+              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
+              options: [
+                { value: 'summer', sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>' },
+                { value: 'winter', sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>' }
+              ]
+            },
+            {
+              audio: 'it_is_summer',
+              answer: 'It is summer.',
+              revealText: 'It is summer.',
+              dim: 'QNA',
+              skill_id: 'EN-QNA-2',
+              level: 'L2',
+              promptZh: '留心聽下完整英文句子，揀出啱嘅場景圖卡啦！',
+              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
+              options: [
+                { value: 'It is winter.', sceneHtml: '<span class="u5-scene-badge">⛄❄️</span>' },
+                { value: 'It is summer.', sceneHtml: '<span class="u5-scene-badge">☀️🏊</span>' }
+              ]
+            },
+            {
+              audio: 'it_is_cold',
+              answer: 'It is cold.',
+              revealText: 'It is cold.',
+              dim: 'QNA',
+              skill_id: 'EN-QNA-2',
+              level: 'L2',
+              promptZh: '最後一題！留心聽下完整英文句子，揀出啱嘅場景圖卡啦！',
+              hintZh: '試吓隔離嗰張圖卡啦，再留心聽一次！',
+              options: [
+                { value: 'It is cold.', sceneHtml: '<span class="u5-scene-badge">🧥🥶</span>' },
+                { value: 'It is hot.', sceneHtml: '<span class="u5-scene-badge">🔥🥵</span>' }
+              ]
+            }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
