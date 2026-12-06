@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit 5 Day 3 · 四季溫度大配對</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script src="en-engine.js?v=2"></script>
+  <style>
+    /* Fresh sky-blue & warm-sun seasonal palette */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #E0F2FE 0%, #FEF9C3 52%, #FFEDD5 100%);
+      --ll-card-bg: #FFFDF9;
+      --ll-card-border: #38BDF8;
+      --ll-card-shadow: #0284C7;
+      --ll-accent: #0284C7;
+      --ll-accent-soft: #E0F2FE;
+    }
+
+    /* Stage 1: Thermometer Cards */
+    .thermo-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 10px;
+      background: #FFFFFF;
+      border: 3px solid #BAE6FD;
+      border-radius: 20px;
+      box-shadow: 0 5px 0 #7DD3FC;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .thermo-card:active {
+      transform: translateY(3px);
+    }
+
+    .thermo-card.selected-lit {
+      border-color: #0284C7;
+      background: #F0F9FF;
+      box-shadow: 0 5px 0 #0284C7;
+    }
+
+    .thermo-pair-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .thermo-words {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0F172A;
+      letter-spacing: 0.3px;
+    }
+
+    .thermo-bar-track {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .thermo-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .thermo-winter { width: 28%; background: linear-gradient(90deg, #38BDF8, #0284C7); }
+    .thermo-spring { width: 62%; background: linear-gradient(90deg, #F472B6, #FBBF24); }
+    .thermo-summer { width: 96%; background: linear-gradient(90deg, #FB923C, #EF4444); }
+    .thermo-autumn { width: 46%; background: linear-gradient(90deg, #F59E0B, #14B8A6); }
+
+    .thermo-check {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 1.05rem;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .thermo-card.heard .thermo-check {
+      opacity: 1;
+    }
+
+    /* Stage 3 & Stage 4: Progress & Oracy Badges */
+    .stage-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .progress-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #E0F2FE;
+      color: #0369A1;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .oracy-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #B45309;
+      border: 2px solid #FDE68A;
+      font-size: 0.92rem;
+      font-weight: 800;
+    }
+
+    .tickles-scene-emoji {
+      font-size: 2.8rem;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .speak-sentence-text {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #0F172A;
+      margin-top: 6px;
+    }
+
+    /* Stage 5: Pure-Text No-Image SVG Matching Board */
+    .match-board {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 8px auto 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 54px;
+      row-gap: 14px;
+      align-items: center;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .match-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .match-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 62px;
+      padding: 12px 10px;
+      background: #FFFFFF;
+      border: 3px solid #94A3B8;
+      border-radius: 16px;
+      box-shadow: 0 4px 0 #CBD5E1;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #1E293B;
+      text-transform: lowercase;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .match-card:active {
+      transform: translateY(2px);
+    }
+
+    .match-card.selected {
+      border-color: #4F46E5;
+      background: #EEF2FF;
+      box-shadow: 0 4px 0 #818CF8;
+    }
+
+    .match-card.matched {
+      border-color: #16A34A;
+      background: #F0FDF4;
+      color: #166534;
+      box-shadow: 0 4px 0 #86EFAC;
+      pointer-events: none;
+    }
+
+    .match-check {
+      position: absolute;
+      top: 5px;
+      right: 8px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #16A34A;
+      display: none;
+    }
+
+    .match-card.matched .match-check {
+      display: inline;
+    }
+
+    @media (max-width: 480px) {
+      .match-board {
+        column-gap: 36px;
+      }
+      .match-card {
+        font-size: 1.35rem;
+        min-height: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="enApp"></div>
+  <script>
+    window.LinglingEnEngine.init({
+      subject: '英文AI課堂',
+      lesson: 'Unit 5 Day 3',
+      term: 'K2-T1',
+      title: 'Unit 5 Day 3 · 四季溫度大配對',
+      heroEmoji: '🌡️',
+      subtitle: '今日同 Anna 老師打通四季同溫度好朋友，仲有純文字無圖大連線挑戰！',
+      startBtnText: '🔊 開始上課！',
+      backUrl: 'en-unit5.html?v=1',
+      finishSpeech: '嘩！玲玲完成晒五關四季溫度大挑戰，仲過埋純文字連線關，真係超級叻女！',
+      audioMap: {
+        spring: 'en-spring.mp3',
+        summer: 'en-summer.mp3',
+        autumn: 'en-autumn.mp3',
+        winter: 'en-winter.mp3',
+        warm: 'en-warm.mp3',
+        hot: 'en-hot.mp3',
+        cool: 'en-cool.mp3',
+        cold: 'en-cold.mp3',
+        it_spring: 'en-it-is-spring.mp3',
+        it_summer: 'en-it-is-summer.mp3',
+        it_autumn: 'en-it-is-autumn.mp3',
+        it_winter: 'en-it-is-winter.mp3',
+        it_warm: 'en-it-is-warm.mp3',
+        it_hot: 'en-it-is-hot.mp3',
+        it_cool: 'en-it-is-cool.mp3',
+        it_cold: 'en-it-is-cold.mp3',
+        yes: 'en-yes-it-is.mp3',
+        no: 'en-no-it-is-not.mp3'
+      },
+      stages: [
+        /* =========================================================
+           Stage 1: 四季溫度計大對比 (custom)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '1.溫度計',
+          render: function (container, api) {
+            const items = [
+              { id: 'winter', sEmoji: '❄️', tEmoji: '🧊', text: 'winter ↔ cold', barClass: 'thermo-winter', sAudio: 'it_winter', tAudio: 'it_cold' },
+              { id: 'spring', sEmoji: '🌸', tEmoji: '🌤️', text: 'spring ↔ warm', barClass: 'thermo-spring', sAudio: 'it_spring', tAudio: 'it_warm' },
+              { id: 'summer', sEmoji: '☀️', tEmoji: '🔥', text: 'summer ↔ hot', barClass: 'thermo-summer', sAudio: 'it_summer', tAudio: 'it_hot' },
+              { id: 'autumn', sEmoji: '🍁', tEmoji: '🍃', text: 'autumn ↔ cool', barClass: 'thermo-autumn', sAudio: 'it_autumn', tAudio: 'it_cool' }
+            ];
+
+            api.setAnna('第一關：四季溫度計大對比！點一點每張季節卡，聽下佢同邊個溫度做好朋友！');
+            api.voice.playZh('第一關：四季溫度計大對比！點一點每張季節卡，聽下佢同邊個溫度做好朋友！');
+
+            const grid = document.createElement('div');
+            grid.className = 'll-grid-2';
+
+            items.forEach(function (item) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'thermo-card';
+              btn.innerHTML =
+                '<span class="thermo-check">✅</span>' +
+                '<div class="thermo-pair-row"><span>' + item.sEmoji + '</span><span>➡️</span><span>' + item.tEmoji + '</span></div>' +
+                '<div class="thermo-words">' + item.text + '</div>' +
+                '<div class="thermo-bar-track"><div class="thermo-bar-fill ' + item.barClass + '"></div></div>';
+
+              btn.onclick = function () {
+                grid.querySelectorAll('.thermo-card').forEach(function (el) {
+                  el.classList.remove('selected-lit');
+                });
+                btn.classList.add('selected-lit', 'heard');
+                api.voice.playQueue([
+                  { type: 'mp3', file: api.audioFile(item.sAudio) },
+                  { type: 'mp3', file: api.audioFile(item.tAudio) }
+                ]);
+              };
+              grid.appendChild(btn);
+            });
+
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'll-primary-btn';
+            nextBtn.style.marginTop = '16px';
+            nextBtn.textContent = '聽完喇，去下一關 ➡️';
+            nextBtn.onclick = function () {
+              api.next(false);
+            };
+
+            container.innerHTML = '';
+            container.appendChild(grid);
+            container.appendChild(nextBtn);
+          }
+        },
+
+        /* =========================================================
+           Stage 2: 雙向聽音配對 (listen_pick, ZERO SPOILER)
+           ========================================================= */
+        {
+          type: 'listen_pick',
+          dotLabel: '2.尋寶',
+          dim: 'LIS',
+          skill_id: 'EN-LIS-1',
+          level: 'L1',
+          questions: [
+            {
+              audio: 'it_winter',
+              promptZh: '留心聽下英文句子，揀出對應嘅天氣感覺圖卡！',
+              hintZh: '再留心聽一次英文句子，諗下呢個季節係點嘅感覺？',
+              options: [
+                { value: 'cold', emoji: '🧊', label: 'cold' },
+                { value: 'hot', emoji: '🔥', label: 'hot' },
+                { value: 'warm', emoji: '🌤️', label: 'warm' },
+                { value: 'cool', emoji: '🍃', label: 'cool' }
+              ],
+              answer: 'cold',
+              revealText: 'winter ↔ cold'
+            },
+            {
+              audio: 'it_cool',
+              promptZh: '留心聽下英文句子，揀出對應嘅季節圖卡！',
+              hintZh: '再留心聽一次，呢種天氣感覺屬於邊個季節呀？',
+              options: [
+                { value: 'spring', emoji: '🌸', label: 'spring' },
+                { value: 'summer', emoji: '☀️', label: 'summer' },
+                { value: 'autumn', emoji: '🍁', label: 'autumn' },
+                { value: 'winter', emoji: '❄️', label: 'winter' }
+              ],
+              answer: 'autumn',
+              revealText: 'cool ↔ autumn'
+            },
+            {
+              audio: 'it_summer',
+              promptZh: '留心聽下英文句子，揀出對應嘅天氣感覺圖卡！',
+              hintZh: '再留心聽一次英文句子，諗下呢個季節係點嘅感覺？',
+              options: [
+                { value: 'hot', emoji: '🔥', label: 'hot' },
+                { value: 'cold', emoji: '🧊', label: 'cold' },
+                { value: 'warm', emoji: '🌤️', label: 'warm' },
+                { value: 'cool', emoji: '🍃', label: 'cool' }
+              ],
+              answer: 'hot',
+              revealText: 'summer ↔ hot'
+            },
+            {
+              audio: 'it_warm',
+              promptZh: '留心聽下英文句子，揀出對應嘅季節圖卡！',
+              hintZh: '再留心聽一次，呢種天氣感覺屬於邊個季節呀？',
+              options: [
+                { value: 'spring', emoji: '🌸', label: 'spring' },
+                { value: 'summer', emoji: '☀️', label: 'summer' },
+                { value: 'autumn', emoji: '🍁', label: 'autumn' },
+                { value: 'winter', emoji: '❄️', label: 'winter' }
+              ],
+              answer: 'spring',
+              revealText: 'warm ↔ spring'
+            }
+          ]
+        },
+
+        /* =========================================================
+           Stage 3: Tickles 搞鬼亂講 (custom, EN-QNA-1 L1)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '3.陷阱',
+          render: function (container, api) {
+            const questions = [
+              {
+                emoji: '⛄❄️',
+                sAudio: 'it_winter',
+                tAudio: 'it_hot',
+                answer: 'no',
+                errorTag: 'winter-hot trap',
+                praiseZh: '捉到 Tickles 講錯喇！冬天唔會熱嘅！'
+              },
+              {
+                emoji: '🌸🦋',
+                sAudio: 'it_spring',
+                tAudio: 'it_warm',
+                answer: 'yes',
+                errorTag: 'spring-warm',
+                praiseZh: '答啱咗！春天係暖笠笠嘅！'
+              },
+              {
+                emoji: '🍁🍂',
+                sAudio: 'it_autumn',
+                tAudio: 'it_cold',
+                answer: 'no',
+                errorTag: 'autumn-cold trap',
+                praiseZh: '好醒目呀！秋天係涼爽，唔係好凍嘅！'
+              },
+              {
+                emoji: '☀️🏖️',
+                sAudio: 'it_summer',
+                tAudio: 'it_hot',
+                answer: 'yes',
+                errorTag: 'summer-hot',
+                praiseZh: '答啱咗！夏天真係好熱呀！'
+              }
+            ];
+
+            let idx = 0;
+            let qToken = 0;
+            let anyWrongStage = false;
+
+            function renderQuestion() {
+              const q = questions[idx];
+              const myToken = ++qToken;
+              let hadWrong = false;
+              let locked = false;
+              const startTime = Date.now();
+
+              api.setAnna('第三關：Tickles 搞鬼亂講！望真啲幅圖，聽下 Tickles 講得啱唔啱？');
+              api.setFeedback('', '');
+
+              function playTickles() {
+                api.voice.playQueue([
+                  { type: 'zh', text: '聽下 Tickles 講得啱唔啱？' },
+                  { type: 'mp3', file: api.audioFile(q.sAudio) },
+                  { type: 'mp3', file: api.audioFile(q.tAudio) }
+                ]);
+              }
+
+              container.innerHTML = '';
+
+              const meta = document.createElement('div');
+              meta.className = 'stage-meta-row';
+              meta.innerHTML = '<span class="progress-pill">第 ' + (idx + 1) + ' / ' + questions.length + ' 題</span>';
+              container.appendChild(meta);
+
+              const sceneBtn = document.createElement('button');
+              sceneBtn.type = 'button';
+              sceneBtn.className = 'll-pulse-btn';
+              sceneBtn.style.width = '100%';
+              sceneBtn.style.maxWidth = '380px';
+              sceneBtn.style.margin = '0 auto 16px';
+              sceneBtn.innerHTML =
+                '<div class="tickles-scene-emoji">🐱 ' + q.emoji + '</div>' +
+                '<div style="font-size:1rem;font-weight:800;">🔊 點擊重聽 Tickles 講嘢</div>';
+              sceneBtn.onclick = playTickles;
+              container.appendChild(sceneBtn);
+
+              const grid = document.createElement('div');
+              grid.className = 'll-grid-2';
+
+              const choices = [
+                { value: 'yes', label: '⭕ Yes' },
+                { value: 'no', label: '🙅‍♀️ No' }
+              ];
+
+              choices.forEach(function (ch) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'll-opt-btn';
+                btn.textContent = ch.label;
+                btn.onclick = function () {
+                  if (locked || myToken !== qToken) return;
+                  if (ch.value === q.answer) {
+                    locked = true;
+                    const sec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+                    api.fireworks();
+                    api.recordSkill({ dim: 'QNA', skill_id: 'EN-QNA-1', level: 'L1' }, !hadWrong, sec);
+                    api.setFeedback('🎉 答啱咗！', 'ok');
+                    api.voice.playHybrid(q.praiseZh, api.audioFile(q.answer), function () {
+                      if (myToken !== qToken) return;
+                      api.advanceAfterAudio(function () {
+                        if (myToken !== qToken) return;
+                        idx++;
+                        if (idx < questions.length) {
+                          renderQuestion();
+                        } else {
+                          api.next(anyWrongStage);
+                        }
+                      });
+                    });
+                  } else {
+                    hadWrong = true;
+                    anyWrongStage = true;
+                    api.addErrorWord(q.errorTag);
+                    btn.classList.remove('wrong-shake');
+                    void btn.offsetWidth;
+                    btn.classList.add('wrong-shake');
+                    api.setFeedback('💡 望真啲幅圖再聽一次 Tickles 講嘅兩句說話！', 'warn');
+                    api.voice.playQueue([
+                      { type: 'zh', text: '望真啲幅圖再聽一次 Tickles 講嘅兩句說話！' },
+                      { type: 'mp3', file: api.audioFile(q.sAudio) },
+                      { type: 'mp3', file: api.audioFile(q.tAudio) }
+                    ]);
+                  }
+                };
+                grid.appendChild(btn);
+              });
+
+              container.appendChild(grid);
+              playTickles();
+            }
+
+            renderQuestion();
+          }
+        },
+
+        /* =========================================================
+           Stage 4: 微笑開口連講兩句 (custom, EN-SPK-2 L2)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '4.開口',
+          render: function (container, api) {
+            const items = [
+              { emoji: '🌸🌤️', text: 'It is spring. It is warm.', sAudio: 'it_spring', tAudio: 'it_warm' },
+              { emoji: '☀️🔥', text: 'It is summer. It is hot.', sAudio: 'it_summer', tAudio: 'it_hot' },
+              { emoji: '🍁🍃', text: 'It is autumn. It is cool.', sAudio: 'it_autumn', tAudio: 'it_cool' },
+              { emoji: '❄️🧊', text: 'It is winter. It is cold.', sAudio: 'it_winter', tAudio: 'it_cold' }
+            ];
+
+            let idx = 0;
+            let qToken = 0;
+
+            function renderItem() {
+              const item = items[idx];
+              const myToken = ++qToken;
+              let locked = false;
+              const startTime = Date.now();
+
+              api.setAnna('第四關：微笑開口連講兩句！笑住大聲讀出呢兩句英文啦！');
+              api.setFeedback('', '');
+
+              function playBoth() {
+                api.voice.playQueue([
+                  { type: 'mp3', file: api.audioFile(item.sAudio) },
+                  { type: 'mp3', file: api.audioFile(item.tAudio) }
+                ]);
+              }
+
+              container.innerHTML = '';
+
+              const meta = document.createElement('div');
+              meta.className = 'stage-meta-row';
+              meta.innerHTML =
+                '<span class="progress-pill">第 ' + (idx + 1) + ' / ' + items.length + ' 題</span>' +
+                '<span class="oracy-pill">😊 Speak with a smile!</span>';
+              container.appendChild(meta);
+
+              const pulseBtn = document.createElement('button');
+              pulseBtn.type = 'button';
+              pulseBtn.className = 'll-pulse-btn';
+              pulseBtn.style.width = '100%';
+              pulseBtn.style.maxWidth = '400px';
+              pulseBtn.style.margin = '0 auto 16px';
+              pulseBtn.innerHTML =
+                '<div class="tickles-scene-emoji">' + item.emoji + '</div>' +
+                '<div class="speak-sentence-text">' + item.text + '</div>' +
+                '<div style="font-size:0.95rem;font-weight:800;margin-top:6px;">🔊 點擊聽示範</div>';
+              pulseBtn.onclick = playBoth;
+              container.appendChild(pulseBtn);
+
+              const row = document.createElement('div');
+              row.className = 'll-speak-row';
+
+              const selfBtn = document.createElement('button');
+              selfBtn.type = 'button';
+              selfBtn.className = 'll-fact-btn-self';
+              selfBtn.textContent = '🌟 自己讀到';
+
+              const momBtn = document.createElement('button');
+              momBtn.type = 'button';
+              momBtn.className = 'll-fact-btn-mom';
+              momBtn.textContent = '🌱 跟住媽媽讀';
+
+              function handleFact(isSelf) {
+                if (locked || myToken !== qToken) return;
+                locked = true;
+                const sec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+                api.fireworks();
+                api.recordSkill({ dim: 'SPK', skill_id: 'EN-SPK-2', level: 'L2' }, isSelf, sec);
+                const msg = isSelf ? '🌟 自己笑住讀得好響亮呀！' : '🌱 跟住媽媽讀得好清楚呀！';
+                const zhPraise = isSelf ? '嘩！自己笑住讀出兩句英文，好犀利呀！' : '跟住媽媽一齊笑住讀，越讀越好聽呀！';
+                api.setFeedback(msg, 'ok');
+                api.voice.playZh(zhPraise, function () {
+                  if (myToken !== qToken) return;
+                  api.advanceAfterAudio(function () {
+                    if (myToken !== qToken) return;
+                    idx++;
+                    if (idx < items.length) {
+                      renderItem();
+                    } else {
+                      api.next(false);
+                    }
+                  });
+                });
+              }
+
+              selfBtn.onclick = function () { handleFact(true); };
+              momBtn.onclick = function () { handleFact(false); };
+
+              row.appendChild(selfBtn);
+              row.appendChild(momBtn);
+              container.appendChild(row);
+
+              playBoth();
+            }
+
+            renderItem();
+          }
+        },
+
+        /* =========================================================
+           Stage 5: 純文字無圖大連線 (custom, EN-VOC-2 L2)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '5.連線',
+          render: function (container, api) {
+            const leftWords = ['winter', 'summer', 'spring', 'autumn'];
+            const rightWords = ['hot', 'cool', 'cold', 'warm'];
+            const pairs = {
+              winter: 'cold',
+              summer: 'hot',
+              spring: 'warm',
+              autumn: 'cool'
+            };
+            const lineColors = {
+              winter: '#0284C7',
+              summer: '#EA580C',
+              spring: '#DB2777',
+              autumn: '#0D9488'
+            };
+
+            const pairHadWrong = { winter: false, summer: false, spring: false, autumn: false };
+            const matchedPairs = [];
+            let selectedLeft = null;
+            let selectedRight = null;
+            let anyWrong = false;
+            let locked = false;
+            let pairStartTime = Date.now();
+            const stageToken = Date.now();
+
+            api.setAnna('第五關：純文字無圖大連線！唔睇圖，點左邊一個季節字，再點右邊佢嘅溫度好朋友！');
+            api.setFeedback('', '');
+            api.voice.playZh('最後一關：純文字無圖大連線！今次無圖畫提示，點左邊一個季節英文字，再點右邊佢嘅溫度好朋友啦！');
+
+            container.innerHTML = '';
+
+            const board = document.createElement('div');
+            board.className = 'match-board';
+
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.setAttribute('class', 'match-svg');
+            board.appendChild(svg);
+
+            const leftCol = document.createElement('div');
+            leftCol.className = 'match-col';
+            const rightCol = document.createElement('div');
+            rightCol.className = 'match-col';
+
+            const leftEls = {};
+            const rightEls = {};
+
+            function clearSelection() {
+              if (selectedLeft && leftEls[selectedLeft]) {
+                leftEls[selectedLeft].classList.remove('selected');
+              }
+              if (selectedRight && rightEls[selectedRight]) {
+                rightEls[selectedRight].classList.remove('selected');
+              }
+              selectedLeft = null;
+              selectedRight = null;
+            }
+
+            function redrawLines() {
+              if (!document.body.contains(board)) {
+                window.removeEventListener('resize', redrawLines);
+                return;
+              }
+              const bRect = board.getBoundingClientRect();
+              svg.innerHTML = '';
+              matchedPairs.forEach(function (pair) {
+                const lEl = leftEls[pair.season];
+                const rEl = rightEls[pair.temp];
+                if (!lEl || !rEl) return;
+                const lRect = lEl.getBoundingClientRect();
+                const rRect = rEl.getBoundingClientRect();
+                const x1 = lRect.right - bRect.left;
+                const y1 = lRect.top + lRect.height / 2 - bRect.top;
+                const x2 = rRect.left - bRect.left;
+                const y2 = rRect.top + rRect.height / 2 - bRect.top;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', x1);
+                line.setAttribute('y1', y1);
+                line.setAttribute('x2', x2);
+                line.setAttribute('y2', y2);
+                line.setAttribute('stroke', lineColors[pair.season] || '#16A34A');
+                line.setAttribute('stroke-width', '5');
+                line.setAttribute('stroke-linecap', 'round');
+                svg.appendChild(line);
+              });
+            }
+
+            function checkPair() {
+              if (!selectedLeft || !selectedRight || locked) return;
+              const season = selectedLeft;
+              const temp = selectedRight;
+              const lEl = leftEls[season];
+              const rEl = rightEls[temp];
+
+              if (pairs[season] === temp) {
+                const sec = Math.max(1, Math.round((Date.now() - pairStartTime) / 1000));
+                pairStartTime = Date.now();
+                lEl.classList.remove('selected');
+                rEl.classList.remove('selected');
+                lEl.classList.add('matched');
+                rEl.classList.add('matched');
+                matchedPairs.push({ season: season, temp: temp });
+                selectedLeft = null;
+                selectedRight = null;
+
+                redrawLines();
+                api.fireworks();
+                api.recordSkill({ dim: 'VOC', skill_id: 'EN-VOC-2', level: 'L2' }, !pairHadWrong[season], sec);
+                api.setFeedback('🌟 配對成功！' + season + ' ↔ ' + temp, 'ok');
+
+                const isDone = matchedPairs.length === leftWords.length;
+                if (isDone) {
+                  locked = true;
+                }
+
+                api.voice.playQueue([
+                  { type: 'mp3', file: api.audioFile(season) },
+                  { type: 'mp3', file: api.audioFile(temp) }
+                ], function () {
+                  if (!isDone) return;
+                  api.voice.playZh('好犀利呀！無睇圖都連啱晒四組英文字！', function () {
+                    window.removeEventListener('resize', redrawLines);
+                    api.advanceAfterAudio(function () {
+                      api.next(anyWrong);
+                    });
+                  });
+                });
+              } else {
+                locked = true;
+                pairHadWrong[season] = true;
+                anyWrong = true;
+                api.addErrorWord(season + '-' + temp);
+                lEl.classList.remove('wrong-shake');
+                rEl.classList.remove('wrong-shake');
+                void lEl.offsetWidth;
+                lEl.classList.add('wrong-shake');
+                rEl.classList.add('wrong-shake');
+                api.setFeedback('💡 望真啲英文字形，再試吓搵佢嘅好朋友！', 'warn');
+                api.voice.playZh('望真啲英文字形，再試吓搵佢嘅好朋友！');
+
+                setTimeout(function () {
+                  lEl.classList.remove('wrong-shake');
+                  rEl.classList.remove('wrong-shake');
+                  clearSelection();
+                  locked = false;
+                }, 450);
+              }
+            }
+
+            leftWords.forEach(function (word) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'match-card';
+              btn.innerHTML = '<span>' + word + '</span><span class="match-check">✓</span>';
+              btn.onclick = function () {
+                if (locked || btn.classList.contains('matched')) return;
+                if (selectedLeft === word) {
+                  btn.classList.remove('selected');
+                  selectedLeft = null;
+                  return;
+                }
+                if (selectedLeft && leftEls[selectedLeft]) {
+                  leftEls[selectedLeft].classList.remove('selected');
+                }
+                selectedLeft = word;
+                btn.classList.add('selected');
+                if (selectedRight) {
+                  checkPair();
+                }
+              };
+              leftEls[word] = btn;
+              leftCol.appendChild(btn);
+            });
+
+            rightWords.forEach(function (word) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'match-card';
+              btn.innerHTML = '<span>' + word + '</span><span class="match-check">✓</span>';
+              btn.onclick = function () {
+                if (locked || btn.classList.contains('matched')) return;
+                if (selectedRight === word) {
+                  btn.classList.remove('selected');
+                  selectedRight = null;
+                  return;
+                }
+                if (selectedRight && rightEls[selectedRight]) {
+                  rightEls[selectedRight].classList.remove('selected');
+                }
+                selectedRight = word;
+                btn.classList.add('selected');
+                if (selectedLeft) {
+                  checkPair();
+                }
+              };
+              rightEls[word] = btn;
+              rightCol.appendChild(btn);
+            });
+
+            board.appendChild(leftCol);
+            board.appendChild(rightCol);
+            container.appendChild(board);
+
+            window.addEventListener('resize', redrawLines);
+          }
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
