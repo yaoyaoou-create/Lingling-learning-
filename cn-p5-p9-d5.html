@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文 AI 課堂 · P.5-9 Day 5《我的臉兒有什麼？》</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 50%, #FDBA74 100%);
+      --ll-card-bg: #FFFDF9;
+      --ll-card-border: #F59E0B;
+      --ll-card-shadow: #D97706;
+      --ll-accent: #D97706;
+      --ll-accent-soft: #FEF3C7;
+      --ll-accent-dark: #B45309;
+    }
+  </style>
+</head>
+<body>
+  <div id="cnApp"></div>
+  <script>
+    window.LinglingCnEngine.init({
+      subject: '中文AI課堂',
+      lesson: 'P.5-9 Day 5',
+      title: 'P.5-9 Day 5 · 我的臉兒有什麼？',
+      subtitle: '重溫熟字「長」，跟讀 P.9 兒歌《我的臉兒有什麼？》同玩五官紅圈尋寶！',
+      heroEmoji: '😊',
+      backUrl: 'cn-comparing.html?v=1',
+      term: 'K2-T1',
+      stages: [
+        {
+          dotLabel: '1.熱身',
+          type: 'listen_pick',
+          dim: 'LIS',
+          skill_id: 'CN-LIS-1',
+          level: 'L1',
+          stageIntro: '第一關：聽音熱身！我哋先重溫琴日嘅熟字同五官詞語。',
+          questions: [
+            {
+              bannerText: '留心聽下 Anna 老師讀咩字詞，揀出啱嘅字卡！',
+              speech: '第一題：留心聽下呢個字：長，長高嘅長！',
+              sceneEmoji: '📏',
+              options: ['長', '高', '矮'],
+              answer: '長',
+              hint: '再留心聽一次發音，喺三張字卡入面揀出啱嗰張！',
+              praise: '答啱咗！就係長高嘅長字，好叻女呀！'
+            },
+            {
+              bannerText: '留心聽下 Anna 老師讀咩字詞，揀出啱嘅字卡！',
+              speech: '第二題：留心聽下呢個詞語：眼睛！',
+              sceneEmoji: '👀',
+              options: ['眼睛', '耳朵', '鼻子'],
+              answer: '眼睛',
+              hint: '留心聽清楚發音，試吓隔離嗰張字卡！',
+              praise: '好犀利呀！係眼睛，水汪汪嘅眼睛！'
+            },
+            {
+              bannerText: '留心聽下 Anna 老師讀咩字詞，揀出啱嘅字卡！',
+              speech: '第三題：留心聽下呢個詞語：耳朵！',
+              sceneEmoji: '👂',
+              options: ['耳朵', '鼻子', '嘴巴'],
+              answer: '耳朵',
+              hint: '再聽多一次，揀出啱嘅五官詞語！',
+              praise: '答啱咗！係耳朵，反應超快！'
+            }
+          ]
+        },
+        {
+          dotLabel: '2.兒歌',
+          type: 'poem_read',
+          dim: 'CTX',
+          skill_id: 'CN-CTX-1',
+          level: 'L1',
+          poemTitle: '我的臉兒有什麼？',
+          introZh: '第二關：一齊讀 P.9 兒歌《我的臉兒有什麼？》！可以撳「聽全首兒歌」，或者逐句慢慢跟住讀！',
+          lines: [
+            { icon: '👀', text: '一雙眼睛水汪汪，' },
+            { icon: '👂', text: '一對耳朵在臉旁，' },
+            { icon: '👃', text: '一個鼻子在中央，' },
+            { icon: '👄', text: '一個嘴巴會唱歌。' }
+          ],
+          nextLabel: '跟讀完喇，玩兒歌接龍！➡️'
+        },
+        {
+          dotLabel: '3.接龍',
+          type: 'sentence_blocks',
+          dim: 'CTX',
+          skill_id: 'CN-CTX-2',
+          level: 'L2',
+          questions: [
+            {
+              bannerText: '第三關：聽下 Anna 老師讀嘅兒歌句子，按次序排好積木！',
+              speech: '第一句兒歌接龍：一雙眼睛水汪汪。',
+              blocks: ['一雙', '眼睛', '水汪汪，'],
+              praise: '好叻女呀！一雙眼睛水汪汪！'
+            },
+            {
+              bannerText: '第三關：聽下 Anna 老師讀嘅兒歌句子，按次序排好積木！',
+              speech: '第二句兒歌接龍：一個嘴巴會唱歌。',
+              blocks: ['一個', '嘴巴', '會唱歌。'],
+              praise: '完全正確！一個嘴巴會唱歌！'
+            }
+          ]
+        },
+        {
+          dotLabel: '4.睇圖',
+          type: 'oral_blank',
+          dim: 'SEN',
+          skill_id: 'CN-SEN-1',
+          level: 'L1',
+          tagPrefix: '第 4 關 · 睇圖開口講',
+          bannerText: '睇下下面幅圖，自己大聲講出完整句子！',
+          btnText: '🌟 我已經讀出嚟喇！',
+          items: [
+            {
+              questionSpeech: '第四關：睇下呢幅圖，邊度喺臉嘅正中央呀？大聲講出完整句子啦！',
+              parts: ['一個', { placeholder: '（邊度？）', answer: '鼻子' }, '在中央。'],
+              scene: '😊👃✨',
+              hint: '提示：一個（　）在中央？',
+              revealBanner: '一個鼻子在中央！',
+              revealSpeech: '答得真係好響亮！一個鼻子在中央！'
+            },
+            {
+              questionSpeech: '第二題：睇下呢幅圖，邊度會唱歌呀？大聲講出完整句子啦！',
+              parts: ['一個', { placeholder: '（邊度？）', answer: '嘴巴' }, '會唱歌。'],
+              scene: '👧👄🎵',
+              hint: '提示：一個（　）會唱歌？',
+              revealBanner: '一個嘴巴會唱歌！',
+              revealSpeech: '好叻女呀！一個嘴巴會唱歌！'
+            }
+          ]
+        },
+        {
+          dotLabel: '5.圈字',
+          type: 'red_circle',
+          dim: 'REC',
+          skill_id: 'CN-REC-3',
+          level: 'L2',
+          introZh: '最後一關：靜音紅圈認字！睇下字牆入面邊啲字你認得，自己大聲讀出嚟再點佢畫個紅圈！',
+          chars: ['一', '雙', '眼', '睛', '水', '對', '耳', '朵', '在', '臉', '個', '鼻', '子', '中', '嘴', '巴', '會', '唱', '歌', '長'],
+          nextLabel: '圈好晒，完成今日中文課！🏆'
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
