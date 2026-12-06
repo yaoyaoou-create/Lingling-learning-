@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 25 · 🧸 玩具魔法屋 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=1"></script>
+  <style>
+    /* 🧸 玩具魔法屋主題配色（馬卡龍紫粉／暖黃） */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #F5E6FF 0%, #FFE8F5 50%, #FFF6D6 100%);
+      --ll-card-border: #C084FC;
+      --ll-card-shadow: #A855F7;
+      --ll-accent: #9333EA;
+      --ll-accent-soft: #F3E8FF;
+      --ll-accent-dark: #7E22CE;
+    }
+
+    /* 算式提示標籤 */
+    .eq-badge {
+      display: inline-block;
+      background: #FFFBEB;
+      border: 3px solid #F59E0B;
+      color: #B45309;
+      font-size: 1.5rem;
+      font-weight: 900;
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 0 #FDE68A;
+      letter-spacing: 2px;
+    }
+
+    /* 可點擊靜音點數物件 */
+    .count-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 4px;
+    }
+
+    .tap-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      font-size: 2.6rem;
+      background: #FFFFFF;
+      border: 3px solid #E9D5FF;
+      border-radius: 18px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 4px 0 #E9D5FF;
+    }
+
+    .tap-item:active {
+      transform: scale(0.92);
+    }
+
+    .tap-item.lit {
+      background: #FEF08A;
+      border-color: #F59E0B;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35), 0 4px 0 #D97706;
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    /* 減法劃走實物 */
+    .crossed-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      font-size: 2.6rem;
+      background: #F8FAFC;
+      border: 3px dashed #CBD5E1;
+      border-radius: 18px;
+      opacity: 0.48;
+      user-select: none;
+    }
+
+    .crossed-item::after {
+      content: '';
+      position: absolute;
+      width: 78%;
+      height: 5px;
+      background: #EF4444;
+      border-radius: 4px;
+      transform: rotate(-35deg);
+    }
+
+    /* 加法分盒容器 */
+    .add-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .add-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: #FFFDF9;
+      border: 3px solid #F9A8D4;
+      border-radius: 20px;
+    }
+
+    .plus-sign {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #9333EA;
+      padding: 0 4px;
+    }
+
+    /* 左右方位視覺舞台 */
+    .lr-stage {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 14px;
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .lr-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 10px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 3px solid #E2E8F0;
+      box-shadow: 0 4px 0 #E2E8F0;
+    }
+
+    .lr-card.left-side {
+      background: #EFF6FF;
+      border-color: #60A5FA;
+      box-shadow: 0 4px 0 #93C5FD;
+    }
+
+    .lr-card.right-side {
+      background: #FDF2F8;
+      border-color: #F472B6;
+      box-shadow: 0 4px 0 #F9A8D4;
+    }
+
+    .lr-card.center-side {
+      background: #FFFBEB;
+      border-color: #FBBF24;
+      box-shadow: 0 4px 0 #FDE68A;
+    }
+
+    .lr-tag {
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .lr-card.left-side .lr-tag {
+      background: #3B82F6;
+      color: #FFFFFF;
+    }
+
+    .lr-card.right-side .lr-tag {
+      background: #EC4899;
+      color: #FFFFFF;
+    }
+
+    .lr-card.center-side .lr-tag {
+      background: #F59E0B;
+      color: #FFFFFF;
+    }
+
+    .lr-emoji {
+      font-size: 3.4rem;
+      line-height: 1.1;
+    }
+
+    /* 規律橫排（嚴格不加任何分組框或虛線） */
+    .pattern-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+    }
+
+    .pattern-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      font-size: 2.1rem;
+      background: #FFFFFF;
+      border: 3px solid #DDD6FE;
+      border-radius: 14px;
+      box-shadow: 0 3px 0 #DDD6FE;
+    }
+
+    .pattern-tile.q-mark {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+      box-shadow: 0 3px 0 #FCD34D;
+    }
+
+    /* 倒數火箭積木 */
+    .rocket-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+    }
+
+    .num-block {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 54px;
+      height: 56px;
+      padding: 0 10px;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #581C87;
+      background: #FFFFFF;
+      border: 3px solid #C084FC;
+      border-radius: 16px;
+      box-shadow: 0 4px 0 #D8B4FE;
+    }
+
+    .num-block.q-mark {
+      background: #FEF08A;
+      border-color: #F59E0B;
+      color: #B45309;
+      box-shadow: 0 4px 0 #FCD34D;
+    }
+
+    .rocket-arrow {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #A855F7;
+    }
+
+    /* 三層玩具櫃 */
+    .shelf-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto;
+      padding: 14px;
+      background: #FEF3C7;
+      border: 4px solid #D97706;
+      border-radius: 22px;
+      box-shadow: 0 5px 0 #B45309;
+    }
+
+    .shelf-tier {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 68px;
+      background: #FFFDF9;
+      border: 3px solid #F59E0B;
+      border-radius: 14px;
+      font-size: 2.8rem;
+    }
+
+    /* 平面圖形 SVG 舞台 */
+    .shape-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 8px 4px;
+    }
+
+    .shape-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 18px;
+      background: #FFFFFF;
+      border: 3px solid #E9D5FF;
+      border-radius: 20px;
+      box-shadow: 0 4px 0 #E9D5FF;
+    }
+
+    .shape-dot {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="ll-math">
+  <div class="app-shell">
+    <!-- 頂部導航列 -->
+    <header class="top-bar">
+      <a href="index.html?v=8" class="back-btn" onclick="stopAllAudioAndTimers()">🏠 返回樂園</a>
+      <div class="lesson-title">🧸 Maths Day 25 · 玩具魔法屋</div>
+      <div id="stepDots" class="step-dots"></div>
+    </header>
+
+    <!-- 啟動畫面 -->
+    <main class="stage-card">
+      <div id="startScreen" class="start-card">
+        <div class="start-emoji">🧸</div>
+        <h1 class="start-title">Maths Day 25 · 玩具魔法屋</h1>
+        <p class="start-desc">歡迎嚟到玩具魔法屋！同 Anna 老師一齊完成 10 個好玩嘅數學小任務啦！</p>
+        <button type="button" class="start-btn" onclick="startQuiz()">🚀 開始大冒險！</button>
+      </div>
+
+      <!-- 測驗主區（嚴禁加 .hidden） -->
+      <div id="quizSection" style="display:none;">
+        <div class="quiz-header-row">
+          <h2 id="qText" class="q-text"></h2>
+          <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+        </div>
+        <div id="feedbackSlot" class="feedback-slot"></div>
+        <div id="visualBox" class="visual-box"></div>
+        <div id="optionsGrid" class="options-grid"></div>
+      </div>
+
+      <!-- 結算畫面（嚴禁加 .hidden） -->
+      <div id="resultCard" class="result-card" style="display:none;">
+        <div class="result-trophy">🏆</div>
+        <h2 class="result-title">玩具魔法屋挑戰完成！</h2>
+        <div class="cloud-badge">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</div>
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>題號</th>
+              <th>能力項目</th>
+              <th>表現</th>
+              <th>耗時</th>
+            </tr>
+          </thead>
+          <tbody id="reportTbody"></tbody>
+        </table>
+        <div class="result-actions">
+          <button type="button" id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+          <a href="index.html?v=8" class="back-btn" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // 若共用引擎未提供 toggleBlockLit 時的靜音發光後備切換
+    if (typeof window.toggleBlockLit !== 'function') {
+      window.toggleBlockLit = function (el) {
+        if (el) el.classList.toggle('lit');
+      };
+    }
+
+    // 第四期首發 Maths Day 25（全卷 10 題鎖定上學期 L1 基礎）
+    const quizData = [
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        text: '邊一樣玩具喺「右邊」呀？',
+        speech: '第一題！睇下畫面上面，藍色左手邊係足球，粉紅色右手邊係氣球。請問邊一樣玩具喺右邊呀？',
+        hint: '舉起你寫字嗰隻右手望一望！粉紅色右手箭頭指住嗰邊就係右邊喇，再睇真啲！',
+        praise: '答啱咗！粉紅色右手邊就係氣球，玲玲好叻分辨右邊呀！',
+        options: ['⚽ 足球', '🎈 氣球'],
+        answer: '🎈 氣球',
+        render: function () {
+          return `
+            <div class="lr-stage">
+              <div class="lr-card left-side">
+                <div class="lr-tag">👈 左手邊</div>
+                <div class="lr-emoji">⚽</div>
+              </div>
+              <div class="lr-card right-side">
+                <div class="lr-tag">👉 右手邊</div>
+                <div class="lr-emoji">🎈</div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(5-2)',
+        text: '本來有 5 粒士多啤梨，食咗 2 粒，仲剩幾多粒？',
+        speech: '第二題！碟上面本來有 5 粒士多啤梨，小熊食咗 2 粒，仲剩返幾多粒士多啤梨呀？你可以點一下冇劃走嘅士多啤梨自己數一數！',
+        hint: '唔使急，用手指點一下前面冇劃走嗰幾粒士多啤梨，慢慢數一數剩返幾多粒！',
+        praise: '好犀利呀！5 減 2 等於 3，仲剩返 3 粒士多啤梨！',
+        options: ['2', '3', '4'],
+        answer: '3',
+        render: function () {
+          return `
+            <div style="text-align:center;">
+              <div class="eq-badge">5 - 2 = ?</div>
+              <div class="count-row">
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍓</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍓</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍓</span>
+                <span class="crossed-item">🍓</span>
+                <span class="crossed-item">🍓</span>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-1',
+        level: 'L1',
+        reportLabel: '基礎圖形規律(AAB)',
+        text: '跟住規律排隊，問號應該係邊隻公仔？',
+        speech: '第三題！玩具公仔排緊隊呀：熊仔、熊仔、兔仔、熊仔、熊仔、兔仔、熊仔、熊仔，下一個問號應該係邊隻公仔呀？',
+        hint: '跟住一齊讀一次個節奏啦：熊仔、熊仔、兔仔！兩隻熊仔之後就輪到邊隻呀？',
+        praise: '答啱咗！兩隻熊仔之後就係兔仔，你搵到個規律喇！',
+        options: ['🐻 熊仔', '🐰 兔仔', '🐶 小狗'],
+        answer: '🐰 兔仔',
+        render: function () {
+          return `
+            <div class="pattern-row">
+              <div class="pattern-tile">🐻</div>
+              <div class="pattern-tile">🐻</div>
+              <div class="pattern-tile">🐰</div>
+              <div class="pattern-tile">🐻</div>
+              <div class="pattern-tile">🐻</div>
+              <div class="pattern-tile">🐰</div>
+              <div class="pattern-tile">🐻</div>
+              <div class="pattern-tile">🐻</div>
+              <div class="pattern-tile q-mark">❓</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-1',
+        level: 'L1',
+        reportLabel: '數字順序(10-6倒數)',
+        text: '玩具火箭準備發射！倒數少咗邊個數字？',
+        speech: '第四題！玩具火箭準備倒數發射喇：10、9、8、問號、6！請問問號應該係邊個數字呀？',
+        hint: '一齊由 10 慢慢倒數落去：10、9、8，跟住係邊個數字先到 6 呢？',
+        praise: '答啱咗！10、9、8、7、6，火箭成功發射！',
+        options: ['5', '7', '9'],
+        answer: '7',
+        render: function () {
+          return `
+            <div style="text-align:center;">
+              <div style="font-size:2.8rem; margin-bottom:8px;">🚀</div>
+              <div class="rocket-row">
+                <div class="num-block">10</div>
+                <span class="rocket-arrow">→</span>
+                <div class="num-block">9</div>
+                <span class="rocket-arrow">→</span>
+                <div class="num-block">8</div>
+                <span class="rocket-arrow">→</span>
+                <div class="num-block q-mark">？</div>
+                <span class="rocket-arrow">→</span>
+                <div class="num-block">6</div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-2',
+        level: 'L1',
+        reportLabel: '10以內基礎加法(4+2)',
+        text: '左邊有 4 粒糖，右邊有 2 粒糖，夾埋一共有幾多粒？',
+        speech: '第五題！左邊盒有 4 粒糖果，右邊盒有 2 粒糖果，夾埋一共有幾多粒糖果呀？你可以逐粒點一下自己數！',
+        hint: '點一下左邊 4 粒糖，再接著數右邊嗰 2 粒糖，數下總共有幾多粒！',
+        praise: '好叻女呀！4 加 2 等於 6，一共有 6 粒糖果！',
+        options: ['5', '6', '7'],
+        answer: '6',
+        render: function () {
+          return `
+            <div style="text-align:center;">
+              <div class="eq-badge">4 + 2 = ?</div>
+              <div class="add-stage">
+                <div class="add-box">
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🍬</span>
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🍬</span>
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🍬</span>
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🍬</span>
+                </div>
+                <span class="plus-sign">＋</span>
+                <div class="add-box">
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🍬</span>
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🍬</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(最下面)',
+        text: '睇下三層玩具櫃，邊一樣玩具喺「最下面」？',
+        speech: '第六題！睇下呢個三層玩具櫃，有小熊、火車同積木。請問邊一樣玩具擺喺最下面嗰層呀？',
+        hint: '望下最底、最貼近地下嗰一層係咩玩具呢？',
+        praise: '答啱咗！積木就擺喺最下面嗰層，眼睛好雪亮呀！',
+        options: ['🧸 小熊', '🚂 火車', '🧱 積木'],
+        answer: '🧱 積木',
+        render: function () {
+          return `
+            <div class="shelf-grid">
+              <div class="shelf-tier">🧸</div>
+              <div class="shelf-tier">🚂</div>
+              <div class="shelf-tier">🧱</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-1',
+        level: 'L1',
+        reportLabel: '平面圖形辨識(三角形)',
+        text: '邊一塊機械人零件係「三角形」呀？',
+        speech: '第七題！機械人需要一塊三角形零件，睇下邊一塊有三條邊、三個尖尖嘅角，係三角形呀？',
+        hint: '搵下有三個尖尖角、三條直邊嘅圖形係邊個色呀？',
+        praise: '答啱咗！橙色嗰塊就係三角形，機械人修好喇！',
+        options: ['🟠 橙色', '🔵 藍色', '🟢 綠色'],
+        answer: '🟠 橙色',
+        render: function () {
+          return `
+            <div class="shape-stage">
+              <div class="shape-card">
+                <svg width="78" height="78" viewBox="0 0 100 100" aria-label="橙色三角形">
+                  <polygon points="50,10 92,88 8,88" fill="#FB923C" stroke="#C2410C" stroke-width="5" stroke-linejoin="round"/>
+                </svg>
+                <div class="shape-dot">🟠</div>
+              </div>
+              <div class="shape-card">
+                <svg width="78" height="78" viewBox="0 0 100 100" aria-label="藍色圓形">
+                  <circle cx="50" cy="50" r="40" fill="#60A5FA" stroke="#1D4ED8" stroke-width="5"/>
+                </svg>
+                <div class="shape-dot">🔵</div>
+              </div>
+              <div class="shape-card">
+                <svg width="78" height="78" viewBox="0 0 100 100" aria-label="綠色正方形">
+                  <rect x="14" y="14" width="72" height="72" rx="6" fill="#4ADE80" stroke="#15803D" stroke-width="5"/>
+                </svg>
+                <div class="shape-dot">🟢</div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(7-3)',
+        text: '本來有 7 架玩具車，借咗 3 架俾朋友，仲剩幾多架？',
+        speech: '第八題！停車場本來有 7 架玩具車，借咗 3 架俾好朋友玩，仲剩返幾多架玩具車呀？你可以點一下冇劃走嘅車仔數一數！',
+        hint: '點一下前面冇劃走嘅玩具車，慢慢由 1 數到尾，睇下剩返幾多架！',
+        praise: '超級叻女！7 減 3 等於 4，仲剩返 4 架玩具車！',
+        options: ['3', '4', '5'],
+        answer: '4',
+        render: function () {
+          return `
+            <div style="text-align:center;">
+              <div class="eq-badge">7 - 3 = ?</div>
+              <div class="count-row">
+                <span class="tap-item" onclick="toggleBlockLit(this)">🚗</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🚗</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🚗</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🚗</span>
+                <span class="crossed-item">🚗</span>
+                <span class="crossed-item">🚗</span>
+                <span class="crossed-item">🚗</span>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-1',
+        level: 'L1',
+        reportLabel: '基礎圖形規律(ABAB)',
+        text: '彩旗掛緊上牆，問號應該掛咩圖案呀？',
+        speech: '第九題！睇下牆上面掛緊嘅彩旗：星星、月亮、星星、月亮、星星，下一個問號應該係咩圖案呀？',
+        hint: '一個星星、一個月亮咁樣輪流排隊，星星之後係咩呀？',
+        praise: '答啱咗！星星之後就係月亮，彩旗好靚呀！',
+        options: ['⭐ 星星', '🌙 月亮', '☀️ 太陽'],
+        answer: '🌙 月亮',
+        render: function () {
+          return `
+            <div class="pattern-row">
+              <div class="pattern-tile">⭐</div>
+              <div class="pattern-tile">🌙</div>
+              <div class="pattern-tile">⭐</div>
+              <div class="pattern-tile">🌙</div>
+              <div class="pattern-tile">⭐</div>
+              <div class="pattern-tile q-mark">❓</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(左邊)',
+        text: '邊一樣玩具喺小熊嘅「左邊」呀？',
+        speech: '最後一題喇！小熊企喺中間，睇下小熊嘅左邊同右邊各有一樣玩具。請問邊一樣玩具喺小熊嘅左邊呀？',
+        hint: '望下左手邊藍色箭頭嗰邊，企喺小熊左邊嘅係邊一樣玩具呢？',
+        praise: '答啱咗！小鴨仔就喺小熊嘅左邊，今日十題全部完成喇！',
+        options: ['🦆 小鴨', '🤖 機械人'],
+        answer: '🦆 小鴨',
+        render: function () {
+          return `
+            <div class="lr-stage">
+              <div class="lr-card left-side">
+                <div class="lr-tag">👈 左邊</div>
+                <div class="lr-emoji">🦆</div>
+              </div>
+              <div class="lr-card center-side">
+                <div class="lr-tag">中間</div>
+                <div class="lr-emoji">🧸</div>
+              </div>
+              <div class="lr-card right-side">
+                <div class="lr-tag">👉 右邊</div>
+                <div class="lr-emoji">🤖</div>
+              </div>
+            </div>
+          `;
+        }
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 25,
+      theme: '玩具魔法屋',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲完成晒十題玩具魔法屋挑戰喇，左右方位、減法同規律都越嚟越叻，真係超級棒！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
