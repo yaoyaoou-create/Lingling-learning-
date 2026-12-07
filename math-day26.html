@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 26 · 🌊 海洋水族館探險 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=1"></script>
+  <style>
+    /* 🌊 海洋水族館探險主題變數（清涼海洋藍／珊瑚暖青） */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #E0F2FE 0%, #ECFEFF 50%, #F0FDF4 100%);
+      --ll-card-border: #38BDF8;
+      --ll-card-shadow: #0284C7;
+      --ll-accent: #0284C7;
+      --ll-accent-soft: #E0F2FE;
+      --ll-accent-dark: #0369A1;
+    }
+
+    /* 確保各階段內層始終垂直堆疊且寬度完整 */
+    .start-inner,
+    .quiz-inner,
+    .result-inner {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 算式提示徽章 */
+    .eq-badge {
+      display: inline-block;
+      background: #FFFBEB;
+      border: 3px solid #F59E0B;
+      color: #B45309;
+      font-size: 1.45rem;
+      font-weight: 900;
+      padding: 5px 18px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* 靜音點數物件 */
+    .count-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tap-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      font-size: 2.35rem;
+      background: #FFFFFF;
+      border: 3px solid #BAE6FD;
+      border-radius: 16px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tap-item.lit {
+      background: #FEF08A;
+      border-color: #F59E0B;
+      transform: scale(1.06);
+    }
+
+    .tap-item.gone {
+      background: #F8FAFC;
+      border: 2px dashed #CBD5E1;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .tap-item.gone::after {
+      content: '';
+      position: absolute;
+      width: 76%;
+      height: 4px;
+      background: #EF4444;
+      border-radius: 4px;
+      transform: rotate(-35deg);
+    }
+
+    /* 加法分盒 */
+    .add-stage {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .add-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #F0F9FF;
+      border: 3px solid #7DD3FC;
+      border-radius: 18px;
+    }
+
+    .plus-sign {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #0284C7;
+    }
+
+    /* 左右方位雙色導引提示牌 */
+    .dir-guide {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 10px;
+      gap: 12px;
+    }
+
+    .dir-pill {
+      font-size: 0.98rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .dir-pill.left { background: #3B82F6; }
+    .dir-pill.right { background: #EC4899; }
+
+    .dir-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .dir-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 3px solid #BAE6FD;
+      font-size: 3.3rem;
+      gap: 6px;
+    }
+
+    .dir-card.left-side {
+      border-color: #93C5FD;
+      background: #EFF6FF;
+    }
+
+    .dir-card.right-side {
+      border-color: #F9A8D4;
+      background: #FDF2F8;
+    }
+
+    .dir-label {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 三層海底玻璃缸（分層色條標示） */
+    .tank-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      padding: 12px;
+      background: #E0F2FE;
+      border: 4px solid #0284C7;
+      border-radius: 20px;
+      box-sizing: border-box;
+    }
+
+    .tank-layer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 3px solid #BAE6FD;
+    }
+
+    .tank-layer.top {
+      background: #FEF3C7;
+      border-color: #F59E0B;
+    }
+
+    .tank-layer.mid {
+      background: #F0F9FF;
+      border-color: #38BDF8;
+    }
+
+    .tank-layer.bottom {
+      background: #DCFCE7;
+      border-color: #22C55E;
+    }
+
+    .layer-tag {
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .layer-tag.top { background: #D97706; }
+    .layer-tag.mid { background: #0284C7; }
+    .layer-tag.bottom { background: #16A34A; }
+
+    .tank-animal {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    /* 比大小兩排對齊 */
+    .sea-compare-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .sea-compare-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border: 2px solid #BAE6FD;
+      border-radius: 16px;
+      box-sizing: border-box;
+    }
+
+    .sea-row-name {
+      min-width: 78px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #0369A1;
+    }
+
+    /* 無分組框、無虛線純淨橫排規律 */
+    .plain-pattern-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+    }
+
+    .plain-pattern-item {
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .plain-pattern-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #B45309;
+      background: #FEF3C7;
+      border-radius: 12px;
+    }
+
+    /* 十位與個位（大貝殼10粒珍珠 + 單顆珍珠） */
+    .pearl-ten-box {
+      background: #DBEAFE;
+      border: 3px solid #3B82F6;
+      border-radius: 20px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pearl-ten-tag {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .pearl-ten-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 6px;
+      background: #EFF6FF;
+      border-radius: 14px;
+    }
+
+    .pearl-ones-tray {
+      background: #FFFBEB;
+      border: 3px dashed #F59E0B;
+      border-radius: 20px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 224px;
+    }
+
+    /* 分類配對四格圖示 */
+    .classify-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .classify-card {
+      min-width: 96px;
+      padding: 12px 10px;
+      background: #FFFFFF;
+      border: 3px solid #BAE6FD;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .classify-emoji {
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+
+    .classify-name {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #334155;
+    }
+  </style>
+</head>
+<body class="ll-math">
+  <nav class="top-nav">
+    <div class="top-row">
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回樂園</a>
+      <h1 class="page-title">🌊 Maths Day 26 · 海洋水族館探險</h1>
+    </div>
+    <div id="stepDots" class="step-dots"></div>
+  </nav>
+
+  <section id="startScreen" class="stage-card">
+    <div class="start-inner">
+      <div class="hero-badge">🐬</div>
+      <h2 class="hero-title">Maths Day 26 · 海洋水族館探險</h2>
+      <p class="hero-sub">今日跟住 Anna 老師潛入海洋水族館，同海豚、小丑魚同珍珠貝殼一齊挑戰 10 題大冒險！</p>
+      <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始挑戰！</button>
+    </div>
+  </section>
+
+  <section id="quizSection" class="stage-card" style="display:none;">
+    <div class="quiz-inner">
+      <div id="feedbackSlot"></div>
+      <div class="q-header">
+        <h2 id="qText" class="q-text"></h2>
+        <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+      </div>
+      <div id="visualBox" class="visual-box"></div>
+      <div id="optionsGrid" class="options-grid"></div>
+    </div>
+  </section>
+
+  <section id="resultCard" class="stage-card" style="display:none;">
+    <div class="result-inner">
+      <div class="hero-badge">🏆</div>
+      <h2 class="hero-title">好叻女呀！海洋水族館探險成功！</h2>
+      <p class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</p>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>題號</th>
+            <th>能力項目</th>
+            <th>表現</th>
+            <th>耗時</th>
+          </tr>
+        </thead>
+        <tbody id="reportTbody"></tbody>
+      </table>
+      <button type="button" id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+    </div>
+  </section>
+
+  <script>
+    let pearlSeq = 0;
+    function renderPearlSvg(size) {
+      const gid = 'pearlGrad_' + (++pearlSeq);
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <radialGradient id="${gid}" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="55%" stop-color="#FDF2F8"/>
+              <stop offset="100%" stop-color="#FBCFE8"/>
+            </radialGradient>
+          </defs>
+          <circle cx="20" cy="20" r="15" fill="url(#${gid})" stroke="#EC4899" stroke-width="2.5"/>
+          <circle cx="14" cy="14" r="3.5" fill="#FFFFFF" opacity="0.9"/>
+        </svg>
+      `;
+    }
+
+    const quizData = [
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(左邊)',
+        text: '邊一隻海洋動物喺「左邊」呀？',
+        speech: '第一題！睇下水族館水池上面，藍色箭頭指住左邊，粉紅色箭頭指住右邊。請問邊一隻海洋動物喺左邊呀？',
+        hint: '望一望藍色左手箭頭指住嗰一邊，係海豚定係海龜呀？',
+        praise: '答啱咗！藍色左邊嗰一隻就係海豚，好快搵到喇！',
+        options: ['🐬 海豚', '🐢 海龜'],
+        answer: '🐬 海豚',
+        render: function () {
+          return `
+            <div class="dir-guide">
+              <span class="dir-pill left">👈 左邊</span>
+              <span class="dir-pill right">👉 右邊</span>
+            </div>
+            <div class="dir-row">
+              <div class="dir-card left-side"><span>🐬</span><span class="dir-label">海豚</span></div>
+              <div class="dir-card right-side"><span>🐢</span><span class="dir-label">海龜</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-2',
+        level: 'L1',
+        reportLabel: '比大小(數量比較)',
+        text: '數一數小丑魚同海星，邊一組數量多啲呀？',
+        speech: '第二題！水族館入面有兩隊海洋朋友，上面係小丑魚，下面係海星。邊一組數量多啲呀？你可以逐隻點一下自己數！',
+        hint: '用手指逐隻點一下小丑魚同海星，睇下邊一排數到多啲、排得長啲！',
+        praise: '好雪亮呀！小丑魚有 7 條，海星有 5 隻，小丑魚多啲！',
+        options: ['🐠 小丑魚', '⭐ 海星'],
+        answer: '🐠 小丑魚',
+        render: function () {
+          return `
+            <div class="sea-compare-wrap">
+              <div class="sea-compare-row">
+                <span class="sea-row-name">小丑魚</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🐠</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🐠</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🐠</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🐠</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🐠</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🐠</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🐠</span>
+              </div>
+              <div class="sea-compare-row">
+                <span class="sea-row-name">海星</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(6-2)',
+        text: '本來有 6 隻螃蟹，游走咗 2 隻，仲剩幾多隻？',
+        speech: '第三題！沙灘本來有 6 隻螃蟹，游走咗 2 隻，仲剩返幾多隻螃蟹呀？你可以點一下冇劃走嘅螃蟹自己數！',
+        hint: '用手指點一下前面冇劃走嗰幾隻螃蟹，慢慢由 1 數到尾睇下剩幾多隻！',
+        praise: '答啱晒！6 減 2 等於 4，仲剩返 4 隻螃蟹！',
+        options: ['3', '4', '5'],
+        answer: '4',
+        render: function () {
+          return `
+            <div style="text-align:center;">
+              <div class="eq-badge">6 - 2 = ?</div>
+              <div class="count-row">
+                <span class="tap-item" onclick="toggleBlockLit(this)">🦀</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🦀</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🦀</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🦀</span>
+                <span class="tap-item gone">🦀</span>
+                <span class="tap-item gone">🦀</span>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(最上面)',
+        text: '睇下三層海底玻璃缸，邊一樣動物喺「最上面」？',
+        speech: '第四題！睇下呢個三層海底玻璃缸，上面有上層、中層同底層。請問邊一樣海洋動物住喺最上面嗰層呀？',
+        hint: '望一望最頂最高、黃色上層標籤嗰一格係邊隻海洋動物呢？',
+        praise: '好犀利呀！水母就住喺最上面嗰層，一眼就睇出！',
+        options: ['🪼 水母', '🐙 章魚', '🦀 螃蟹'],
+        answer: '🪼 水母',
+        render: function () {
+          return `
+            <div class="tank-wrap">
+              <div class="tank-layer top">
+                <span class="layer-tag top">⬆️ 上層</span>
+                <span class="tank-animal">🪼</span>
+              </div>
+              <div class="tank-layer mid">
+                <span class="layer-tag mid">➖ 中層</span>
+                <span class="tank-animal">🐙</span>
+              </div>
+              <div class="tank-layer bottom">
+                <span class="layer-tag bottom">⬇️ 底層</span>
+                <span class="tank-animal">🦀</span>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-2',
+        level: 'L1',
+        reportLabel: '10以內基礎加法(3+2)',
+        text: '左邊珊瑚盒有 3 隻貝殼，右邊有 2 隻貝殼，夾埋有幾多隻？',
+        speech: '第五題！左邊珊瑚盒有 3 隻貝殼，右邊珊瑚盒有 2 隻貝殼，夾埋一共有幾多隻貝殼呀？你可以逐隻點一下自己數！',
+        hint: '點一下左邊 3 隻貝殼，再接著數右邊嗰 2 隻貝殼，數下總共有幾多隻！',
+        praise: '好叻女呀！3 加 2 等於 5，一共有 5 隻貝殼！',
+        options: ['4', '5', '6'],
+        answer: '5',
+        render: function () {
+          return `
+            <div style="text-align:center;">
+              <div class="eq-badge">3 + 2 = ?</div>
+              <div class="add-stage">
+                <div class="add-box">
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🐚</span>
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🐚</span>
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🐚</span>
+                </div>
+                <span class="plus-sign">＋</span>
+                <div class="add-box">
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🐚</span>
+                  <span class="tap-item" onclick="toggleBlockLit(this)">🐚</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-1',
+        level: 'L1',
+        reportLabel: '基礎圖形規律(AAB)',
+        text: '跟住海底動物嘅節奏排隊，問號應該係咩呀？',
+        speech: '第六題！海洋朋友跟住規律排緊隊呀：小魚、小魚、貝殼……小魚、小魚、貝殼……小魚、小魚，下一個問號應該係咩呀？',
+        hint: '跟住節拍一齊讀一次：小魚、小魚、貝殼！兩條小魚之後就輪到邊個呢？',
+        praise: '答啱咗！兩條小魚之後就係貝殼，節奏好準呀！',
+        options: ['🐠', '🐚', '🦀'],
+        answer: '🐚',
+        render: function () {
+          return `
+            <div class="plain-pattern-row">
+              <span class="plain-pattern-item">🐠</span>
+              <span class="plain-pattern-item">🐠</span>
+              <span class="plain-pattern-item">🐚</span>
+              <span class="plain-pattern-item">🐠</span>
+              <span class="plain-pattern-item">🐠</span>
+              <span class="plain-pattern-item">🐚</span>
+              <span class="plain-pattern-item">🐠</span>
+              <span class="plain-pattern-item">🐠</span>
+              <span class="plain-pattern-q">?</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(16)',
+        text: '大盒入面裝滿 10 粒珍珠，出面仲有 6 粒單顆珍珠，一共有幾多粒？',
+        speech: '第七題！大貝殼盒入面裝滿 10 粒珍珠，隔離仲有 6 粒散開嘅單顆珍珠，夾埋一共有幾多粒珍珠呀？你可以點一下單顆珍珠由 10 接著數！',
+        hint: '大盒已經係 10 粒喇，用手指點住隔離嘅珍珠，由 10 之後接著數：11、12……數到尾係幾多呀？',
+        praise: '好犀利呀！1 個十加 6 個一就係 16，一共有 16 粒珍珠！',
+        options: ['14', '16', '18'],
+        answer: '16',
+        render: function () {
+          const boxPearls = Array.from({ length: 10 }, () => `<span>${renderPearlSvg(28)}</span>`).join('');
+          const onesPearls = Array.from({ length: 6 }, () => `<span class="tap-item" onclick="toggleBlockLit(this)">${renderPearlSvg(34)}</span>`).join('');
+          return `
+            <div class="ten-ones-wrap">
+              <div class="pearl-ten-box">
+                <div class="pearl-ten-grid">${boxPearls}</div>
+                <span class="pearl-ten-tag">10粒裝一盒</span>
+              </div>
+              <span class="plus-sign">＋</span>
+              <div class="pearl-ones-tray">${onesPearls}</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        text: '邊一隻動物喺「右邊」呀？',
+        speech: '第八題！睇下表演池上面，藍色左邊係企鵝，粉紅色右邊係鯨魚。請問邊一隻動物喺右邊呀？',
+        hint: '舉起你寫字嗰隻右手望一望！粉紅色右手箭頭指住嗰一邊係邊隻動物呢？',
+        praise: '答啱咗！粉紅色右邊嗰隻就係大鯨魚，左右方向越嚟越穩喇！',
+        options: ['🐧 企鵝', '🐳 鯨魚'],
+        answer: '🐳 鯨魚',
+        render: function () {
+          return `
+            <div class="dir-guide">
+              <span class="dir-pill left">👈 左邊</span>
+              <span class="dir-pill right">👉 右邊</span>
+            </div>
+            <div class="dir-row">
+              <div class="dir-card left-side"><span>🐧</span><span class="dir-label">企鵝</span></div>
+              <div class="dir-card right-side"><span>🐳</span><span class="dir-label">鯨魚</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-2',
+        level: 'L1',
+        reportLabel: '分類與配對(唔同類)',
+        text: '睇下下面四樣嘢，邊一樣「唔係」住喺海入面，同其他三個唔同類？',
+        speech: '第九題！睇下畫面上嘅四張圖卡：小魚、章魚、龍蝦、巴士。邊一樣唔係住喺海入面，同其他三個唔同類呀？',
+        hint: '諗一諗邊一個唔需要喺水入面游水，而係喺馬路上面行駛嘅呢？',
+        praise: '答啱晒！巴士係喺馬路上面行駛，唔係住喺海入面！',
+        options: ['🐟 小魚', '🐙 章魚', '🚌 巴士'],
+        answer: '🚌 巴士',
+        render: function () {
+          return `
+            <div class="classify-row">
+              <div class="classify-card"><span class="classify-emoji">🐟</span><span class="classify-name">小魚</span></div>
+              <div class="classify-card"><span class="classify-emoji">🐙</span><span class="classify-name">章魚</span></div>
+              <div class="classify-card"><span class="classify-emoji">🦞</span><span class="classify-name">龍蝦</span></div>
+              <div class="classify-card"><span class="classify-emoji">🚌</span><span class="classify-name">巴士</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(9點半)',
+        text: '海豚表演時間到喇！睇下呢個時鐘，依家係幾點鐘呀？',
+        speech: '最後一題喇！海豚表演時間到喇！睇下時鐘上面，紅色短針行過咗 9 字，藍色長針指住下面 6 字半點。依家係幾點鐘呀？',
+        hint: '藍色長針指住下面 6 字代表「半」點，紅色短針行過咗 9 字少少，係幾點半呢？',
+        praise: '超級叻女！係 9 點半，你睇半點時鐘已經好準確喇！',
+        options: ['8 點半', '9 點半', '10 點半'],
+        answer: '9 點半',
+        render: function () {
+          return `
+            <svg viewBox="0 0 200 200" width="184" height="184" style="display:block;margin:0 auto;" aria-label="9點半時鐘">
+              <circle cx="100" cy="100" r="90" fill="#E0F2FE" stroke="#0284C7" stroke-width="8"/>
+              <circle cx="100" cy="100" r="80" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2"/>
+              <text x="100" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#0F172A">12</text>
+              <text x="135" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">1</text>
+              <text x="160" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">2</text>
+              <text x="170" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#334155">3</text>
+              <text x="160" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">4</text>
+              <text x="135" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">5</text>
+              <text x="100" y="176" text-anchor="middle" font-size="18" font-weight="900" fill="#2563EB">6</text>
+              <text x="65" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">7</text>
+              <text x="40" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">8</text>
+              <text x="30" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#DC2626">9</text>
+              <text x="42" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">10</text>
+              <text x="65" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">11</text>
+              <rect x="114" y="162" width="22" height="18" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+              <text x="125" y="175" text-anchor="middle" font-size="11" font-weight="900" fill="#1D4ED8">半</text>
+              <line x1="100" y1="100" x2="100" y2="156" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="58" y2="89" stroke="#DC2626" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="6" fill="#0F172A"/>
+            </svg>
+          `;
+        }
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 26,
+      theme: '海洋水族館探險',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲完成晒十題海洋水族館探險喇，左右上下方位、加減法同九點半時鐘都好犀利呀！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
