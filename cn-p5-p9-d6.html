@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>P.5-9 Day 6 全單元畢業總結課｜玲玲學習樂園</title>
+  <!-- 引入全站共用樣式、戰報系統與中文闖關引擎 -->
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    /* 暖金畢業慶典主題 CSS 變數（不覆寫引擎核心觸控與佈局類別） */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 45%, #FFEDD5 100%);
+      --ll-primary: #D97706;
+      --ll-primary-dark: #B45309;
+      --ll-primary-light: #FEF3C7;
+      --ll-accent: #EA580C;
+      --ll-card-border: #F59E0B;
+      --ll-shadow-color: rgba(217, 119, 6, 0.22);
+    }
+
+    /* Stage 4 三首兒歌畢業大匯演自訂舞台局部樣式 */
+    .poem-stage-card {
+      background: #FFFBEB;
+      border: 3px solid #F59E0B;
+      border-radius: 24px;
+      padding: 20px 16px;
+      margin: 12px 0 18px;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.14);
+      text-align: center;
+    }
+
+    .poem-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .poem-lines {
+      font-size: clamp(1.35rem, 4.6vw, 1.85rem);
+      font-weight: 800;
+      color: #78350F;
+      line-height: 1.75;
+      letter-spacing: 0.05em;
+    }
+
+    .poem-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 84px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-radius: 14px;
+      background: #FEF3C7;
+      border: 3px dashed #D97706;
+      color: #D97706;
+      font-weight: 900;
+      transition: all 0.25s ease;
+    }
+
+    .poem-blank.solved {
+      background: #DCFCE7;
+      border: 3px solid #16A34A;
+      color: #15803D;
+      transform: scale(1.06);
+    }
+
+    .poem-listen-btn {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #F59E0B, #D97706);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      box-shadow: 0 5px 0 #92400E;
+      cursor: pointer;
+    }
+
+    .poem-listen-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #92400E;
+    }
+
+    .poem-choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .poem-choice-btn {
+      background: #FFFFFF;
+      border: 3px solid #FBBF24;
+      border-radius: 20px;
+      padding: 16px 8px;
+      font-size: clamp(1.25rem, 4vw, 1.6rem);
+      font-weight: 900;
+      color: #78350F;
+      box-shadow: 0 5px 0 #F59E0B;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease;
+    }
+
+    .poem-choice-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #F59E0B;
+    }
+
+    .poem-choice-btn.wrong {
+      background: #FEE2E2;
+      border-color: #EF4444;
+      color: #B91C1C;
+      box-shadow: 0 4px 0 #DC2626;
+    }
+
+    .poem-choice-btn.correct {
+      background: #DCFCE7;
+      border-color: #22C55E;
+      color: #15803D;
+      box-shadow: 0 4px 0 #16A34A;
+    }
+  </style>
+</head>
+<body>
+  <!-- 中文引擎掛載容器 -->
+  <div id="cnApp"></div>
+
+  <script>
+    // 初始化 P.5–9 Day 6 全單元畢業總結課
+    window.LinglingCnEngine.init({
+      subject: '中文AI課堂',
+      lesson: 'P.5-9 Day 6',
+      title: 'P.5-9 Day 6 · 全單元畢業總結',
+      subtitle: '今日係《比一比 及 中秋節》畢業大派對！同 Anna 老師闖過五關，攞埋畢業獎盃啦！',
+      heroEmoji: '🎓',
+      startBtnText: '🎓 開始畢業大挑戰！',
+      backUrl: 'cn-comparing.html?v=1',
+      term: 'K2-T1',
+      rate: 0.76,
+      allLearnedWords: [
+        '我','你','爸','媽','哥','姐','朋','友','人','家','庭','子','士','老','師',
+        '眼','耳','口','鼻','手','唱','歌','玩','出','遊','腳','頭','睛','朵','牙','巴',
+        '米','飯','牛','奶','肉','蛋','菜','豆','水','果','香','甜','蜜','糖','紅','白',
+        '蔬','食','物','蝸','翠','綠','新','鮮','羊','一','二','三','四','大','小','多',
+        '少','上','下','中','不','的','和','高','矮','長','學','校','室','課','書','圖',
+        '畫','愛','好','樂','電','主','禮','耶','穌','快','聖','誕','節','月','光','花','燈','心'
+      ],
+      finishSpeech: '嘩！恭喜玲玲完成晒 P.5 至 P.9《比一比 及 中秋節》全部六日課堂，順利畢業喇！你真係超級叻女呀！',
+      stages: [
+        // ==========================================
+        // Stage 1: 詞語無圖盲聽 (CN-LIS-1 & CN-LIS-2)
+        // ==========================================
+        {
+          type: 'listen_pick',
+          dotLabel: '1.盲聽',
+          stageIntro: '歡迎嚟到 P.5 至 P.9 畢業大派對！第一關，我哋先嚟玩無圖盲聽熱身！',
+          questions: [
+            {
+              bannerText: '留心聽下 Anna 老師讀邊個五官詞語，揀出啱嘅字卡！',
+              speech: '請你搵出「眼睛」呢個詞語！',
+              sceneEmoji: '👂',
+              options: ['眼睛', '耳朵', '鼻子', '嘴巴'],
+              answer: '眼睛',
+              hint: '眼睛係用嚟睇嘢嘅，有兩個「目」字旁喺左邊㗎，再聽一次！',
+              praise: '答啱咗！係「眼睛」，一雙眼睛水汪汪！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-1',
+              level: 'L1'
+            },
+            {
+              bannerText: '留心聽下 Anna 老師讀邊個節日詞語，揀出啱嘅字卡！',
+              speech: '請你搵出「花燈」呢個詞語！',
+              sceneEmoji: '🏮',
+              options: ['花燈', '月光', '中秋', '開心'],
+              answer: '花燈',
+              hint: '中秋節夜晚拎住去玩、會發光嘅係咩呀？再聽多一次！',
+              praise: '好叻女！係「花燈」，中秋玩花燈！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-1',
+              level: 'L1'
+            },
+            {
+              bannerText: 'L2 進階挑戰！留心聽下老師讀邊個長詞組，揀出啱嘅字卡！',
+              speech: '請你搵出「刷牙穿衣」呢個詞語！',
+              sceneEmoji: '🌟',
+              options: ['刷牙穿衣', '走路上學', '玩花燈籠', '唱歌跳舞'],
+              answer: '刷牙穿衣',
+              hint: '朝早起身要清潔牙齒同著衫，再留心聽清楚！',
+              praise: '犀利呀！係「刷牙穿衣」，自己做到好叻女！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            },
+            {
+              bannerText: '最後一題盲聽！留心聽清楚老師讀邊個詞語！',
+              speech: '請你搵出「中秋節快樂」呢句祝福語！',
+              sceneEmoji: '🌕',
+              options: ['中秋節快樂', '聖誕節快樂', '我長大了', '明月光'],
+              answer: '中秋節快樂',
+              hint: '賞月同玩花燈嗰個節日叫咩名呀？再聽一次！',
+              praise: '全對通關！係「中秋節快樂」！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Stage 2: L2 跨單元合體字構詞配對 (CN-MOR-3)
+        // ==========================================
+        {
+          type: 'word_train',
+          dotLabel: '2.合體詞',
+          stageIntro: '第二關係 L2 合體詞小火車！幫生字搵返啱嘅拍檔車廂，拼成完整詞語！',
+          questions: [
+            {
+              fixed: '鼻',
+              blankPos: 'second',
+              answer: '子',
+              fullWord: '鼻子',
+              options: ['子', '巴', '朵', '睛'],
+              bannerText: 'L2 合體詞小火車！幫「鼻」字搵返啱嘅好朋友車廂！',
+              speech: '請幫「鼻」字搵佢嘅好朋友，拼成「鼻子」！',
+              praise: '嘟嘟！拼成咗「鼻子」，一個鼻子在中央！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            },
+            {
+              fixed: '眼',
+              blankPos: 'second',
+              answer: '睛',
+              fullWord: '眼睛',
+              options: ['睛', '朵', '頭', '腳'],
+              bannerText: '幫「眼」字搵返啱嘅好朋友車廂，拼成一個五官詞語！',
+              speech: '請幫「眼」字搵佢嘅好朋友，拼成「眼睛」！',
+              praise: '好叻女！拼成咗「眼睛」，兩隻字都有目字旁！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            },
+            {
+              fixed: '耳',
+              blankPos: 'second',
+              answer: '朵',
+              fullWord: '耳朵',
+              options: ['朵', '子', '牙', '手'],
+              bannerText: '幫「耳」字搵返啱嘅好朋友車廂，拼成一個五官詞語！',
+              speech: '請幫「耳」字搵佢嘅好朋友，拼成「耳朵」！',
+              praise: '啱晒！拼成咗「耳朵」，一對耳朵在臉旁！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            },
+            {
+              fixed: '高',
+              blankPos: 'second',
+              answer: '矮',
+              fullWord: '高矮',
+              options: ['矮', '長', '大', '多'],
+              bannerText: '比一比小火車！「高」字嘅相反詞拍檔係邊個字？',
+              speech: '比一比！請幫「高」字搵佢嘅相反詞好朋友「矮」，拼成「高矮」！',
+              praise: '好犀利呀！拼成咗「高矮」一對反義詞！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            },
+            {
+              fixed: '秋',
+              blankPos: 'first',
+              answer: '中',
+              fullWord: '中秋',
+              options: ['中', '大', '四', '一'],
+              bannerText: '節日小火車！邊個字放喺「秋」字前面，拼成「中秋」？',
+              speech: '邊個字放喺「秋」字前面，可以拼成「中秋」？',
+              praise: '嘟嘟！火車出發，「中秋」節快樂！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Stage 3: 句式積木重組 (CN-SEN-1 & CN-SEN-2)
+        // ==========================================
+        {
+          type: 'sentence_blocks',
+          dotLabel: '3.句式',
+          stageIntro: '第三關句式積木建築師！留心聽老師讀出嘅句子，按次序排好積木！',
+          questions: [
+            {
+              blocks: ['我有一雙', '小手', '。'],
+              bannerText: '聽下 Anna 老師讀嘅句子，按次序排好積木！（提示：一共 3 塊積木）',
+              speech: '請你排好呢句說話：我有一雙小手。',
+              praise: '排得超整齊！我有一雙小手。',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-1',
+              level: 'L1'
+            },
+            {
+              blocks: ['我的', '雙腳', '會', '跑步', '。'],
+              bannerText: 'L2 長句挑戰！留心聽清楚老師讀嘅句子，按次序排好 5 塊積木！',
+              speech: '請你排好呢句長句子：我的雙腳會跑步。',
+              praise: '嘩！長句一次就排啱咗！我的雙腳會跑步。',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-2',
+              level: 'L2'
+            },
+            {
+              blocks: ['我的', '眼睛', '會', '看書', '。'],
+              bannerText: '最後一題長句挑戰！留心聽清楚，按次序排好 5 塊積木！',
+              speech: '請你排好呢句長句子：我的眼睛會看書。',
+              praise: '滿分通關！我的眼睛會看書。',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-2',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Stage 4: 三首兒歌畢業大匯演 (CN-CTX-2, L2)
+        // ==========================================
+        {
+          type: 'custom',
+          dotLabel: '4.兒歌匯演',
+          render: function(container, api) {
+            // 三首單元兒歌留白接龍題庫（嚴格零劇透提示音）
+            var poems = [
+              {
+                badge: '🎵 第一首 · P.7《我長大了》',
+                before: '刷牙、穿衣和走路，嬰兒的我不會做，現在的我已',
+                after: '，全部一一能做到！',
+                answer: '長高',
+                options: ['長高', '吃飯', '唱歌'],
+                promptSpeech: '現在的我已，什麼，全部一一能做到？',
+                praiseSpeech: '好叻女！現在的我已長高，全部一一能做到！',
+                hintSpeech: '再諗下，嬰兒長大之後身體會變得點呀？再試一次！'
+              },
+              {
+                badge: '🏮 第二首 · P.8《中秋節》',
+                before: '牀前明月光，月光照四方，中秋玩',
+                after: '，熱鬧又開心。',
+                answer: '花燈',
+                options: ['花燈', '蛋糕', '雪人'],
+                promptSpeech: '中秋玩，什麼，熱鬧又開心？',
+                praiseSpeech: '啱晒！中秋玩花燈，熱鬧又開心！',
+                hintSpeech: '中秋節夜晚拎住去玩、會發光嘅係咩呀？再試一次！'
+              },
+              {
+                badge: '😊 第三首 · P.9《我的臉兒有什麼？》',
+                before: '一雙眼睛水汪汪，一對耳朵在臉旁，一個鼻子在中央，一個',
+                after: '會唱歌。',
+                answer: '嘴巴',
+                options: ['嘴巴', '小手', '雙腳'],
+                promptSpeech: '一個，什麼，會唱歌？',
+                praiseSpeech: '三首兒歌全部過關！一個嘴巴會唱歌！',
+                hintSpeech: '邊個五官係用嚟唱歌同講嘢嘅呢？再試一次！'
+              }
+            ];
+
+            var idx = 0;
+            var hadAnyWrong = false;
+            var locked = false;
+            var startTime = Date.now();
+
+            // 利用引擎內建洗牌工具或安全隨機排序選項
+            function shuffleArr(arr) {
+              var copy = arr.slice();
+              for (var i = copy.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = tmp;
+              }
+              return copy;
+            }
+
+            function renderQuestion() {
+              locked = false;
+              var q = poems[idx];
+              var opts = shuffleArr(q.options);
+
+              container.innerHTML =
+                '<div class="ll-banner">🎤 三首兒歌畢業大匯演（第 ' + (idx + 1) + ' / ' + poems.length + ' 首）：幫兒歌填返啱嘅詞語！</div>' +
+                '<div class="poem-stage-card">' +
+                  '<div class="poem-badge">' + q.badge + '</div>' +
+                  '<div class="poem-lines">' +
+                    q.before +
+                    '<span id="poemBlankBox" class="poem-blank">？</span>' +
+                    q.after +
+                  '</div>' +
+                  '<button type="button" id="poemReplayBtn" class="poem-listen-btn">🔊 聽老師讀提示句</button>' +
+                '</div>' +
+                '<div class="poem-choices" id="poemChoicesBox"></div>';
+
+              var choicesBox = document.getElementById('poemChoicesBox');
+              opts.forEach(function(opt) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'poem-choice-btn';
+                btn.textContent = opt;
+                btn.addEventListener('click', function() {
+                  if (locked) return;
+                  if (opt === q.answer) {
+                    locked = true;
+                    btn.classList.add('correct');
+                    var blankBox = document.getElementById('poemBlankBox');
+                    if (blankBox) {
+                      blankBox.textContent = q.answer;
+                      blankBox.classList.add('solved');
+                    }
+                    if (api.fireworks) api.fireworks();
+                    api.speak(q.praiseSpeech, function() {
+                      setTimeout(function() {
+                        idx++;
+                        if (idx < poems.length) {
+                          renderQuestion();
+                        } else {
+                          var sec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+                          api.recordSkill({ dim: 'CTX', skill_id: 'CN-CTX-2', level: 'L2' }, !hadAnyWrong, sec);
+                          api.next(hadAnyWrong);
+                        }
+                      }, 450);
+                    });
+                  } else {
+                    hadAnyWrong = true;
+                    btn.classList.add('wrong');
+                    api.speak(q.hintSpeech);
+                  }
+                });
+                choicesBox.appendChild(btn);
+              });
+
+              var replayBtn = document.getElementById('poemReplayBtn');
+              if (replayBtn) {
+                replayBtn.addEventListener('click', function() {
+                  api.speak(q.promptSpeech);
+                });
+              }
+
+              // 首題先播放關卡導言再讀提示句，其餘直接讀零劇透提示句
+              if (idx === 0) {
+                api.speak('第四關，三首兒歌畢業大匯演！留心聽下邊個詞語唔見咗：' + q.promptSpeech);
+              } else {
+                api.speak(q.promptSpeech);
+              }
+            }
+
+            renderQuestion();
+          }
+        },
+
+        // ==========================================
+        // Stage 5: 全單元靜音紅圈大滿貫 (CN-REC-3, L2)
+        // ==========================================
+        {
+          type: 'red_circle',
+          dotLabel: '5.紅圈滿貫',
+          dim: 'REC',
+          skill_id: 'CN-REC-3',
+          level: 'L2',
+          introZh: '最後一關畢業大滿貫！靜音自讀時間，睇下字牆入面邊啲字你認得，自己大聲讀出嚟再點佢畫個紅圈！',
+          chars: [
+            '口', '手', '腳', '頭', '高', '矮',
+            '鼻', '子', '眼', '睛', '耳', '朵',
+            '牙', '長', '大', '中', '四', '月',
+            '花', '玩', '心', '水', '歌', '巴'
+          ],
+          nextLabel: '🎓 圈好晒，領取畢業證書！'
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
