@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文闖關測驗 · P.5-9 比一比 及 中秋節 Test 2｜玲玲學習樂園</title>
+  <!-- 引入全站共用樣式、戰報系統與中文闖關引擎 -->
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    /* 翠綠星月進階盲測主題變數（不覆寫引擎核心觸控與佈局類別） */
+    :root {
+      --ll-page-bg: linear-gradient(155deg, #ECFDF5 0%, #D1FAE5 46%, #FEF3C7 100%);
+      --ll-primary: #059669;
+      --ll-primary-dark: #047857;
+      --ll-primary-light: #D1FAE5;
+      --ll-accent: #D97706;
+      --ll-card-border: #10B981;
+      --ll-shadow-color: rgba(5, 150, 105, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- 中文闖關引擎掛載容器 -->
+  <div id="cnApp"></div>
+
+  <script>
+    // 初始化 P.5–9《比一比 及 中秋節》Test 2 進階綜合盲測
+    window.LinglingCnEngine.init({
+      subject: '中文闖關測驗',
+      lesson: 'P.5-9 Test 2（比一比及中秋節進階綜合盲測）',
+      title: 'P.5-9 Test 2 · 進階綜合盲測',
+      subtitle: '歡迎來到 P.5–9 進階盲測挑戰！重點特訓「中秋節」同三首兒歌詞句，闖過五關攞走金獎盃！',
+      heroEmoji: '🏮',
+      startBtnText: '🏆 開始 P.5-9 進階盲測！',
+      backUrl: 'index.html',
+      term: 'K2-T1',
+      rate: 0.76,
+      enableShuffle: true,
+      allLearnedWords: [
+        '我','你','爸','媽','哥','姐','朋','友','人','家','庭','子','士','老','師',
+        '眼','耳','口','鼻','手','唱','歌','玩','出','遊','腳','頭','睛','朵','牙','巴',
+        '米','飯','牛','奶','肉','蛋','菜','豆','水','果','香','甜','蜜','糖','紅','白',
+        '蔬','食','物','蝸','翠','綠','新','鮮','羊','花',
+        '一','二','三','四','大','小','多','少','上','下','中','不','的','和','高','矮','長',
+        '學','校','室','課','書','圖','畫','愛','好','樂','電','主','禮','耶','穌','快','聖','誕','節','心',
+        '月','光','燈','秋','開'
+      ],
+      finishSpeech: '嘩！玲玲完成晒 P.5 至 P.9《比一比 及 中秋節》Test 2 進階綜合盲測喇！中秋節同三首兒歌全部都難你唔倒，超級叻女！',
+      stages: [
+        // ==========================================
+        // Step 0: 預習大廳 (CN-MOR-1, L1)
+        // ==========================================
+        {
+          type: 'split_learn',
+          dotLabel: '預習',
+          dim: 'MOR',
+          skill_id: 'CN-MOR-1',
+          level: 'L1',
+          introZh: '進階闖關前先喺預習大廳熱身！點一點下面 8 張字卡，特別記熟「中秋節」同新詞語！',
+          nextLabel: '熱身完畢，開始第 1 關閃卡！➡️',
+          items: [
+            {
+              word: '中秋節',
+              emoji: '🌕',
+              parts: '中 + 秋 + 節',
+              tip: '賞月玩花燈嘅中秋節，三個字記清楚！',
+              speech: '中秋節！中、秋、節！賞月同玩花燈嘅中秋節！'
+            },
+            {
+              word: '明月光',
+              emoji: '🌙',
+              parts: '明 + 月 + 光',
+              tip: '牀前明月光，月光照四方！',
+              speech: '明月光！牀前明月光，月光照四方！'
+            },
+            {
+              word: '花燈',
+              emoji: '🏮',
+              parts: '花 + 燈',
+              tip: '中秋玩花燈，熱鬧又開心！',
+              speech: '花燈！中秋玩花燈，熱鬧又開心！'
+            },
+            {
+              word: '嘴巴',
+              emoji: '👄',
+              parts: '嘴 + 巴',
+              tip: '一個嘴巴會唱歌！',
+              speech: '嘴巴！一個嘴巴會唱歌！'
+            },
+            {
+              word: '刷牙',
+              emoji: '🪥',
+              parts: '刷 + 牙',
+              tip: '刷牙、穿衣和走路，自己都能做到！',
+              speech: '刷牙！刷牙、穿衣和走路！'
+            },
+            {
+              word: '矮',
+              emoji: '🍄',
+              parts: '高矮比一比',
+              tip: '矮係高嘅相反詞，一高一矮！',
+              speech: '矮！高矮嘅矮字，係高嘅相反詞！'
+            },
+            {
+              word: '開心',
+              emoji: '😄',
+              parts: '開 + 心',
+              tip: '中秋玩花燈，熱鬧又開心！',
+              speech: '開心！熱鬧又開心嘅開心！'
+            },
+            {
+              word: '跳高',
+              emoji: '🦘',
+              parts: '跳 + 高',
+              tip: '我的雙腳會跳高！',
+              speech: '跳高！我的雙腳會跳高！'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Level 1: 魔法蛋 10 秒閃卡 (CN-REC-1, L1)
+        // ==========================================
+        {
+          type: 'flashcard',
+          dotLabel: '1.閃卡',
+          dim: 'REC',
+          skill_id: 'CN-REC-1',
+          level: 'L1',
+          items: [
+            { word: '中秋節' },
+            { word: '嘴巴' },
+            { word: '高矮' },
+            { word: '明月光' },
+            { word: '刷牙' }
+          ]
+        },
+
+        // ==========================================
+        // Level 2: 無圖聽音選字 (CN-LIS-1 & CN-LIS-2)
+        // 嚴格零劇透：bannerText 與 hint 絕不出現目標字詞
+        // ==========================================
+        {
+          type: 'listen_pick',
+          dotLabel: '2.聽音',
+          stageIntro: '第二關無圖聽音選字！留心聽 Anna 老師讀咩字詞，揀出啱嘅字卡！',
+          questions: [
+            {
+              bannerText: '留心聽下 Anna 老師讀邊個比一比字，揀出啱嘅字卡！',
+              speech: '請你搵出「矮」字！',
+              sceneEmoji: '👂',
+              options: ['高', '矮', '頭'],
+              answer: '矮',
+              hint: '呢個字係高嘅相反詞呀，再細心聽一次！',
+              praise: '答啱咗！呢個就係「矮」字，一高一矮比一比！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-1',
+              level: 'L1'
+            },
+            {
+              bannerText: '聽清楚 Anna 老師讀邊個單字，揀出啱嘅字卡！',
+              speech: '請你搵出「心」字！',
+              sceneEmoji: '👂',
+              options: ['心', '花', '月'],
+              answer: '心',
+              hint: '熱鬧又開邊個字呀？喺胸口入面卜卜跳㗎，再聽多一次！',
+              praise: '好叻女！呢個就係「心」字，熱鬧又開心！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-1',
+              level: 'L1'
+            },
+            {
+              bannerText: 'L2 進階盲聽！留心聽清楚老師讀邊個節日詞語！',
+              speech: '請你搵出「中秋節」呢個詞語！',
+              sceneEmoji: '🌕',
+              options: ['中秋節', '聖誕節', '花燈會', '明月光'],
+              answer: '中秋節',
+              hint: '賞月同玩花燈嗰個節日叫咩名呀？再留心聽清楚！',
+              praise: '好犀利呀！答啱咗「中秋節」，今次完全記熟喇！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            },
+            {
+              bannerText: 'L2 進階盲聽！留心聽清楚老師讀邊個五官詞語！',
+              speech: '請你搵出「嘴巴」呢個詞語！',
+              sceneEmoji: '🌟',
+              options: ['嘴巴', '眼睛', '耳朵', '鼻子'],
+              answer: '嘴巴',
+              hint: '兒歌話邊個五官會唱歌呀？再聽多一次！',
+              praise: '答啱咗！係「嘴巴」，一個嘴巴會唱歌！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            },
+            {
+              bannerText: '最後一題盲聽！留心聽清楚老師讀邊個生活動作詞！',
+              speech: '請你搵出「刷牙」呢個詞語！',
+              sceneEmoji: '🌟',
+              options: ['刷牙', '走路', '跳高', '跑步'],
+              answer: '刷牙',
+              hint: '朝早起身要清潔牙齒嗰個動作叫咩呀？再細心聽一次！',
+              praise: '全對過關！係「刷牙」，刷牙、穿衣和走路！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Level 3: 雙字詞語小火車 (CN-MOR-2 & CN-MOR-3)
+        // 干擾字自動從 allLearnedWords 抽取
+        // ==========================================
+        {
+          type: 'word_train',
+          dotLabel: '3.火車',
+          questions: [
+            {
+              fixed: '開',
+              blankPos: 'second',
+              answer: '心',
+              fullWord: '開心',
+              bannerText: '幫小火車搵返啱嘅車廂，拼成一個心情詞語！',
+              speech: '第三關小火車出發！請幫「開」字搵佢嘅好朋友，拼成「開心」！',
+              praise: '嘟嘟！拼成咗「開心」，熱鬧又開心！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-2',
+              level: 'L1'
+            },
+            {
+              fixed: '秋',
+              blankPos: 'first',
+              answer: '中',
+              fullWord: '中秋',
+              bannerText: 'L2 節日小火車！邊個字放喺「秋」字前面，拼成節日詞語？',
+              speech: '邊個字放喺「秋」字前面，可以拼成「中秋」？',
+              praise: '好叻女呀！拼成咗「中秋」，中秋節快樂！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            },
+            {
+              fixed: '高',
+              blankPos: 'second',
+              answer: '矮',
+              fullWord: '高矮',
+              bannerText: 'L2 反義詞小火車！幫「高」字搵佢嘅相反詞拍檔！',
+              speech: '比一比！請幫「高」字搵佢嘅相反詞好朋友，拼成「高矮」！',
+              praise: '嘟嘟！拼成咗「高矮」一對反義詞！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            },
+            {
+              fixed: '月',
+              blankPos: 'second',
+              answer: '光',
+              fullWord: '月光',
+              bannerText: 'L2 兒歌小火車！幫「月」字搵返啱嘅拍檔車廂！',
+              speech: '請幫「月」字搵佢嘅好朋友，拼成「月光」！',
+              praise: '火車全速過關！拼成咗「月光」，月光照四方！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Level 4: 4×4 語境尋寶 (CN-CTX-2, L2, 共 4 題防疲勞)
+        // ==========================================
+        {
+          type: 'grid_hunt',
+          dotLabel: '4.尋寶',
+          dim: 'CTX',
+          skill_id: 'CN-CTX-2',
+          level: 'L2',
+          questions: [
+            {
+              answer: '四',
+              bannerText: '兒歌尋寶 1/4：月光照（？）方！喺陣列入面搵出老師讀嘅字！',
+              speech: '第四關語境尋寶！兒歌話：月光照四方。請你喺字寶寶陣列入面，搵出「四」字！',
+              praise: '好眼力呀！搵到「四」字，月光照四方！'
+            },
+            {
+              answer: '睛',
+              bannerText: '兒歌尋寶 2/4：一雙眼（？）水汪汪！喺陣列入面搵出老師讀嘅字！',
+              speech: '兒歌話：一雙眼睛水汪汪。請你喺字寶寶陣列入面，搵出眼睛嘅「睛」字！',
+              praise: '尋寶成功！搵到「睛」字，一雙眼睛水汪汪！'
+            },
+            {
+              answer: '巴',
+              bannerText: '兒歌尋寶 3/4：一個嘴（？）會唱歌！喺陣列入面搵出老師讀嘅字！',
+              speech: '兒歌話：一個嘴巴會唱歌。請你喺字寶寶陣列入面，搵出嘴巴嘅「巴」字！',
+              praise: '好快手呀！搵到「巴」字，一個嘴巴會唱歌！'
+            },
+            {
+              answer: '朵',
+              bannerText: '兒歌尋寶 4/4：一對耳（？）在臉旁！喺陣列入面搵出老師讀嘅字！',
+              speech: '最後一題尋寶！兒歌話：一對耳朵在臉旁。請你喺字寶寶陣列入面，搵出耳朵嘅「朵」字！',
+              praise: '四關尋寶全部過關！搵到「朵」字，一對耳朵在臉旁！'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Level 5: 句式積木重組 (CN-SEN-1 & CN-SEN-2)
+        // 嚴格零劇透：bannerText 絕不印出完整句子
+        // ==========================================
+        {
+          type: 'sentence_blocks',
+          dotLabel: '5.句式',
+          questions: [
+            {
+              blocks: ['我有一雙', '小手', '。'],
+              bannerText: '最後一關句式積木（共 3 塊）：留心聽 Anna 老師讀嘅句子，按次序排好！',
+              speech: '最後一關句式積木！請你排好呢句說話：我有一雙小手。',
+              praise: '排得超整齊！我有一雙小手。',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-1',
+              level: 'L1'
+            },
+            {
+              blocks: ['現在的我', '已', '長高', '！'],
+              bannerText: 'L2 兒歌長句挑戰（共 4 塊積木）：留心聽清楚句子，按次序排好！',
+              speech: '請你排好呢句兒歌句子：現在的我已長高！',
+              praise: '好犀利呀！現在的我已長高！',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-2',
+              level: 'L2'
+            },
+            {
+              blocks: ['中秋', '玩花燈，', '熱鬧', '又開心。'],
+              bannerText: 'L2 中秋長句挑戰（共 4 塊積木）：留心聽清楚句子，按次序排好！',
+              speech: '請你排好呢句中秋兒歌：中秋玩花燈，熱鬧又開心。',
+              praise: '好叻女呀！中秋玩花燈，熱鬧又開心。',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-2',
+              level: 'L2'
+            },
+            {
+              blocks: ['一雙', '眼睛', '水汪汪', '。'],
+              bannerText: '最後一題長句挑戰（共 4 塊積木）：留心聽清楚句子，按次序排好！',
+              speech: '最後一題喇！請你排好呢句兒歌：一雙眼睛水汪汪。',
+              praise: '滿分大成功！一雙眼睛水汪汪。',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-2',
+              level: 'L2'
+            }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
