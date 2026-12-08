@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文闖關測驗 · P.5-9 比一比 及 中秋節 Test 1｜玲玲學習樂園</title>
+  <!-- 引入全站共用樣式、戰報系統與中文闖關引擎 -->
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    /* 翠綠中秋暖月盲測主題變數（不覆寫引擎核心觸控與佈局類別） */
+    :root {
+      --ll-page-bg: linear-gradient(155deg, #ECFDF5 0%, #D1FAE5 48%, #FEF9C3 100%);
+      --ll-primary: #059669;
+      --ll-primary-dark: #047857;
+      --ll-primary-light: #D1FAE5;
+      --ll-accent: #D97706;
+      --ll-card-border: #10B981;
+      --ll-shadow-color: rgba(5, 150, 105, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- 中文闖關引擎掛載容器 -->
+  <div id="cnApp"></div>
+
+  <script>
+    // 初始化 P.5–9《比一比 及 中秋節》Test 1 盲測闖關
+    window.LinglingCnEngine.init({
+      subject: '中文闖關測驗',
+      lesson: 'P.5-9 Test 1（比一比及中秋節盲測）',
+      title: 'P.5-9 Test 1 · 比一比 及 中秋節盲測',
+      subtitle: '歡迎來到中秋魔法闖關！先喺預習大廳熱身，再挑戰 5 大無圖盲測關卡，贏取大獎盃！',
+      heroEmoji: '🌙',
+      startBtnText: '🏆 開始 P.5-9 盲測闖關！',
+      backUrl: 'index.html',
+      term: 'K2-T1',
+      rate: 0.76,
+      enableShuffle: true,
+      allLearnedWords: [
+        '我','你','爸','媽','哥','姐','朋','友','人','家','庭','子','士','老','師',
+        '眼','耳','口','鼻','手','唱','歌','玩','出','遊','腳','頭','睛','朵','牙','巴',
+        '米','飯','牛','奶','肉','蛋','菜','豆','水','果','香','甜','蜜','糖','紅','白',
+        '蔬','食','物','蝸','翠','綠','新','鮮','羊','花',
+        '一','二','三','四','大','小','多','少','上','下','中','不','的','和','高','矮','長',
+        '學','校','室','課','書','圖','畫','愛','好','樂','電','主','禮','耶','穌','快','聖','誕','節','心',
+        '月','光','燈'
+      ],
+      finishSpeech: '嘩！玲玲成功闖過 P.5 至 P.9《比一比 及 中秋節》全部五關盲測喇！你好叻女呀！',
+      stages: [
+        // ==========================================
+        // Step 0: 預習大廳 (CN-MOR-1, L1)
+        // ==========================================
+        {
+          type: 'split_learn',
+          dotLabel: '預習',
+          dim: 'MOR',
+          skill_id: 'CN-MOR-1',
+          level: 'L1',
+          introZh: '闖關前先喺預習大廳熱身！點一點下面 8 張字卡，聽下 Anna 老師幫你記住佢哋！',
+          nextLabel: '熱身完畢，開始第 1 關閃卡！➡️',
+          items: [
+            {
+              word: '鼻子',
+              emoji: '👃',
+              parts: '鼻 + 子',
+              tip: '一個鼻子在中央，用嚟聞香味！',
+              speech: '鼻子！一個鼻子在中央，用嚟聞香味㗎！'
+            },
+            {
+              word: '眼睛',
+              emoji: '👀',
+              parts: '眼 + 睛（目字旁）',
+              tip: '兩隻字左邊都有「目」字旁，一雙眼睛水汪汪！',
+              speech: '眼睛！兩隻字左邊都有目字旁，一雙眼睛水汪汪！'
+            },
+            {
+              word: '耳朵',
+              emoji: '👂',
+              parts: '耳 + 朵',
+              tip: '一對耳朵在臉旁，用嚟聽聲音！',
+              speech: '耳朵！一對耳朵在臉旁，用嚟聽聲音㗎！'
+            },
+            {
+              word: '腳',
+              emoji: '🦶',
+              parts: '雙腳會跑步',
+              tip: '我的雙腳會跑步、會跳高！',
+              speech: '腳！我的雙腳會跑步，仲會跳高添！'
+            },
+            {
+              word: '頭',
+              emoji: '🧒',
+              parts: '大頭、點點頭',
+              tip: '頭喺身體最上面！',
+              speech: '頭！頭喺身體最上面，點點頭！'
+            },
+            {
+              word: '高',
+              emoji: '🦒',
+              parts: '高高長大',
+              tip: '高！現在的我已長高！',
+              speech: '高！現在的我已長高，好似長頸鹿咁高！'
+            },
+            {
+              word: '矮',
+              emoji: '🍄',
+              parts: '高嘅相反詞',
+              tip: '矮係高嘅相反詞，一高一矮比一比！',
+              speech: '矮！矮係高嘅相反詞，一高一矮比一比！'
+            },
+            {
+              word: '長',
+              emoji: '📏',
+              parts: '長高、長大',
+              tip: '長！刷牙穿衣自己做，我長高喇！',
+              speech: '長！長高、長大嘅長字！'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Level 1: 魔法蛋 10 秒閃卡 (CN-REC-1, L1)
+        // ==========================================
+        {
+          type: 'flashcard',
+          dotLabel: '1.閃卡',
+          dim: 'REC',
+          skill_id: 'CN-REC-1',
+          level: 'L1',
+          items: [
+            { word: '眼睛' },
+            { word: '長高' },
+            { word: '鼻子' },
+            { word: '耳朵' },
+            { word: '中秋節' }
+          ]
+        },
+
+        // ==========================================
+        // Level 2: 無圖聽音選字 (CN-LIS-1 & CN-LIS-2)
+        // 嚴格零劇透：bannerText 與 hint 絕不出現目標字詞
+        // ==========================================
+        {
+          type: 'listen_pick',
+          dotLabel: '2.聽音',
+          stageIntro: '第二關無圖聽音選字！留心聽 Anna 老師讀咩字詞，揀出啱嘅字卡！',
+          questions: [
+            {
+              bannerText: '留心聽下 Anna 老師讀邊個五官字，揀出啱嘅字卡！',
+              speech: '請你搵出「鼻」字！',
+              sceneEmoji: '👂',
+              options: ['鼻', '口', '耳'],
+              answer: '鼻',
+              hint: '呢個五官喺塊面正中央，用嚟聞香味㗎，再聽多一次！',
+              praise: '答啱咗！呢個就係「鼻」字，一個鼻子在中央！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-1',
+              level: 'L1'
+            },
+            {
+              bannerText: '留心聽下 Anna 老師讀邊個身體部位字，揀出啱嘅字卡！',
+              speech: '請你搵出「腳」字！',
+              sceneEmoji: '👂',
+              options: ['手', '腳', '頭'],
+              answer: '腳',
+              hint: '呢個部位用嚟行路同跑步㗎，再留心聽一次！',
+              praise: '好叻女！呢個就係「腳」字，我的雙腳會跑步！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-1',
+              level: 'L1'
+            },
+            {
+              bannerText: 'L2 進階盲聽！留心聽清楚老師讀邊個五官詞語！',
+              speech: '請你搵出「眼睛」呢個詞語！',
+              sceneEmoji: '🌟',
+              options: ['眼睛', '耳朵', '鼻子', '嘴巴'],
+              answer: '眼睛',
+              hint: '用嚟睇書同望嘢嘅五官，兩隻字左邊都有「目」字旁㗎，再聽一次！',
+              praise: '犀利呀！係「眼睛」，一雙眼睛水汪汪！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            },
+            {
+              bannerText: 'L2 進階盲聽！留心聽清楚老師讀邊個成長詞語！',
+              speech: '請你搵出「長高」呢個詞語！',
+              sceneEmoji: '🌟',
+              options: ['長高', '長大', '高矮', '快樂'],
+              answer: '長高',
+              hint: '兒歌話「現在的我已點樣」呀？再細心聽多一次！',
+              praise: '答啱咗！係「長高」，現在的我已長高！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            },
+            {
+              bannerText: '最後一題盲聽！留心聽清楚老師讀邊個中秋詞語！',
+              speech: '請你搵出「花燈」呢個詞語！',
+              sceneEmoji: '🏮',
+              options: ['花燈', '月光', '水果', '開心'],
+              answer: '花燈',
+              hint: '中秋節夜晚拎住去玩、會發光嘅係咩呀？再聽多一次！',
+              praise: '全對過關！係「花燈」，中秋玩花燈，熱鬧又開心！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Level 3: 雙字詞語小火車 (CN-MOR-2 & CN-MOR-3)
+        // 干擾字自動從 allLearnedWords 抽取
+        // ==========================================
+        {
+          type: 'word_train',
+          dotLabel: '3.火車',
+          questions: [
+            {
+              fixed: '鼻',
+              blankPos: 'second',
+              answer: '子',
+              fullWord: '鼻子',
+              bannerText: '幫小火車搵返啱嘅車廂，拼成一個五官詞語！',
+              speech: '第三關小火車出發！請幫「鼻」字搵佢嘅好朋友，拼成「鼻子」！',
+              praise: '嘟嘟！拼成咗「鼻子」，好叻女呀！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-2',
+              level: 'L1'
+            },
+            {
+              fixed: '耳',
+              blankPos: 'second',
+              answer: '朵',
+              fullWord: '耳朵',
+              bannerText: '幫「耳」字搵返啱嘅好朋友車廂，拼成完整詞語！',
+              speech: '請幫「耳」字搵佢嘅好朋友，拼成「耳朵」！',
+              praise: '嘟嘟！拼成咗「耳朵」，一對耳朵在臉旁！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-2',
+              level: 'L1'
+            },
+            {
+              fixed: '眼',
+              blankPos: 'second',
+              answer: '睛',
+              fullWord: '眼睛',
+              bannerText: 'L2 合體字小火車！幫「眼」字搵返啱嘅拍檔車廂！',
+              speech: '請幫「眼」字搵佢嘅好朋友，拼成「眼睛」！',
+              praise: '好犀利呀！拼成咗「眼睛」，兩隻字都有目字旁！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            },
+            {
+              fixed: '高',
+              blankPos: 'first',
+              answer: '長',
+              fullWord: '長高',
+              bannerText: 'L2 合體字小火車！邊個字放喺「高」字前面，拼成完整詞語？',
+              speech: '邊個字放喺「高」字前面，可以拼成「長高」？',
+              praise: '嘟嘟！火車出發，拼成咗「長高」！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Level 4: 4×4 語境尋寶 (CN-CTX-2, L2, 共 4 題防疲勞)
+        // ==========================================
+        {
+          type: 'grid_hunt',
+          dotLabel: '4.尋寶',
+          dim: 'CTX',
+          skill_id: 'CN-CTX-2',
+          level: 'L2',
+          questions: [
+            {
+              answer: '鼻',
+              bannerText: '兒歌尋寶 1/4：一個（？）子在中央！喺陣列入面搵出老師讀嘅字！',
+              speech: '第四關語境尋寶！兒歌話：一個鼻子在中央。請你喺字寶寶陣列入面，搵出「鼻」字！',
+              praise: '好眼力呀！搵到「鼻」字，一個鼻子在中央！'
+            },
+            {
+              answer: '長',
+              bannerText: '兒歌尋寶 2/4：現在的我已（？）高！喺陣列入面搵出老師讀嘅字！',
+              speech: '兒歌話：現在的我已長高。請你喺字寶寶陣列入面，搵出「長」字！',
+              praise: '尋寶成功！搵到「長」字，現在的我已長高！'
+            },
+            {
+              answer: '花',
+              bannerText: '兒歌尋寶 3/4：中秋玩（？）燈，熱鬧又開心！搵出老師讀嘅字！',
+              speech: '兒歌話：中秋玩花燈，熱鬧又開心。請你喺字寶寶陣列入面，搵出「花」字！',
+              praise: '好快手呀！搵到「花」字，中秋玩花燈！'
+            },
+            {
+              answer: '牙',
+              bannerText: '兒歌尋寶 4/4：刷（？）、穿衣和走路！搵出老師讀嘅字！',
+              speech: '最後一題尋寶！兒歌話：刷牙、穿衣和走路。請你喺字寶寶陣列入面，搵出「牙」字！',
+              praise: '四關尋寶全部成功！搵到「牙」字，刷牙、穿衣和走路！'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Level 5: 句式積木重組 (CN-SEN-1 & CN-SEN-2)
+        // 嚴格零劇透：bannerText 絕不印出完整句子
+        // ==========================================
+        {
+          type: 'sentence_blocks',
+          dotLabel: '5.句式',
+          questions: [
+            {
+              blocks: ['中秋節', '快樂', '！'],
+              bannerText: '最後一關句式積木（共 3 塊）：留心聽 Anna 老師讀嘅祝福語，按次序排好！',
+              speech: '最後一關句式積木！請你排好呢句祝福語：中秋節快樂！',
+              praise: '排得超靚！中秋節快樂！',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-1',
+              level: 'L1'
+            },
+            {
+              blocks: ['我的', '雙腳', '會', '跑步。'],
+              bannerText: 'L2 長句挑戰（共 4 塊積木）：留心聽清楚老師讀嘅句子，按次序排好！',
+              speech: '請你排好呢句長句子：我的雙腳會跑步。',
+              praise: '嘩！排得超準確！我的雙腳會跑步。',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-2',
+              level: 'L2'
+            },
+            {
+              blocks: ['我的', '眼睛', '會', '看書。'],
+              bannerText: 'L2 長句挑戰（共 4 塊積木）：留心聽清楚老師讀嘅句子，按次序排好！',
+              speech: '請你排好呢句長句子：我的眼睛會看書。',
+              praise: '好叻女呀！我的眼睛會看書。',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-2',
+              level: 'L2'
+            },
+            {
+              blocks: ['一個', '嘴巴', '會', '唱歌。'],
+              bannerText: '最後一題長句挑戰（共 4 塊積木）：留心聽清楚兒歌句子，按次序排好！',
+              speech: '最後一題喇！請你排好呢句兒歌句子：一個嘴巴會唱歌。',
+              praise: '滿分大成功！一個嘴巴會唱歌。',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-2',
+              level: 'L2'
+            }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
