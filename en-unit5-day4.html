@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>夏天 Summer • 英文第四堂</title>
+  <title>Unit 5 Day 4：夏天 Summer 實景互動</title>
 
-  <!-- Apple iPad / iOS 全螢幕 Web App 標籤（加入主畫面可隱藏 Safari 網址列） -->
+  <!-- iPad / iOS Safari 全螢幕 Web App 設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="夏天 Summer" />
 
-  <!-- Tailwind CSS -->
+  <!-- 全站共用樣式與核心引擎 -->
+  <link rel="stylesheet" href="theme.css?v=3" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
 
-  <!-- 圓潤童趣字體：Nunito + Noto Sans TC -->
+  <!-- 圓潤童趣字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -36,30 +39,33 @@
       font-family: 'Nunito', 'Noto Sans TC', sans-serif;
     }
 
-    /* 16:9 滿版自適應舞台（確保圖片與影片比例與座標 100% 鎖死對齊） */
-    #viewport-wrapper {
+    /* 100vw x 100dvh 無邊框滿版舞台容器 */
+    #fullscreen-stage {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
-      overflow: hidden;
     }
 
-    #stage-16-9 {
+    /* 鎖定 16:9 比例的媒體畫布，確保第 2 關所有熱區座標在任何 iPad 螢幕完全精準對齊 */
+    #media-canvas-16-9 {
       position: relative;
-      width: 100vw;
-      height: 56.25vw; /* 16:9 比例 */
-      max-height: 100dvh;
-      max-width: 177.78dvh; /* 16:9 比例 */
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      height: 100%;
+      max-width: 177.78dvh;
+      max-height: 56.25vw;
       overflow: hidden;
       background-color: #38bdf8;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
     }
 
-    /* 舞台媒體底層 */
-    .stage-media {
+    .media-layer {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -68,25 +74,64 @@
       display: block;
     }
 
-    /* 磨砂玻璃懸浮膠囊 */
+    /* 懸浮磨砂玻璃膠囊 */
     .glass-pill {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 2px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
     }
 
-    .glass-dark {
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    /* 3D 開始上課遮罩層 */
+    #start-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: linear-gradient(145deg, rgba(14, 116, 144, 0.92), rgba(245, 158, 11, 0.9));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
-    /* 第 2 關：CSS 局部遮罩變裝圖層（精準裁切，隱藏右下木枱與多餘右手） */
-    .dress-layer {
+    #start-overlay.hidden-overlay {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .btn-3d-amber {
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 0 #b45309, 0 14px 28px rgba(0, 0, 0, 0.3);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn-3d-amber:active {
+      transform: translateY(5px);
+      box-shadow: 0 3px 0 #b45309, 0 6px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 三個教學關卡切換容器 */
+    .stage-panel {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .stage-panel.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* 第 2 關：CSS clip-path 獨立局部變裝圖層（避開延伸右手與右下木枱） */
+    .dress-reveal-layer {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -94,323 +139,332 @@
       object-fit: cover;
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.96);
-      transition: opacity 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
-                  transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-      filter: drop-shadow(0 0 12px rgba(253, 224, 71, 0.65));
+      transform: scale(0.95);
+      transition: opacity 0.36s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.75));
     }
 
-    .dress-layer.revealed {
+    .dress-reveal-layer.revealed {
       opacity: 1;
       transform: scale(1);
     }
 
-    /* 四個獨立局部遮罩座標（對齊小男孩身形） */
-    #layer-tshirt {
-      clip-path: polygon(41.5% 45.5%, 56.5% 45.5%, 56.5% 71%, 41.5% 71%);
+    /* 精準裁切四個部位 */
+    #reveal-tshirt {
+      clip-path: inset(48% 43% 30% 42% round 16px);
     }
 
-    #layer-shorts {
-      clip-path: polygon(43% 69%, 56% 69%, 56% 80.5%, 43% 80.5%);
+    #reveal-shorts {
+      clip-path: inset(69% 43% 19% 43% round 12px);
     }
 
-    #layer-sandals {
-      clip-path: polygon(41.5% 87.5%, 57.5% 87.5%, 57.5% 96.5%, 41.5% 96.5%);
+    #reveal-sandals {
+      clip-path: inset(82% 42% 5% 42% round 12px);
     }
 
-    #layer-icecream {
-      clip-path: circle(7.8% at 59.2% 49.5%);
+    #reveal-icecream {
+      clip-path: inset(40% 34% 38% 55% round 16px);
     }
 
-    /* 4.5 歲幼兒專用：大感應熱區 + 柔和呼吸光圈 */
-    .hotspot {
+    /* 4.5 歲幼兒友好點擊熱區與柔和呼吸光圈 */
+    .hotspot-zone {
       position: absolute;
+      z-index: 25;
       cursor: pointer;
-      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 9999px;
       touch-action: manipulation;
     }
 
-    .pulse-ring {
-      width: 34px;
-      height: 34px;
+    .glow-ring {
+      width: 38px;
+      height: 38px;
       border-radius: 9999px;
       background: rgba(255, 255, 255, 0.42);
-      border: 2.5px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 0 16px rgba(253, 224, 71, 0.85);
-      animation: gentlePulse 2s infinite ease-in-out;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.9);
+      animation: pulseGlow 2s infinite ease-in-out;
       pointer-events: none;
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .hotspot.discovered .pulse-ring {
-      opacity: 0.28;
-      transform: scale(0.75);
+    .hotspot-zone.revealed .glow-ring {
+      opacity: 0;
+      transform: scale(0.5);
       animation: none;
     }
 
-    @keyframes gentlePulse {
+    @keyframes pulseGlow {
       0%, 100% {
-        transform: scale(0.88);
+        transform: scale(0.86);
         opacity: 0.72;
       }
       50% {
-        transform: scale(1.18);
+        transform: scale(1.22);
         opacity: 1;
       }
     }
 
-    /* 點擊魔法閃光粒子 */
-    .sparkle-burst {
+    /* 點擊金色魔法閃光特效 */
+    .sparkle-pop {
       position: absolute;
+      z-index: 40;
       pointer-events: none;
-      z-index: 35;
-      font-size: 2rem;
-      animation: burstPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      font-size: 2.2rem;
+      animation: sparkleFloat 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes burstPop {
+    @keyframes sparkleFloat {
       0% {
         opacity: 1;
         transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
       }
       60% {
         opacity: 1;
-        transform: translate(-50%, -95%) scale(1.35) rotate(20deg);
+        transform: translate(-50%, -105%) scale(1.4) rotate(18deg);
       }
       100% {
         opacity: 0;
-        transform: translate(-50%, -130%) scale(1.1) rotate(35deg);
+        transform: translate(-50%, -145%) scale(1.1) rotate(32deg);
       }
     }
 
-    /* 底部切換按鈕激活態 */
-    .nav-btn {
+    /* 底部切換導覽按鈕激活態 */
+    .stage-tab {
       transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .nav-btn.active {
+    .stage-tab.active {
       background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
       color: #ffffff;
       transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.42);
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.45);
     }
 
-    /* 畫面切換淡入 */
-    .scene-view {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
+    /* 完成慶祝彩紙動畫 */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 120;
       pointer-events: none;
-      transition: opacity 0.32s ease;
+      font-size: 1.75rem;
+      animation: confettiFall linear forwards;
     }
 
-    .scene-view.active {
-      opacity: 1;
-      pointer-events: auto;
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105dvh) rotate(540deg);
+        opacity: 0.85;
+      }
     }
   </style>
 </head>
 <body>
-  <div id="viewport-wrapper">
-    <div id="stage-16-9">
 
-      <!-- ================= 頂部懸浮控制列 ================= -->
-      <!-- 左上角：返回掣 -->
+  <!-- ================= 3D 開始上課遮罩（解鎖 iPad Safari 音訊） ================= -->
+  <div id="start-overlay">
+    <div class="glass-pill max-w-md w-full rounded-3xl p-7 sm:p-9 text-center shadow-2xl">
+      <div class="text-6xl sm:text-7xl mb-3 animate-bounce">☀️</div>
+      <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+        Unit 5 Day 4：夏天 Summer
+      </h1>
+      <p class="text-slate-600 font-bold text-base sm:text-lg mb-7">
+        實景互動課堂（睇天氣 • 魔法換衫 • 做動作）
+      </p>
       <button
-        onclick="goBack()"
-        aria-label="返回"
-        class="glass-pill fixed top-3 left-3 sm:top-4 sm:left-4 z-40 px-3.5 py-2 rounded-full text-slate-800 font-extrabold text-sm sm:text-base flex items-center gap-1.5 active:scale-95 transition-transform"
+        onclick="startLesson()"
+        class="btn-3d-amber w-full py-4 px-6 rounded-2xl text-white font-black text-xl sm:text-2xl tracking-wide cursor-pointer"
+      >
+        🔊 開始上課！
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= 滿版全螢幕舞台 ================= -->
+  <div id="fullscreen-stage">
+    <div id="media-canvas-16-9">
+
+      <!-- 左上角懸浮返回按鈕 -->
+      <a
+        href="en-unit5.html"
+        onclick="handleBackClick(event)"
+        class="glass-pill fixed top-3 left-3 sm:top-4 sm:left-4 z-50 px-3.5 py-2 rounded-full text-slate-800 font-extrabold text-sm sm:text-base flex items-center gap-1.5 active:scale-95 transition-transform"
       >
         <span>←</span>
-        <span>返回</span>
-      </button>
+        <span>返回 Unit 5</span>
+      </a>
 
-      <!-- 頂部正中：完全靜止固定標題牌（可點擊朗讀） -->
+      <!-- 頂部正中懸浮標題牌（點擊可朗讀該關重點英文） -->
       <button
-        id="top-title-banner"
-        onclick="speakCurrentTitle()"
-        class="glass-pill fixed top-3 left-1/2 -translate-x-1/2 sm:top-4 z-40 px-4 sm:px-6 py-2 rounded-full text-slate-900 font-black text-sm sm:text-lg md:text-xl tracking-wide whitespace-nowrap flex items-center gap-2 active:scale-95 transition-transform"
+        id="top-banner"
+        onclick="speakBannerSummary()"
+        class="glass-pill fixed top-3 left-1/2 -translate-x-1/2 sm:top-4 z-50 px-4 sm:px-6 py-2 rounded-full text-slate-900 font-black text-sm sm:text-lg md:text-xl whitespace-nowrap flex items-center gap-2 active:scale-95 transition-transform cursor-pointer"
       >
-        <span id="title-emoji">☀️</span>
-        <span id="title-text">夏天 Summer • 1. 景物與天氣</span>
+        <span id="banner-icon">☀️</span>
+        <span id="banner-label">夏天 Summer • 1. 睇天氣 (Scene & Weather)</span>
       </button>
 
-      <!-- 右上角：第 2 關專用重置換衫掣（預設隱藏，切換至第 2 關時顯示） -->
+      <!-- 右上角：第 2 關專用重置換衫按鈕 -->
       <button
-        id="reset-clothes-btn"
+        id="btn-reset-dress"
         onclick="resetDressUp()"
-        class="hidden glass-pill fixed top-3 right-3 sm:top-4 sm:right-4 z-40 px-3.5 py-2 rounded-full text-amber-700 font-extrabold text-sm sm:text-base items-center gap-1.5 active:scale-95 transition-transform"
+        class="hidden glass-pill fixed top-3 right-3 sm:top-4 sm:right-4 z-50 px-3.5 py-2 rounded-full text-amber-700 font-extrabold text-sm sm:text-base items-center gap-1.5 active:scale-95 transition-transform cursor-pointer"
       >
         <span>🔄</span>
         <span>重新換衫</span>
       </button>
 
-      <!-- ================= 第 1 關：景物與天氣（動態影片 + 靜態圖自動後備） ================= -->
-      <div id="scene-1" class="scene-view active">
+      <!-- ================= 第 1 關：1. 睇天氣 (Scene & Weather) ================= -->
+      <section id="stage-1" class="stage-panel active">
         <img
-          id="s1-fallback-img"
-          src="summer-s1.jpg"
+          id="img-s1-fallback"
+          src="image/summer-s1.jpg"
           alt="夏天景物與天氣"
-          class="stage-media"
+          class="media-layer"
         />
         <video
-          id="s1-video"
-          src="summer-s1.mp4"
-          class="stage-media"
-          loop
+          id="vid-s1"
+          class="media-layer"
           playsinline
           webkit-playsinline
+          loop
           preload="auto"
-        ></video>
-
-        <!-- 若 Safari 阻擋自動播聲，顯示友善開啟聲音提示膠囊 -->
-        <button
-          id="s1-unmute-btn"
-          onclick="playStageVideo(1, true)"
-          class="hidden glass-pill absolute bottom-20 left-1/2 -translate-x-1/2 z-30 px-5 py-2.5 rounded-full text-amber-700 font-black text-base sm:text-lg shadow-xl animate-bounce"
+          poster="image/summer-s1.jpg"
+          onclick="replayCurrentStage()"
         >
-          🔊 篤一下聽蟬叫聲！
-        </button>
-      </div>
+          <source src="image/summer-s1.mp4" type="video/mp4" />
+        </video>
+      </section>
 
-      <!-- ================= 第 2 關：互動魔法換衫（白背心打底 + 4 區局部變裝） ================= -->
-      <div id="scene-2" class="scene-view">
-        <!-- 底圖：白背心、白打底褲、光腳、左手握拳準備拿雪糕 -->
+      <!-- ================= 第 2 關：2. 著咩衫 (Magic Dress-Up Guessing Game) ================= -->
+      <section id="stage-2" class="stage-panel">
+        <!-- 底圖：白背心、白打底短褲、赤腳、左手握拳準備拿雪糕 -->
         <img
-          id="s2-base-img"
-          src="summer-s2-base.jpg"
+          src="image/summer-s2-base.jpg"
           alt="夏天換衫打底圖"
-          class="stage-media"
+          class="media-layer"
         />
 
-        <!-- 4 個獨立局部變裝圖層（來源為定裝圖，透過 clip-path 精準裁切疊加） -->
-        <img id="layer-tshirt" src="summer-s2-dressed.jpg" alt="黃色短袖衫" class="dress-layer" />
-        <img id="layer-shorts" src="summer-s2-dressed.jpg" alt="藍色短褲" class="dress-layer" />
-        <img id="layer-sandals" src="summer-s2-dressed.jpg" alt="藍色涼鞋" class="dress-layer" />
-        <img id="layer-icecream" src="summer-s2-dressed.jpg" alt="彩虹雪糕" class="dress-layer" />
+        <!-- 4 個獨立局部變裝圖層（來源為定裝圖，透過 CSS clip-path 獨立揭示） -->
+        <img id="reveal-tshirt" src="image/summer-s2-dressed.jpg" alt="黃色短袖衫" class="dress-reveal-layer" />
+        <img id="reveal-shorts" src="image/summer-s2-dressed.jpg" alt="短褲" class="dress-reveal-layer" />
+        <img id="reveal-sandals" src="image/summer-s2-dressed.jpg" alt="涼鞋" class="dress-reveal-layer" />
+        <img id="reveal-icecream" src="image/summer-s2-dressed.jpg" alt="雪糕" class="dress-reveal-layer" />
 
-        <!-- 5 個幼兒友好大感應點擊熱區（Hotspots） -->
-        <!-- 1. 黃色短袖衫熱區 -->
+        <!-- 4 個幼兒友好點擊熱區 -->
+        <!-- 1. 上身（黃色短袖衫） -->
         <div
           id="hs-tshirt"
-          class="hotspot"
-          style="left: 41%; top: 46%; width: 16%; height: 22%;"
-          onclick="triggerClothing('tshirt', event)"
+          class="hotspot-zone"
+          style="left: 42%; top: 48%; width: 15%; height: 22%;"
+          onclick="revealItem('tshirt', event)"
           aria-label="上身衣服"
         >
-          <div class="pulse-ring"></div>
+          <div class="glow-ring"></div>
         </div>
 
-        <!-- 2. 短褲熱區 -->
+        <!-- 2. 下身（短褲） -->
         <div
           id="hs-shorts"
-          class="hotspot"
-          style="left: 42.5%; top: 69%; width: 14%; height: 12%;"
-          onclick="triggerClothing('shorts', event)"
+          class="hotspot-zone"
+          style="left: 43%; top: 69%; width: 14%; height: 12%;"
+          onclick="revealItem('shorts', event)"
           aria-label="下身短褲"
         >
-          <div class="pulse-ring"></div>
+          <div class="glow-ring"></div>
         </div>
 
-        <!-- 3. 涼鞋熱區（左右腳合併闊感應區） -->
+        <!-- 3. 雙腳（涼鞋） -->
         <div
           id="hs-sandals"
-          class="hotspot"
-          style="left: 41%; top: 87%; width: 17%; height: 10%;"
-          onclick="triggerClothing('sandals', event)"
+          class="hotspot-zone"
+          style="left: 42%; top: 82%; width: 16%; height: 13%;"
+          onclick="revealItem('sandals', event)"
           aria-label="腳上涼鞋"
         >
-          <div class="pulse-ring"></div>
+          <div class="glow-ring"></div>
         </div>
 
-        <!-- 4. 雪糕熱區（左手握拳處） -->
+        <!-- 4. 左手（彩虹雪糕） -->
         <div
           id="hs-icecream"
-          class="hotspot"
-          style="left: 53%; top: 41%; width: 13%; height: 18%;"
-          onclick="triggerClothing('icecream', event)"
+          class="hotspot-zone"
+          style="left: 55%; top: 40%; width: 11%; height: 22%;"
+          onclick="revealItem('icecream', event)"
           aria-label="手上雪糕"
         >
-          <div class="pulse-ring"></div>
+          <div class="glow-ring"></div>
         </div>
+      </section>
 
-        <!-- 5. 大太陽熱區 -->
-        <div
-          id="hs-sun"
-          class="hotspot"
-          style="left: 72%; top: 10%; width: 15%; height: 23%;"
-          onclick="triggerSun(event)"
-          aria-label="夏天大太陽"
-        >
-          <div class="pulse-ring"></div>
-        </div>
-      </div>
-
-      <!-- ================= 第 3 關：體感動作（動態影片 + 靜態圖自動後備） ================= -->
-      <div id="scene-3" class="scene-view">
+      <!-- ================= 第 3 關：3. 做動作 (TPR Action: So Hot!) ================= -->
+      <section id="stage-3" class="stage-panel">
         <img
-          id="s3-fallback-img"
-          src="summer-s3.jpg"
+          id="img-s3-fallback"
+          src="image/summer-s3.jpg"
           alt="夏天體感動作好熱"
-          class="stage-media cursor-pointer"
+          class="media-layer cursor-pointer"
           onclick="replayCurrentStage()"
         />
         <video
-          id="s3-video"
-          src="summer-s3.mp4"
-          class="stage-media cursor-pointer"
-          loop
+          id="vid-s3"
+          class="media-layer cursor-pointer"
           playsinline
           webkit-playsinline
+          loop
           preload="auto"
+          poster="image/summer-s3.jpg"
           onclick="replayCurrentStage()"
-        ></video>
-
-        <button
-          id="s3-unmute-btn"
-          onclick="playStageVideo(3, true)"
-          class="hidden glass-pill absolute bottom-20 left-1/2 -translate-x-1/2 z-30 px-5 py-2.5 rounded-full text-rose-600 font-black text-base sm:text-lg shadow-xl animate-bounce"
         >
-          🔊 篤一下聽小朋友講 So hot!
-        </button>
-      </div>
+          <source src="image/summer-s3.mp4" type="video/mp4" />
+        </video>
+      </section>
 
-      <!-- ================= 底部懸浮極簡控制列 ================= -->
-      <div class="fixed bottom-3 left-1/2 -translate-x-1/2 sm:bottom-4 z-40 flex items-center gap-2 sm:gap-3">
-        <div class="glass-pill p-1.5 rounded-full flex items-center gap-1.5 sm:gap-2">
+      <!-- ================= 底部懸浮控制膠囊列 ================= -->
+      <div class="fixed bottom-3 left-1/2 -translate-x-1/2 sm:bottom-4 z-50 flex items-center gap-2 max-w-[92vw]">
+        <div class="glass-pill p-1.5 rounded-full flex items-center gap-1 sm:gap-2 overflow-x-auto">
           <button
-            id="nav-1"
+            id="tab-1"
             onclick="switchStage(1)"
-            class="nav-btn active px-3.5 sm:px-5 py-2 rounded-full font-extrabold text-sm sm:text-base text-slate-700 whitespace-nowrap"
+            class="stage-tab active px-3 sm:px-5 py-2 rounded-full font-extrabold text-xs sm:text-base text-slate-700 whitespace-nowrap cursor-pointer"
           >
             1. 睇天氣
           </button>
           <button
-            id="nav-2"
+            id="tab-2"
             onclick="switchStage(2)"
-            class="nav-btn px-3.5 sm:px-5 py-2 rounded-full font-extrabold text-sm sm:text-base text-slate-700 whitespace-nowrap"
+            class="stage-tab px-3 sm:px-5 py-2 rounded-full font-extrabold text-xs sm:text-base text-slate-700 whitespace-nowrap cursor-pointer"
           >
             2. 著咩衫
           </button>
           <button
-            id="nav-3"
+            id="tab-3"
             onclick="switchStage(3)"
-            class="nav-btn px-3.5 sm:px-5 py-2 rounded-full font-extrabold text-sm sm:text-base text-slate-700 whitespace-nowrap"
+            class="stage-tab px-3 sm:px-5 py-2 rounded-full font-extrabold text-xs sm:text-base text-slate-700 whitespace-nowrap cursor-pointer"
           >
             3. 做動作
+          </button>
+          <button
+            id="btn-finish"
+            onclick="completeLesson()"
+            class="px-3 sm:px-5 py-2 rounded-full font-black text-xs sm:text-base bg-emerald-500 text-white shadow-md active:scale-95 transition-transform whitespace-nowrap cursor-pointer"
+          >
+            🎉 完成課堂
           </button>
         </div>
       </div>
 
-      <!-- 右下角：大喇叭重播掣 -->
+      <!-- 右下角圓形大喇叭重播按鈕 -->
       <button
         onclick="replayCurrentStage()"
         aria-label="重播聲音"
-        class="glass-pill fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-40 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-2xl sm:text-3xl shadow-lg active:scale-90 transition-transform"
+        class="glass-pill fixed bottom-3 right-3 sm:bottom-4 sm:right-4 z-50 w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-2xl sm:text-3xl shadow-xl active:scale-90 transition-transform cursor-pointer"
       >
         🔊
       </button>
@@ -418,223 +472,225 @@
     </div>
   </div>
 
+  <!-- ================= 完成課堂慶祝彈窗 ================= -->
+  <div id="celebration-modal" class="hidden fixed inset-0 z-[110] bg-slate-900/70 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-pill max-w-md w-full rounded-3xl p-7 sm:p-8 text-center shadow-2xl">
+      <div class="text-6xl sm:text-7xl mb-3">🦄✨</div>
+      <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+        太棒啦！完成夏天課堂！
+      </h2>
+      <p class="text-slate-600 font-bold text-base sm:text-lg mb-6">
+        戰報已儲存，小馬貼紙已解鎖！
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <button
+          onclick="closeCelebration()"
+          class="px-5 py-3 rounded-2xl bg-amber-100 text-amber-800 font-extrabold text-base sm:text-lg active:scale-95 transition-transform cursor-pointer"
+        >
+          再玩一次
+        </button>
+        <a
+          href="en-unit5.html"
+          onclick="handleBackClick(event)"
+          class="btn-3d-amber px-6 py-3 rounded-2xl text-white font-black text-base sm:text-lg inline-block"
+        >
+          返回 Unit 5 ➔
+        </a>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ==========================================
-    // 狀態與配置設定
+    // 全域狀態與音頻設定
     // ==========================================
-    let currentStage = 1;
+    let activeStage = 1;
     let audioCtx = null;
-    let activeAudioEl = null;
+    const videoReady = { 1: false, 3: false };
 
-    // 追蹤各影片是否成功載入（未上傳 mp4 時自動使用 jpg 後備）
-    const videoAvailable = {
-      1: false,
-      3: false
+    const STAGE_INFO = {
+      1: {
+        icon: '☀️',
+        label: '夏天 Summer • 1. 睇天氣 (Scene & Weather)',
+        mp3: 'en-it-is-summer.mp3',
+        fallbackText: "It's summer!"
+      },
+      2: {
+        icon: '👕',
+        label: '夏天 Summer • 2. 著咩衫？(點一點變出嚟！)',
+        mp3: 'en-it-is-summer.mp3',
+        fallbackText: "It's summer!"
+      },
+      3: {
+        icon: '🥵',
+        label: '夏天 Summer • 3. 做動作 (好熱呀！So hot!)',
+        mp3: 'en-it-is-hot.mp3',
+        fallbackText: 'It is hot!'
+      }
     };
 
-    // 第 2 關各部位語音與可選 ElevenLabs MP3 對照表
-    const hotspotConfig = {
+    const DRESS_ITEMS = {
       tshirt: {
-        layerId: 'layer-tshirt',
+        layerId: 'reveal-tshirt',
         hotspotId: 'hs-tshirt',
-        mp3: 'audio-tshirt.mp3',
-        text: 'I wear a yellow T-shirt.',
+        mp3: 'en-i-wear-a-yellow-t-shirt.mp3',
+        fallbackText: 'I wear a yellow T-shirt.',
         emoji: '👕'
       },
       shorts: {
-        layerId: 'layer-shorts',
+        layerId: 'reveal-shorts',
         hotspotId: 'hs-shorts',
-        mp3: 'audio-shorts.mp3',
-        text: 'I wear shorts.',
+        mp3: 'en-i-wear-shorts.mp3',
+        fallbackText: 'I wear shorts.',
         emoji: '🩳'
       },
       sandals: {
-        layerId: 'layer-sandals',
+        layerId: 'reveal-sandals',
         hotspotId: 'hs-sandals',
-        mp3: 'audio-sandals.mp3',
-        text: 'I wear sandals.',
+        mp3: 'en-i-wear-sandals.mp3',
+        fallbackText: 'I wear sandals.',
         emoji: '🩴'
       },
       icecream: {
-        layerId: 'layer-icecream',
+        layerId: 'reveal-icecream',
         hotspotId: 'hs-icecream',
-        mp3: 'audio-icecream.mp3',
-        text: 'Ice cream!',
+        mp3: 'en-ice-cream.mp3',
+        fallbackText: 'Ice cream!',
         emoji: '🍦'
-      },
-      sun: {
-        hotspotId: 'hs-sun',
-        mp3: 'audio-summer.mp3',
-        text: "It's summer!",
-        emoji: '☀️'
-      }
-    };
-
-    const stageMeta = {
-      1: {
-        emoji: '🌳',
-        title: '夏天 Summer • 1. 景物與天氣',
-        speech: 'Summer! Big green tree and bright sun.'
-      },
-      2: {
-        emoji: '👕',
-        title: '夏天 Summer • 2. 著咩衫？',
-        speech: 'Summer clothes! What is he wearing?'
-      },
-      3: {
-        emoji: '🥵',
-        title: '夏天 Summer • 3. 體感動作 (Hot!)',
-        speech: 'Phew! So hot! Summer is hot!'
       }
     };
 
     // ==========================================
-    // 初始化與 iOS Safari 音訊解鎖
+    // 初始化與影片自動後備偵測
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
-      setupVideoFallback(1);
-      setupVideoFallback(3);
-      switchStage(1);
+      initVideoDetection(1);
+      initVideoDetection(3);
     });
 
-    function unlockAudioContext() {
+    function initVideoDetection(stageNum) {
+      const vid = document.getElementById(`vid-s${stageNum}`);
+      if (!vid) return;
+
+      vid.addEventListener('loadeddata', () => {
+        videoReady[stageNum] = true;
+        vid.style.display = 'block';
+      });
+
+      vid.addEventListener('error', () => {
+        videoReady[stageNum] = false;
+        vid.style.display = 'none';
+      });
+
+      const source = vid.querySelector('source');
+      if (source) {
+        source.addEventListener('error', () => {
+          videoReady[stageNum] = false;
+          vid.style.display = 'none';
+        });
+      }
+    }
+
+    // 點擊「開始上課！」解鎖 iPad Safari 音訊並進入第 1 關
+    function startLesson() {
+      unlockWebAudio();
+      if (window.LinglingVoice && typeof window.LinglingVoice.unlock === 'function') {
+        window.LinglingVoice.unlock();
+      }
+      document.getElementById('start-overlay').classList.add('hidden-overlay');
+      switchStage(1);
+    }
+
+    function unlockWebAudio() {
       if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          audioCtx = new AudioContextClass();
-        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
       }
       if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume();
       }
     }
 
-    document.addEventListener('touchstart', unlockAudioContext, { once: true });
-    document.addEventListener('click', unlockAudioContext, { once: true });
-
-    // 偵測影片檔是否已上傳；若未上傳或載入失敗則隱藏 video，無縫顯示靜態 jpg
-    function setupVideoFallback(stageNum) {
-      const video = document.getElementById(`s${stageNum}-video`);
-      video.addEventListener('loadeddata', () => {
-        videoAvailable[stageNum] = true;
-        video.style.display = 'block';
-        if (currentStage === stageNum) {
-          playStageVideo(stageNum, false);
-        }
-      });
-
-      video.addEventListener('error', () => {
-        videoAvailable[stageNum] = false;
-        video.style.display = 'none';
-      });
-    }
-
-    // ==========================================
-    // 魔法清脆叮噹音效（Web Audio API 合成，零外部依賴）
-    // ==========================================
-    function playMagicChime() {
-      try {
-        unlockAudioContext();
-        if (!audioCtx) return;
-
-        const now = audioCtx.currentTime;
-        const notes = [587.33, 880, 1174.66]; // D5 -> A5 -> D6 明亮和弦
-        notes.forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
-
-          gain.gain.setValueAtTime(0.001, now + idx * 0.06);
-          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.06 + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.42);
-
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now + idx * 0.06);
-          osc.stop(now + idx * 0.06 + 0.45);
-        });
-      } catch (e) {
-        // 忽略音訊上下文限制錯誤
+    // 統一語音播放介面（優先呼叫全站 LinglingVoice.playMp3，純檔名不含 audio/ 前綴）
+    function playVoiceClip(mp3Filename, fallbackText) {
+      if (window.LinglingVoice && typeof window.LinglingVoice.stop === 'function') {
+        window.LinglingVoice.stop();
       }
-    }
-
-    // ==========================================
-    // 語音播放引擎（支援自訂 MP3 優先 + 自動後備系統英文語音）
-    // ==========================================
-    function stopAllSpeech() {
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
-      if (activeAudioEl) {
-        activeAudioEl.pause();
-        activeAudioEl.currentTime = 0;
-        activeAudioEl = null;
-      }
-    }
 
-    function speakPhrase(text, optionalMp3) {
-      stopAllSpeech();
-
-      if (optionalMp3) {
-        const audio = new Audio(optionalMp3);
-        activeAudioEl = audio;
-        audio.play().catch(() => {
-          // 若尚未上傳對應 MP3，自動無縫切換至內建清晰英文發音
-          speakWithTTS(text);
-        });
+      if (window.LinglingVoice && typeof window.LinglingVoice.playMp3 === 'function') {
+        window.LinglingVoice.playMp3(mp3Filename);
       } else {
-        speakWithTTS(text);
+        // 獨立預覽環境下的安全後備
+        const audio = new Audio(`audio/${mp3Filename}`);
+        audio.play().catch(() => {
+          if ('speechSynthesis' in window) {
+            const utter = new SpeechSynthesisUtterance(fallbackText);
+            utter.lang = 'en-US';
+            utter.rate = 0.88;
+            window.speechSynthesis.speak(utter);
+          }
+        });
       }
     }
 
-    function speakWithTTS(text) {
-      if (!('speechSynthesis' in window)) return;
-      const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = 'en-US';
-      utterance.rate = 0.88; // 稍慢語速，方便 4.5 歲幼兒聽清每個音節
-      utterance.pitch = 1.12; // 親切明亮童趣音調
-
-      const voices = window.speechSynthesis.getVoices();
-      const preferredVoice = voices.find(v =>
-        v.lang.startsWith('en') && (v.name.includes('Samantha') || v.name.includes('Daniel') || v.name.includes('Google'))
-      ) || voices.find(v => v.lang.startsWith('en'));
-
-      if (preferredVoice) {
-        utterance.voice = preferredVoice;
-      }
-      window.speechSynthesis.speak(utterance);
+    // 魔法變裝清脆叮噹聲
+    function playMagicSparkleSound() {
+      try {
+        unlockWebAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const freqs = [587.33, 880, 1174.66];
+        freqs.forEach((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now + idx * 0.055);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.055);
+          gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.055 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.38);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.055);
+          osc.stop(now + idx * 0.055 + 0.4);
+        });
+      } catch (e) {}
     }
 
     // ==========================================
     // 關卡切換與影片控制
     // ==========================================
-    function switchStage(stageNum) {
-      currentStage = stageNum;
-      stopAllSpeech();
+    function switchStage(num) {
+      activeStage = num;
 
-      // 更新畫面顯示
-      [1, 2, 3].forEach(num => {
-        const view = document.getElementById(`scene-${num}`);
-        const navBtn = document.getElementById(`nav-${num}`);
-        if (num === stageNum) {
-          view.classList.add('active');
-          navBtn.classList.add('active');
+      if (window.LinglingVoice && typeof window.LinglingVoice.stop === 'function') {
+        window.LinglingVoice.stop();
+      }
+
+      [1, 2, 3].forEach(i => {
+        const panel = document.getElementById(`stage-${i}`);
+        const tab = document.getElementById(`tab-${i}`);
+        const vid = document.getElementById(`vid-s${i}`);
+
+        if (i === num) {
+          panel.classList.add('active');
+          tab.classList.add('active');
         } else {
-          view.classList.remove('active');
-          navBtn.classList.remove('active');
-          const vid = document.getElementById(`s${num}-video`);
+          panel.classList.remove('active');
+          tab.classList.remove('active');
           if (vid) vid.pause();
         }
       });
 
-      // 更新頂部固定標題牌
-      document.getElementById('title-emoji').textContent = stageMeta[stageNum].emoji;
-      document.getElementById('title-text').textContent = stageMeta[stageNum].title;
+      // 更新頂部橫幅標題
+      document.getElementById('banner-icon').textContent = STAGE_INFO[num].icon;
+      document.getElementById('banner-label').textContent = STAGE_INFO[num].label;
 
-      // 控制第 2 關專屬「重新換衫」掣顯示
-      const resetBtn = document.getElementById('reset-clothes-btn');
-      if (stageNum === 2) {
+      // 僅在第 2 關顯示「重新換衫」按鈕
+      const resetBtn = document.getElementById('btn-reset-dress');
+      if (num === 2) {
         resetBtn.classList.remove('hidden');
         resetBtn.classList.add('flex');
       } else {
@@ -642,133 +698,148 @@
         resetBtn.classList.remove('flex');
       }
 
-      // 處理第 1 與第 3 關影片播放
-      if (stageNum === 1 || stageNum === 3) {
-        playStageVideo(stageNum, false);
+      if (num === 1 || num === 3) {
+        playStageVideo(num, false);
       }
     }
 
-    function playStageVideo(stageNum, userInitiated) {
-      const video = document.getElementById(`s${stageNum}-video`);
-      const unmuteBtn = document.getElementById(`s${stageNum}-unmute-btn`);
+    function playStageVideo(num, restartFromZero) {
+      const vid = document.getElementById(`vid-s${num}`);
+      const info = STAGE_INFO[num];
 
-      if (!videoAvailable[stageNum]) {
-        // 若尚未上傳 MP4，第 3 關點擊時直接朗讀 So hot!
-        if (stageNum === 3 && userInitiated) {
-          speakPhrase('Phew! So hot! Summer is hot!', 'audio-hot.mp3');
-        } else if (stageNum === 1 && userInitiated) {
-          speakPhrase('Summer! Big green tree and bright sun.', 'audio-summer.mp3');
-        }
+      if (!vid || !videoReady[num]) {
+        playVoiceClip(info.mp3, info.fallbackText);
         return;
       }
 
-      video.currentTime = userInitiated ? 0 : video.currentTime;
-      video.muted = false;
-
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            unmuteBtn.classList.add('hidden');
-          })
-          .catch(() => {
-            // Safari 首次未互動前阻擋有聲播放：先靜音播放動態畫面，並顯示一鍵開聲掣
-            video.muted = true;
-            video.play().catch(() => {});
-            unmuteBtn.classList.remove('hidden');
-          });
+      if (restartFromZero) {
+        vid.currentTime = 0;
       }
+      vid.muted = false;
+      vid.play().catch(() => {
+        // 若瀏覽器策略限制有聲自動播放，先靜音播放動態畫面並播語音
+        vid.muted = true;
+        vid.play().catch(() => {});
+        playVoiceClip(info.mp3, info.fallbackText);
+      });
     }
 
     function replayCurrentStage() {
-      unlockAudioContext();
-      if (currentStage === 1 || currentStage === 3) {
-        playStageVideo(currentStage, true);
-      } else if (currentStage === 2) {
-        speakPhrase("It's summer! Let's get dressed!", 'audio-summer.mp3');
+      unlockWebAudio();
+      if (activeStage === 1 || activeStage === 3) {
+        playStageVideo(activeStage, true);
+      } else {
+        speakBannerSummary();
       }
     }
 
-    function speakCurrentTitle() {
-      unlockAudioContext();
-      speakPhrase(stageMeta[currentStage].speech);
+    function speakBannerSummary() {
+      unlockWebAudio();
+      const info = STAGE_INFO[activeStage];
+      playVoiceClip(info.mp3, info.fallbackText);
     }
 
     // ==========================================
-    // 第 2 關：魔法局部換衫互動
+    // 第 2 關：魔法局部換裝互動
     // ==========================================
-    function triggerClothing(partKey, event) {
-      const cfg = hotspotConfig[partKey];
-      if (!cfg) return;
+    function revealItem(key, event) {
+      const item = DRESS_ITEMS[key];
+      if (!item) return;
 
-      // 顯示對應衣物圖層
-      const layer = document.getElementById(cfg.layerId);
-      const hotspot = document.getElementById(cfg.hotspotId);
+      const layer = document.getElementById(item.layerId);
+      const hotspot = document.getElementById(item.hotspotId);
 
-      // 若已著上，重新觸發一次彈跳放大效果加強記憶
+      // 觸發變裝出現與微彈跳動畫
       layer.classList.remove('revealed');
-      void layer.offsetWidth; // 強制重繪以重播動畫
+      void layer.offsetWidth;
       layer.classList.add('revealed');
-      hotspot.classList.add('discovered');
+      hotspot.classList.add('revealed');
 
-      spawnSparkle(event, cfg.emoji);
-      playMagicChime();
-      speakPhrase(cfg.text, cfg.mp3);
-    }
-
-    function triggerSun(event) {
-      const hotspot = document.getElementById('hs-sun');
-      hotspot.classList.add('discovered');
-      spawnSparkle(event, '☀️');
-      playMagicChime();
-      speakPhrase("It's summer!", 'audio-summer.mp3');
+      spawnSparkleAtPointer(event, item.emoji);
+      playMagicSparkleSound();
+      playVoiceClip(item.mp3, item.fallbackText);
     }
 
     function resetDressUp() {
-      playMagicChime();
-      stopAllSpeech();
-      ['tshirt', 'shorts', 'sandals', 'icecream'].forEach(key => {
-        const cfg = hotspotConfig[key];
-        document.getElementById(cfg.layerId).classList.remove('revealed');
-        document.getElementById(cfg.hotspotId).classList.remove('discovered');
+      playMagicSparkleSound();
+      if (window.LinglingVoice && typeof window.LinglingVoice.stop === 'function') {
+        window.LinglingVoice.stop();
+      }
+      Object.keys(DRESS_ITEMS).forEach(key => {
+        const item = DRESS_ITEMS[key];
+        document.getElementById(item.layerId).classList.remove('revealed');
+        document.getElementById(item.hotspotId).classList.remove('revealed');
       });
-      document.getElementById('hs-sun').classList.remove('discovered');
     }
 
-    // 在手指點擊座標產生閃光與圖示動畫
-    function spawnSparkle(event, emoji) {
-      const stage = document.getElementById('stage-16-9');
-      const rect = stage.getBoundingClientRect();
+    function spawnSparkleAtPointer(event, emoji) {
+      const canvas = document.getElementById('media-canvas-16-9');
+      const rect = canvas.getBoundingClientRect();
 
-      let clientX, clientY;
-      if (event.touches && event.touches.length > 0) {
-        clientX = event.touches[0].clientX;
-        clientY = event.touches[0].clientY;
-      } else {
-        clientX = event.clientX;
-        clientY = event.clientY;
+      let clientX = rect.left + rect.width / 2;
+      let clientY = rect.top + rect.height / 2;
+
+      if (event) {
+        if (event.touches && event.touches.length > 0) {
+          clientX = event.touches[0].clientX;
+          clientY = event.touches[0].clientY;
+        } else if (typeof event.clientX === 'number') {
+          clientX = event.clientX;
+          clientY = event.clientY;
+        }
       }
 
-      const x = clientX - rect.left;
-      const y = clientY - rect.top;
+      const burst = document.createElement('div');
+      burst.className = 'sparkle-pop';
+      burst.style.left = `${clientX - rect.left}px`;
+      burst.style.top = `${clientY - rect.top}px`;
+      burst.textContent = `✨${emoji}`;
+      canvas.appendChild(burst);
 
-      const el = document.createElement('div');
-      el.className = 'sparkle-burst';
-      el.style.left = `${x}px`;
-      el.style.top = `${y}px`;
-      el.textContent = `✨${emoji}`;
-      stage.appendChild(el);
-
-      setTimeout(() => {
-        el.remove();
-      }, 760);
+      setTimeout(() => burst.remove(), 820);
     }
 
-    function goBack() {
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        switchStage(1);
+    // ==========================================
+    // 返回路由與完成課堂戰報上報
+    // ==========================================
+    function handleBackClick(event) {
+      if (window.LinglingVoice && typeof window.LinglingVoice.stop === 'function') {
+        window.LinglingVoice.stop();
+      }
+    }
+
+    function completeLesson() {
+      playMagicSparkleSound();
+      playVoiceClip('en-it-is-summer.mp3', "It's summer!");
+      launchConfetti();
+
+      if (window.LinglingReport && typeof window.LinglingReport.save === 'function') {
+        window.LinglingReport.save(
+          '英文AI課堂',
+          'Unit 5 Day 4: 夏天 Summer 實景互動',
+          '【英文AI課堂｜Unit 5 Day 4 完成戰報】夏天 Summer 實景互動（1. 睇天氣蟬叫實景、2. 魔法換裝猜謎 T-shirt/shorts/sandals/ice cream、3. 好熱 TPR 體感動作）全部完成！',
+          { term: 'K2-T1' }
+        );
+      }
+
+      document.getElementById('celebration-modal').classList.remove('hidden');
+    }
+
+    function closeCelebration() {
+      document.getElementById('celebration-modal').classList.add('hidden');
+    }
+
+    function launchConfetti() {
+      const icons = ['☀️', '🍦', '🌻', '✨', '🎉', '🦄'];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.textContent = icons[i % icons.length];
+        piece.style.left = `${Math.random() * 94 + 3}vw`;
+        piece.style.animationDuration = `${1.6 + Math.random() * 1.4}s`;
+        piece.style.animationDelay = `${Math.random() * 0.4}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3400);
       }
     }
   </script>
