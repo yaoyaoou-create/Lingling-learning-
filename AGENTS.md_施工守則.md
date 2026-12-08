@@ -79,8 +79,23 @@ updated: 2026-12-07 20:48
 
 ---
 
+## 七、 中文闖關測驗（Chinese Quiz）單板塊隔離邊界
+1. **資料讀取權限**：
+   - 允許讀取 Google Sheet《玲玲K2_每日學習戰報》中的中文科紀錄（科目為 `中文闖關測驗` 或 `中文AI課堂`）。
+2. **總庫提交權限**：
+   - 允許直接 `Commit（提交）` 至 `main` 分支更新 `docs/cn-quiz-master.md`（**嚴禁刪減、精簡或覆蓋過往歷史紀錄**）。
+3. **網頁修改邊界（單板塊嚴格隔離）**：
+   - 允許透過新分支與 `Pull Request（合併請求）` 建立或修改 `cn-p*-test*.html` 及 `index.html` 的 `#sec-cn-quiz` 區塊（含對應 `modal-cn-p*` 彈窗）。
+   - **嚴禁讀取、修改或刪除任何 `cn-p*-d*.html`（中文 AI 課堂）、數學或英文檔案**。
+4. **出題與出碼前強制批核規範**：
+   - 凡擬定或生成中文闖關測驗前，必須先完整讀取 `docs/cn-quiz-spec.md` 與 `docs/cn-quiz-master.md`，列出 5 關題目方案並**強制停下等待媽媽明確回覆「OK」後，方可撰寫 HTML 代碼及開啟 `Pull Request（合併請求）`**。
+
+---
+
 ## 🔗 相關連結
 
 * [玲玲學習樂園首頁](https://yaoyaouou-create.github.io/Lingling-learning-/)
 * [三科成長評估儀表板](https://yaoyaouou-create.github.io/Lingling-learning-/dashboard.html?v=4)
 * [數學學習總庫（單一真相來源）](./docs/math-master.md)
+* [中文闖關測驗總庫（Antigravity 專用）](./docs/cn-quiz-master.md)
+* [中文 3D 魔法盲測闖關出題與自檢憲法](./docs/cn-quiz-spec.md)
