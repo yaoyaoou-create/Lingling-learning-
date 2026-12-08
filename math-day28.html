@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 28 · ⛺ 森林露營大冒險 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=1"></script>
+  <style>
+    /* ⛺ 森林露營大冒險主題變數（森系翠綠／營火暖黃） */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #ECFDF5 0%, #FFFBEB 50%, #F0F9FF 100%);
+      --ll-card-border: #34D399;
+      --ll-card-shadow: #059669;
+      --ll-accent: #059669;
+      --ll-accent-soft: #D1FAE5;
+      --ll-accent-dark: #047857;
+    }
+
+    /* 確保各階段內層始終垂直堆疊且寬度完整 */
+    .start-inner,
+    .quiz-inner,
+    .result-inner {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 算式提示徽章 */
+    .eq-badge {
+      display: inline-block;
+      background: #FFFBEB;
+      border: 3px solid #F59E0B;
+      color: #B45309;
+      font-size: 1.45rem;
+      font-weight: 900;
+      padding: 5px 18px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* 靜音點數物件 */
+    .count-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tap-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      font-size: 2.35rem;
+      background: #FFFFFF;
+      border: 3px solid #A7F3D0;
+      border-radius: 16px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tap-item.lit {
+      background: #FEF08A;
+      border-color: #F59E0B;
+      transform: scale(1.06);
+    }
+
+    .tap-item.gone {
+      background: #F8FAFC;
+      border: 2px dashed #CBD5E1;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .tap-item.gone::after {
+      content: '';
+      position: absolute;
+      width: 76%;
+      height: 4px;
+      background: #EF4444;
+      border-radius: 4px;
+      transform: rotate(-35deg);
+    }
+
+    /* 8 的組成：露營餅乾盒 8 格空位 */
+    .compose-box {
+      display: inline-grid;
+      grid-template-columns: repeat(4, 62px);
+      gap: 10px;
+      padding: 14px;
+      background: #FEF3C7;
+      border: 4px solid #D97706;
+      border-radius: 22px;
+      box-sizing: border-box;
+    }
+
+    .tap-item.empty-slot {
+      background: #FFFBEB;
+      border: 3px dashed #F59E0B;
+      color: #D97706;
+      font-size: 1.5rem;
+      font-weight: 900;
+    }
+
+    .tap-item.empty-slot.lit {
+      background: #FDE68A;
+      border-style: solid;
+      border-color: #D97706;
+    }
+
+    .plus-sign {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #059669;
+    }
+
+    /* 左右方位雙色導引提示牌 */
+    .dir-guide {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 10px;
+      gap: 12px;
+      box-sizing: border-box;
+    }
+
+    .dir-pill {
+      font-size: 0.98rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .dir-pill.left { background: #3B82F6; }
+    .dir-pill.right { background: #EC4899; }
+
+    .dir-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    .dir-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 3px solid #A7F3D0;
+      font-size: 3.3rem;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+
+    .dir-card.left-side {
+      border-color: #93C5FD;
+      background: #EFF6FF;
+    }
+
+    .dir-card.right-side {
+      border-color: #F9A8D4;
+      background: #FDF2F8;
+    }
+
+    .dir-label {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 三層露營置物架（分層色條標示） */
+    .shelf-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      padding: 12px;
+      background: #ECFDF5;
+      border: 4px solid #059669;
+      border-radius: 20px;
+      box-sizing: border-box;
+    }
+
+    .shelf-layer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 3px solid #A7F3D0;
+      box-sizing: border-box;
+    }
+
+    .shelf-layer.top {
+      background: #FEF9C3;
+      border-color: #F59E0B;
+    }
+
+    .shelf-layer.mid {
+      background: #E0F2FE;
+      border-color: #38BDF8;
+    }
+
+    .shelf-layer.bottom {
+      background: #DCFCE7;
+      border-color: #22C55E;
+    }
+
+    .layer-tag {
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .layer-tag.top { background: #D97706; }
+    .layer-tag.mid { background: #0284C7; }
+    .layer-tag.bottom { background: #16A34A; }
+
+    .shelf-item {
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    /* 比大小兩排對齊 */
+    .camp-compare-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      box-sizing: border-box;
+    }
+
+    .camp-compare-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border: 2px solid #A7F3D0;
+      border-radius: 16px;
+      box-sizing: border-box;
+    }
+
+    .camp-row-name {
+      min-width: 78px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #047857;
+    }
+
+    /* 無分組框、無虛線純淨橫排規律 */
+    .plain-pattern-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+    }
+
+    .plain-pattern-item {
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .plain-pattern-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #B45309;
+      background: #FEF3C7;
+      border-radius: 12px;
+    }
+
+    /* 十位與個位（10粒裝營火朱古力盒 + 單顆朱古力） */
+    .ten-ones-wrap {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .choc-ten-box {
+      background: #FEF3C7;
+      border: 3px solid #D97706;
+      border-radius: 20px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+
+    .choc-ten-tag {
+      background: #B45309;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .choc-ten-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      padding: 6px;
+      background: #FFFBEB;
+      border-radius: 14px;
+    }
+
+    .choc-ones-tray {
+      background: #ECFDF5;
+      border: 3px dashed #10B981;
+      border-radius: 20px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 168px;
+      box-sizing: border-box;
+    }
+
+    /* 序數第幾個：左起導引＋5 隻動物橫排靜音點數 */
+    .ordinal-guide {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #D1FAE5;
+      color: #047857;
+      border: 2px solid #6EE7B7;
+      font-size: 0.96rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .ordinal-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tap-item.ordinal-card {
+      width: 72px;
+      height: 78px;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 4px;
+      box-sizing: border-box;
+    }
+
+    .ordinal-emoji {
+      font-size: 2.2rem;
+      line-height: 1.05;
+    }
+
+    .ordinal-name {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #334155;
+      line-height: 1.1;
+    }
+
+    /* 分類配對四格圖示 */
+    .classify-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .classify-card {
+      min-width: 96px;
+      padding: 12px 10px;
+      background: #FFFFFF;
+      border: 3px solid #A7F3D0;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-sizing: border-box;
+    }
+
+    .classify-emoji {
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+
+    .classify-name {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #334155;
+    }
+  </style>
+</head>
+<body class="ll-math">
+  <nav class="top-nav">
+    <div class="top-row">
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回樂園</a>
+      <h1 class="page-title">⛺ Maths Day 28 · 森林露營大冒險</h1>
+    </div>
+    <div id="stepDots" class="step-dots"></div>
+  </nav>
+
+  <section id="startScreen" class="stage-card">
+    <div class="start-inner">
+      <div class="hero-badge">⛺</div>
+      <h2 class="hero-title">Maths Day 28 · 森林露營大冒險</h2>
+      <p class="hero-sub">今日跟住 Anna 老師背起背囊去森林露營，同小動物一齊搭帳篷、烤棉花糖、睇營火，完成 10 題露營大挑戰！</p>
+      <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始挑戰！</button>
+    </div>
+  </section>
+
+  <section id="quizSection" class="stage-card" style="display:none;">
+    <div class="quiz-inner">
+      <div id="feedbackSlot"></div>
+      <div class="q-header">
+        <h2 id="qText" class="q-text"></h2>
+        <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+      </div>
+      <div id="visualBox" class="visual-box"></div>
+      <div id="optionsGrid" class="options-grid"></div>
+    </div>
+  </section>
+
+  <section id="resultCard" class="stage-card" style="display:none;">
+    <div class="result-inner">
+      <div class="hero-badge">🏆</div>
+      <h2 class="hero-title">好叻女呀！森林露營大冒險成功！</h2>
+      <p class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</p>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>題號</th>
+            <th>能力項目</th>
+            <th>表現</th>
+            <th>耗時</th>
+          </tr>
+        </thead>
+        <tbody id="reportTbody"></tbody>
+      </table>
+      <button type="button" id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+    </div>
+  </section>
+
+  <script>
+    let chocSeq = 0;
+    function renderChocSvg(size) {
+      const gid = 'chocGrad_' + (++chocSeq);
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#92400E"/>
+              <stop offset="100%" stop-color="#451A03"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="7" width="28" height="26" rx="6" fill="url(#${gid})" stroke="#78350F" stroke-width="2.2"/>
+          <rect x="10" y="11" width="9" height="8" rx="2" fill="#B45309" opacity="0.75"/>
+          <rect x="21" y="11" width="9" height="8" rx="2" fill="#B45309" opacity="0.55"/>
+          <rect x="10" y="21" width="9" height="8" rx="2" fill="#B45309" opacity="0.55"/>
+          <rect x="21" y="21" width="9" height="8" rx="2" fill="#B45309" opacity="0.4"/>
+        </svg>
+      `;
+    }
+
+    let mallowSeq = 0;
+    function renderMarshmallowSvg(size) {
+      const gid = 'mallowGrad_' + (++mallowSeq);
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="65%" stop-color="#FFF1F2"/>
+              <stop offset="100%" stop-color="#FECDD3"/>
+            </linearGradient>
+          </defs>
+          <rect x="8" y="8" width="24" height="24" rx="10" fill="url(#${gid})" stroke="#F43F5E" stroke-width="2.2"/>
+          <ellipse cx="20" cy="13" rx="8" ry="3.2" fill="#FFFFFF" opacity="0.9"/>
+          <circle cx="15.5" cy="21" r="1.6" fill="#475569"/>
+          <circle cx="24.5" cy="21" r="1.6" fill="#475569"/>
+          <path d="M17.5 25 Q20 27.5 22.5 25" fill="none" stroke="#F43F5E" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    const quizData = [
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        text: '邊一樣露營裝備喺「右邊」呀？',
+        speech: '第一題！歡迎嚟到森林露營營地！睇下枱面上面，藍色箭頭指住左邊，粉紅色箭頭指住右邊。請問邊一樣裝備喺右邊呀？',
+        hint: '望一望粉紅色右手箭頭指住嗰一邊，係背囊定係電筒呀？',
+        praise: '答啱咗！粉紅色右邊嗰一樣就係電筒，開局好醒目呀！',
+        options: ['🎒 背囊', '🔦 電筒'],
+        answer: '🔦 電筒',
+        render: function () {
+          return `
+            <div class="dir-guide">
+              <span class="dir-pill left">👈 左邊</span>
+              <span class="dir-pill right">👉 右邊</span>
+            </div>
+            <div class="dir-row">
+              <div class="dir-card left-side"><span>🎒</span><span class="dir-label">背囊</span></div>
+              <div class="dir-card right-side"><span>🔦</span><span class="dir-label">電筒</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-1',
+        level: 'L1',
+        reportLabel: '5至10分合(8的組成)',
+        text: '露營餅乾盒要裝滿 8 塊餅乾，而家已經有 5 塊，仲要再放幾多塊？',
+        speech: '第二題！露營餅乾盒總共可以裝 8 塊餅乾，依家已經放咗 5 塊，請問仲要再放幾多塊先裝滿 8 塊呀？你可以點一下空位自己數！',
+        hint: '望一望餅乾盒入面有幾多個虛線空位，逐格點一下數睇下仲差幾多塊！',
+        praise: '好叻女呀！5 加 3 等於 8，再放 3 塊餅乾就裝滿喇！',
+        options: ['2', '3', '4'],
+        answer: '3',
+        render: function () {
+          return `
+            <div style="text-align:center;">
+              <div class="eq-badge">5 + ? = 8</div>
+              <div class="compose-box">
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍪</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍪</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍪</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍪</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🍪</span>
+                <span class="tap-item empty-slot" onclick="toggleBlockLit(this)">?</span>
+                <span class="tap-item empty-slot" onclick="toggleBlockLit(this)">?</span>
+                <span class="tap-item empty-slot" onclick="toggleBlockLit(this)">?</span>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-2',
+        level: 'L1',
+        reportLabel: '比大小(數量比較)',
+        text: '數一數睡袋同露營燈，邊一組數量多啲呀？',
+        speech: '第三題！營地準備咗兩排露營用品，上面係睡袋，下面係露營燈。邊一組數量多啲呀？你可以逐個點一下自己數！',
+        hint: '用手指逐個點一下睡袋同露營燈，睇下邊一排數到多啲、排得長啲！',
+        praise: '好犀利呀！睡袋有 5 個，露營燈有 7 盞，露營燈多啲！',
+        options: ['🛏️ 睡袋', '🏮 露營燈'],
+        answer: '🏮 露營燈',
+        render: function () {
+          return `
+            <div class="camp-compare-wrap">
+              <div class="camp-compare-row">
+                <span class="camp-row-name">睡袋</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🛏️</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🛏️</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🛏️</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🛏️</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🛏️</span>
+              </div>
+              <div class="camp-compare-row">
+                <span class="camp-row-name">露營燈</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🏮</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🏮</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🏮</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🏮</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🏮</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🏮</span>
+                <span class="tap-item" onclick="toggleBlockLit(this)">🏮</span>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-1',
+        level: 'L1',
+        reportLabel: '基礎圖形規律(AAB)',
+        text: '跟住營地嘅節奏排隊，問號應該係咩圖案呀？',
+        speech: '第四題！營地物件排緊隊呀：帳篷、帳篷、營火……帳篷、帳篷、營火……帳篷、帳篷，下一個問號應該係咩呀？',
+        hint: '跟住節拍一齊讀一次：帳篷、帳篷、營火！每兩個帳篷後面就係營火，問號係咩呀？',
+        praise: '答啱晒！兩個帳篷之後就係營火，你捉規律好準呀！',
+        options: ['⛺', '🔥', '🌲'],
+        answer: '🔥',
+        render: function () {
+          return `
+            <div class="plain-pattern-row">
+              <span class="plain-pattern-item">⛺</span>
+              <span class="plain-pattern-item">⛺</span>
+              <span class="plain-pattern-item">🔥</span>
+              <span class="plain-pattern-item">⛺</span>
+              <span class="plain-pattern-item">⛺</span>
+              <span class="plain-pattern-item">🔥</span>
+              <span class="plain-pattern-item">⛺</span>
+              <span class="plain-pattern-item">⛺</span>
+              <span class="plain-pattern-q">?</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(最上面)',
+        text: '睇下三層露營置物架，邊一樣物件放喺「最上面」？',
+        speech: '第五題！睇下呢個三層露營置物架，有上層、中層同底層。請問邊一樣物件放喺最上面嗰層呀？',
+        hint: '望一望最高、黃色上層標籤嗰一格係邊樣物件呢？',
+        praise: '好雪亮呀！太陽帽就放喺最上面嗰層，一眼就搵到！',
+        options: ['🧢 太陽帽', '🥤 水壺', '🥾 行山鞋'],
+        answer: '🧢 太陽帽',
+        render: function () {
+          return `
+            <div class="shelf-wrap">
+              <div class="shelf-layer top">
+                <span class="layer-tag top">⬆️ 上層</span>
+                <span class="shelf-item">🧢</span>
+              </div>
+              <div class="shelf-layer mid">
+                <span class="layer-tag mid">➖ 中層</span>
+                <span class="shelf-item">🥤</span>
+              </div>
+              <div class="shelf-layer bottom">
+                <span class="layer-tag bottom">⬇️ 底層</span>
+                <span class="shelf-item">🥾</span>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(8-3)',
+        text: '碟上面本來有 8 粒棉花糖，烤咗 3 粒嚟食，仲剩幾多粒？',
+        speech: '第六題！草地野餐本來有 8 粒棉花糖，烤咗 3 粒嚟食，仲剩返幾多粒棉花糖呀？你可以點一下冇劃走嘅棉花糖自己數！',
+        hint: '用手指點一下前面冇劃走嗰幾粒棉花糖，由 1 慢慢數到尾睇下剩幾多粒！',
+        praise: '答啱晒！8 減 3 等於 5，仲剩返 5 粒棉花糖！',
+        options: ['4', '5', '6'],
+        answer: '5',
+        render: function () {
+          const remain = Array.from({ length: 5 }, () => `<span class="tap-item" onclick="toggleBlockLit(this)">${renderMarshmallowSvg(38)}</span>`).join('');
+          const gone = Array.from({ length: 3 }, () => `<span class="tap-item gone">${renderMarshmallowSvg(38)}</span>`).join('');
+          return `
+            <div style="text-align:center;">
+              <div class="eq-badge">8 - 3 = ?</div>
+              <div class="count-row">${remain}${gone}</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(14)',
+        text: '盒入面裝滿 10 粒朱古力，出面仲有 4 粒單顆朱古力，一共有幾多粒？',
+        speech: '第七題！營火朱古力盒入面裝滿 10 粒朱古力，隔離仲有 4 粒散開嘅單顆朱古力，夾埋一共有幾多粒朱古力呀？你可以點一下單顆朱古力由 10 接著數！',
+        hint: '盒入面已經係 10 粒喇，用手指點住隔離嗰 4 粒朱古力，由 10 之後接著數：11、12、13、14！',
+        praise: '答得又快又準！1 個十加 4 個一就係 14，一共有 14 粒朱古力！',
+        options: ['13', '14', '16'],
+        answer: '14',
+        render: function () {
+          const boxChocs = Array.from({ length: 10 }, () => `<span>${renderChocSvg(28)}</span>`).join('');
+          const onesChocs = Array.from({ length: 4 }, () => `<span class="tap-item" onclick="toggleBlockLit(this)">${renderChocSvg(34)}</span>`).join('');
+          return `
+            <div class="ten-ones-wrap">
+              <div class="choc-ten-box">
+                <div class="choc-ten-grid">${boxChocs}</div>
+                <span class="choc-ten-tag">10粒裝一盒</span>
+              </div>
+              <span class="plus-sign">＋</span>
+              <div class="choc-ones-tray">${onesChocs}</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-2',
+        level: 'L1',
+        reportLabel: '序數第幾個(左起第2個)',
+        text: '小動物排隊入帳篷！由左邊起點開始數，邊隻小動物排第 2 個呀？',
+        speech: '第八題！五隻小動物排隊入帳篷休息！由左邊綠色箭頭開始數，邊隻小動物排第 2 個呀？你可以逐隻點一下自己數！',
+        hint: '由左邊第一隻開始用手指點住數：第 1 個係樹熊，下一個第 2 個係邊隻呀？',
+        praise: '好叻女呀！由左起第 1 樹熊、第 2 個就係白兔，答得好快！',
+        options: ['🐨 樹熊', '🐰 白兔', '🦊 狐狸'],
+        answer: '🐰 白兔',
+        render: function () {
+          return `
+            <div style="text-align:center; width:100%;">
+              <div class="ordinal-guide">👉 由左邊箭頭開始數起！</div>
+              <div class="ordinal-row">
+                <span class="tap-item ordinal-card" onclick="toggleBlockLit(this)">
+                  <span class="ordinal-emoji">🐨</span>
+                  <span class="ordinal-name">樹熊</span>
+                </span>
+                <span class="tap-item ordinal-card" onclick="toggleBlockLit(this)">
+                  <span class="ordinal-emoji">🐰</span>
+                  <span class="ordinal-name">白兔</span>
+                </span>
+                <span class="tap-item ordinal-card" onclick="toggleBlockLit(this)">
+                  <span class="ordinal-emoji">🦊</span>
+                  <span class="ordinal-name">狐狸</span>
+                </span>
+                <span class="tap-item ordinal-card" onclick="toggleBlockLit(this)">
+                  <span class="ordinal-emoji">🐼</span>
+                  <span class="ordinal-name">熊貓</span>
+                </span>
+                <span class="tap-item ordinal-card" onclick="toggleBlockLit(this)">
+                  <span class="ordinal-emoji">🐻</span>
+                  <span class="ordinal-name">小熊</span>
+                </span>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-2',
+        level: 'L1',
+        reportLabel: '分類與配對(唔同類)',
+        text: '睇下下面四樣嘢，邊一樣可以攞嚟食、唔係露營工具，同其他三個唔同類？',
+        speech: '第九題！睇下畫面上嘅四張圖卡：帳篷、指南針、背囊、香蕉。邊一樣係可以攞嚟食嘅生果，唔係露營工具呀？',
+        hint: '帳篷、指南針同背囊都係露營工具，邊一樣係可以剝皮食落肚嘅生果呢？',
+        praise: '答啱晒！香蕉係可以食嘅生果，唔係露營工具！',
+        options: ['⛺ 帳篷', '🧭 指南針', '🍌 香蕉'],
+        answer: '🍌 香蕉',
+        render: function () {
+          return `
+            <div class="classify-row">
+              <div class="classify-card"><span class="classify-emoji">⛺</span><span class="classify-name">帳篷</span></div>
+              <div class="classify-card"><span class="classify-emoji">🧭</span><span class="classify-name">指南針</span></div>
+              <div class="classify-card"><span class="classify-emoji">🎒</span><span class="classify-name">背囊</span></div>
+              <div class="classify-card"><span class="classify-emoji">🍌</span><span class="classify-name">香蕉</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(10點半)',
+        text: '森林探險出發時間到喇！睇下呢個時鐘，依家係幾點鐘呀？',
+        speech: '最後一題喇！森林探險出發時間到喇！睇下時鐘上面，紅色短針剛剛行過咗 10 字，藍色長針指住下面 6 字半點。依家係幾點鐘呀？',
+        hint: '藍色長針指住下面 6 字代表「半」點，紅色短針指住 10 字同 11 字中間，啱啱過咗 10 字，係幾點半呢？',
+        praise: '超級叻女！係 10 點半，紅色短針過咗 10 字加藍色長針指住 6 字半點，你睇時鐘越嚟越醒目喇！',
+        options: ['9 點半', '10 點半', '11 點半'],
+        answer: '10 點半',
+        render: function () {
+          return `
+            <svg viewBox="0 0 200 200" width="184" height="184" style="display:block;margin:0 auto;" aria-label="10點半時鐘">
+              <circle cx="100" cy="100" r="90" fill="#D1FAE5" stroke="#059669" stroke-width="8"/>
+              <circle cx="100" cy="100" r="80" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+              <text x="100" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#0F172A">12</text>
+              <text x="135" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">1</text>
+              <text x="160" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">2</text>
+              <text x="170" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#334155">3</text>
+              <text x="160" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">4</text>
+              <text x="135" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">5</text>
+              <text x="100" y="176" text-anchor="middle" font-size="18" font-weight="900" fill="#2563EB">6</text>
+              <text x="65" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">7</text>
+              <text x="40" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">8</text>
+              <text x="30" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#334155">9</text>
+              <text x="42" y="69" text-anchor="middle" font-size="18" font-weight="900" fill="#DC2626">10</text>
+              <text x="65" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#334155">11</text>
+              <rect x="114" y="162" width="22" height="18" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+              <text x="125" y="175" text-anchor="middle" font-size="11" font-weight="900" fill="#1D4ED8">半</text>
+              <line x1="100" y1="100" x2="100" y2="156" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="69" y2="69" stroke="#DC2626" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="6" fill="#0F172A"/>
+            </svg>
+          `;
+        }
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 28,
+      theme: '森林露營大冒險',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲完成晒十題森林露營大冒險喇，左右上下方位、八嘅組成、十位個位同十點半時鐘都好犀利呀！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
