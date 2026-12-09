@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 29 · 🚒 消防局小英雄出動 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=1"></script>
+  <style>
+    /* 🚒 消防局小英雄出動主題變數（英雄赤紅／警戒琥珀） */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #FEF2F2 0%, #FFFBEB 50%, #EFF6FF 100%);
+      --ll-card-border: #F87171;
+      --ll-card-shadow: #DC2626;
+      --ll-accent: #DC2626;
+      --ll-accent-soft: #FEE2E2;
+      --ll-accent-dark: #991B1B;
+    }
+
+    .start-inner,
+    .quiz-inner,
+    .result-inner {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 算式標題徽章 */
+    .eq-badge {
+      display: inline-block;
+      background: #FFFBEB;
+      border: 3px solid #F59E0B;
+      color: #B45309;
+      font-size: 1.55rem;
+      font-weight: 900;
+      padding: 5px 20px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* 數字跳數軌道（NUM-3） */
+    .skip-track {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 4px;
+    }
+
+    .skip-node {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 62px;
+      height: 62px;
+      padding: 0 12px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 3px solid #FCA5A5;
+      box-shadow: 0 4px 0 #F87171;
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #1E293B;
+      box-sizing: border-box;
+    }
+
+    .skip-node.blank {
+      background: #FEF3C7;
+      border: 3px dashed #F59E0B;
+      box-shadow: 0 4px 0 #D97706;
+      color: #B45309;
+    }
+
+    .skip-arrow {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #DC2626;
+    }
+
+    /* 左右方位雙色導引提示牌（SPA-1） */
+    .dir-guide {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 10px;
+      gap: 12px;
+      box-sizing: border-box;
+    }
+
+    .dir-pill {
+      font-size: 0.98rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .dir-pill.left { background: #3B82F6; }
+    .dir-pill.right { background: #EC4899; }
+
+    .dir-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    .dir-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 3px solid #FCA5A5;
+      font-size: 3.3rem;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+
+    .dir-card.left-side {
+      border-color: #93C5FD;
+      background: #EFF6FF;
+    }
+
+    .dir-card.right-side {
+      border-color: #F9A8D4;
+      background: #FDF2F8;
+    }
+
+    .dir-label {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 靜音點數物件 */
+    .count-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .group-row {
+      max-width: 460px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+
+    .tap-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      font-size: 2.2rem;
+      background: #FFFFFF;
+      border: 3px solid #FCA5A5;
+      border-radius: 16px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tap-item.lit {
+      background: #FEF08A;
+      border-color: #F59E0B;
+      transform: scale(1.06);
+    }
+
+    .tap-item.gone {
+      background: #F8FAFC;
+      border: 2px dashed #CBD5E1;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .tap-item.gone::after {
+      content: '';
+      position: absolute;
+      width: 76%;
+      height: 4px;
+      background: #EF4444;
+      border-radius: 4px;
+      transform: rotate(-35deg);
+    }
+
+    .plus-sign {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #DC2626;
+      padding: 0 4px;
+    }
+
+    /* 純淨無分組框、無虛線橫排規律（LOG-3 ABCD） */
+    .plain-pattern-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+    }
+
+    .plain-pattern-item {
+      font-size: 2.1rem;
+      line-height: 1.1;
+    }
+
+    .plain-pattern-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #B45309;
+      background: #FEF3C7;
+      border-radius: 12px;
+    }
+
+    /* 十位與個位進階（2 盒 10 塊餅乾 + 6 塊散裝餅乾） */
+    .ten-ones-wrap {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tens-boxes-col {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .cookie-ten-box {
+      background: #FEF3C7;
+      border: 3px solid #D97706;
+      border-radius: 18px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-sizing: border-box;
+    }
+
+    .cookie-ten-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      padding: 4px;
+      background: #FFFBEB;
+      border-radius: 12px;
+    }
+
+    .cookie-ones-tray {
+      background: #FEE2E2;
+      border: 3px dashed #F87171;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 210px;
+      box-sizing: border-box;
+    }
+
+    /* 純聽題情境圖卡（APP-4 無點數提示） */
+    .story-scene-card {
+      width: 100%;
+      max-width: 300px;
+      background: #FFFFFF;
+      border: 3px solid #FCA5A5;
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+
+    .story-scene-icons {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      letter-spacing: 6px;
+    }
+
+    .story-scene-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #991B1B;
+      background: #FEE2E2;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    /* 分類配對四格圖示（LOG-2） */
+    .classify-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .classify-card {
+      min-width: 104px;
+      padding: 12px 10px;
+      background: #FFFFFF;
+      border: 3px solid #FCA5A5;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-sizing: border-box;
+    }
+
+    .classify-emoji {
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+
+    .classify-name {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #334155;
+    }
+  </style>
+</head>
+<body class="ll-math">
+  <nav class="top-nav">
+    <div class="top-row">
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回樂園</a>
+      <h1 class="page-title">🚒 Maths Day 29 · 消防局小英雄出動</h1>
+    </div>
+    <div id="stepDots" class="step-dots"></div>
+  </nav>
+
+  <section id="startScreen" class="stage-card">
+    <div class="start-inner">
+      <div class="hero-badge">🚒</div>
+      <h2 class="hero-title">Maths Day 29 · 消防局小英雄出動</h2>
+      <p class="hero-sub">今日去消防局做小英雄！挑戰 20 以內進退位加減、四拍規律、水陸分類、大數十位個位同半點鐘面，完成 10 題升級任務！</p>
+      <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始出動！</button>
+    </div>
+  </section>
+
+  <section id="quizSection" class="stage-card" style="display:none;">
+    <div class="quiz-inner">
+      <div id="feedbackSlot"></div>
+      <div class="q-header">
+        <h2 id="qText" class="q-text"></h2>
+        <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+      </div>
+      <div id="visualBox" class="visual-box"></div>
+      <div id="optionsGrid" class="options-grid"></div>
+    </div>
+  </section>
+
+  <section id="resultCard" class="stage-card" style="display:none;">
+    <div class="result-inner">
+      <div class="hero-badge">🏆</div>
+      <h2 class="hero-title">好叻女呀！消防局小英雄任務圓滿成功！</h2>
+      <p class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</p>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>題號</th>
+            <th>能力項目</th>
+            <th>表現</th>
+            <th>耗時</th>
+          </tr>
+        </thead>
+        <tbody id="reportTbody"></tbody>
+      </table>
+      <button type="button" id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+    </div>
+  </section>
+
+  <script>
+    let flameSeq = 0;
+    function renderFlameSvg(size) {
+      const gid = 'flameGrad_' + (++flameSeq);
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="${gid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FDE047"/>
+              <stop offset="55%" stop-color="#F97316"/>
+              <stop offset="100%" stop-color="#DC2626"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 4 C25 11 32 16 32 24 C32 31 26.5 36 20 36 C13.5 36 8 31 8 24 C8 18 12 13 15 10 C15 14 17 16 18 16 C17 12 18 7 20 4 Z" fill="url(#${gid})" stroke="#B91C1C" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M20 19 C23 22 25 25 25 28 C25 31.5 22.8 34 20 34 C17.2 34 15 31.5 15 28 C15 25 17 22 20 19 Z" fill="#FEF08A"/>
+        </svg>
+      `;
+    }
+
+    let cookieSeq = 0;
+    function renderCookieSvg(size) {
+      const gid = 'cookieGrad_' + (++cookieSeq);
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <radialGradient id="${gid}" cx="35%" cy="35%" r="70%">
+              <stop offset="0%" stop-color="#FDE68A"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </radialGradient>
+          </defs>
+          <circle cx="20" cy="20" r="15" fill="url(#${gid})" stroke="#92400E" stroke-width="2.2"/>
+          <circle cx="14" cy="14" r="2.2" fill="#78350F"/>
+          <circle cx="24" cy="13" r="2" fill="#78350F"/>
+          <circle cx="26" cy="23" r="2.2" fill="#78350F"/>
+          <circle cx="15" cy="25" r="2" fill="#78350F"/>
+          <circle cx="20" cy="20" r="1.8" fill="#78350F"/>
+        </svg>
+      `;
+    }
+
+    const quizData = [
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-3',
+        level: 'L2',
+        reportLabel: '雙數跳數(20-30)',
+        text: '睇下呢排數字，問號應該係邊個數呀？',
+        speech: '第一題！睇下呢排數字：二十二、二十四、二十六、問號、三十，問號應該係邊個數呀？',
+        hint: '試下每次加多 2，由 26 之後數多 2 步：27、28，應該係邊個數呀？',
+        praise: '好叻女呀！22、24、26、28、30，大數跳數完全考你唔到！',
+        options: ['27', '28', '29'],
+        answer: '28',
+        render: function () {
+          return `
+            <div class="skip-track">
+              <span class="skip-node">22</span>
+              <span class="skip-arrow">➔</span>
+              <span class="skip-node">24</span>
+              <span class="skip-arrow">➔</span>
+              <span class="skip-node">26</span>
+              <span class="skip-arrow">➔</span>
+              <span class="skip-node blank">?</span>
+              <span class="skip-arrow">➔</span>
+              <span class="skip-node">30</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(左邊)',
+        text: '邊一樣裝備喺「左邊」呀？',
+        speech: '第二題！邊一樣裝備喺左邊呀？',
+        hint: '望一望藍色左手箭頭「👈 左邊」指住嗰一邊，係頭盔定係雲梯呀？',
+        praise: '答啱咗！頭盔就放喺左邊，今次一眼就分到！',
+        options: ['⛑️ 頭盔', '🪜 雲梯'],
+        answer: '⛑️ 頭盔',
+        render: function () {
+          return `
+            <div class="dir-guide">
+              <span class="dir-pill left">👈 左邊</span>
+              <span class="dir-pill right">👉 右邊</span>
+            </div>
+            <div class="dir-row">
+              <div class="dir-card left-side"><span>⛑️</span><span class="dir-label">頭盔</span></div>
+              <div class="dir-card right-side"><span>🪜</span><span class="dir-label">雲梯</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-3',
+        level: 'L2',
+        reportLabel: '20以內進位加法(8+5)',
+        text: '8 加 5 等於幾多呀？',
+        speech: '第三題！八加五等於幾多呀？',
+        hint: '試下心入面記住 8，再用後面嗰 5 頂接著數：9、10、11、12、13！',
+        praise: '超級勁！8 加 5 等於 13，20 以內進位加法都秒計到！',
+        options: ['12', '13', '14'],
+        answer: '13',
+        render: function () {
+          const leftGroup = Array.from({ length: 8 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">⛑️</span>').join('');
+          const rightGroup = Array.from({ length: 5 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">🔔</span>').join('');
+          return `
+            <div style="text-align:center; width:100%;">
+              <div class="eq-badge">8 + 5 = ?</div>
+              <div class="count-row">
+                <div class="group-row">${leftGroup}</div>
+                <span class="plus-sign">＋</span>
+                <div class="group-row">${rightGroup}</div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-3',
+        level: 'L2',
+        reportLabel: '進階序列(ABCD四拍規律)',
+        text: '睇下呢排圖案，問號應該係咩呀？',
+        speech: '第四題！睇下呢排圖案，問號應該係咩呀？',
+        hint: '一組有四個圖案跟住排：消防車、警鐘、雲梯、滅火筒！消防車、警鐘之後輪到邊個呢？',
+        praise: '好雪亮呀！四個一組嘅進階規律都難唔到你，問號就係雲梯！',
+        options: ['🚒', '🔔', '🪜'],
+        answer: '🪜',
+        render: function () {
+          return `
+            <div class="plain-pattern-row">
+              <span class="plain-pattern-item">🚒</span>
+              <span class="plain-pattern-item">🔔</span>
+              <span class="plain-pattern-item">🪜</span>
+              <span class="plain-pattern-item">🧯</span>
+              <span class="plain-pattern-item">🚒</span>
+              <span class="plain-pattern-item">🔔</span>
+              <span class="plain-pattern-item">🪜</span>
+              <span class="plain-pattern-item">🧯</span>
+              <span class="plain-pattern-item">🚒</span>
+              <span class="plain-pattern-item">🔔</span>
+              <span class="plain-pattern-q">?</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-2',
+        level: 'L2',
+        reportLabel: '20以內退位減法(13-5)',
+        text: '本來有 13 團火，撲滅咗 5 團，仲剩幾多團呀？',
+        speech: '第五題！本來有十三團火，撲滅咗五團，仲剩幾多團呀？',
+        hint: '點一下冇劃走嗰啲小火苗逐團數一數，或者諗下 13 減 3 係 10、再減多 2 係幾多呀！',
+        praise: '好犀利呀！13 減 5 等於 8，20 以內退位減法首次挑戰就過關！',
+        options: ['7', '8', '9'],
+        answer: '8',
+        render: function () {
+          const remain = Array.from({ length: 8 }, () => `<span class="tap-item" onclick="toggleBlockLit(this)">${renderFlameSvg(36)}</span>`).join('');
+          const gone = Array.from({ length: 5 }, () => `<span class="tap-item gone">${renderFlameSvg(36)}</span>`).join('');
+          return `
+            <div style="text-align:center; width:100%;">
+              <div class="eq-badge">13 - 5 = ?</div>
+              <div class="count-row" style="max-width:460px; margin:0 auto;">${remain}${gone}</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        text: '邊一架車喺「右邊」呀？',
+        speech: '第六題！邊一架車喺右邊呀？',
+        hint: '望一望粉紅色右手箭頭「👉 右邊」指住嗰一邊，係消防車定係救護車呀？',
+        praise: '答啱晒！右邊嗰架就係救護車，左同右越分越清楚喇！',
+        options: ['🚒 消防車', '🚑 救護車'],
+        answer: '🚑 救護車',
+        render: function () {
+          return `
+            <div class="dir-guide">
+              <span class="dir-pill left">👈 左邊</span>
+              <span class="dir-pill right">👉 右邊</span>
+            </div>
+            <div class="dir-row">
+              <div class="dir-card left-side"><span>🚒</span><span class="dir-label">消防車</span></div>
+              <div class="dir-card right-side"><span>🚑</span><span class="dir-label">救護車</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(26)',
+        text: '每盒有 10 塊餅乾，圖入面一共有幾多塊呀？',
+        speech: '第七題！每盒有十塊餅乾，圖入面一共有幾多塊呀？',
+        hint: '兩盒加埋已經係 20 塊喇，用手指點住隔離嗰 6 塊餅乾由 20 之後接著數！',
+        praise: '超勁呀！2 個十加 6 個一就係 26，兩組十位都一睇就識！',
+        options: ['16', '25', '26'],
+        answer: '26',
+        render: function () {
+          const boxOne = Array.from({ length: 10 }, () => `<span>${renderCookieSvg(24)}</span>`).join('');
+          const boxTwo = Array.from({ length: 10 }, () => `<span>${renderCookieSvg(24)}</span>`).join('');
+          const onesCookies = Array.from({ length: 6 }, () => `<span class="tap-item" onclick="toggleBlockLit(this)">${renderCookieSvg(34)}</span>`).join('');
+          return `
+            <div class="ten-ones-wrap">
+              <div class="tens-boxes-col">
+                <div class="cookie-ten-box">
+                  <div class="cookie-ten-grid">${boxOne}</div>
+                </div>
+                <div class="cookie-ten-box">
+                  <div class="cookie-ten-grid">${boxTwo}</div>
+                </div>
+              </div>
+              <span class="plus-sign">＋</span>
+              <div class="cookie-ones-tray">${onesCookies}</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-4',
+        level: 'L2',
+        reportLabel: '一步加減生活聽題應用(8+4)',
+        text: '消防局本來有 8 頂頭盔，剛才又送嚟 4 頂，一共有幾多頂頭盔呀？',
+        speech: '第八題！消防局本來有八頂頭盔，剛才又送嚟四頂，一共有幾多頂頭盔呀？',
+        hint: '記住心入面已經有 8 頂，伸出 4 隻手指接著數：9、10、11、12！',
+        praise: '好厲害呀！冇實物圖點數都計到 8 加 4 等於 12！',
+        options: ['11', '12', '13'],
+        answer: '12',
+        render: function () {
+          return `
+            <div class="story-scene-card">
+              <div class="story-scene-icons">🚒⛑️</div>
+              <div class="story-scene-title">消防局裝備室</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-2',
+        level: 'L1',
+        reportLabel: '分類與配對(唔同類進階)',
+        text: '睇下下面四樣嘢，邊一樣同其他三個唔同類呀？',
+        speech: '第九題！睇下畫面上四樣嘢，邊一樣同其他三個唔同類呀？',
+        hint: '諗一諗佢哋喺邊度郁嘅：私家車、巴士同消防車都喺馬路行，邊一樣係喺水上面航行呢？',
+        praise: '思考好清晰呀！帆船喺水上面行，同其餘三架陸上車唔同類！',
+        options: ['🚗 私家車', '🚒 消防車', '⛵ 帆船'],
+        answer: '⛵ 帆船',
+        render: function () {
+          return `
+            <div class="classify-row">
+              <div class="classify-card"><span class="classify-emoji">🚗</span><span class="classify-name">私家車</span></div>
+              <div class="classify-card"><span class="classify-emoji">🚌</span><span class="classify-name">巴士</span></div>
+              <div class="classify-card"><span class="classify-emoji">🚒</span><span class="classify-name">消防車</span></div>
+              <div class="classify-card"><span class="classify-emoji">⛵</span><span class="classify-name">帆船</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(11點半)',
+        text: '睇下呢個時鐘，依家係幾點呀？',
+        speech: '最後一題喇！睇下呢個時鐘，依家係幾點呀？',
+        hint: '藍色長針指住下面 6 字代表「半」點，紅色短針指住 11 字同 12 字中間，啱啱過咗 11 字，係幾點半呢？',
+        praise: '超級叻女！係 11 點半，冇提示都一眼睇得咁準確！',
+        options: ['11 點', '11 點半', '12 點半'],
+        answer: '11 點半',
+        render: function () {
+          return `
+            <svg viewBox="0 0 200 200" width="184" height="184" style="display:block;margin:0 auto;" aria-label="11點半時鐘">
+              <circle cx="100" cy="100" r="90" fill="#FEE2E2" stroke="#DC2626" stroke-width="8"/>
+              <circle cx="100" cy="100" r="80" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
+              <text x="100" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">12</text>
+              <text x="135" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">1</text>
+              <text x="160" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">2</text>
+              <text x="170" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">3</text>
+              <text x="160" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">4</text>
+              <text x="135" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">5</text>
+              <text x="100" y="176" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">6</text>
+              <text x="65" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">7</text>
+              <text x="40" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">8</text>
+              <text x="30" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">9</text>
+              <text x="42" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">10</text>
+              <text x="65" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">11</text>
+              <line x1="100" y1="100" x2="100" y2="156" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="88.6" y2="57.5" stroke="#DC2626" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="6" fill="#0F172A"/>
+            </svg>
+          `;
+        }
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 29,
+      theme: '消防局小英雄出動',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲完成晒十題消防局小英雄大挑戰喇，大數跳數、進退位加減、四拍規律、水陸分類、十位個位同十一點半都好犀利呀！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
