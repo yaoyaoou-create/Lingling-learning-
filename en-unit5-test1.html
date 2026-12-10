@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit 5 Test 1：Winter or Summer 衣物分類 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script src="en-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+      --ll-card-bg: linear-gradient(to bottom, #fffdf8, #ffe5b4);
+      --ll-card-border: #ffffff;
+      --ll-card-shadow: #c4b5fd;
+      --ll-accent: #5b21b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      touch-action: manipulation;
+    }
+
+    /* Stage 1 Custom Worksheet Styles */
+    .u5t1-wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .u5t1-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 8px 14px;
+    }
+
+    .u5t1-toggle-btn {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      padding: 7px 13px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .u5t1-toggle-btn:active {
+      transform: translateY(2px);
+    }
+
+    .u5t1-toggle-btn.blind-on {
+      background: #ede9fe;
+      border-color: #a78bfa;
+      color: #5b21b6;
+    }
+
+    .u5t1-counter {
+      background: #dcfce7;
+      border: 2px solid #86efac;
+      color: #166534;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .u5t1-board {
+      display: grid;
+      grid-template-columns: 1fr 0.88fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .u5t1-zone {
+      border-radius: 22px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .u5t1-zone-winter {
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      border: 3px solid #38bdf8;
+      box-shadow: 0 5px 0 #0284c7;
+    }
+
+    .u5t1-zone-summer {
+      background: linear-gradient(180deg, #fef9c3 0%, #fde047 100%);
+      border: 3px solid #f59e0b;
+      box-shadow: 0 5px 0 #d97706;
+    }
+
+    .u5t1-zone.drop-active-winter {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.45), 0 5px 0 #0284c7;
+    }
+
+    .u5t1-zone.drop-active-summer {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.45), 0 5px 0 #d97706;
+    }
+
+    .u5t1-zone.tap-ready {
+      cursor: pointer;
+    }
+
+    .u5t1-zone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      color: #ffffff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .u5t1-zone-winter .u5t1-zone-head {
+      background: #0284c7;
+    }
+
+    .u5t1-zone-summer .u5t1-zone-head {
+      background: #d97706;
+    }
+
+    .u5t1-zone-title {
+      font-size: 1.08rem;
+      letter-spacing: 0.3px;
+    }
+
+    .u5t1-zone-tag {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .u5t1-slots {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 8px;
+      flex: 1;
+    }
+
+    .u5t1-slot {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .u5t1-zone-winter .u5t1-slot {
+      border: 2px dashed #38bdf8;
+    }
+
+    .u5t1-zone-summer .u5t1-slot {
+      border: 2px dashed #f59e0b;
+    }
+
+    .u5t1-slot.filled {
+      border-style: solid;
+      background: #ffffff;
+      animation: u5t1Pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .u5t1-slot-placeholder {
+      font-size: 0.82rem;
+      font-weight: 800;
+      opacity: 0.55;
+    }
+
+    .u5t1-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px;
+    }
+
+    .u5t1-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid #5b21b6;
+      border-radius: 18px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #3b0764;
+      line-height: 1.35;
+      box-shadow: 0 4px 0 #ddd6fe;
+    }
+
+    .u5t1-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-right: 3px solid #5b21b6;
+      border-bottom: 3px solid #5b21b6;
+    }
+
+    .u5t1-tray {
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px dashed #94a3b8;
+      border-radius: 22px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      min-height: 108px;
+    }
+
+    @media (max-width: 680px) {
+      .u5t1-tray {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .u5t1-zone-title {
+        font-size: 0.95rem;
+      }
+    }
+
+    .u5t1-card {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .u5t1-card.selected {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 18px rgba(124, 58, 237, 0.28);
+    }
+
+    .u5t1-card.dragging-origin {
+      opacity: 0.28;
+      transform: scale(0.94);
+    }
+
+    .u5t1-card-word {
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #1e293b;
+      line-height: 1.1;
+    }
+
+    .u5t1-wrap.hide-words .u5t1-card-word {
+      display: none;
+    }
+
+    .u5t1-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.12) rotate(-3deg);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.25);
+    }
+
+    @keyframes u5t1Pop {
+      0% { transform: scale(0.65); opacity: 0; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes u5t1Shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .u5t1-shake {
+      animation: u5t1Shake 0.42s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div id="enApp"></div>
+
+  <script>
+    window.LinglingEnEngine.init({
+      subject: '英文闖關測驗',
+      lesson: 'Unit 5 Test 1：Winter or Summer 衣物分類',
+      title: '🌦️ Unit 5 Test 1：Winter or Summer',
+      subtitle: '幫著錯衫嘅小男孩分清楚冬天 Winter 同夏天 Summer 衣物！',
+      heroEmoji: '🧥',
+      backUrl: 'index.html?v=1',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲分得清清楚楚，Winter 同 Summer 全部過關，超級叻女呀！',
+      audioMap: {
+        hat: 'en-hat.mp3',
+        scarf: 'en-scarf.mp3',
+        mittens: 'en-mittens.mp3',
+        shorts: 'en-shorts.mp3',
+        sandals: 'en-sandals.mp3',
+        sunglasses: 'en-sunglasses.mp3',
+        winter: 'en-winter.mp3',
+        summer: 'en-summer.mp3',
+        hot: 'en-hot.mp3',
+        cold: 'en-cold.mp3',
+        it_is_winter: 'en-it-is-winter.mp3',
+        it_is_summer: 'en-it-is-summer.mp3',
+        yes_it_is: 'en-yes-it-is.mp3',
+        no_it_is_not: 'en-no-it-is-not.mp3'
+      },
+      stages: [
+        /* =========================================================
+           STAGE 0: VOCABULARY WARM-UP
+           ========================================================= */
+        {
+          type: 'vocab',
+          dotLabel: '0.預習',
+          introZh: '先點一點下面 6 件衣物大圖卡，聽清楚英文讀音再開始大挑戰！',
+          nextLabel: '開始幫男仔分類 ➡️',
+          items: [
+            {
+              word: 'hat',
+              audio: 'hat',
+              mnemonic: 'Winter 冬天冷帽',
+              tipZh: 'Hat，冬天戴冷帽保暖！',
+              sceneHtml: '<img src="image/u5t1-hat.png" alt="hat" style="width:76px;height:76px;object-fit:contain;">'
+            },
+            {
+              word: 'scarf',
+              audio: 'scarf',
+              mnemonic: 'Winter 冬天頸巾',
+              tipZh: 'Scarf，冬天圍住頸巾唔怕冷！',
+              sceneHtml: '<img src="image/u5t1-scarf.png" alt="scarf" style="width:76px;height:76px;object-fit:contain;">'
+            },
+            {
+              word: 'mittens',
+              audio: 'mittens',
+              mnemonic: 'Winter 冬天手套',
+              tipZh: 'Mittens，落雪戴手套暖笠笠！',
+              sceneHtml: '<img src="image/u5t1-mittens.png" alt="mittens" style="width:76px;height:76px;object-fit:contain;">'
+            },
+            {
+              word: 'shorts',
+              audio: 'shorts',
+              mnemonic: 'Summer 夏天短褲',
+              tipZh: 'Shorts，夏天好熱著短褲！',
+              sceneHtml: '<img src="image/u5t1-shorts.png" alt="shorts" style="width:76px;height:76px;object-fit:contain;">'
+            },
+            {
+              word: 'sandals',
+              audio: 'sandals',
+              mnemonic: 'Summer 夏天涼鞋',
+              tipZh: 'Sandals，夏天著涼鞋去沙灘！',
+              sceneHtml: '<img src="image/u5t1-sandals.png" alt="sandals" style="width:76px;height:76px;object-fit:contain;">'
+            },
+            {
+              word: 'sunglasses',
+              audio: 'sunglasses',
+              mnemonic: 'Summer 夏天太陽眼鏡',
+              tipZh: 'Sunglasses，大太陽戴太陽眼鏡！',
+              sceneHtml: '<img src="image/u5t1-sunglasses.png" alt="sunglasses" style="width:76px;height:76px;object-fit:contain;">'
+            }
+          ]
+        },
+
+        /* =========================================================
+           STAGE 1: CUSTOM INTERACTIVE WORKSHEET (DRAG + TAP)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: 'L1·分類',
+          render: function (body, api) {
+            const ITEMS = [
+              { id: 'hat', word: 'hat', audio: 'hat', season: 'winter', img: 'image/u5t1-hat.png' },
+              { id: 'scarf', word: 'scarf', audio: 'scarf', season: 'winter', img: 'image/u5t1-scarf.png' },
+              { id: 'mittens', word: 'mittens', audio: 'mittens', season: 'winter', img: 'image/u5t1-mittens.png' },
+              { id: 'shorts', word: 'shorts', audio: 'shorts', season: 'summer', img: 'image/u5t1-shorts.png' },
+              { id: 'sandals', word: 'sandals', audio: 'sandals', season: 'summer', img: 'image/u5t1-sandals.png' },
+              { id: 'sunglasses', word: 'sunglasses', audio: 'sunglasses', season: 'summer', img: 'image/u5t1-sunglasses.png' }
+            ];
+
+            // Fisher-Yates shuffle
+            const shuffled = ITEMS.slice();
+            for (let i = shuffled.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              const tmp = shuffled[i];
+              shuffled[i] = shuffled[j];
+              shuffled[j] = tmp;
+            }
+
+            let sortedCount = 0;
+            let selectedId = null;
+            let anyWrong = false;
+            let blindMode = false;
+            const itemWrongMap = {};
+            const itemStartTime = {};
+            const sortedSet = new Set();
+
+            const nowMs = function () { return Date.now(); };
+            shuffled.forEach(function (it) {
+              itemStartTime[it.id] = nowMs();
+            });
+
+            api.setAnna('拖拉或者點選下面嘅衣物，幫著錯衫嘅小男孩分好 Winter 同 Summer 啦！');
+
+            body.innerHTML =
+              '<div class="u5t1-wrap" id="u5t1Wrap">' +
+                '<div class="u5t1-topbar">' +
+                  '<button type="button" class="u5t1-toggle-btn" id="u5t1BlindBtn">🔤 顯示英文字</button>' +
+                  '<span class="u5t1-counter" id="u5t1Counter">已分類：0 / 6</span>' +
+                '</div>' +
+
+                '<div class="u5t1-board">' +
+                  /* Left Winter Zone */
+                  '<div class="u5t1-zone u5t1-zone-winter" id="u5t1ZoneWinter" data-season="winter">' +
+                    '<div class="u5t1-zone-head" id="u5t1HeadWinter">' +
+                      '<span class="u5t1-zone-title">❄️ Winter</span>' +
+                      '<span class="u5t1-zone-tag">凍 Cold 🔊</span>' +
+                    '</div>' +
+                    '<div class="u5t1-slots" id="u5t1SlotsWinter">' +
+                      '<div class="u5t1-slot" data-filled="0"><span class="u5t1-slot-placeholder">❄️ 放呢度</span></div>' +
+                      '<div class="u5t1-slot" data-filled="0"><span class="u5t1-slot-placeholder">❄️ 放呢度</span></div>' +
+                      '<div class="u5t1-slot" data-filled="0"><span class="u5t1-slot-placeholder">❄️ 放呢度</span></div>' +
+                    '</div>' +
+                  '</div>' +
+
+                  /* Center Mixed-up Boy */
+                  '<div class="u5t1-center">' +
+                    '<div class="u5t1-bubble" id="u5t1Bubble">好亂呀！幫我分好<br>Winter 同 Summer！</div>' +
+                    '<img src="image/u5t1-boy.png" alt="著錯衫小男孩" style="width:130px;max-width:100%;height:auto;object-fit:contain;">' +
+                  '</div>' +
+
+                  /* Right Summer Zone */
+                  '<div class="u5t1-zone u5t1-zone-summer" id="u5t1ZoneSummer" data-season="summer">' +
+                    '<div class="u5t1-zone-head" id="u5t1HeadSummer">' +
+                      '<span class="u5t1-zone-title">☀️ Summer</span>' +
+                      '<span class="u5t1-zone-tag">熱 Hot 🔊</span>' +
+                    '</div>' +
+                    '<div class="u5t1-slots" id="u5t1SlotsSummer">' +
+                      '<div class="u5t1-slot" data-filled="0"><span class="u5t1-slot-placeholder">☀️ 放呢度</span></div>' +
+                      '<div class="u5t1-slot" data-filled="0"><span class="u5t1-slot-placeholder">☀️ 放呢度</span></div>' +
+                      '<div class="u5t1-slot" data-filled="0"><span class="u5t1-slot-placeholder">☀️ 放呢度</span></div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+
+                /* Bottom Tray */
+                '<div class="u5t1-tray" id="u5t1Tray"></div>' +
+              '</div>';
+
+            const wrapEl = document.getElementById('u5t1Wrap');
+            const blindBtn = document.getElementById('u5t1BlindBtn');
+            const counterEl = document.getElementById('u5t1Counter');
+            const bubbleEl = document.getElementById('u5t1Bubble');
+            const zoneWinter = document.getElementById('u5t1ZoneWinter');
+            const zoneSummer = document.getElementById('u5t1ZoneSummer');
+            const slotsWinter = document.getElementById('u5t1SlotsWinter');
+            const slotsSummer = document.getElementById('u5t1SlotsSummer');
+            const trayEl = document.getElementById('u5t1Tray');
+
+            /* Toggle pure image blind mode */
+            blindBtn.addEventListener('click', function () {
+              blindMode = !blindMode;
+              wrapEl.classList.toggle('hide-words', blindMode);
+              blindBtn.classList.toggle('blind-on', blindMode);
+              blindBtn.textContent = blindMode ? '🙈 純圖盲測' : '🔤 顯示英文字';
+            });
+
+            /* Season headers play MP3 */
+            document.getElementById('u5t1HeadWinter').addEventListener('click', function (e) {
+              e.stopPropagation();
+              api.stop();
+              api.voice.playMp3(api.audioFile('winter'));
+            });
+
+            document.getElementById('u5t1HeadSummer').addEventListener('click', function (e) {
+              e.stopPropagation();
+              api.stop();
+              api.voice.playMp3(api.audioFile('summer'));
+            });
+
+            function updateTapReady() {
+              const ready = Boolean(selectedId);
+              zoneWinter.classList.toggle('tap-ready', ready);
+              zoneSummer.classList.toggle('tap-ready', ready);
+            }
+
+            function selectCard(id) {
+              const prev = trayEl.querySelector('.u5t1-card.selected');
+              if (prev) prev.classList.remove('selected');
+
+              if (selectedId === id) {
+                selectedId = null;
+                updateTapReady();
+                return;
+              }
+
+              selectedId = id;
+              const card = trayEl.querySelector('.u5t1-card[data-id="' + id + '"]');
+              if (card) card.classList.add('selected');
+
+              const item = ITEMS.find(function (x) { return x.id === id; });
+              if (item) {
+                api.stop();
+                api.voice.playMp3(api.audioFile(item.audio));
+              }
+              updateTapReady();
+            }
+
+            function hitTestZone(clientX, clientY) {
+              const pad = 16;
+              const wRect = zoneWinter.getBoundingClientRect();
+              if (
+                clientX >= wRect.left - pad &&
+                clientX <= wRect.right + pad &&
+                clientY >= wRect.top - pad &&
+                clientY <= wRect.bottom + pad
+              ) {
+                return 'winter';
+              }
+              const sRect = zoneSummer.getBoundingClientRect();
+              if (
+                clientX >= sRect.left - pad &&
+                clientX <= sRect.right + pad &&
+                clientY >= sRect.top - pad &&
+                clientY <= sRect.bottom + pad
+              ) {
+                return 'summer';
+              }
+              return null;
+            }
+
+            function handleDrop(itemId, targetSeason) {
+              if (sortedSet.has(itemId)) return;
+              const item = ITEMS.find(function (x) { return x.id === itemId; });
+              if (!item) return;
+
+              const cardEl = trayEl.querySelector('.u5t1-card[data-id="' + itemId + '"]');
+
+              if (item.season === targetSeason) {
+                /* Correct match */
+                sortedSet.add(itemId);
+                sortedCount += 1;
+                selectedId = null;
+                updateTapReady();
+
+                const sec = Math.max(1, Math.round((nowMs() - (itemStartTime[itemId] || nowMs())) / 1000));
+                const hadWrong = Boolean(itemWrongMap[itemId]);
+
+                api.recordSkill(
+                  {
+                    dim: 'VOC',
+                    skill_id: sortedCount <= 3 ? 'EN-VOC-1' : 'EN-VOC-2',
+                    level: sortedCount <= 3 ? 'L1' : 'L2'
+                  },
+                  !hadWrong,
+                  sec
+                );
+
+                counterEl.textContent = '已分類：' + sortedCount + ' / 6';
+
+                const slotContainer = targetSeason === 'winter' ? slotsWinter : slotsSummer;
+                const openSlot = slotContainer.querySelector('.u5t1-slot[data-filled="0"]');
+                if (openSlot) {
+                  openSlot.dataset.filled = '1';
+                  openSlot.classList.add('filled');
+                  openSlot.innerHTML =
+                    '<img src="' + item.img + '" alt="' + item.word + '" style="width:52px;height:52px;object-fit:contain;">' +
+                    '<span class="u5t1-card-word" style="font-size:0.78rem;">' + item.word + '</span>';
+                }
+
+                if (cardEl) {
+                  cardEl.remove();
+                }
+
+                api.fireworks();
+                api.setFeedback(
+                  '🎉 放啱喇！' + item.word + ' → ' + (targetSeason === 'winter' ? 'Winter 冬天' : 'Summer 夏天'),
+                  'ok'
+                );
+
+                api.stop();
+                api.voice.playQueue([
+                  { type: 'mp3', file: api.audioFile(item.audio) },
+                  { type: 'mp3', file: api.audioFile(targetSeason === 'winter' ? 'it_is_winter' : 'it_is_summer') }
+                ]);
+
+                if (sortedCount === ITEMS.length) {
+                  bubbleEl.innerHTML = '🎉 多謝玲玲！<br>分得超準！';
+                  api.setAnna('好犀利呀！6 件衣物全部幫小男孩分好晒，Winter 同 Summer 一啲都冇撈亂！');
+                  api.setFeedback('🏆 全部 6 件衣物分類完成！準備進入下一關！', 'ok');
+                  api.advanceAfterAudio(function () {
+                    api.next(anyWrong);
+                  });
+                }
+              } else {
+                /* Gentle mismatch */
+                itemWrongMap[itemId] = true;
+                anyWrong = true;
+                api.addErrorWord(item.word);
+
+                if (cardEl) {
+                  cardEl.classList.remove('selected', 'u5t1-shake');
+                  void cardEl.offsetWidth;
+                  cardEl.classList.add('u5t1-shake');
+                }
+                const targetZone = targetSeason === 'winter' ? zoneWinter : zoneSummer;
+                targetZone.classList.remove('u5t1-shake');
+                void targetZone.offsetWidth;
+                targetZone.classList.add('u5t1-shake');
+
+                selectedId = null;
+                updateTapReady();
+
+                api.setFeedback('💡 諗下天氣熱定凍，再試隔離嗰邊！', 'hint');
+                api.stop();
+                api.voice.playHybrid([
+                  { type: 'tts', text: '諗下天氣熱定凍，再試隔離嗰邊！', lang: 'zh-HK' },
+                  { type: 'mp3', file: api.audioFile(item.audio) }
+                ]);
+              }
+            }
+
+            /* Tap-to-place on zones */
+            zoneWinter.addEventListener('click', function () {
+              if (selectedId) handleDrop(selectedId, 'winter');
+            });
+
+            zoneSummer.addEventListener('click', function () {
+              if (selectedId) handleDrop(selectedId, 'summer');
+            });
+
+            /* Build shuffled cards with Touch Drag + Tap support */
+            shuffled.forEach(function (item) {
+              const card = document.createElement('div');
+              card.className = 'u5t1-card';
+              card.dataset.id = item.id;
+              card.innerHTML =
+                '<img src="' + item.img + '" alt="' + item.word + '" style="width:62px;height:62px;object-fit:contain;pointer-events:none;">' +
+                '<span class="u5t1-card-word" style="pointer-events:none;">' + item.word + '</span>';
+
+              let dragging = false;
+              let startX = 0;
+              let startY = 0;
+              let ghost = null;
+
+              card.addEventListener('touchstart', function (e) {
+                if (sortedSet.has(item.id) || e.touches.length !== 1) return;
+                const t = e.touches[0];
+                startX = t.clientX;
+                startY = t.clientY;
+                dragging = false;
+              }, { passive: true });
+
+              card.addEventListener('touchmove', function (e) {
+                if (sortedSet.has(item.id) || e.touches.length !== 1) return;
+                const t = e.touches[0];
+                const dx = t.clientX - startX;
+                const dy = t.clientY - startY;
+
+                if (!dragging && Math.hypot(dx, dy) > 10) {
+                  dragging = true;
+                  if (selectedId) {
+                    const prev = trayEl.querySelector('.u5t1-card.selected');
+                    if (prev) prev.classList.remove('selected');
+                    selectedId = null;
+                    updateTapReady();
+                  }
+
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(item.audio));
+
+                  card.classList.add('dragging-origin');
+                  ghost = card.cloneNode(true);
+                  ghost.classList.remove('dragging-origin');
+                  ghost.classList.add('u5t1-drag-ghost');
+                  ghost.style.width = card.offsetWidth + 'px';
+                  ghost.style.height = card.offsetHeight + 'px';
+                  document.body.appendChild(ghost);
+                }
+
+                if (dragging && ghost) {
+                  e.preventDefault();
+                  ghost.style.left = t.clientX + 'px';
+                  ghost.style.top = t.clientY + 'px';
+
+                  const hovered = hitTestZone(t.clientX, t.clientY);
+                  zoneWinter.classList.toggle('drop-active-winter', hovered === 'winter');
+                  zoneSummer.classList.toggle('drop-active-summer', hovered === 'summer');
+                }
+              }, { passive: false });
+
+              card.addEventListener('touchend', function (e) {
+                if (dragging) {
+                  e.preventDefault();
+                  dragging = false;
+                  card.classList.remove('dragging-origin');
+                  zoneWinter.classList.remove('drop-active-winter');
+                  zoneSummer.classList.remove('drop-active-summer');
+
+                  if (ghost) {
+                    ghost.remove();
+                    ghost = null;
+                  }
+
+                  const t = e.changedTouches[0];
+                  if (t) {
+                    const droppedSeason = hitTestZone(t.clientX, t.clientY);
+                    if (droppedSeason) {
+                      handleDrop(item.id, droppedSeason);
+                    }
+                  }
+                }
+              });
+
+              card.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (!sortedSet.has(item.id)) {
+                  selectCard(item.id);
+                }
+              });
+
+              trayEl.appendChild(card);
+            });
+          }
+        },
+
+        /* =========================================================
+           STAGE 2: LISTEN & PICK (BLIND LISTENING)
+           ========================================================= */
+        {
+          type: 'listen_pick',
+          dotLabel: 'L2·盲聽',
+          questions: [
+            {
+              dim: 'LIS',
+              skill_id: 'EN-LIS-1',
+              level: 'L1',
+              promptZh: '留心聽下英文讀邊個季節，揀出啱嘅英文字積木！',
+              audio: 'winter',
+              centerEmoji: '👂',
+              centerLabel: '🔊 再聽一次',
+              answer: 'winter',
+              revealText: 'winter (冬天)',
+              praiseZh: '聽得好準呀，就係 winter 冬天！',
+              hintZh: '再留心聽下開頭個音，揀出啱嘅字積木！',
+              options: [
+                { value: 'winter', label: 'winter' },
+                { value: 'summer', label: 'summer' },
+                { value: 'hot', label: 'hot' },
+                { value: 'cold', label: 'cold' }
+              ]
+            },
+            {
+              dim: 'LIS',
+              skill_id: 'EN-LIS-2',
+              level: 'L2',
+              promptZh: '無圖盲聽大挑戰！聽下呢件衣物叫咩名？',
+              audio: 'sunglasses',
+              centerEmoji: '👂',
+              centerLabel: '🔊 再聽一次',
+              answer: 'sunglasses',
+              revealText: 'sunglasses (太陽眼鏡)',
+              praiseZh: '好犀利！長單字 sunglasses 都一聽就認到！',
+              hintZh: '聽下長長地嗰個字，再試一次！',
+              options: [
+                { value: 'sunglasses', label: 'sunglasses' },
+                { value: 'hat', label: 'hat' },
+                { value: 'mittens', label: 'mittens' },
+                { value: 'cold', label: 'cold' }
+              ]
+            }
+          ]
+        },
+
+        /* =========================================================
+           STAGE 3: YES / NO PICTURE CHECK
+           ========================================================= */
+        {
+          type: 'yes_no',
+          dotLabel: 'L3·問答',
+          questions: [
+            {
+              dim: 'QNA',
+              skill_id: 'EN-QNA-1',
+              level: 'L1',
+              promptZh: '望下幅圖，聽下 Tickles 講得啱唔啱？揀 Yes 定 No！',
+              audio: 'it_is_winter',
+              answerAudio: 'yes_it_is',
+              answer: 'yes',
+              errorTag: 'EN-QNA-winter',
+              sceneHtml: '<img src="image/u5t1-mittens.png" alt="mittens" style="width:92px;height:92px;object-fit:contain;">',
+              praiseZh: '答啱咗！戴雪花手套就係 It is winter！',
+              hintZh: '望下對雪花手套，再聽一次問句！'
+            },
+            {
+              dim: 'QNA',
+              skill_id: 'EN-QNA-2',
+              level: 'L2',
+              promptZh: '小心 Tickles 設陷阱呀！望真啲幅圖再聽問句！',
+              audio: 'it_is_winter',
+              answerAudio: 'no_it_is_not',
+              answer: 'no',
+              errorTag: 'EN-QNA-summer-trap',
+              sceneHtml: '<img src="image/u5t1-sunglasses.png" alt="sunglasses" style="width:92px;height:92px;object-fit:contain;">',
+              praiseZh: '醒目女！太陽眼鏡係夏天戴嘅，唔係 winter！',
+              hintZh: '太陽眼鏡係凍定熱先戴呢？再聽一次！'
+            }
+          ]
+        },
+
+        /* =========================================================
+           STAGE 4: SPEAKING WITH TPR ACTIONS
+           ========================================================= */
+        {
+          type: 'speaking',
+          dotLabel: 'L4·口語',
+          dim: 'SPK',
+          items: [
+            {
+              skill_id: 'EN-SPK-1',
+              level: 'L1',
+              text: 'It is winter.',
+              audio: 'it_is_winter',
+              introZh: '一齊做縮起膊頭抱胸發抖動作，大聲讀出：It is winter.',
+              sceneHtml: '<img src="image/u5t1-hat.png" alt="hat" style="width:86px;height:86px;object-fit:contain;">'
+            },
+            {
+              skill_id: 'EN-SPK-2',
+              level: 'L2',
+              text: 'It is summer.',
+              audio: 'it_is_summer',
+              introZh: '一齊做單手撥風抹汗動作，大聲讀出：It is summer.',
+              sceneHtml: '<img src="image/u5t1-sandals.png" alt="sandals" style="width:86px;height:86px;object-fit:contain;">'
+            }
+          ]
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
