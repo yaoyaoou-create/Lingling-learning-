@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 30 · 🐼 熊貓郵局小信差 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=1"></script>
+  <style>
+    /* 🐼 熊貓郵局小信差主題變數（翠竹郵綠／溫暖牛皮紙） */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #ECFDF5 0%, #FFFBEB 50%, #F0FDF4 100%);
+      --ll-card-border: #34D399;
+      --ll-card-shadow: #059669;
+      --ll-accent: #059669;
+      --ll-accent-soft: #D1FAE5;
+      --ll-accent-dark: #065F46;
+    }
+
+    .start-inner,
+    .quiz-inner,
+    .result-inner {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 算式標題徽章 */
+    .eq-badge {
+      display: inline-block;
+      background: #FFFBEB;
+      border: 3px solid #F59E0B;
+      color: #B45309;
+      font-size: 1.6rem;
+      font-weight: 900;
+      padding: 6px 22px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* 分類配對四格圖示（LOG-2） */
+    .classify-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .classify-card {
+      min-width: 104px;
+      padding: 12px 10px;
+      background: #FFFFFF;
+      border: 3px solid #6EE7B7;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-sizing: border-box;
+    }
+
+    .classify-emoji {
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+
+    .classify-name {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 左右方位雙色導引提示牌（SPA-1 · 一致白底卡片） */
+    .dir-guide {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 10px;
+      gap: 12px;
+      box-sizing: border-box;
+    }
+
+    .dir-pill {
+      font-size: 0.98rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .dir-pill.left { background: #3B82F6; }
+    .dir-pill.right { background: #EC4899; }
+
+    .dir-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    .dir-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      font-size: 3.3rem;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+
+    .dir-label {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 雙數跳數軌道＋郵票配對視覺輔助（NUM-3） */
+    .skip-track {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 4px;
+    }
+
+    .skip-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .skip-node {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 60px;
+      height: 60px;
+      padding: 0 12px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      border: 3px solid #6EE7B7;
+      box-shadow: 0 4px 0 #10B981;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: #1E293B;
+      box-sizing: border-box;
+    }
+
+    .skip-node.blank {
+      background: #FEF3C7;
+      border: 3px dashed #F59E0B;
+      box-shadow: 0 4px 0 #D97706;
+      color: #B45309;
+    }
+
+    .skip-arrow-pair {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-width: 34px;
+    }
+
+    .skip-pair-icons {
+      font-size: 0.95rem;
+      line-height: 1;
+      letter-spacing: 1px;
+    }
+
+    .skip-arrow {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #059669;
+      line-height: 1;
+    }
+
+    /* 靜音點數物件 */
+    .count-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .group-row {
+      max-width: 440px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+
+    .tap-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      font-size: 2.15rem;
+      background: #FFFFFF;
+      border: 3px solid #6EE7B7;
+      border-radius: 16px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tap-item.lit {
+      background: #FEF08A;
+      border-color: #F59E0B;
+      transform: scale(1.06);
+    }
+
+    .plus-sign {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #059669;
+      padding: 0 4px;
+    }
+
+    /* 純算式與封閉盒情境圖卡（Q5 SUB-1 & Q7 NUM-4） */
+    .scene-card {
+      width: 100%;
+      max-width: 320px;
+      background: #FFFFFF;
+      border: 3px solid #6EE7B7;
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .scene-icons {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      letter-spacing: 6px;
+    }
+
+    .closed-boxes-row {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+      box-sizing: border-box;
+    }
+
+    .closed-box-card {
+      flex: 1;
+      background: #FFFFFF;
+      border: 3px solid #6EE7B7;
+      border-radius: 20px;
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+
+    .closed-box-icon {
+      font-size: 3.2rem;
+      line-height: 1.1;
+    }
+
+    .closed-box-label {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #065F46;
+      background: #D1FAE5;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* 純淨無分組框、無虛線橫排規律（LOG-3 ABCD） */
+    .plain-pattern-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+    }
+
+    .plain-pattern-item {
+      font-size: 2.1rem;
+      line-height: 1.1;
+    }
+
+    .plain-pattern-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #B45309;
+      background: #FEF3C7;
+      border-radius: 12px;
+    }
+
+    /* 立體紙箱積木（SPA-3） */
+    .cube-svg {
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .cube-unit {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .cube-unit.lit {
+      filter: drop-shadow(0 0 8px #F59E0B) brightness(1.12);
+    }
+  </style>
+</head>
+<body class="ll-math">
+  <nav class="top-nav">
+    <div class="top-row">
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回樂園</a>
+      <h1 class="page-title">🐼 Maths Day 30 · 熊貓郵局小信差</h1>
+    </div>
+    <div id="stepDots" class="step-dots"></div>
+  </nav>
+
+  <section id="startScreen" class="stage-card">
+    <div class="start-inner">
+      <div class="hero-badge">🐼</div>
+      <h2 class="hero-title">Maths Day 30 · 熊貓郵局小信差</h2>
+      <p class="hero-sub">今日同熊貓小信差一齊派信！完成分類、左邊方位、雙數跳數、進位加法、純算式減法、四拍規律、立體紙箱同半點鐘面 10 關任務！</p>
+      <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始派信！</button>
+    </div>
+  </section>
+
+  <section id="quizSection" class="stage-card" style="display:none;">
+    <div class="quiz-inner">
+      <div id="feedbackSlot"></div>
+      <div class="q-header">
+        <h2 id="qText" class="q-text"></h2>
+        <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+      </div>
+      <div id="visualBox" class="visual-box"></div>
+      <div id="optionsGrid" class="options-grid"></div>
+    </div>
+  </section>
+
+  <section id="resultCard" class="stage-card" style="display:none;">
+    <div class="result-inner">
+      <div class="hero-badge">🏆</div>
+      <h2 class="hero-title">好叻女呀！熊貓郵局派信任務圓滿完成！</h2>
+      <p class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</p>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>題號</th>
+            <th>能力項目</th>
+            <th>表現</th>
+            <th>耗時</th>
+          </tr>
+        </thead>
+        <tbody id="reportTbody"></tbody>
+      </table>
+      <button type="button" id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+    </div>
+  </section>
+
+  <script>
+    const quizData = [
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-2',
+        level: 'L1',
+        reportLabel: '分類與配對(唔同類)',
+        text: '睇下下面四樣嘢，邊一樣同其他三個唔同類呀？',
+        speech: '第一題！睇下畫面上四樣嘢，邊一樣同其他三個唔同類呀？',
+        hint: '信封、包裹同郵筒都係郵局用嚟寄信嘅嘢，邊一樣係可以切開嚟食嘅生果呢？',
+        praise: '一眼就睇到！西瓜係生果，同其他三樣郵局嘢唔同類！',
+        options: ['✉️ 信封', '📦 包裹', '🍉 西瓜'],
+        answer: '🍉 西瓜',
+        render: function () {
+          return `
+            <div class="classify-row">
+              <div class="classify-card"><span class="classify-emoji">✉️</span><span class="classify-name">信封</span></div>
+              <div class="classify-card"><span class="classify-emoji">📦</span><span class="classify-name">包裹</span></div>
+              <div class="classify-card"><span class="classify-emoji">📮</span><span class="classify-name">郵筒</span></div>
+              <div class="classify-card"><span class="classify-emoji">🍉</span><span class="classify-name">西瓜</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(左邊)',
+        text: '邊一樣喺「左邊」呀？',
+        speech: '第二題！邊一樣喺左邊呀？',
+        hint: '望一望上面藍色左手箭頭「👈 左邊」指住嗰一邊，係郵筒定係郵差單車呀？',
+        praise: '答啱晒！郵筒就喺左邊，左右越嚟越清晰喇！',
+        options: ['📮 郵筒', '🚲 郵差單車'],
+        answer: '📮 郵筒',
+        render: function () {
+          return `
+            <div class="dir-guide">
+              <span class="dir-pill left">👈 左邊</span>
+              <span class="dir-pill right">👉 右邊</span>
+            </div>
+            <div class="dir-row">
+              <div class="dir-card"><span>📮</span><span class="dir-label">郵筒</span></div>
+              <div class="dir-card"><span>🚲</span><span class="dir-label">郵差單車</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-3',
+        level: 'L2',
+        reportLabel: '雙數跳數(12-20)',
+        text: '睇下呢排信箱號碼，問號應該係邊個數呀？',
+        speech: '第三題！睇下呢排信箱號碼：十二、十四、十六、問號、二十，問號應該係邊個數呀？',
+        hint: '每次多咗一對即係加 2，由 16 之後數多 2 步：17、18，應該係邊個數呀？',
+        praise: '好叻女呀！12、14、16、18、20，雙數跳數完全掌握晒！',
+        options: ['17', '18', '19'],
+        answer: '18',
+        render: function () {
+          return `
+            <div class="skip-track">
+              <div class="skip-step"><span class="skip-node">12</span></div>
+              <div class="skip-arrow-pair"><span class="skip-pair-icons">🎫🎫</span><span class="skip-arrow">➔</span></div>
+              <div class="skip-step"><span class="skip-node">14</span></div>
+              <div class="skip-arrow-pair"><span class="skip-pair-icons">🎫🎫</span><span class="skip-arrow">➔</span></div>
+              <div class="skip-step"><span class="skip-node">16</span></div>
+              <div class="skip-arrow-pair"><span class="skip-pair-icons">🎫🎫</span><span class="skip-arrow">➔</span></div>
+              <div class="skip-step"><span class="skip-node blank">?</span></div>
+              <div class="skip-arrow-pair"><span class="skip-pair-icons">🎫🎫</span><span class="skip-arrow">➔</span></div>
+              <div class="skip-step"><span class="skip-node">20</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-3',
+        level: 'L2',
+        reportLabel: '20以內進位加法(7+5)',
+        text: '7 加 5 等於幾多呀？',
+        speech: '第四題！七加五等於幾多呀？',
+        hint: '心入面記住 7，再逐個點後面嗰 5 個包裹接著數：8、9、10、11、12！',
+        praise: '超勁！7 加 5 等於 12，進位加法越計越快！',
+        options: ['11', '12', '13'],
+        answer: '12',
+        render: function () {
+          const leftGroup = Array.from({ length: 7 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">✉️</span>').join('');
+          const rightGroup = Array.from({ length: 5 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">📦</span>').join('');
+          return `
+            <div style="text-align:center; width:100%;">
+              <div class="eq-badge">7 + 5 = ?</div>
+              <div class="count-row">
+                <div class="group-row">${leftGroup}</div>
+                <span class="plus-sign">＋</span>
+                <div class="group-row">${rightGroup}</div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(9-3純算式)',
+        text: '9 減 3 等於幾多呀？',
+        speech: '第五題！九減三等於幾多呀？',
+        hint: '可以伸出 9 隻手指，收埋其中 3 隻，數下仲剩幾多隻手指呀？',
+        praise: '好犀利呀！冇畫線都自己計到 9 減 3 等於 6！',
+        options: ['5', '6', '7'],
+        answer: '6',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🐼📮</div>
+              <div class="eq-badge" style="margin-bottom:0;">9 - 3 = ?</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-3',
+        level: 'L2',
+        reportLabel: '進階序列(ABCD四拍規律)',
+        text: '睇下呢排圖案，問號應該係咩呀？',
+        speech: '第六題！睇下呢排圖案，問號應該係咩呀？',
+        hint: '四個一組跟住排：熊貓、信封、包裹、郵筒！熊貓、信封之後輪到邊個呀？',
+        praise: '觀察力超強！四拍進階規律問號就係包裹！',
+        options: ['🐼', '📦', '📮'],
+        answer: '📦',
+        render: function () {
+          return `
+            <div class="plain-pattern-row">
+              <span class="plain-pattern-item">🐼</span>
+              <span class="plain-pattern-item">✉️</span>
+              <span class="plain-pattern-item">📦</span>
+              <span class="plain-pattern-item">📮</span>
+              <span class="plain-pattern-item">🐼</span>
+              <span class="plain-pattern-item">✉️</span>
+              <span class="plain-pattern-item">📦</span>
+              <span class="plain-pattern-item">📮</span>
+              <span class="plain-pattern-item">🐼</span>
+              <span class="plain-pattern-item">✉️</span>
+              <span class="plain-pattern-q">?</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(10與4合14)',
+        text: '第一盒有 10 張郵票，第二盒有 4 張，咁一共有幾多張郵票呀？',
+        speech: '第七題！第一盒有十張郵票，第二盒有四張，咁一共有幾多張郵票呀？',
+        hint: '1 個十加埋 4 個一，由 10 之後數多 4 個：11、12、13、14！',
+        praise: '超級叻女！10 張加 4 張就係 14 張，冇實物都一眼答啱！',
+        options: ['13', '14', '15'],
+        answer: '14',
+        render: function () {
+          return `
+            <div class="closed-boxes-row">
+              <div class="closed-box-card">
+                <span class="closed-box-icon">📦</span>
+                <span class="closed-box-label">第一盒</span>
+              </div>
+              <div class="closed-box-card">
+                <span class="closed-box-icon">📦</span>
+                <span class="closed-box-label">第二盒</span>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-3',
+        level: 'L2',
+        reportLabel: '立體積木計數(5粒紙箱)',
+        text: '數下呢堆紙箱一共有幾多個呀？',
+        speech: '第八題！數下呢堆紙箱一共有幾多個呀？',
+        hint: '下面一排有 3 個紙箱，上面再疊高咗 2 個，夾埋一共有幾多個呀？',
+        praise: '空間感好棒！下面 3 個加埋上面 2 個，一共有 5 個立體紙箱！',
+        options: ['4', '5', '6'],
+        answer: '5',
+        render: function () {
+          return `
+            <svg class="cube-svg" viewBox="0 0 240 185" aria-label="5粒立體紙箱積木">
+              <!-- 底層 3 個 -->
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="88,72 120,88 88,104 56,88" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+                <polygon points="56,88 88,104 88,138 56,122" fill="#F59E0B" stroke="#92400E" stroke-width="2.5"/>
+                <polygon points="120,88 88,104 88,138 120,122" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+              </g>
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="120,88 152,104 120,120 88,104" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+                <polygon points="88,104 120,120 120,154 88,138" fill="#F59E0B" stroke="#92400E" stroke-width="2.5"/>
+                <polygon points="152,104 120,120 120,154 152,138" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+              </g>
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="152,104 184,120 152,136 120,120" fill="#FDE68A" stroke="#92400E" stroke-width="2.5"/>
+                <polygon points="120,120 152,136 152,170 120,154" fill="#F59E0B" stroke="#92400E" stroke-width="2.5"/>
+                <polygon points="184,120 152,136 152,170 184,154" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+              </g>
+              <!-- 上層疊高 2 個 -->
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="88,38 120,54 88,70 56,54" fill="#FEF08A" stroke="#92400E" stroke-width="2.5"/>
+                <polygon points="56,54 88,70 88,104 56,88" fill="#FBBF24" stroke="#92400E" stroke-width="2.5"/>
+                <polygon points="120,54 88,70 88,104 120,88" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+              </g>
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="120,54 152,70 120,86 88,70" fill="#FEF08A" stroke="#92400E" stroke-width="2.5"/>
+                <polygon points="88,70 120,86 120,120 88,104" fill="#FBBF24" stroke="#92400E" stroke-width="2.5"/>
+                <polygon points="152,70 120,86 120,120 152,104" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+              </g>
+            </svg>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-4',
+        level: 'L2',
+        reportLabel: '一步加減生活聽題應用(6+3)',
+        text: '熊貓郵差朝早拎咗 6 封信，晏晝又拎多 3 封信，一共有幾多封信呀？',
+        speech: '第九題！熊貓郵差朝早拎咗六封信，晏晝又拎多三封信，一共有幾多封信呀？',
+        hint: '點一下畫面上嘅信封逐封數一數，6 封加埋 3 封一共有幾多封呀？',
+        praise: '答得又快又準！6 封加 3 封一共有 9 封信！',
+        options: ['8', '9', '10'],
+        answer: '9',
+        render: function () {
+          const morning = Array.from({ length: 6 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">✉️</span>').join('');
+          const afternoon = Array.from({ length: 3 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">✉️</span>').join('');
+          return `
+            <div class="count-row">
+              <div class="group-row">${morning}</div>
+              <span class="plus-sign">＋</span>
+              <div class="group-row">${afternoon}</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(8點半)',
+        text: '睇下呢個時鐘，依家係幾點呀？',
+        speech: '最後一題喇！睇下呢個時鐘，依家係幾點呀？',
+        hint: '藍色長針指住下面 6 字代表「半」點，紅色短針啱啱過咗 8 字、未到 9 字，係幾點半呀？',
+        praise: '好叻女呀！係 8 點半，冇標籤都睇得咁準確！',
+        options: ['8 點', '8 點半', '9 點半'],
+        answer: '8 點半',
+        render: function () {
+          return `
+            <svg viewBox="0 0 200 200" width="184" height="184" style="display:block;margin:0 auto;" aria-label="8點半時鐘">
+              <circle cx="100" cy="100" r="90" fill="#D1FAE5" stroke="#059669" stroke-width="8"/>
+              <circle cx="100" cy="100" r="80" fill="#FFFFFF" stroke="#6EE7B7" stroke-width="2"/>
+              <text x="100" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">12</text>
+              <text x="135" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">1</text>
+              <text x="160" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">2</text>
+              <text x="170" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">3</text>
+              <text x="160" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">4</text>
+              <text x="135" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">5</text>
+              <text x="100" y="176" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">6</text>
+              <text x="65" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">7</text>
+              <text x="40" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">8</text>
+              <text x="30" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">9</text>
+              <text x="42" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">10</text>
+              <text x="65" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">11</text>
+              <line x1="100" y1="100" x2="100" y2="156" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="57.5" y2="111.4" stroke="#DC2626" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="6" fill="#0F172A"/>
+            </svg>
+          `;
+        }
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 30,
+      theme: '熊貓郵局小信差',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲完成晒十題熊貓郵局小信差大挑戰喇，分類、左邊、跳數、純算式減法、四拍規律、立體紙箱同八點半都好犀利呀！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
