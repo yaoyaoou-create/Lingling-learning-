@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文 AI 課堂 · P.10-15 Day 1《小刺蝟尋寶記》</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #FEF3C7 0%, #FFEDD5 50%, #FDE68A 100%);
+      --ll-card-bg: #FFFDF9;
+      --ll-card-border: #F59E0B;
+      --ll-card-shadow: #D97706;
+      --ll-accent: #D97706;
+      --ll-accent-soft: #FEF3C7;
+      --ll-accent-dark: #B45309;
+    }
+  </style>
+</head>
+<body>
+  <div id="cnApp"></div>
+
+  <script>
+    window.LinglingCnEngine.init({
+      subject: '中文AI課堂',
+      lesson: 'P.10-15 Day 1',
+      title: 'P.10-15 Day 1 · 小刺蝟尋寶記',
+      subtitle: '跟小刺蝟出發尋寶！認識 P.10 家庭成員同「尖尖的、圓圓的」，玩齊五個小任務！',
+      heroEmoji: '🦔',
+      startBtnText: '🦔 開始小刺蝟尋寶課！',
+      backUrl: 'cn-hedgehog.html?v=1',
+      term: 'K2-T1',
+      rate: 0.76,
+      allLearnedWords: [
+        '我','你','爸','媽','哥','姐','朋','友','人','家','庭','子','士','老','師',
+        '眼','耳','口','鼻','手','唱','歌','玩','出','遊','腳','頭','睛','朵','牙','巴',
+        '米','飯','牛','奶','肉','蛋','菜','豆','水','果','香','甜','蜜','糖','紅','白',
+        '蔬','食','物','蝸','翠','綠','新','鮮','羊','花','月',
+        '一','二','三','四','大','小','多','少','上','下','中','不','的','和','高','矮','長',
+        '學','校','室','課','書','圖','畫','愛','好','樂','電','主','禮','耶','穌','快','聖','誕','節','心'
+      ],
+      finishSpeech: '嘩！玲玲完成晒《小刺蝟尋寶記》Day 1 全部五個任務喇，認識咗尖尖的、圓圓的同埋家庭成員，真係超級叻女呀！',
+      stages: [
+        // ==========================================
+        // Stage 1: P.10 生字拆字探索 (CN-MOR-1, L1)
+        // ==========================================
+        {
+          dotLabel: '1.拆字',
+          type: 'split_learn',
+          dim: 'MOR',
+          skill_id: 'CN-MOR-1',
+          level: 'L1',
+          introZh: '第一關：點一點下面嘅字卡，聽下 Anna 老師點樣用小刺蝟故事記住 P.10 詞語！',
+          items: [
+            {
+              word: '尖尖的',
+              emoji: '🦔',
+              parts: '上「小」下「大」＝尖',
+              tip: '上面細細、下面大大，就好似小刺蝟背上尖尖嘅刺！',
+              speech: '尖尖的！上面一個小字，下面一個大字，拼埋就係尖！小刺蝟背上嘅刺係尖尖的！'
+            },
+            {
+              word: '圓圓的',
+              emoji: '⚽',
+              parts: '外「囗」內「員」＝圓',
+              tip: '外框圍住一個圈，好似圓圓嘅蘋果同波波！',
+              speech: '圓圓的！外邊一個大框框住入面個員字，就係圓！小刺蝟搵到嘅蘋果係圓圓的！'
+            },
+            {
+              word: '弟弟',
+              emoji: '👦',
+              parts: '弓起身跑步嘅細佬',
+              tip: '頭頂有兩點好似小蝴蝶結，係屋企年紀細啲嘅男仔！',
+              speech: '弟弟！頭頂兩點好似蝴蝶結，下面弓起身體跑步嘅男仔，就係弟弟！'
+            },
+            {
+              word: '妹妹',
+              emoji: '👧',
+              parts: '左「女」右「未」＝妹',
+              tip: '左邊係女字旁，係屋企年紀細啲嘅女仔！',
+              speech: '妹妹！左邊係女字旁，右邊一個未字，年紀細細嘅女仔就係妹妹！'
+            },
+            {
+              word: '家庭',
+              emoji: '🏡',
+              parts: '屋頂「宀」下住一家人',
+              tip: '爸爸媽媽同屋企人住埋一齊，就係溫暖嘅家庭！',
+              speech: '家庭！家字上面有個屋頂，同爸爸媽媽住埋一齊，就係溫暖嘅家庭！'
+            },
+            {
+              word: '哥哥',
+              emoji: '🧒',
+              parts: '兩個「可」字疊高高',
+              tip: '兩個可字疊高高，高大又照顧我哋嘅哥哥！',
+              speech: '哥哥！兩個可字疊到高一高，就係照顧我哋嘅哥哥！'
+            }
+          ],
+          nextLabel: '記住晒喇，去睇圖開口講！➡️'
+        },
+
+        // ==========================================
+        // Stage 2: 小刺蝟尋寶睇圖開口講 (CN-SEN-1, L1)
+        // ==========================================
+        {
+          dotLabel: '2.睇圖講',
+          type: 'oral_blank',
+          dim: 'SEN',
+          skill_id: 'CN-SEN-1',
+          level: 'L1',
+          stageIntro: '第二關，睇圖開口講句子！睇下小刺蝟搵到啲咩寶藏，自己大聲講出完整句子啦！',
+          tagPrefix: '第 2 關 · 睇圖開口講',
+          bannerText: '睇下下面幅圖，自己大聲講出完整句子！',
+          btnText: '🌟 我已經讀出嚟喇！',
+          items: [
+            {
+              questionSpeech: '第一題：睇下小刺蝟背上嘅刺係點樣嘅呀？大聲講出完整句子啦！',
+              parts: ['小刺蝟背上的刺是', { placeholder: '（點樣嘅？）', answer: '尖尖的' }, '。'],
+              scene: '🦔✨',
+              hint: '提示：摸落去吉吉哋，係點樣嘅呀？',
+              revealBanner: '小刺蝟背上的刺是尖尖的！',
+              revealSpeech: '答得真係好響亮！小刺蝟背上的刺是尖尖的！'
+            },
+            {
+              questionSpeech: '第二題：小刺蝟搵到一個大蘋果，蘋果係點樣嘅呀？大聲講出完整句子啦！',
+              parts: ['小刺蝟找到的蘋果是', { placeholder: '（點樣嘅？）', answer: '圓圓的' }, '。'],
+              scene: '🦔🍎',
+              hint: '提示：似波波咁嘅形狀，係點樣嘅呀？',
+              revealBanner: '小刺蝟找到的蘋果是圓圓的！',
+              revealSpeech: '好叻女呀！小刺蝟找到的蘋果是圓圓的！'
+            },
+            {
+              questionSpeech: '第三題：爸爸媽媽同我哋住埋一齊嘅溫暖地方叫咩呀？大聲講出完整句子啦！',
+              parts: ['我的', { placeholder: '（邊度？）', answer: '家庭' }, '有爸爸和媽媽。'],
+              scene: '🏡👨👩',
+              hint: '提示：一家人住埋一齊嘅溫暖地方！',
+              revealBanner: '我的家庭有爸爸和媽媽！',
+              revealSpeech: '講得超級流利！我的家庭有爸爸和媽媽！'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Stage 3: 無圖盲聽辨詞 (CN-LIS-1 & CN-LIS-2，嚴格零劇透)
+        // ==========================================
+        {
+          dotLabel: '3.盲聽',
+          type: 'listen_pick',
+          stageIntro: '第三關，無圖盲聽大挑戰！留心聽清楚 Anna 老師讀邊個詞語，揀出啱嘅字卡！',
+          questions: [
+            {
+              bannerText: '留心聽下 Anna 老師讀邊個家庭成員，揀出啱嘅字卡！',
+              speech: '第一題：請你搵出「弟弟」呢個詞語！',
+              sceneEmoji: '👂',
+              options: ['弟弟', '哥哥', '爸爸'],
+              answer: '弟弟',
+              hint: '再留心聽一次老師讀邊個家庭成員，試吓隔離嗰張字卡！',
+              praise: '答啱咗！係「弟弟」，好叻女呀！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-1',
+              level: 'L1'
+            },
+            {
+              bannerText: 'L2 進階挑戰！留心聽下老師讀邊個形容詞，揀出啱嘅字卡！',
+              speech: '第二題：請你搵出「尖尖的」呢個詞語！',
+              sceneEmoji: '🦔',
+              options: ['尖尖的', '圓圓的', '高高的', '長長的'],
+              answer: '尖尖的',
+              hint: '諗下小刺蝟背上嘅刺係點樣形狀，上細下大，再聽多一次！',
+              praise: '好犀利呀！係「尖尖的」！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            },
+            {
+              bannerText: '留心聽下 Anna 老師讀邊個家庭成員，揀出啱嘅字卡！',
+              speech: '第三題：請你搵出「妹妹」呢個詞語！',
+              sceneEmoji: '👂',
+              options: ['妹妹', '姐姐', '媽媽'],
+              answer: '妹妹',
+              hint: '左邊係女字旁，再留心聽多一次老師嘅讀音！',
+              praise: '啱晒！係「妹妹」，反應超快！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-1',
+              level: 'L1'
+            },
+            {
+              bannerText: 'L2 進階挑戰！留心聽下老師讀邊個形容詞，揀出啱嘅字卡！',
+              speech: '第四題：請你搵出「圓圓的」呢個詞語！',
+              sceneEmoji: '🍎',
+              options: ['圓圓的', '尖尖的', '甜甜的', '香香的'],
+              answer: '圓圓的',
+              hint: '諗下蘋果同波波嘅形狀，外框四四方方圍住入面，再聽一次！',
+              praise: '全對通關！係「圓圓的」！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Stage 4: 家庭構詞小火車 (CN-MOR-2 & CN-MOR-3)
+        // ==========================================
+        {
+          dotLabel: '4.火車',
+          type: 'word_train',
+          stageIntro: '第四關，構詞小火車出發喇！幫車頭搵返啱嘅好朋友車廂，拼成一個完整詞語！',
+          questions: [
+            {
+              fixed: '家',
+              blankPos: 'second',
+              answer: '庭',
+              fullWord: '家庭',
+              options: ['庭', '人', '子', '門'],
+              bannerText: '幫「家」字搵返啱嘅好朋友車廂，拼成一個完整詞語！',
+              speech: '第一題：請幫「家」字搵佢嘅好朋友，拼成「家庭」！',
+              praise: '嘟嘟！拼成咗「家庭」，好溫暖呀！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-2',
+              level: 'L1'
+            },
+            {
+              fixed: '弟',
+              blankPos: 'second',
+              answer: '弟',
+              fullWord: '弟弟',
+              options: ['弟', '哥', '妹', '姐'],
+              bannerText: '幫「弟」字搵返啱嘅好朋友車廂，拼成家庭成員詞語！',
+              speech: '第二題：請幫「弟」字搵佢嘅好朋友，拼成「弟弟」！',
+              praise: '好叻女！拼成咗「弟弟」！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-2',
+              level: 'L1'
+            },
+            {
+              fixed: '妹',
+              blankPos: 'second',
+              answer: '妹',
+              fullWord: '妹妹',
+              options: ['妹', '姐', '媽', '爸'],
+              bannerText: '幫「妹」字搵返啱嘅好朋友車廂，拼成家庭成員詞語！',
+              speech: '第三題：請幫「妹」字搵佢嘅好朋友，拼成「妹妹」！',
+              praise: '啱晒！拼成咗「妹妹」！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-2',
+              level: 'L1'
+            },
+            {
+              fixed: '光',
+              blankPos: 'first',
+              answer: '月',
+              fullWord: '月光',
+              options: ['月', '日', '四', '大'],
+              bannerText: 'L2 跨單元小火車！邊個字放喺「光」字前面，拼成夜晚亮晶晶嘅詞語？',
+              speech: '第四題：跨單元挑戰！邊個字放喺「光」字前面，可以拼成「月光」？',
+              praise: '嘟嘟！火車滿分通關，拼成咗「月光」！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Stage 5: 靜音紅圈認字方格牆 (CN-REC-2, L1，絕對靜音點擊)
+        // ==========================================
+        {
+          dotLabel: '5.紅圈',
+          type: 'red_circle',
+          dim: 'REC',
+          skill_id: 'CN-REC-2',
+          level: 'L1',
+          introZh: '最後一關：靜音紅圈認字牆！睇下字牆入面邊啲字你認得，自己大聲讀出嚟再點佢畫個紅圈！',
+          chars: [
+            '家', '庭', '爸', '媽',
+            '哥', '姐', '弟', '妹',
+            '尖', '圓', '的', '我',
+            '大', '小', '四', '月'
+          ],
+          nextLabel: '🏆 圈好晒，完成今日小刺蝟中文課！'
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
