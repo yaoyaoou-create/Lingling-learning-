@@ -93,7 +93,8 @@
         existing.addEventListener("load", runReward);
       } else {
         var sc = document.createElement("script");
-        sc.src = "sticker-engine.js?v=2";
+        var dayTag = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+        sc.src = "sticker-engine.js?v=4&d=" + dayTag;
         sc.onload = runReward;
         document.body.appendChild(sc);
       }
