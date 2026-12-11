@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 31 · ✈️ 樹熊機場小機長 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=1"></script>
+  <style>
+    /* ✈️ 樹熊機場小機長主題變數（晴空航藍／雲朵暖陽） */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #EFF6FF 0%, #F0F9FF 50%, #FEFCE8 100%);
+      --ll-card-border: #60A5FA;
+      --ll-card-shadow: #2563EB;
+      --ll-accent: #2563EB;
+      --ll-accent-soft: #DBEAFE;
+      --ll-accent-dark: #1E40AF;
+    }
+
+    .start-inner,
+    .quiz-inner,
+    .result-inner {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 算式標題徽章 */
+    .eq-badge {
+      display: inline-block;
+      background: #FFFBEB;
+      border: 3px solid #F59E0B;
+      color: #B45309;
+      font-size: 1.7rem;
+      font-weight: 900;
+      padding: 6px 24px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* 分類配對四格圖示（LOG-2） */
+    .classify-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .classify-card {
+      min-width: 104px;
+      padding: 12px 10px;
+      background: #FFFFFF;
+      border: 3px solid #93C5FD;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-sizing: border-box;
+    }
+
+    .classify-emoji {
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+
+    .classify-name {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 左右方位雙色導引提示牌（SPA-1 · 一致白底卡片） */
+    .dir-guide {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 10px;
+      gap: 12px;
+      box-sizing: border-box;
+    }
+
+    .dir-pill {
+      font-size: 0.98rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .dir-pill.left { background: #3B82F6; }
+    .dir-pill.right { background: #EC4899; }
+
+    .dir-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    .dir-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      font-size: 3.3rem;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+
+    .dir-label {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 單雙數配對辨識三組卡片（NUM-3） */
+    .parity-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .parity-card {
+      flex: 1 1 132px;
+      max-width: 176px;
+      background: #FFFFFF;
+      border: 3px solid #93C5FD;
+      border-radius: 20px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+
+    .parity-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #1E40AF;
+      background: #DBEAFE;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .parity-pairs {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .pair-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 靜音點數物件 */
+    .count-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tap-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      font-size: 2rem;
+      background: #FFFFFF;
+      border: 3px solid #93C5FD;
+      border-radius: 15px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      box-sizing: border-box;
+    }
+
+    .tap-item.compact {
+      width: 44px;
+      height: 44px;
+      font-size: 1.65rem;
+      border-radius: 12px;
+    }
+
+    .tap-item.lit {
+      background: #FEF08A;
+      border-color: #F59E0B;
+      transform: scale(1.06);
+    }
+
+    .tap-item.gone {
+      opacity: 0.42;
+      background: #F1F5F9;
+      border-color: #CBD5E1;
+      pointer-events: none;
+    }
+
+    .tap-item.gone::after {
+      content: "";
+      position: absolute;
+      width: 82%;
+      height: 5px;
+      background: #EF4444;
+      border-radius: 999px;
+      transform: rotate(-28deg);
+    }
+
+    /* 純算式情境圖卡（Q4 ADD-2 & Q6 SUB-1） */
+    .scene-card {
+      width: 100%;
+      max-width: 320px;
+      background: #FFFFFF;
+      border: 3px solid #93C5FD;
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .scene-icons {
+      font-size: 3.1rem;
+      line-height: 1.1;
+      letter-spacing: 6px;
+    }
+
+    /* 十位與個位實物糖果盒（Q7 NUM-4） */
+    .ten-boxes-row {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 14px;
+      box-sizing: border-box;
+    }
+
+    .candy-box {
+      flex: 1 1 200px;
+      background: #FFFFFF;
+      border: 3px solid #93C5FD;
+      border-radius: 20px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+
+    .candy-box-label {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #1E40AF;
+      background: #DBEAFE;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .candy-grid-ten {
+      display: grid;
+      grid-template-columns: repeat(5, 42px);
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .candy-grid-ones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 94px;
+    }
+
+    /* 純淨無分組框、無虛線橫排規律（LOG-3 ABCD） */
+    .plain-pattern-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+    }
+
+    .plain-pattern-item {
+      font-size: 2.1rem;
+      line-height: 1.1;
+    }
+
+    .plain-pattern-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #B45309;
+      background: #FEF3C7;
+      border-radius: 12px;
+    }
+
+    /* 立體貨箱積木（SPA-3） */
+    .cube-svg {
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .cube-unit {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .cube-unit.lit {
+      filter: drop-shadow(0 0 8px #F59E0B) brightness(1.12);
+    }
+  </style>
+</head>
+<body class="ll-math">
+  <nav class="top-nav">
+    <div class="top-row">
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回樂園</a>
+      <h1 class="page-title">✈️ Maths Day 31 · 樹熊機場小機長</h1>
+    </div>
+    <div id="stepDots" class="step-dots"></div>
+  </nav>
+
+  <section id="startScreen" class="stage-card">
+    <div class="start-inner">
+      <div class="hero-badge">🐨✈️</div>
+      <h2 class="hero-title">Maths Day 31 · 樹熊機場小機長</h2>
+      <p class="hero-sub">今日同樹熊小機長一齊準備起飛！完成分類、右邊方位、單雙數辨識、純算式加減、四拍規律、立體貨箱同半點鐘面 10 關任務！</p>
+      <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始起飛！</button>
+    </div>
+  </section>
+
+  <section id="quizSection" class="stage-card" style="display:none;">
+    <div class="quiz-inner">
+      <div id="feedbackSlot"></div>
+      <div class="q-header">
+        <h2 id="qText" class="q-text"></h2>
+        <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+      </div>
+      <div id="visualBox" class="visual-box"></div>
+      <div id="optionsGrid" class="options-grid"></div>
+    </div>
+  </section>
+
+  <section id="resultCard" class="stage-card" style="display:none;">
+    <div class="result-inner">
+      <div class="hero-badge">🏆</div>
+      <h2 class="hero-title">好叻女呀！樹熊機場起飛任務圓滿完成！</h2>
+      <p class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</p>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>題號</th>
+            <th>能力項目</th>
+            <th>表現</th>
+            <th>耗時</th>
+          </tr>
+        </thead>
+        <tbody id="reportTbody"></tbody>
+      </table>
+      <button type="button" id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+    </div>
+  </section>
+
+  <script>
+    const quizData = [
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-2',
+        level: 'L1',
+        reportLabel: '分類與配對(唔同類)',
+        text: '睇下下面四樣嘢，邊一樣同其他三個唔同類呀？',
+        speech: '第一題！睇下畫面上四樣嘢，邊一樣同其他三個唔同類呀？',
+        hint: '飛機、行李箱同登機證都係搭飛機用嘅嘢，邊一樣係可以食落肚嘅生果呢？',
+        praise: '一眼就睇到！士多啤梨係生果，同其他三樣機場嘢唔同類！',
+        options: ['✈️ 飛機', '🧳 行李箱', '🍓 士多啤梨'],
+        answer: '🍓 士多啤梨',
+        render: function () {
+          return `
+            <div class="classify-row">
+              <div class="classify-card"><span class="classify-emoji">✈️</span><span class="classify-name">飛機</span></div>
+              <div class="classify-card"><span class="classify-emoji">🧳</span><span class="classify-name">行李箱</span></div>
+              <div class="classify-card"><span class="classify-emoji">🎫</span><span class="classify-name">登機證</span></div>
+              <div class="classify-card"><span class="classify-emoji">🍓</span><span class="classify-name">士多啤梨</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(右邊)',
+        text: '邊一樣喺「右邊」呀？',
+        speech: '第二題！邊一樣喺右邊呀？',
+        hint: '望一望上面粉紅色右手箭頭「👉 右邊」指住嗰一邊，係護照定係機長帽呀？',
+        praise: '答啱晒！機長帽就喺右邊，左右方位好清晰！',
+        options: ['🛂 護照', '🧢 機長帽'],
+        answer: '🧢 機長帽',
+        render: function () {
+          return `
+            <div class="dir-guide">
+              <span class="dir-pill left">👈 左邊</span>
+              <span class="dir-pill right">👉 右邊</span>
+            </div>
+            <div class="dir-row">
+              <div class="dir-card"><span>🛂</span><span class="dir-label">護照</span></div>
+              <div class="dir-card"><span>🧢</span><span class="dir-label">機長帽</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-3',
+        level: 'L2',
+        reportLabel: '單雙數配對辨識(單數5)',
+        text: '睇下下面三組物件，邊一組嘅數量係「單數」呀？',
+        speech: '第三題！睇下下面三組物件，邊一組嘅數量係單數呀？',
+        hint: '試下兩個兩個咁配成一對，配完之後仲多咗一個孤零零無伴嗰組就係單數，睇下係機師鞋、行李牌定行李箱呀？',
+        praise: '超犀利呀！行李牌有 5 個，兩個兩個配對完仲多咗 1 個，所以係單數！',
+        options: ['👟 機師鞋', '🏷️ 行李牌', '🧳 行李箱'],
+        answer: '🏷️ 行李牌',
+        render: function () {
+          const item = (emoji) => `<span class="tap-item compact" onclick="toggleBlockLit(this)">${emoji}</span>`;
+          return `
+            <div class="parity-row">
+              <div class="parity-card">
+                <span class="parity-title">機師鞋</span>
+                <div class="parity-pairs">
+                  <div class="pair-row">${item('👟')}${item('👟')}</div>
+                  <div class="pair-row">${item('👟')}${item('👟')}</div>
+                </div>
+              </div>
+              <div class="parity-card">
+                <span class="parity-title">行李牌</span>
+                <div class="parity-pairs">
+                  <div class="pair-row">${item('🏷️')}${item('🏷️')}</div>
+                  <div class="pair-row">${item('🏷️')}${item('🏷️')}</div>
+                  <div class="pair-row">${item('🏷️')}</div>
+                </div>
+              </div>
+              <div class="parity-card">
+                <span class="parity-title">行李箱</span>
+                <div class="parity-pairs">
+                  <div class="pair-row">${item('🧳')}${item('🧳')}</div>
+                  <div class="pair-row">${item('🧳')}${item('🧳')}</div>
+                  <div class="pair-row">${item('🧳')}${item('🧳')}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-2',
+        level: 'L1',
+        reportLabel: '10以內基礎加法(5+3純算式)',
+        text: '5 加 3 等於幾多呀？',
+        speech: '第四題！五加三等於幾多呀？',
+        hint: '心入面記住 5，再伸出 3 隻手指接著數上去：6、7、8，係幾多呀？',
+        praise: '好叻女呀！冇實物都自己計到 5 加 3 等於 8！',
+        options: ['7', '8', '9'],
+        answer: '8',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🐨✈️</div>
+              <div class="eq-badge" style="margin-bottom:0;">5 + 3 = ?</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-3',
+        level: 'L2',
+        reportLabel: '進階序列(ABCD四拍規律)',
+        text: '睇下呢排圖案，問號應該係咩呀？',
+        speech: '第五題！睇下呢排圖案，問號應該係咩呀？',
+        hint: '四個一組跟住排：飛機、太陽、行李箱、大樹！飛機、太陽之後輪到邊個呀？',
+        praise: '觀察力超強！四拍規律問號就係行李箱！',
+        options: ['✈️', '🧳', '🌳'],
+        answer: '🧳',
+        render: function () {
+          return `
+            <div class="plain-pattern-row">
+              <span class="plain-pattern-item">✈️</span>
+              <span class="plain-pattern-item">🌞</span>
+              <span class="plain-pattern-item">🧳</span>
+              <span class="plain-pattern-item">🌳</span>
+              <span class="plain-pattern-item">✈️</span>
+              <span class="plain-pattern-item">🌞</span>
+              <span class="plain-pattern-item">🧳</span>
+              <span class="plain-pattern-item">🌳</span>
+              <span class="plain-pattern-item">✈️</span>
+              <span class="plain-pattern-item">🌞</span>
+              <span class="plain-pattern-q">?</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(8-3純算式)',
+        text: '8 減 3 等於幾多呀？',
+        speech: '第六題！八減三等於幾多呀？',
+        hint: '可以伸出 8 隻手指，收埋其中 3 隻，數下仲剩幾多隻手指呀？',
+        praise: '好犀利呀！8 減 3 等於 5，純算式減法越計越叻！',
+        options: ['4', '5', '6'],
+        answer: '5',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🛫🎫</div>
+              <div class="eq-badge" style="margin-bottom:0;">8 - 3 = ?</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(10與3合13)',
+        text: '第一盒有 10 粒糖果，第二盒有 3 粒，咁一共有幾多粒糖果呀？',
+        speech: '第七題！第一盒有十粒糖果，第二盒有三粒，咁一共有幾多粒糖果呀？',
+        hint: '第一盒有 10 粒，再逐粒點第二盒嗰 3 粒糖果接著數：11、12、13！',
+        praise: '答得又快又準！10 粒加埋 3 粒一共有 13 粒糖果！',
+        options: ['12', '13', '14'],
+        answer: '13',
+        render: function () {
+          const tenCandies = Array.from({ length: 10 }, () => '<span class="tap-item compact" onclick="toggleBlockLit(this)">🍬</span>').join('');
+          const threeCandies = Array.from({ length: 3 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">🍬</span>').join('');
+          return `
+            <div class="ten-boxes-row">
+              <div class="candy-box">
+                <span class="candy-box-label">第一盒</span>
+                <div class="candy-grid-ten">${tenCandies}</div>
+              </div>
+              <div class="candy-box">
+                <span class="candy-box-label">第二盒</span>
+                <div class="candy-grid-ones">${threeCandies}</div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-3',
+        level: 'L2',
+        reportLabel: '立體積木計數(6粒貨箱)',
+        text: '數下呢堆貨箱一共有幾多個呀？',
+        speech: '第八題！數下呢堆貨箱一共有幾多個呀？',
+        hint: '最底一排有 3 個貨箱，中間疊住 2 個，最頂仲有 1 個，逐個點一下數清楚呀！',
+        praise: '空間感滿分！3 個加 2 個再加 1 個，一共有 6 個立體貨箱！',
+        options: ['5', '6', '7'],
+        answer: '6',
+        render: function () {
+          return `
+            <svg class="cube-svg" viewBox="0 0 240 200" aria-label="6粒立體貨箱積木">
+              <!-- 底層 3 個 -->
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="88,86 120,102 88,118 56,102" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="56,102 88,118 88,152 56,136" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="120,102 88,118 88,152 120,136" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="120,102 152,118 120,134 88,118" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="88,118 120,134 120,168 88,152" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="152,118 120,134 120,168 152,152" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="152,118 184,134 152,150 120,134" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="120,134 152,150 152,184 120,168" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="184,134 152,150 152,184 184,168" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+              <!-- 中層 2 個 -->
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="88,52 120,68 88,84 56,68" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="56,68 88,84 88,118 56,102" fill="#7DD3FC" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="120,68 88,84 88,118 120,102" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="120,68 152,84 120,100 88,84" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="88,84 120,100 120,134 88,118" fill="#7DD3FC" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="152,84 120,100 120,134 152,118" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+              <!-- 頂層 1 個 -->
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="88,18 120,34 88,50 56,34" fill="#FEF08A" stroke="#B45309" stroke-width="2.5"/>
+                <polygon points="56,34 88,50 88,84 56,68" fill="#FBBF24" stroke="#B45309" stroke-width="2.5"/>
+                <polygon points="120,34 88,50 88,84 120,68" fill="#D97706" stroke="#B45309" stroke-width="2.5"/>
+              </g>
+            </svg>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-4',
+        level: 'L2',
+        reportLabel: '一步加減生活聽題應用(7-4)',
+        text: '機場本來有 7 件行李，搬咗 4 件上飛機，仲剩幾多件行李呀？',
+        speech: '第九題！機場本來有七件行李，搬咗四件上飛機，仲剩幾多件行李呀？',
+        hint: '點一下畫面上仲未搬走嘅行李箱，數下仲剩幾多件呀？',
+        praise: '好棒呀！7 件減去 4 件，仲剩 3 件行李！',
+        options: ['2', '3', '4'],
+        answer: '3',
+        render: function () {
+          const leftItems = Array.from({ length: 3 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">🧳</span>').join('');
+          const goneItems = Array.from({ length: 4 }, () => '<span class="tap-item gone">🧳</span>').join('');
+          return `
+            <div class="count-row">
+              ${leftItems}${goneItems}
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(4點半)',
+        text: '睇下呢個時鐘，依家係幾點呀？',
+        speech: '最後一題喇！睇下呢個時鐘，依家係幾點呀？',
+        hint: '藍色長針指住下面 6 字代表「半」點，紅色短針啱啱過咗 4 字、未到 5 字，係幾點半呀？',
+        praise: '超級叻女！係 4 點半，半點鐘面完全難你唔到！',
+        options: ['3 點半', '4 點半', '5 點半'],
+        answer: '4 點半',
+        render: function () {
+          return `
+            <svg viewBox="0 0 200 200" width="184" height="184" style="display:block;margin:0 auto;" aria-label="4點半時鐘">
+              <circle cx="100" cy="100" r="90" fill="#DBEAFE" stroke="#2563EB" stroke-width="8"/>
+              <circle cx="100" cy="100" r="80" fill="#FFFFFF" stroke="#93C5FD" stroke-width="2"/>
+              <text x="100" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">12</text>
+              <text x="135" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">1</text>
+              <text x="160" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">2</text>
+              <text x="170" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">3</text>
+              <text x="160" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">4</text>
+              <text x="135" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">5</text>
+              <text x="100" y="176" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">6</text>
+              <text x="65" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">7</text>
+              <text x="40" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">8</text>
+              <text x="30" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">9</text>
+              <text x="42" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">10</text>
+              <text x="65" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">11</text>
+              <line x1="100" y1="100" x2="100" y2="156" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="131.1" y2="131.1" stroke="#DC2626" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="6" fill="#0F172A"/>
+            </svg>
+          `;
+        }
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 31,
+      theme: '樹熊機場小機長',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲完成晒十題樹熊機場小機長大挑戰喇，分類、右邊方位、單雙數、純算式加減、四拍規律、立體貨箱同四點半都好犀利呀！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
