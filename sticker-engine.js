@@ -70,6 +70,52 @@
         { id: "mystery-9", subject: "mystery", label: "彩虹庫洛米", img: "stickers/mystery-9.png" },
         { id: "mystery-10", subject: "mystery", label: "閃耀女王庫洛米", img: "stickers/mystery-10.png" }
       ]
+    },
+    {
+      id: "s2",
+      title: "第 2 季",
+      subtitle: "童話夢幻季",
+      folder: "stickers/s2",
+      themes: {
+        cn: { name: "中文", themeName: "Hello Kitty", icon: "🎀", color: "#E11D48", bg: "#FFE4E6", border: "#FDA4AF" },
+        en: { name: "英文", themeName: "美樂蒂", icon: "🌸", color: "#DB2777", bg: "#FCE7F3", border: "#F9A8D4" },
+        math: { name: "數學", themeName: "夢幻獨角獸", icon: "🦄", color: "#7C3AED", bg: "#F3E8FF", border: "#C4B5FD" }
+      },
+      stickers: [
+        // 中文：Hello Kitty (10)
+        { id: "cn-s2-1", subject: "cn", label: "睇書凱蒂貓", img: "stickers/s2/cn-1.png" },
+        { id: "cn-s2-2", subject: "cn", label: "士多啤梨凱蒂貓", img: "stickers/s2/cn-2.png" },
+        { id: "cn-s2-3", subject: "cn", label: "寫字凱蒂貓", img: "stickers/s2/cn-3.png" },
+        { id: "cn-s2-4", subject: "cn", label: "氣球凱蒂貓", img: "stickers/s2/cn-4.png" },
+        { id: "cn-s2-5", subject: "cn", label: "蛋糕凱蒂貓", img: "stickers/s2/cn-5.png" },
+        { id: "cn-s2-6", subject: "cn", label: "唱歌凱蒂貓", img: "stickers/s2/cn-6.png" },
+        { id: "cn-s2-7", subject: "cn", label: "雪糕凱蒂貓", img: "stickers/s2/cn-7.png" },
+        { id: "cn-s2-8", subject: "cn", label: "彩虹凱蒂貓", img: "stickers/s2/cn-8.png" },
+        { id: "cn-s2-9", subject: "cn", label: "畫畫凱蒂貓", img: "stickers/s2/cn-9.png" },
+        { id: "cn-s2-10", subject: "cn", label: "皇冠公主凱蒂貓", img: "stickers/s2/cn-10.png" },
+        // 英文：美樂蒂 Melody (10)
+        { id: "en-s2-1", subject: "en", label: "花花美樂蒂", img: "stickers/s2/en-1.png" },
+        { id: "en-s2-2", subject: "en", label: "睇書美樂蒂", img: "stickers/s2/en-2.png" },
+        { id: "en-s2-3", subject: "en", label: "冬甩美樂蒂", img: "stickers/s2/en-3.png" },
+        { id: "en-s2-4", subject: "en", label: "愛心美樂蒂", img: "stickers/s2/en-4.png" },
+        { id: "en-s2-5", subject: "en", label: "彈結他美樂蒂", img: "stickers/s2/en-5.png" },
+        { id: "en-s2-6", subject: "en", label: "氣球美樂蒂", img: "stickers/s2/en-6.png" },
+        { id: "en-s2-7", subject: "en", label: "雪糕美樂蒂", img: "stickers/s2/en-7.png" },
+        { id: "en-s2-8", subject: "en", label: "茶會美樂蒂", img: "stickers/s2/en-8.png" },
+        { id: "en-s2-9", subject: "en", label: "彩虹美樂蒂", img: "stickers/s2/en-9.png" },
+        { id: "en-s2-10", subject: "en", label: "皇冠公主美樂蒂", img: "stickers/s2/en-10.png" },
+        // 數學：夢幻獨角獸 (10)
+        { id: "math-s2-1", subject: "math", label: "飛天獨角獸", img: "stickers/s2/math-1.png" },
+        { id: "math-s2-2", subject: "math", label: "星星獨角獸", img: "stickers/s2/math-2.png" },
+        { id: "math-s2-3", subject: "math", label: "彩虹獨角獸", img: "stickers/s2/math-3.png" },
+        { id: "math-s2-4", subject: "math", label: "雪糕獨角獸", img: "stickers/s2/math-4.png" },
+        { id: "math-s2-5", subject: "math", label: "數數獨角獸", img: "stickers/s2/math-5.png" },
+        { id: "math-s2-6", subject: "math", label: "雲朵獨角獸", img: "stickers/s2/math-6.png" },
+        { id: "math-s2-7", subject: "math", label: "月亮獨角獸", img: "stickers/s2/math-7.png" },
+        { id: "math-s2-8", subject: "math", label: "氣球獨角獸", img: "stickers/s2/math-8.png" },
+        { id: "math-s2-9", subject: "math", label: "蛋糕獨角獸", img: "stickers/s2/math-9.png" },
+        { id: "math-s2-10", subject: "math", label: "皇冠公主獨角獸", img: "stickers/s2/math-10.png" }
+      ]
     }
   ];
 
@@ -423,7 +469,7 @@
       triggerWish ? '<div class="ll-st-bonus" style="background:#FCE7F3;color:#BE185D;border-color:#F9A8D4;">🎟️ 嘩！' + subjTheme.name + ' 儲滿 10 張啦！仲有一張「魔法許願券」等緊你！</div>' : '',
       '  <div class="ll-st-btns">',
       '    <button type="button" id="ll-st-ok-btn" class="ll-st-btn ll-st-btn-primary">' + (triggerWish ? '🎟️ 即刻拆開魔法許願券！' : '✨ 貼落貼紙簿！') + '</button>',
-      '    <a href="stickers.html?v=3" class="ll-st-btn ll-st-btn-secondary">📖 去睇我的魔法貼紙圖鑑</a>',
+      '    <a href="stickers.html?v=4" class="ll-st-btn ll-st-btn-secondary">📖 去睇我的魔法貼紙圖鑑</a>',
       '  </div>',
       '</div>'
     ].join("");
@@ -674,7 +720,7 @@
   }
 
   window.StickerEngine = {
-    version: "3.0",
+    version: "3.1",
     SEASONS: SEASONS,
     WISH_PRESETS: WISH_PRESETS,
     SUBJECT_LABELS: SUBJECT_LABELS,

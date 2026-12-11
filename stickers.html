@@ -485,12 +485,33 @@
     </div>
   </div>
 
-  <script src="sticker-engine.js?v=3"></script>
+  <script src="sticker-engine.js?v=4"></script>
   <script>
     (function () {
       var SE = window.StickerEngine;
       var currentSeasonId = SE.SEASONS[0].id;
+      var userPickedSeason = false;
       var currentTab = "cn";
+
+      // 若舊季三科普通貼紙已儲滿且有新一季，自動預設跳至最新一季（頂部仍可隨時切換返第 1 季）
+      function autoSelectLatestSeasonIfReady(state) {
+        if (userPickedSeason || SE.SEASONS.length <= 1) return;
+        var firstId = SE.SEASONS[0].id;
+        var s1NormalDone = ["cn", "en", "math"].every(function (subj) {
+          return SE.isSubjectCompleteInSeason(state, firstId, subj);
+        });
+        if (s1NormalDone) {
+          currentSeasonId = SE.SEASONS[SE.SEASONS.length - 1].id;
+        }
+      }
+
+      function getAvailableTabs(season) {
+        var order = ["cn", "en", "math", "mystery"];
+        return order.filter(function (code) {
+          if (!season.themes || !season.themes[code]) return false;
+          return season.stickers.some(function (s) { return s.subject === code; });
+        });
+      }
 
       function updateCloudPill(isCloud) {
         var pill = document.getElementById("pill-cloud");
@@ -505,6 +526,7 @@
 
       function renderAll() {
         var state = SE.getState();
+        autoSelectLatestSeasonIfReady(state);
         var season = SE.getSeasonById(currentSeasonId);
 
         // 1. 進度總數
@@ -526,13 +548,14 @@
           var active = s.id === currentSeasonId ? " active" : "";
           var full = SE.isSeasonComplete(state, s.id);
           return '<button type="button" class="season-btn' + active + '" data-season="' + s.id + '">' +
-            '📖 ' + s.title +
+            '📖 ' + s.title + (s.subtitle ? ' · ' + s.subtitle : '') +
             (full ? ' <span class="crown-tag">👑 已集滿</span>' : '') +
             '</button>';
         }).join("");
 
         seasonBar.querySelectorAll(".season-btn").forEach(function (btn) {
           btn.addEventListener("click", function () {
+            userPickedSeason = true;
             currentSeasonId = this.getAttribute("data-season");
             renderAll();
           });
@@ -573,10 +596,17 @@
           dot.classList.remove("show");
         }
 
-        // 6. 四大分頁按鈕
+        // 6. 動態分頁按鈕（無神秘盲盒嘅季度自動只顯示 3 分頁並安全重置 currentTab）
         var tabsBar = document.getElementById("tabs-bar");
-        var order = ["cn", "en", "math", "mystery"];
-        tabsBar.innerHTML = order.map(function (code) {
+        var availableTabs = getAvailableTabs(season);
+        if (availableTabs.indexOf(currentTab) === -1) {
+          currentTab = availableTabs[0] || "cn";
+        }
+        tabsBar.style.gridTemplateColumns = window.innerWidth <= 600
+          ? "repeat(" + Math.min(2, availableTabs.length) + ", 1fr)"
+          : "repeat(" + availableTabs.length + ", 1fr)";
+
+        tabsBar.innerHTML = availableTabs.map(function (code) {
           var t = season.themes[code];
           var items = season.stickers.filter(function (s) { return s.subject === code; });
           var done = items.filter(function (s) { return state.unlocked.indexOf(s.id) !== -1; }).length;
@@ -598,8 +628,10 @@
           });
         });
 
-        // 7. 貼紙相簿格仔
-        var activeTheme = season.themes[currentTab];
+        // 7. 貼紙相簿格仔（防空保護）
+        var activeTheme = (season.themes && season.themes[currentTab]) || {
+          icon: "✨", name: "貼紙", themeName: "", color: "#334155", border: "#E2E8F0"
+        };
         var board = document.getElementById("album-board");
         board.style.borderColor = activeTheme.border;
         var titleEl = document.getElementById("album-theme-title");
