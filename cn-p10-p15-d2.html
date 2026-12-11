@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文 AI 課堂 · P.10-15 Day 2《句式與家庭分享》</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #FEF3C7 0%, #FFEDD5 50%, #FDE68A 100%);
+      --ll-card-bg: #FFFDF9;
+      --ll-card-border: #F59E0B;
+      --ll-card-shadow: #D97706;
+      --ll-accent: #D97706;
+      --ll-accent-soft: #FEF3C7;
+      --ll-accent-dark: #B45309;
+    }
+
+    /* Stage 2 睇圖講句：照片組圖樣式 */
+    .oral-photo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .oral-photo-card {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      border: 4px solid #F59E0B;
+      background: #FFFBEB;
+      box-shadow: 0 5px 0 #D97706;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+    }
+    .oral-photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .oral-plus {
+      font-size: 28px;
+      font-weight: 900;
+      color: #D97706;
+    }
+    .oral-action-badge {
+      min-width: 96px;
+      height: 96px;
+      padding: 0 12px;
+      border-radius: 22px;
+      border: 4px solid #FDBA74;
+      background: #FFF7ED;
+      box-shadow: 0 5px 0 #F97316;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 44px;
+    }
+
+    /* Stage 3 P.12 親子繪畫分享：家庭畫板樣式 */
+    .fam-stage-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .fam-house-frame {
+      width: 100%;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 4px solid #F59E0B;
+      border-radius: 28px;
+      padding: 14px 14px 16px;
+      box-shadow: 0 7px 0 #D97706;
+    }
+    .fam-house-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .fam-home-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      border: 3px solid #F59E0B;
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .fam-home-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fam-house-title {
+      font-size: 20px;
+      font-weight: 900;
+      color: #92400E;
+    }
+    .fam-canvas {
+      min-height: 124px;
+      background: #FFFFFF;
+      border: 3px dashed #FBBF24;
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .fam-empty-tip {
+      font-size: 16px;
+      font-weight: 800;
+      color: #B45309;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .fam-placed-card {
+      width: 82px;
+      background: #FFFDF9;
+      border: 3px solid #F59E0B;
+      border-radius: 18px;
+      padding: 6px 6px 5px;
+      box-shadow: 0 4px 0 #D97706;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .fam-placed-card:active {
+      transform: scale(0.95);
+    }
+    .fam-placed-photo {
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FEF3C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+    .fam-placed-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fam-placed-label {
+      font-size: 14px;
+      font-weight: 900;
+      color: #92400E;
+    }
+    .fam-sentence-bar {
+      width: 100%;
+      background: #FFFFFF;
+      border: 4px solid #34D399;
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: 0 5px 0 #10B981;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .fam-sentence-text {
+      font-size: 22px;
+      font-weight: 900;
+      color: #065F46;
+      line-height: 1.4;
+      flex: 1;
+      min-width: 190px;
+    }
+    .fam-listen-btn {
+      border: 3px solid #6EE7B7;
+      background: #ECFDF5;
+      color: #047857;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #10B981;
+      flex-shrink: 0;
+    }
+    .fam-listen-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #10B981;
+    }
+    .fam-picker-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .fam-pick-btn {
+      background: #FFFFFF;
+      border: 3px solid #FDBA74;
+      border-radius: 20px;
+      padding: 8px 6px;
+      box-shadow: 0 4px 0 #FB923C;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .fam-pick-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #FB923C;
+    }
+    .fam-pick-btn.selected {
+      background: #FEF3C7;
+      border-color: #D97706;
+      box-shadow: 0 4px 0 #B45309;
+    }
+    .fam-pick-photo {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFF7ED;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+    .fam-pick-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .fam-pick-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #78350F;
+    }
+    .fam-pick-state {
+      font-size: 12px;
+      font-weight: 800;
+      color: #D97706;
+    }
+    .fam-done-btn {
+      width: 100%;
+      max-width: 420px;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 22px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #F59E0B 0%, #D97706 100%);
+      box-shadow: 0 6px 0 #B45309;
+      cursor: pointer;
+    }
+    .fam-done-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: 0 3px 0 #9CA3AF;
+      background: #9CA3AF;
+    }
+    .fam-done-btn:not(:disabled):active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #B45309;
+    }
+    @media (max-width: 520px) {
+      .fam-picker-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .fam-sentence-text {
+        font-size: 19px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="cnApp"></div>
+
+  <script>
+    (function () {
+      const FAMILY_PHOTOS = {
+        father: 'https://i.postimg.cc/RFNhbkHM/father.jpg',
+        mother: 'https://i.postimg.cc/SKZjdSjW/mother.jpg',
+        brother: 'https://i.postimg.cc/XvNp9GNy/brother.jpg',
+        sister: 'https://i.postimg.cc/7LBb9HbS/sister.jpg',
+        home: 'https://i.postimg.cc/PqXSg4yp/home.jpg',
+        me: 'https://i.postimg.cc/85jcn26P/me.jpg'
+      };
+
+      function photoImgHtml(key, alt, fallbackEmoji) {
+        return '<img src="' + FAMILY_PHOTOS[key] + '" alt="' + alt + '" onerror="this.parentNode.textContent=\'' + fallbackEmoji + '\'">';
+      }
+
+      window.LinglingCnEngine.init({
+        subject: '中文AI課堂',
+        lesson: 'P.10-15 Day 2',
+        title: 'P.10-15 Day 2 · 句式與家庭分享',
+        subtitle: '學好 P.11「我的家有…／我幫助…」兩大句式，仲可以用真實家庭照片玩 P.12 親子家庭畫板！',
+        heroEmoji: '🏡',
+        startBtnText: '🏡 開始今日家庭句式課！',
+        backUrl: 'cn-hedgehog.html?v=1',
+        term: 'K2-T1',
+        rate: 0.76,
+        allLearnedWords: [
+          '我','你','爸','媽','哥','姐','弟','妹','朋','友','人','家','庭','子','士','老','師',
+          '眼','耳','口','鼻','手','唱','歌','玩','出','遊','腳','頭','睛','朵','牙','巴',
+          '米','飯','牛','奶','肉','蛋','菜','豆','水','果','香','甜','蜜','糖','紅','白',
+          '蔬','食','物','蝸','翠','綠','新','鮮','羊','花','月',
+          '一','二','三','四','大','小','多','少','上','下','中','不','的','和','高','矮','長','尖','圓',
+          '學','校','室','課','書','圖','畫','愛','好','樂','電','主','禮','耶','穌','快','聖','誕','節','心'
+        ],
+        finishSpeech: '嘩！玲玲完成晒《小刺蝟尋寶記》Day 2 全部任務喇，會用「我的家有」同「我幫助」講完整句子，仲整咗一張好溫馨嘅家庭畫板，超級叻女呀！',
+        stages: [
+          // ==========================================
+          // Stage 1: 熱身小火車 (CN-MOR-3 修復「月光」+ CN-MOR-2 新詞「幫助」與「家庭」)
+          // ==========================================
+          {
+            dotLabel: '1.火車',
+            type: 'word_train',
+            stageIntro: '第一關，構詞小火車熱身出發！幫車頭搵返啱嘅好朋友車廂，拼成一個完整詞語！',
+            questions: [
+              {
+                fixed: '光',
+                blankPos: 'first',
+                answer: '月',
+                fullWord: '月光',
+                options: ['月', '日', '四', '大'],
+                bannerText: '跨單元熱身小火車！邊個字放喺「光」字前面，拼成夜晚亮晶晶嘅詞語？',
+                speech: '第一題：重溫跨單元小火車！邊個字放喺「光」字前面，可以拼成「月光」？',
+                praise: '嘟嘟！今次一次拼成咗「月光」，進步神速呀！',
+                dim: 'MOR',
+                skill_id: 'CN-MOR-3',
+                level: 'L2'
+              },
+              {
+                fixed: '幫',
+                blankPos: 'second',
+                answer: '助',
+                fullWord: '幫助',
+                options: ['助', '手', '人', '心'],
+                bannerText: '幫「幫」字搵返啱嘅好朋友車廂，拼成今日 P.11 核心詞語！',
+                speech: '第二題：請幫「幫」字搵佢嘅好朋友，拼成「幫助」！',
+                praise: '好叻女！拼成咗「幫助」，我哋要多多幫助屋企人！',
+                dim: 'MOR',
+                skill_id: 'CN-MOR-2',
+                level: 'L1'
+              },
+              {
+                fixed: '家',
+                blankPos: 'second',
+                answer: '庭',
+                fullWord: '家庭',
+                options: ['庭', '子', '人', '門'],
+                bannerText: '幫「家」字搵返啱嘅好朋友車廂，拼成溫暖嘅詞語！',
+                speech: '第三題：請幫「家」字搵佢嘅好朋友，拼成「家庭」！',
+                praise: '嘟嘟！火車全速通關，拼成咗「家庭」！',
+                dim: 'MOR',
+                skill_id: 'CN-MOR-2',
+                level: 'L1'
+              }
+            ]
+          },
+
+          // ==========================================
+          // Stage 2: P.11 睇圖開口講句 (CN-SEN-1, L1，支援單空格與雙空格)
+          // ==========================================
+          {
+            dotLabel: '2.睇圖講',
+            type: 'oral_blank',
+            dim: 'SEN',
+            skill_id: 'CN-SEN-1',
+            level: 'L1',
+            stageIntro: '第二關，睇圖開口講 P.11 核心句式！睇清楚相片入面有邊個家人，自己大聲講出完整句子啦！',
+            tagPrefix: '第 2 關 · P.11 睇圖開口講',
+            bannerText: '睇下下面嘅相片，自己大聲講出完整句子！',
+            btnText: '🌟 我已經讀出嚟喇！',
+            items: [
+              {
+                questionSpeech: '第一題：睇下相片入面有邊兩位屋企人？用「我的家有」大聲講出完整句子啦！',
+                parts: ['我的家有', { placeholder: '（邊啲家人？）', answer: '爸爸和媽媽' }, '。'],
+                sceneHtml:
+                  '<div class="oral-photo-row">' +
+                    '<div class="oral-photo-card">' + photoImgHtml('father', '爸爸', '👨') + '</div>' +
+                    '<div class="oral-plus">＋</div>' +
+                    '<div class="oral-photo-card">' + photoImgHtml('mother', '媽媽', '👩') + '</div>' +
+                  '</div>' +
+                  '<div class="ll-picture-hint">提示：用「我的家有……」介紹相片入面嘅家人！</div>',
+                revealBanner: '我的家有爸爸和媽媽！',
+                revealSpeech: '講得真係好響亮！我的家有爸爸和媽媽！'
+              },
+              {
+                questionSpeech: '第二題：再睇下呢兩張相片有邊兩位屋企人？大聲講出完整句子啦！',
+                parts: ['我的家有', { placeholder: '（邊啲家人？）', answer: '哥哥和妹妹' }, '。'],
+                sceneHtml:
+                  '<div class="oral-photo-row">' +
+                    '<div class="oral-photo-card">' + photoImgHtml('brother', '哥哥', '👦') + '</div>' +
+                    '<div class="oral-plus">＋</div>' +
+                    '<div class="oral-photo-card">' + photoImgHtml('sister', '妹妹', '👧') + '</div>' +
+                  '</div>' +
+                  '<div class="ll-picture-hint">提示：高大嘅男仔係哥哥，可愛嘅女仔係妹妹！</div>',
+                revealBanner: '我的家有哥哥和妹妹！',
+                revealSpeech: '超級流利呀！我的家有哥哥和妹妹！'
+              },
+              {
+                questionSpeech: '第三題：睇下我幫助邊個做咩事呀？用「我幫助……」大聲講出完整句子啦！',
+                parts: ['我幫助', { placeholder: '（邊個？）', answer: '媽媽' }, { placeholder: '（做咩？）', answer: '洗水果' }, '。'],
+                sceneHtml:
+                  '<div class="oral-photo-row">' +
+                    '<div class="oral-photo-card">' + photoImgHtml('mother', '媽媽', '👩') + '</div>' +
+                    '<div class="oral-plus">➡️</div>' +
+                    '<div class="oral-action-badge">🍎💧</div>' +
+                  '</div>' +
+                  '<div class="ll-picture-hint">提示：用水沖洗香甜嘅水果！</div>',
+                revealBanner: '我幫助媽媽洗水果！',
+                revealSpeech: '真係乖女呀！我幫助媽媽洗水果！'
+              },
+              {
+                questionSpeech: '第四題：睇下我又幫助邊個做咩事呀？大聲講出完整句子啦！',
+                parts: ['我幫助', { placeholder: '（邊個？）', answer: '妹妹' }, { placeholder: '（做咩？）', answer: '看圖書' }, '。'],
+                sceneHtml:
+                  '<div class="oral-photo-row">' +
+                    '<div class="oral-photo-card">' + photoImgHtml('sister', '妹妹', '👧') + '</div>' +
+                    '<div class="oral-plus">➡️</div>' +
+                    '<div class="oral-action-badge">📖✨</div>' +
+                  '</div>' +
+                  '<div class="ll-picture-hint">提示：一齊打開有趣嘅圖書！</div>',
+                revealBanner: '我幫助妹妹看圖書！',
+                revealSpeech: '答得滿分！我幫助妹妹看圖書！'
+              }
+            ]
+          },
+
+          // ==========================================
+          // Stage 3: P.12 親子繪畫分享：真實照片家庭畫板 (custom, CN-SEN-1, L1)
+          // ==========================================
+          {
+            dotLabel: '3.家庭畫板',
+            type: 'custom',
+            dim: 'SEN',
+            skill_id: 'CN-SEN-1',
+            level: 'L1',
+            render: function (container, api) {
+              const stageStart = Date.now();
+              const MEMBERS = [
+                { id: 'father', label: '爸爸', photo: 'father', emoji: '👨' },
+                { id: 'mother', label: '媽媽', photo: 'mother', emoji: '👩' },
+                { id: 'brother_big', label: '哥哥', photo: 'brother', emoji: '🧒' },
+                { id: 'sister_big', label: '姐姐', photo: 'sister', emoji: '👧' },
+                { id: 'brother_small', label: '弟弟', photo: 'brother', emoji: '👦' },
+                { id: 'sister_small', label: '妹妹', photo: 'sister', emoji: '👧' },
+                { id: 'me', label: '我', photo: 'me', emoji: '😊' }
+              ];
+              let selectedIds = ['father', 'mother', 'me'];
+              let completed = false;
+
+              const introSpeech = '第三關，P.12 親子繪畫分享！點一點下面嘅家庭照片，放進你嘅溫馨小屋入面，然後對住你嘅家庭畫板，用「我的家有」大聲向媽媽介紹一次啦！';
+              api.setAnna('P.12 家庭畫板：點選家人照片放入溫馨小屋，拼出你專屬嘅句子再向媽媽介紹！', introSpeech);
+              api.speak(introSpeech);
+
+              const wrap = document.createElement('div');
+              wrap.className = 'fam-stage-wrap';
+
+              // 溫馨小屋畫框
+              const house = document.createElement('div');
+              house.className = 'fam-house-frame';
+              house.innerHTML =
+                '<div class="fam-house-header">' +
+                  '<div class="fam-home-thumb">' + photoImgHtml('home', '我的家', '🏡') + '</div>' +
+                  '<div class="fam-house-title">🏡 我的溫馨小屋（點擊成員可移出）</div>' +
+                '</div>';
+
+              const canvas = document.createElement('div');
+              canvas.className = 'fam-canvas';
+              house.appendChild(canvas);
+              wrap.appendChild(house);
+
+              // 動態句子條
+              const sentenceBar = document.createElement('div');
+              sentenceBar.className = 'fam-sentence-bar';
+              const sentenceText = document.createElement('div');
+              sentenceText.className = 'fam-sentence-text';
+              const listenBtn = document.createElement('button');
+              listenBtn.type = 'button';
+              listenBtn.className = 'fam-listen-btn';
+              listenBtn.textContent = '🔊 聽老師讀';
+              sentenceBar.appendChild(sentenceText);
+              sentenceBar.appendChild(listenBtn);
+              wrap.appendChild(sentenceBar);
+
+              // 成員選擇網格
+              const picker = document.createElement('div');
+              picker.className = 'fam-picker-grid';
+              wrap.appendChild(picker);
+
+              // 完成介紹按鈕
+              const doneBtn = document.createElement('button');
+              doneBtn.type = 'button';
+              doneBtn.className = 'fam-done-btn';
+              doneBtn.textContent = '🌟 我已經向媽媽介紹完喇！';
+              wrap.appendChild(doneBtn);
+
+              container.appendChild(wrap);
+
+              function buildSentence() {
+                const chosen = MEMBERS.filter(function (m) { return selectedIds.indexOf(m.id) !== -1; });
+                if (!chosen.length) return '我的家有……（請點選家人照片放入小屋）';
+                const names = chosen.map(function (m) { return m.label; });
+                if (names.length === 1) return '我的家有' + names[0] + '。';
+                return '我的家有' + names.slice(0, -1).join('、') + '和' + names[names.length - 1] + '。';
+              }
+
+              function renderBoard() {
+                canvas.innerHTML = '';
+                const chosen = MEMBERS.filter(function (m) { return selectedIds.indexOf(m.id) !== -1; });
+                if (!chosen.length) {
+                  canvas.innerHTML = '<div class="fam-empty-tip">👇 點下面嘅照片卡片，把屋企人請入小屋啦！</div>';
+                } else {
+                  chosen.forEach(function (m) {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'fam-placed-card';
+                    card.innerHTML =
+                      '<div class="fam-placed-photo">' + photoImgHtml(m.photo, m.label, m.emoji) + '</div>' +
+                      '<div class="fam-placed-label">' + m.label + '</div>';
+                    card.addEventListener('click', function () {
+                      if (completed) return;
+                      api.playTapPop();
+                      selectedIds = selectedIds.filter(function (id) { return id !== m.id; });
+                      renderBoard();
+                    });
+                    canvas.appendChild(card);
+                  });
+                }
+
+                sentenceText.textContent = buildSentence();
+                doneBtn.disabled = chosen.length === 0;
+                listenBtn.disabled = chosen.length === 0;
+
+                picker.innerHTML = '';
+                MEMBERS.forEach(function (m) {
+                  const isSel = selectedIds.indexOf(m.id) !== -1;
+                  const btn = document.createElement('button');
+                  btn.type = 'button';
+                  btn.className = 'fam-pick-btn' + (isSel ? ' selected' : '');
+                  btn.innerHTML =
+                    '<div class="fam-pick-photo">' + photoImgHtml(m.photo, m.label, m.emoji) + '</div>' +
+                    '<div class="fam-pick-name">' + m.label + '</div>' +
+                    '<div class="fam-pick-state">' + (isSel ? '✅ 已在屋內' : '＋ 放入小屋') + '</div>';
+                  btn.addEventListener('click', function () {
+                    if (completed) return;
+                    api.playTapPop();
+                    if (isSel) {
+                      selectedIds = selectedIds.filter(function (id) { return id !== m.id; });
+                    } else {
+                      selectedIds.push(m.id);
+                    }
+                    renderBoard();
+                  });
+                  picker.appendChild(btn);
+                });
+              }
+
+              listenBtn.addEventListener('click', function () {
+                if (completed || !selectedIds.length) return;
+                api.speak(buildSentence());
+              });
+
+              doneBtn.addEventListener('click', function () {
+                if (completed || !selectedIds.length) return;
+                completed = true;
+                doneBtn.disabled = true;
+                const finalSentence = buildSentence();
+                const sec = (Date.now() - stageStart) / 1000;
+                api.fireworks();
+                api.recordSkill({ dim: 'SEN', skill_id: 'CN-SEN-1', level: 'L1' }, true, sec);
+                api.setFeedback('🎉 好溫馨嘅家庭分享！' + finalSentence, 'ok');
+                api.speak('好叻女呀！' + finalSentence + ' 你嘅家庭真係好溫暖呀，我哋去下一關排積木啦！', function () {
+                  api.next(false);
+                });
+              });
+
+              renderBoard();
+            }
+          },
+
+          // ==========================================
+          // Stage 4: 無圖句式積木重組 (CN-SEN-1 & CN-SEN-2，嚴格零劇透)
+          // ==========================================
+          {
+            dotLabel: '4.句式',
+            type: 'sentence_blocks',
+            stageIntro: '第四關，句式積木重組！留心聽清楚 Anna 老師讀嘅句子，按次序點積木排好佢！',
+            questions: [
+              {
+                bannerText: '留心聽清楚老師讀嘅第一句，按次序排好下面嘅積木！',
+                speech: '第一句：我的家有爸爸媽媽。',
+                blocks: ['我的家', '有', '爸爸媽媽。'],
+                praise: '好叻女呀！我的家有爸爸媽媽！',
+                dim: 'SEN',
+                skill_id: 'CN-SEN-1',
+                level: 'L1'
+              },
+              {
+                bannerText: '留心聽清楚老師讀嘅第二句，按次序排好積木！',
+                speech: '第二句：我的家有弟弟妹妹。',
+                blocks: ['我的家', '有', '弟弟妹妹。'],
+                praise: '反應超快！我的家有弟弟妹妹！',
+                dim: 'SEN',
+                skill_id: 'CN-SEN-1',
+                level: 'L1'
+              },
+              {
+                bannerText: 'L2 長句挑戰！留心聽清楚老師讀嘅句子，排好四塊積木！',
+                speech: '第三句：我幫助媽媽洗水果。',
+                blocks: ['我', '幫助', '媽媽', '洗水果。'],
+                praise: '太犀利喇！我幫助媽媽洗水果！',
+                dim: 'SEN',
+                skill_id: 'CN-SEN-2',
+                level: 'L2'
+              },
+              {
+                bannerText: '最後一句 L2 長句挑戰！留心聽清楚老師讀嘅句子，排好四塊積木！',
+                speech: '第四句：我幫助哥哥畫圖畫。',
+                blocks: ['我', '幫助', '哥哥', '畫圖畫。'],
+                praise: '全部句式積木一次過關！我幫助哥哥畫圖畫！',
+                dim: 'SEN',
+                skill_id: 'CN-SEN-2',
+                level: 'L2'
+              }
+            ]
+          },
+
+          // ==========================================
+          // Stage 5: 靜音紅圈認字方格牆 (CN-REC-2, L1，絕對靜音點擊)
+          // ==========================================
+          {
+            dotLabel: '5.紅圈',
+            type: 'red_circle',
+            dim: 'REC',
+            skill_id: 'CN-REC-2',
+            level: 'L1',
+            introZh: '最後一關：靜音紅圈認字牆！睇下字牆入面邊啲字你認得，自己大聲讀出嚟再點佢畫個紅圈！',
+            chars: [
+              '我', '的', '家', '有',
+              '幫', '助', '爸', '媽',
+              '哥', '姐', '弟', '妹',
+              '尖', '圓', '月', '光'
+            ],
+            nextLabel: '🏆 圈好晒，完成今日家庭句式課！'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>
