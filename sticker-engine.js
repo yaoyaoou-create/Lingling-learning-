@@ -140,7 +140,13 @@
     var d = new Date();
     var p = function (n) { return String(n).padStart(2, "0"); };
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " +
-           p(d.getHours()) + ":" + p(d.getMinutes());
+           p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds());
+  }
+
+  function getLocalToday() {
+    var d = new Date();
+    var p = function (n) { return String(n).padStart(2, "0"); };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
   }
 
   function defaultState() {
@@ -149,6 +155,7 @@
       pendingMysteryBoxes: 0,
       mysteryMilestones: 0,
       rewardedLessons: {},
+      dailySubjectRewarded: {},
       wishes: [],
       wishTriggeredKeys: {},
       updatedAt: ""
@@ -172,6 +179,9 @@
     base.mysteryMilestones = Math.max(0, Number(raw.mysteryMilestones) || 0);
     if (raw.rewardedLessons && typeof raw.rewardedLessons === "object") {
       base.rewardedLessons = Object.assign({}, raw.rewardedLessons);
+    }
+    if (raw.dailySubjectRewarded && typeof raw.dailySubjectRewarded === "object") {
+      base.dailySubjectRewarded = Object.assign({}, raw.dailySubjectRewarded);
     }
     if (Array.isArray(raw.wishes)) {
       base.wishes = raw.wishes.slice();
@@ -240,9 +250,37 @@
       }
     });
 
-    merged.mysteryMilestones = Math.max(localSt.mysteryMilestones || 0, cloudSt.mysteryMilestones || 0);
-    merged.pendingMysteryBoxes = Math.max(localSt.pendingMysteryBoxes || 0, cloudSt.pendingMysteryBoxes || 0);
+    // 盲盒里程碑底線校正：取 Math.min(應得數, 已拆數)，防止雲端漏記重派亦唔倒扣舊債
+    var mergedNormal = countNormalUnlocked(merged);
+    var mergedMystery = countMysteryUnlocked(merged);
+    var milestoneFloor = Math.min(Math.floor(mergedNormal / 9), mergedMystery);
+    merged.mysteryMilestones = Math.max(
+      localSt.mysteryMilestones || 0,
+      cloudSt.mysteryMilestones || 0,
+      milestoneFloor
+    );
+
+    // 待拆盲盒數：改以 updatedAt 較新一方為準（同時間以已拆盲盒數較多一方為準），避免拆完復活且保留家長按鈕送出的盲盒
+    var localTime = String(localSt.updatedAt || "");
+    var cloudTime = String(cloudSt.updatedAt || "");
+    if (localTime > cloudTime) {
+      merged.pendingMysteryBoxes = localSt.pendingMysteryBoxes || 0;
+    } else if (cloudTime > localTime) {
+      merged.pendingMysteryBoxes = cloudSt.pendingMysteryBoxes || 0;
+    } else {
+      var localMys = countMysteryUnlocked(localSt);
+      var cloudMys = countMysteryUnlocked(cloudSt);
+      if (localMys > cloudMys) {
+        merged.pendingMysteryBoxes = localSt.pendingMysteryBoxes || 0;
+      } else if (cloudMys > localMys) {
+        merged.pendingMysteryBoxes = cloudSt.pendingMysteryBoxes || 0;
+      } else {
+        merged.pendingMysteryBoxes = Math.min(localSt.pendingMysteryBoxes || 0, cloudSt.pendingMysteryBoxes || 0);
+      }
+    }
+
     merged.rewardedLessons = Object.assign({}, cloudSt.rewardedLessons || {}, localSt.rewardedLessons || {});
+    merged.dailySubjectRewarded = Object.assign({}, cloudSt.dailySubjectRewarded || {}, localSt.dailySubjectRewarded || {});
     merged.wishTriggeredKeys = Object.assign({}, cloudSt.wishTriggeredKeys || {}, localSt.wishTriggeredKeys || {});
 
     // 合併許願單（以 id 去重，保留較新狀態）
@@ -255,7 +293,7 @@
     merged.wishes = Object.keys(wishMap).map(function (k) { return wishMap[k]; });
     merged.wishes.sort(function (a, b) { return String(b.time || "").localeCompare(String(a.time || "")); });
 
-    merged.updatedAt = (localSt.updatedAt >= cloudSt.updatedAt) ? localSt.updatedAt : cloudSt.updatedAt;
+    merged.updatedAt = (localTime >= cloudTime) ? localTime : cloudTime;
     return merged;
   }
 
@@ -308,7 +346,9 @@
           var merged = mergeStates(localSt, cloudSt);
           saveLocalState(merged);
           // 若本機有雲端未有嘅新紀錄，順手補傳一次
-          if (cloudSt && (merged.unlocked.length > cloudSt.unlocked.length || merged.wishes.length > cloudSt.wishes.length)) {
+          var localDailyCount = Object.keys(merged.dailySubjectRewarded || {}).length;
+          var cloudDailyCount = cloudSt ? Object.keys(cloudSt.dailySubjectRewarded || {}).length : 0;
+          if (cloudSt && (merged.unlocked.length > cloudSt.unlocked.length || merged.wishes.length > cloudSt.wishes.length || localDailyCount > cloudDailyCount)) {
             saveToCloud(merged);
           } else if (!cloudSt && (merged.unlocked.length > 0 || merged.wishes.length > 0)) {
             saveToCloud(merged);
@@ -352,6 +392,14 @@
     var count = 0;
     (state.unlocked || []).forEach(function (id) {
       if (String(id).indexOf("mystery-") !== 0) count++;
+    });
+    return count;
+  }
+
+  function countMysteryUnlocked(state) {
+    var count = 0;
+    (state.unlocked || []).forEach(function (id) {
+      if (String(id).indexOf("mystery-") === 0) count++;
     });
     return count;
   }
@@ -598,8 +646,17 @@
   // ==================== 核心派發邏輯 ====================
   function grantSticker(subjCode, lessonKey, isTest, onClose) {
     var state = getState();
-    if (!isTest && lessonKey && state.rewardedLessons[lessonKey]) {
-      return { granted: false, reason: "already_rewarded_today" };
+    var dailyKey = (!isTest && subjCode && subjCode !== "mystery")
+      ? (getLocalToday() + "|" + subjCode)
+      : "";
+
+    if (!isTest) {
+      if (lessonKey && state.rewardedLessons[lessonKey]) {
+        return { granted: false, reason: "already_rewarded_today" };
+      }
+      if (dailyKey && state.dailySubjectRewarded && state.dailySubjectRewarded[dailyKey]) {
+        return { granted: false, reason: "subject_daily_limit_reached" };
+      }
     }
 
     var pickedObj = pickNextLockedSticker(state, subjCode);
@@ -615,14 +672,28 @@
     var sticker = pickedObj.sticker;
     var season = pickedObj.season;
     state.unlocked.push(sticker.id);
-    if (!isTest && lessonKey) {
-      state.rewardedLessons[lessonKey] = sticker.id;
+    if (!isTest) {
+      if (lessonKey) {
+        state.rewardedLessons[lessonKey] = sticker.id;
+      }
+      if (dailyKey) {
+        if (!state.dailySubjectRewarded || typeof state.dailySubjectRewarded !== "object") {
+          state.dailySubjectRewarded = {};
+        }
+        state.dailySubjectRewarded[dailyKey] = sticker.id;
+      }
     }
 
     // 檢查是否每集滿 9 張普通貼紙解鎖 1 個神秘盲盒
+    // 先以派發前普通貼紙數與已拆盲盒數嘅較細值校正底線，避免雲端漏記重派同時唔倒扣舊債
     var unlockedBox = false;
     if (subjCode !== "mystery") {
       var normalCount = countNormalUnlocked(state);
+      var mysteryCount = countMysteryUnlocked(state);
+      var prevMilestoneFloor = Math.min(Math.floor(Math.max(0, normalCount - 1) / 9), mysteryCount);
+      if (state.mysteryMilestones < prevMilestoneFloor) {
+        state.mysteryMilestones = prevMilestoneFloor;
+      }
       var targetMilestones = Math.floor(normalCount / 9);
       if (targetMilestones > state.mysteryMilestones) {
         var diff = targetMilestones - state.mysteryMilestones;
@@ -720,7 +791,7 @@
   }
 
   window.StickerEngine = {
-    version: "3.1",
+    version: "3.2",
     SEASONS: SEASONS,
     WISH_PRESETS: WISH_PRESETS,
     SUBJECT_LABELS: SUBJECT_LABELS,
@@ -731,6 +802,7 @@
     getSeasonById: getSeasonById,
     findStickerById: findStickerById,
     countNormalUnlocked: countNormalUnlocked,
+    countMysteryUnlocked: countMysteryUnlocked,
     isSubjectCompleteInSeason: isSubjectCompleteInSeason,
     isSeasonComplete: isSeasonComplete,
     getPendingWishSubjects: getPendingWishSubjects,
