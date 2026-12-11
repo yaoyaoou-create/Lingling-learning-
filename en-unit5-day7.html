@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Unit 5 Day 7: Autumn &amp; Clothes | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3" />
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      overflow: hidden !important;
+      background: #291d12 !important;
+      display: block !important;
+    }
+
+    #appStage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #291d12;
+    }
+
+    /* 滿版全螢幕視覺舞台：統一底部對齊，絕不裁切主角雙腳 */
+    .stage-panel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      overflow: hidden;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    .full-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* 第 2 關：16:9 同畫布透明衣物疊層 */
+    .cloth-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .cloth-layer.worn {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 第 2 關：身體點擊熱區（呼吸提示圈） */
+    .hotspot {
+      position: absolute;
+      border-radius: 50%;
+      border: 3px dashed rgba(255, 255, 255, 0.88);
+      background: rgba(254, 243, 199, 0.22);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+      cursor: pointer;
+      z-index: 6;
+      animation: pulseRing 2s infinite ease-in-out;
+      transition: opacity 0.25s ease, transform 0.12s ease;
+    }
+
+    .hotspot:active {
+      transform: scale(0.93);
+    }
+
+    .hotspot.worn {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.07); opacity: 0.65; }
+    }
+
+    /* 第 2 關：右側浮動快捷換裝卡（留空底部與畫面正中） */
+    .wardrobe-dock {
+      position: absolute;
+      right: max(12px, env(safe-area-inset-right));
+      top: 50%;
+      transform: translateY(-46%);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 15;
+    }
+
+    .wardrobe-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 251, 235, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 3px solid #FDBA74;
+      border-bottom-width: 5px;
+      border-bottom-color: #EA580C;
+      color: #7C2D12;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+      transition: transform 0.1s ease, background 0.2s ease;
+    }
+
+    .wardrobe-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .wardrobe-btn.worn {
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border-color: #F59E0B;
+      border-bottom-color: #B45309;
+      color: #92400E;
+    }
+
+    .wardrobe-check {
+      font-size: 13px;
+      opacity: 0.45;
+    }
+
+    .wardrobe-btn.worn .wardrobe-check {
+      opacity: 1;
+    }
+
+    /* 方案 B：頂部天空區操作欄（底部 100% 留空零遮擋） */
+    .sky-topbar {
+      position: absolute;
+      top: max(10px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .sky-topbar > * {
+      pointer-events: auto;
+    }
+
+    .sky-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 3px solid #FED7AA;
+      border-bottom-width: 5px;
+      border-bottom-color: #F97316;
+      color: #9A3412;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      white-space: nowrap;
+    }
+
+    .sky-pill-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .sky-nav-capsule {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 3px solid #FDBA74;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    .tab-step {
+      border: none;
+      background: transparent;
+      color: #7C2D12;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-step.active {
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.35);
+    }
+
+    .tab-step.ready-pulse {
+      animation: readyGlow 1.3s infinite ease-in-out;
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    @keyframes readyGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { transform: scale(1.06); box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
+    }
+
+    .tab-finish {
+      border: 2px solid #059669;
+      border-bottom-width: 4px;
+      background: linear-gradient(135deg, #34D399 0%, #10B981 100%);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-finish:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* 頂欄正下方浮動點讀標題膠囊（位於天空區） */
+    .sky-speech-wrap {
+      position: absolute;
+      top: calc(max(10px, env(safe-area-inset-top)) + 54px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .sky-speech-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: rgba(255, 251, 235, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 3px solid #F59E0B;
+      border-bottom-width: 6px;
+      border-bottom-color: #D97706;
+      color: #78350F;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      white-space: nowrap;
+    }
+
+    .sky-speech-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+    }
+
+    /* 右上角天空區「點我開聲」解鎖提示 */
+    .unmute-badge {
+      position: absolute;
+      top: calc(max(10px, env(safe-area-inset-top)) + 54px);
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 28;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #EF4444;
+      color: #FFFFFF;
+      border: 3px solid #FFFFFF;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+      animation: pulseRing 1.4s infinite;
+    }
+
+    .unmute-badge.show {
+      display: inline-flex;
+    }
+
+    /* 首次點擊啟動遮罩（解決 iPad Safari 自動播放無聲） */
+    .start-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(41, 29, 18, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .start-card {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 5px solid #F59E0B;
+      border-bottom-width: 11px;
+      border-bottom-color: #B45309;
+      border-radius: 34px;
+      padding: 28px 32px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .start-btn {
+      margin-top: 16px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      border: 3px solid #C2410C;
+      border-bottom-width: 7px;
+      border-bottom-color: #9A3412;
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .start-btn:active {
+      transform: translateY(4px);
+      border-bottom-width: 3px;
+    }
+
+    /* 結算慶祝浮層（僅家長手動點擊「完成課堂」觸發） */
+    .finish-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 110;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .finish-overlay.show {
+      display: flex;
+    }
+
+    .finish-card {
+      background: #FFFFFF;
+      border: 5px solid #F59E0B;
+      border-bottom-width: 10px;
+      border-bottom-color: #D97706;
+      border-radius: 32px;
+      padding: 24px 26px;
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+    }
+
+    .finish-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -30px;
+      font-size: 26px;
+      pointer-events: none;
+      z-index: 120;
+      animation: fallDown 1.7s ease-in forwards;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media (max-width: 700px) {
+      .sky-pill-btn, .tab-step, .tab-finish {
+        font-size: 12px;
+        padding: 6px 9px;
+      }
+      .sky-speech-btn {
+        font-size: 17px;
+        padding: 6px 16px;
+      }
+      .wardrobe-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="appStage">
+    <!-- 頂部天空區操作欄（方案 B：底部 100% 清空） -->
+    <div class="sky-topbar">
+      <button type="button" class="sky-pill-btn" onclick="goBackUnit()">← 返回</button>
+
+      <div class="sky-nav-capsule" role="tablist" aria-label="秋季課堂關卡切換">
+        <button type="button" class="tab-step active" id="tab1" onclick="switchStage(1)">1. 睇天氣</button>
+        <button type="button" class="tab-step" id="tab2" onclick="switchStage(2)">2. 著咩衫</button>
+        <button type="button" class="tab-step" id="tab3" onclick="switchStage(3)">3. 做動作</button>
+        <button type="button" class="tab-finish" onclick="completeLesson()">🎉 完成課堂</button>
+      </div>
+
+      <button type="button" class="sky-pill-btn" onclick="replayCurrent()">🔊 重聽</button>
+    </div>
+
+    <!-- 頂欄正下方點讀標題膠囊 -->
+    <div class="sky-speech-wrap">
+      <button type="button" class="sky-speech-btn" id="skySpeechBtn" onclick="onSpeechPillClick()">
+        <span id="skySpeechIcon">🍂</span>
+        <span id="skySpeechText">It is autumn.</span>
+      </button>
+    </div>
+
+    <!-- iPad Safari 影片有聲解鎖提示 -->
+    <button type="button" class="unmute-badge" id="unmuteBadge" onclick="unlockVideoSound()">
+      🔊 點我開聲
+    </button>
+
+    <!-- 第 1 關：睇天氣（全樹冠落葉變黃縮時） -->
+    <section class="stage-panel active" id="stage1" aria-label="第 1 關：睇天氣">
+      <img class="full-media" src="image/autumn-s1.jpg" alt="秋天公園景致" />
+      <video class="full-media" id="videoS1" src="image/autumn-s1.mp4" poster="image/autumn-s1.jpg" playsinline webkit-playsinline loop preload="auto"></video>
+    </section>
+
+    <!-- 第 2 關：著咩衫（16:9 同畫布零座標透明圖層換裝） -->
+    <section class="stage-panel" id="stage2" aria-label="第 2 關：著咩衫">
+      <img class="full-media" src="image/autumn-s2-base.jpg" alt="準備換秋裝的小男孩" />
+
+      <!-- 4 張同畫布 16:9 真透明 PNG -->
+      <img class="cloth-layer" id="layer-sweater" src="image/autumn-sweater.png" alt="橙色長袖衛衣" />
+      <img class="cloth-layer" id="layer-pants" src="image/autumn-pants-shoes.png" alt="啡色長褲與波鞋" />
+      <img class="cloth-layer" id="layer-kite" src="image/autumn-kite.png" alt="七彩小風箏" />
+      <img class="cloth-layer" id="layer-leaf" src="image/autumn-leaf.png" alt="黃色樹葉" />
+
+      <!-- 身體點擊呼吸熱區 -->
+      <div class="hotspot" id="spot-sweater" style="left: 42.5%; top: 50%; width: 15%; height: 21%;" onclick="toggleCloth('sweater')" title="An orange sweater."></div>
+      <div class="hotspot" id="spot-pants" style="left: 43.5%; top: 71%; width: 13%; height: 21%;" onclick="toggleCloth('pants')" title="Long pants and sneakers."></div>
+      <div class="hotspot" id="spot-kite" style="left: 34.5%; top: 68%; width: 10%; height: 22%;" onclick="toggleCloth('kite')" title="A colorful kite."></div>
+      <div class="hotspot" id="spot-leaf" style="left: 56.5%; top: 68%; width: 8.5%; height: 15%;" onclick="toggleCloth('leaf')" title="A yellow leaf."></div>
+
+      <!-- 右側浮動快捷換裝卡 -->
+      <div class="wardrobe-dock">
+        <button type="button" class="wardrobe-btn" id="dock-sweater" onclick="toggleCloth('sweater')">
+          <span>🧥</span><span>Sweater</span><span class="wardrobe-check">✅</span>
+        </button>
+        <button type="button" class="wardrobe-btn" id="dock-pants" onclick="toggleCloth('pants')">
+          <span>👖</span><span>Pants &amp; Shoes</span><span class="wardrobe-check">✅</span>
+        </button>
+        <button type="button" class="wardrobe-btn" id="dock-kite" onclick="toggleCloth('kite')">
+          <span>🪁</span><span>Kite</span><span class="wardrobe-check">✅</span>
+        </button>
+        <button type="button" class="wardrobe-btn" id="dock-leaf" onclick="toggleCloth('leaf')">
+          <span>🍂</span><span>Yellow Leaf</span><span class="wardrobe-check">✅</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 第 3 關：做動作（TPR 抱臂吹風 Whoosh! So cool!） -->
+    <section class="stage-panel" id="stage3" aria-label="第 3 關：做動作">
+      <img class="full-media" src="image/autumn-s3.jpg" alt="雙手抱臂吹風的小男孩" />
+      <video class="full-media" id="videoS3" src="image/autumn-s3.mp4" poster="image/autumn-s3.jpg" playsinline webkit-playsinline loop preload="auto"></video>
+    </section>
+  </div>
+
+  <!-- 首次點擊啟動遮罩 -->
+  <div class="start-overlay" id="startOverlay">
+    <div class="start-card">
+      <div style="font-size: 54px; line-height: 1.1;">🍂🪁</div>
+      <h1 style="margin: 10px 0 6px; font-size: 24px; font-weight: 900; color: #9A3412;">Unit 5 Day 7: Autumn</h1>
+      <p style="margin: 0; font-size: 15px; font-weight: 800; color: #78350F; line-height: 1.5;">
+        睇樹葉變黃飄落、換上暖暖秋裝、<br />一齊抱臂吹風講 "Whoosh! So cool!"
+      </p>
+      <button type="button" class="start-btn" onclick="startLesson()">🔊 開始秋季探險！</button>
+    </div>
+  </div>
+
+  <!-- 家長手動按「完成課堂」後的祝賀浮層 -->
+  <div class="finish-overlay" id="finishOverlay">
+    <div class="finish-card">
+      <div style="font-size: 54px; line-height: 1.1;">🏆🍂</div>
+      <h2 style="margin: 10px 0 6px; font-size: 23px; font-weight: 900; color: #9A3412;">Autumn 微課堂完成！</h2>
+      <p style="margin: 0; font-size: 14px; font-weight: 800; color: #475569; line-height: 1.5;">
+        戰報已自動同步至雲端並派發魔法貼紙！
+      </p>
+      <div class="finish-actions">
+        <button type="button" class="btn-3d btn-green-pass" id="copyCodeBtn" style="padding: 12px 16px; font-size: 15px;" onclick="copyReportCode()">
+          📋 一鍵複製進度暗號
+        </button>
+        <button type="button" class="btn-3d nav-btn-blue" style="padding: 12px 16px; font-size: 15px;" onclick="goBackUnit()">
+          🏠 返回 Unit 5 課堂目錄
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var currentStage = 1;
+      var stageToken = 0;
+      var startTimeMs = Date.now();
+      var finalReportText = '';
+
+      var CLOTH_ITEMS = {
+        sweater: {
+          icon: '🧥',
+          phrase: 'An orange sweater.',
+          mp3: 'en-an-orange-sweater.mp3',
+          worn: false
+        },
+        pants: {
+          icon: '👖',
+          phrase: 'Long pants and sneakers.',
+          mp3: 'en-long-pants-and-sneakers.mp3',
+          worn: false
+        },
+        kite: {
+          icon: '🪁',
+          phrase: 'A colorful kite.',
+          mp3: 'en-a-colorful-kite.mp3',
+          worn: false
+        },
+        leaf: {
+          icon: '🍂',
+          phrase: 'A yellow leaf.',
+          mp3: 'en-a-yellow-leaf.mp3',
+          worn: false
+        }
+      };
+
+      var activeStage2Item = 'sweater';
+
+      function V() {
+        return window.LinglingVoice || {
+          unlock: function () {},
+          stop: function () {},
+          playMp3: function (f, cb) { if (cb) setTimeout(cb, 400); }
+        };
+      }
+
+      function showUnmuteBadge(show) {
+        var el = document.getElementById('unmuteBadge');
+        if (el) el.classList.toggle('show', !!show);
+      }
+
+      function stopAllMedia() {
+        stageToken++;
+        V().stop();
+        showUnmuteBadge(false);
+        ['videoS1', 'videoS3'].forEach(function (id) {
+          var v = document.getElementById(id);
+          if (v) {
+            try {
+              v.pause();
+            } catch (e) {}
+          }
+        });
+      }
+
+      function playStageVideo(videoEl, withAudio) {
+        if (!videoEl) return;
+        try {
+          videoEl.currentTime = 0;
+          videoEl.muted = !withAudio;
+          var p = videoEl.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {
+              // 若瀏覽器攔截有聲自動播放，降級靜音播放並顯示右上角開聲提示
+              videoEl.muted = true;
+              showUnmuteBadge(true);
+              videoEl.play().catch(function () {});
+            });
+          }
+        } catch (e) {}
+      }
+
+      window.unlockVideoSound = function () {
+        var v = currentStage === 1 ? document.getElementById('videoS1') : (currentStage === 3 ? document.getElementById('videoS3') : null);
+        if (v) {
+          try {
+            v.muted = false;
+            v.play().catch(function () {});
+          } catch (e) {}
+        }
+        showUnmuteBadge(false);
+      };
+
+      function updateSkyPill(icon, text) {
+        var iconEl = document.getElementById('skySpeechIcon');
+        var textEl = document.getElementById('skySpeechText');
+        if (iconEl) iconEl.textContent = icon;
+        if (textEl) textEl.textContent = text;
+      }
+
+      window.startLesson = function () {
+        V().unlock();
+        startTimeMs = Date.now();
+        var overlay = document.getElementById('startOverlay');
+        if (overlay) overlay.style.display = 'none';
+        switchStage(1);
+      };
+
+      window.switchStage = function (num) {
+        stopAllMedia();
+        currentStage = num;
+        var myToken = stageToken;
+
+        [1, 2, 3].forEach(function (i) {
+          var panel = document.getElementById('stage' + i);
+          var tab = document.getElementById('tab' + i);
+          if (panel) panel.classList.toggle('active', i === num);
+          if (tab) tab.classList.toggle('active', i === num);
+        });
+
+        if (num === 1) {
+          updateSkyPill('🍂', 'It is autumn.');
+          var v1 = document.getElementById('videoS1');
+          playStageVideo(v1, false);
+          V().playMp3('en-it-is-autumn.mp3', function () {
+            if (myToken !== stageToken) return;
+            unlockVideoSound();
+          });
+        } else if (num === 2) {
+          var item = CLOTH_ITEMS[activeStage2Item];
+          updateSkyPill(item.icon, item.phrase);
+        } else if (num === 3) {
+          var tab3 = document.getElementById('tab3');
+          if (tab3) tab3.classList.remove('ready-pulse');
+          updateSkyPill('🌬️', 'It is cool.');
+          // 第 3 關切入時不自動疊播 MP3，保留 Veo 童聲原音 "Whoosh! So cool!" 防撞聲
+          var v3 = document.getElementById('videoS3');
+          playStageVideo(v3, true);
+        }
+      };
+
+      window.toggleCloth = function (key) {
+        var item = CLOTH_ITEMS[key];
+        if (!item) return;
+        activeStage2Item = key;
+        item.worn = true;
+
+        var layer = document.getElementById('layer-' + key);
+        var spot = document.getElementById('spot-' + key);
+        var dock = document.getElementById('dock-' + key);
+        if (layer) layer.classList.add('worn');
+        if (spot) spot.classList.add('worn');
+        if (dock) dock.classList.add('worn');
+
+        updateSkyPill(item.icon, item.phrase);
+        V().playMp3(item.mp3);
+
+        // 著齊 4 件後，僅在「3. 做動作」掣加微光呼吸提示，不自動跳關
+        var allWorn = Object.keys(CLOTH_ITEMS).every(function (k) {
+          return CLOTH_ITEMS[k].worn;
+        });
+        if (allWorn) {
+          var tab3 = document.getElementById('tab3');
+          if (tab3 && currentStage === 2) tab3.classList.add('ready-pulse');
+        }
+      };
+
+      window.onSpeechPillClick = function () {
+        var myToken = stageToken;
+        if (currentStage === 1) {
+          V().playMp3('en-it-is-autumn.mp3');
+        } else if (currentStage === 2) {
+          var item = CLOTH_ITEMS[activeStage2Item];
+          if (item) V().playMp3(item.mp3);
+        } else if (currentStage === 3) {
+          // 防撞聲：先暫停並靜音第 3 關影片，播完 "It is cool." 再恢復影片
+          var v3 = document.getElementById('videoS3');
+          if (v3) {
+            try {
+              v3.pause();
+              v3.muted = true;
+            } catch (e) {}
+          }
+          V().playMp3('en-it-is-cool.mp3', function () {
+            if (myToken !== stageToken || currentStage !== 3) return;
+            if (v3) {
+              try {
+                v3.muted = false;
+                v3.play().catch(function () {});
+              } catch (e) {}
+            }
+          });
+        }
+      };
+
+      window.replayCurrent = function () {
+        if (currentStage === 1) {
+          var v1 = document.getElementById('videoS1');
+          playStageVideo(v1, false);
+          V().playMp3('en-it-is-autumn.mp3', function () {
+            unlockVideoSound();
+          });
+        } else if (currentStage === 2) {
+          var item = CLOTH_ITEMS[activeStage2Item];
+          if (item) V().playMp3(item.mp3);
+        } else if (currentStage === 3) {
+          V().stop();
+          var v3 = document.getElementById('videoS3');
+          playStageVideo(v3, true);
+        }
+      };
+
+      function launchConfetti() {
+        var icons = ['🍂', '🪁', '🌟', '🎉', '✨'];
+        for (var i = 0; i < 20; i++) {
+          var sp = document.createElement('span');
+          sp.className = 'confetti-piece';
+          sp.textContent = icons[i % icons.length];
+          sp.style.left = (5 + Math.random() * 90) + '%';
+          sp.style.animationDelay = (Math.random() * 0.25) + 's';
+          document.body.appendChild(sp);
+          setTimeout(function (node) {
+            return function () { if (node.parentNode) node.parentNode.removeChild(node); };
+          }(sp), 1900);
+        }
+      }
+
+      window.completeLesson = function () {
+        stopAllMedia();
+        launchConfetti();
+
+        var wornCount = Object.keys(CLOTH_ITEMS).filter(function (k) {
+          return CLOTH_ITEMS[k].worn;
+        }).length;
+        var elapsedSec = Math.max(10, Math.round((Date.now() - startTimeMs) / 1000));
+
+        finalReportText =
+          '【英文AI課堂｜Unit 5 Day 7 完成戰報】秋季 Autumn & Clothes 實景微課堂' +
+          '（1. 睇天氣 It is autumn.、2. 秋裝換裝 ' + wornCount + '/4 件：orange sweater / long pants and sneakers / colorful kite / yellow leaf、3. 抱臂吹風 TPR 動作 It is cool. / Whoosh! So cool!）全部完成！' +
+          '｜總用時：' + elapsedSec + '秒。';
+
+        if (window.LinglingReport && typeof window.LinglingReport.save === 'function') {
+          window.LinglingReport.save('英文AI課堂', 'Unit 5 Day 7: Autumn & Clothes', finalReportText, {
+            term: 'K2-T1',
+            total_score: 100,
+            skill_stats: [
+              { dim: 'LIS', skill_id: 'EN-LIS-1', level: 'L1', total: 2, correct: 2, avg_sec: 4.0 },
+              { dim: 'VOC', skill_id: 'EN-VOC-1', level: 'L1', total: 4, correct: 4, avg_sec: 5.0 }
+            ]
+          });
+        }
+
+        var finishOverlay = document.getElementById('finishOverlay');
+        if (finishOverlay) finishOverlay.classList.add('show');
+      };
+
+      window.copyReportCode = function () {
+        if (!finalReportText) return;
+        var btn = document.getElementById('copyCodeBtn');
+        function done() {
+          if (btn) {
+            btn.textContent = '✅ 已複製戰報暗號！';
+            setTimeout(function () {
+              btn.textContent = '📋 一鍵複製進度暗號';
+            }, 2200);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(finalReportText).then(done).catch(function () {
+            var ta = document.createElement('textarea');
+            ta.value = finalReportText;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = finalReportText;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      };
+
+      window.goBackUnit = function () {
+        stopAllMedia();
+        setTimeout(function () {
+          window.location.href = 'en-unit5.html?v=1';
+        }, 60);
+      };
+
+      window.addEventListener('pagehide', stopAllMedia);
+    })();
+  </script>
+</body>
+</html>
