@@ -28,8 +28,8 @@
       margin-bottom: 10px;
     }
     .oral-photo-card {
-      width: 96px;
-      height: 96px;
+      width: 112px;
+      height: 112px;
       border-radius: 22px;
       border: 4px solid #F59E0B;
       background: #FFFBEB;
@@ -52,8 +52,8 @@
       color: #D97706;
     }
     .oral-action-badge {
-      min-width: 96px;
-      height: 96px;
+      min-width: 112px;
+      height: 112px;
       padding: 0 12px;
       border-radius: 22px;
       border: 4px solid #FDBA74;
@@ -62,7 +62,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 44px;
+      font-size: 46px;
     }
 
     /* Stage 3 P.12 親子繪畫分享：家庭畫板樣式 */
@@ -85,27 +85,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 12px;
-    }
-    .fam-home-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      border: 3px solid #F59E0B;
-      overflow: hidden;
-      background: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 26px;
-      flex-shrink: 0;
-    }
-    .fam-home-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
     }
     .fam-house-title {
       font-size: 20px;
@@ -132,7 +113,7 @@
       line-height: 1.5;
     }
     .fam-placed-card {
-      width: 82px;
+      width: 90px;
       background: #FFFDF9;
       border: 3px solid #F59E0B;
       border-radius: 18px;
@@ -149,8 +130,8 @@
       transform: scale(0.95);
     }
     .fam-placed-photo {
-      width: 62px;
-      height: 62px;
+      width: 70px;
+      height: 70px;
       border-radius: 12px;
       overflow: hidden;
       background: #FEF3C7;
@@ -166,7 +147,7 @@
       display: block;
     }
     .fam-placed-label {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 900;
       color: #92400E;
     }
@@ -217,12 +198,12 @@
       background: #FFFFFF;
       border: 3px solid #FDBA74;
       border-radius: 20px;
-      padding: 8px 6px;
+      padding: 10px 6px 8px;
       box-shadow: 0 4px 0 #FB923C;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       cursor: pointer;
       transition: transform 0.12s ease, background 0.15s ease;
     }
@@ -236,15 +217,15 @@
       box-shadow: 0 4px 0 #B45309;
     }
     .fam-pick-photo {
-      width: 58px;
-      height: 58px;
+      width: 76px;
+      height: 76px;
       border-radius: 14px;
       overflow: hidden;
       background: #FFF7ED;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 30px;
+      font-size: 34px;
     }
     .fam-pick-photo img {
       width: 100%;
@@ -253,14 +234,9 @@
       display: block;
     }
     .fam-pick-name {
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 900;
       color: #78350F;
-    }
-    .fam-pick-state {
-      font-size: 12px;
-      font-weight: 800;
-      color: #D97706;
     }
     .fam-done-btn {
       width: 100%;
@@ -301,12 +277,11 @@
   <script>
     (function () {
       const FAMILY_PHOTOS = {
-        father: 'https://i.postimg.cc/RFNhbkHM/father.jpg',
-        mother: 'https://i.postimg.cc/SKZjdSjW/mother.jpg',
-        brother: 'https://i.postimg.cc/XvNp9GNy/brother.jpg',
-        sister: 'https://i.postimg.cc/7LBb9HbS/sister.jpg',
-        home: 'https://i.postimg.cc/PqXSg4yp/home.jpg',
-        me: 'https://i.postimg.cc/85jcn26P/me.jpg'
+        father: 'image/father.jpeg',
+        mother: 'image/mother.jpeg',
+        brother: 'image/brother.jpeg',
+        sister: 'image/sister.jpeg',
+        me: 'image/ME.jpeg'
       };
 
       function photoImgHtml(key, alt, fallbackEmoji) {
@@ -472,7 +447,7 @@
                 { id: 'sister_small', label: '妹妹', photo: 'sister', emoji: '👧' },
                 { id: 'me', label: '我', photo: 'me', emoji: '😊' }
               ];
-              let selectedIds = ['father', 'mother', 'me'];
+              let selectedIds = [];
               let completed = false;
 
               const introSpeech = '第三關，P.12 親子繪畫分享！點一點下面嘅家庭照片，放進你嘅溫馨小屋入面，然後對住你嘅家庭畫板，用「我的家有」大聲向媽媽介紹一次啦！';
@@ -487,8 +462,7 @@
               house.className = 'fam-house-frame';
               house.innerHTML =
                 '<div class="fam-house-header">' +
-                  '<div class="fam-home-thumb">' + photoImgHtml('home', '我的家', '🏡') + '</div>' +
-                  '<div class="fam-house-title">🏡 我的溫馨小屋（點擊成員可移出）</div>' +
+                  '<div class="fam-house-title">🏡 我的溫馨小屋</div>' +
                 '</div>';
 
               const canvas = document.createElement('div');
@@ -525,7 +499,7 @@
 
               function buildSentence() {
                 const chosen = MEMBERS.filter(function (m) { return selectedIds.indexOf(m.id) !== -1; });
-                if (!chosen.length) return '我的家有……（請點選家人照片放入小屋）';
+                if (!chosen.length) return '我的家有……';
                 const names = chosen.map(function (m) { return m.label; });
                 if (names.length === 1) return '我的家有' + names[0] + '。';
                 return '我的家有' + names.slice(0, -1).join('、') + '和' + names[names.length - 1] + '。';
@@ -535,7 +509,7 @@
                 canvas.innerHTML = '';
                 const chosen = MEMBERS.filter(function (m) { return selectedIds.indexOf(m.id) !== -1; });
                 if (!chosen.length) {
-                  canvas.innerHTML = '<div class="fam-empty-tip">👇 點下面嘅照片卡片，把屋企人請入小屋啦！</div>';
+                  canvas.innerHTML = '<div class="fam-empty-tip">👇 點一點下面嘅家人照片</div>';
                 } else {
                   chosen.forEach(function (m) {
                     const card = document.createElement('button');
@@ -566,8 +540,7 @@
                   btn.className = 'fam-pick-btn' + (isSel ? ' selected' : '');
                   btn.innerHTML =
                     '<div class="fam-pick-photo">' + photoImgHtml(m.photo, m.label, m.emoji) + '</div>' +
-                    '<div class="fam-pick-name">' + m.label + '</div>' +
-                    '<div class="fam-pick-state">' + (isSel ? '✅ 已在屋內' : '＋ 放入小屋') + '</div>';
+                    '<div class="fam-pick-name">' + m.label + '</div>';
                   btn.addEventListener('click', function () {
                     if (completed) return;
                     api.playTapPop();
