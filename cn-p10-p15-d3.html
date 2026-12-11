@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文 AI 課堂 · P.10-15 Day 3《祝福我家》</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #FEF3C7 0%, #FFEDD5 50%, #FDE68A 100%);
+      --ll-card-bg: #FFFDF9;
+      --ll-card-border: #F59E0B;
+      --ll-card-shadow: #D97706;
+      --ll-accent: #D97706;
+      --ll-accent-soft: #FEF3C7;
+      --ll-accent-dark: #B45309;
+    }
+  </style>
+</head>
+<body>
+  <div id="cnApp"></div>
+
+  <script>
+    window.LinglingCnEngine.init({
+      subject: '中文AI課堂',
+      lesson: 'P.10-15 Day 3',
+      title: 'P.10-15 Day 3 · 兒歌《祝福我家》',
+      subtitle: '一齊跟讀 P.13 兒歌《祝福我家》，重溫家庭句式、構詞小火車同靜音紅圈認字牆！',
+      heroEmoji: '💛',
+      startBtnText: '💛 開始今日兒歌微課堂！',
+      backUrl: 'cn-hedgehog.html?v=1',
+      term: 'K2-T1',
+      rate: 0.76,
+      allLearnedWords: [
+        '我','你','爸','媽','哥','姐','弟','妹','朋','友','人','家','庭','子','士','老','師',
+        '眼','耳','口','鼻','手','唱','歌','玩','出','遊','腳','頭','睛','朵','牙','巴',
+        '米','飯','牛','奶','肉','蛋','菜','豆','水','果','香','甜','蜜','糖','紅','白',
+        '蔬','食','物','蝸','翠','綠','新','鮮','羊','花','月','光',
+        '一','二','三','四','大','小','多','少','上','下','中','不','的','和','高','矮','長','尖','圓',
+        '學','校','室','課','書','圖','畫','愛','好','樂','電','主','禮','耶','穌','快','聖','誕','節','心'
+      ],
+      finishSpeech: '嘩！玲玲完成晒《小刺蝟尋寶記》Day 3 全部任務喇，會讀 P.13 兒歌《祝福我家》，仲順利過晒盲聽、句式接龍、小火車同紅圈認字牆，超級叻女呀！',
+      stages: [
+        // ==========================================
+        // Stage 1: 無圖盲聽熱身 (CN-LIS-1 L1 x2 + CN-LIS-2 L2 x1，嚴格零劇透)
+        // ==========================================
+        {
+          dotLabel: '1.熱身',
+          type: 'listen_pick',
+          stageIntro: '第一關，聽音熱身！留心聽清楚 Anna 老師讀嘅字詞，揀出啱嘅字卡！',
+          questions: [
+            {
+              bannerText: '留心聽清楚老師讀嘅第一個詞語，揀出啱嘅字卡！',
+              speech: '第一題：留心聽下呢個詞語：幫助，幫助屋企人嘅幫助！',
+              sceneEmoji: '🤝',
+              options: ['幫助', '家庭', '快樂'],
+              answer: '幫助',
+              hint: '再留心聽一次發音，喺三張字卡入面揀出啱嗰張！',
+              praise: '答啱咗！就係「幫助」，我哋要多多幫助屋企人！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-1',
+              level: 'L1'
+            },
+            {
+              bannerText: '留心聽清楚老師讀嘅第二個單字，揀出啱嘅字卡！',
+              speech: '第二題：留心聽下呢個字：有，我的家有嘅有！',
+              sceneEmoji: '🏡',
+              options: ['有', '我', '的'],
+              answer: '有',
+              hint: '留心聽清楚讀音，試吓揀隔離嗰張字卡！',
+              praise: '好犀利呀！認得呢個「有」字喇！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-1',
+              level: 'L1'
+            },
+            {
+              bannerText: 'L2 進階盲聽！留心聽清楚老師讀嘅三字詞語，揀出啱嘅字卡！',
+              speech: '第三題：留心聽下今日兒歌嘅詞語：真快樂！',
+              sceneEmoji: '😄',
+              options: ['真快樂', '互相愛', '笑哈哈'],
+              answer: '真快樂',
+              hint: '再聽多一次，揀出啱嘅三字詞語！',
+              praise: '滿分通關！係「真快樂」，準備一齊讀兒歌啦！',
+              dim: 'LIS',
+              skill_id: 'CN-LIS-2',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Stage 2: P.13 兒歌《祝福我家》逐句慢速跟讀 (CN-CTX-1, L1)
+        // ==========================================
+        {
+          dotLabel: '2.兒歌',
+          type: 'poem_read',
+          dim: 'CTX',
+          skill_id: 'CN-CTX-1',
+          level: 'L1',
+          poemTitle: '祝福我家',
+          introZh: '第二關：一齊讀 P.13 兒歌《祝福我家》！可以撳「聽全首兒歌」，或者逐句慢慢跟住讀！',
+          lines: [
+            { icon: '🏡', text: '我的家庭真快樂，' },
+            { icon: '💛', text: '大家用心互相愛。' },
+            { icon: '🙏', text: '祈求主愛滿我家，' },
+            { icon: '😄', text: '一家和睦笑哈哈。' }
+          ],
+          nextLabel: '跟讀完喇，去玩句式接龍！➡️'
+        },
+
+        // ==========================================
+        // Stage 3: 句式積木重組與兒歌接龍 (CN-SEN-1 L1 x1 + CN-CTX-2 L2 x2，嚴格零劇透)
+        // ==========================================
+        {
+          dotLabel: '3.接龍',
+          type: 'sentence_blocks',
+          stageIntro: '第三關，句式積木接龍！留心聽清楚 Anna 老師讀嘅句子，按次序點積木排好佢！',
+          questions: [
+            {
+              bannerText: '熱身重溫！留心聽清楚老師讀嘅第一句，按次序排好積木！',
+              speech: '第一句：我的家有爸爸媽媽。',
+              blocks: ['我的家', '有', '爸爸媽媽。'],
+              praise: '好叻女呀！今次排得超準確：我的家有爸爸媽媽！',
+              dim: 'SEN',
+              skill_id: 'CN-SEN-1',
+              level: 'L1'
+            },
+            {
+              bannerText: '兒歌接龍！留心聽清楚老師讀嘅兒歌句子，按次序排好積木！',
+              speech: '第二句兒歌接龍：我的家庭真快樂。',
+              blocks: ['我的', '家庭', '真快樂，'],
+              praise: '完全正確！我的家庭真快樂！',
+              dim: 'CTX',
+              skill_id: 'CN-CTX-2',
+              level: 'L2'
+            },
+            {
+              bannerText: '最後一句兒歌接龍！留心聽清楚老師讀嘅句子，按次序排好積木！',
+              speech: '第三句兒歌接龍：一家和睦笑哈哈。',
+              blocks: ['一家', '和睦', '笑哈哈。'],
+              praise: '三句接龍全部過關！一家和睦笑哈哈！',
+              dim: 'CTX',
+              skill_id: 'CN-CTX-2',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Stage 4: 雙字詞語小火車 (CN-MOR-2 L1 x2 + CN-MOR-3 L2 x1)
+        // ==========================================
+        {
+          dotLabel: '4.火車',
+          type: 'word_train',
+          stageIntro: '第四關，詞語小火車出發！幫車頭搵返啱嘅好朋友車廂，拼成《祝福我家》入面嘅溫暖詞語！',
+          questions: [
+            {
+              fixed: '快',
+              blankPos: 'second',
+              answer: '樂',
+              fullWord: '快樂',
+              options: ['樂', '心', '大', '家'],
+              bannerText: '幫「快」字搵返啱嘅好朋友車廂，拼成開心嘅詞語！',
+              speech: '第一題：請幫「快」字搵佢嘅好朋友，拼成「快樂」！',
+              praise: '嘟嘟！拼成咗「快樂」，我的家庭真快樂！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-2',
+              level: 'L1'
+            },
+            {
+              fixed: '用',
+              blankPos: 'second',
+              answer: '心',
+              fullWord: '用心',
+              options: ['心', '手', '口', '頭'],
+              bannerText: '幫「用」字搵返啱嘅好朋友車廂，拼成兒歌入面嘅詞語！',
+              speech: '第二題：請幫「用」字搵佢嘅好朋友，拼成「用心」，大家用心互相愛嘅用心！',
+              praise: '好叻女！拼成咗「用心」，大家用心互相愛！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-2',
+              level: 'L1'
+            },
+            {
+              fixed: '主',
+              blankPos: 'second',
+              answer: '愛',
+              fullWord: '主愛',
+              options: ['愛', '家', '人', '和'],
+              bannerText: '跨單元小火車挑戰！幫「主」字搵返啱嘅好朋友車廂！',
+              speech: '第三題：跨單元挑戰！請幫「主」字搵佢嘅好朋友，拼成「主愛」，祈求主愛滿我家嘅主愛！',
+              praise: '嘟嘟！火車全速通關，拼成咗「主愛」！',
+              dim: 'MOR',
+              skill_id: 'CN-MOR-3',
+              level: 'L2'
+            }
+          ]
+        },
+
+        // ==========================================
+        // Stage 5: 靜音紅圈認字方格牆 (CN-REC-2, L1，絕對靜音點擊)
+        // ==========================================
+        {
+          dotLabel: '5.紅圈',
+          type: 'red_circle',
+          dim: 'REC',
+          skill_id: 'CN-REC-2',
+          level: 'L1',
+          introZh: '最後一關：靜音紅圈認字牆！睇下字牆入面邊啲字你認得，自己大聲讀出嚟再點佢畫個紅圈！',
+          chars: [
+            '我', '的', '家', '庭',
+            '快', '樂', '大', '心',
+            '愛', '主', '一', '和',
+            '真', '笑', '有', '幫'
+          ],
+          nextLabel: '🏆 圈好晒，完成今日兒歌微課堂！'
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
