@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit 5 Test 2：Spring &amp; Autumn 電子工作紙 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script src="en-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+      --ll-card-bg: linear-gradient(to bottom, #fffdf8, #fef3c7);
+      --ll-card-border: #ffffff;
+      --ll-card-shadow: #c4b5fd;
+      --ll-accent: #5b21b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      touch-action: manipulation;
+    }
+
+    /* ============================================================
+       SHARED WORKSHEET HELPERS
+       ============================================================ */
+    .u5t2-wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .u5t2-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 8px 14px;
+    }
+
+    .u5t2-pill {
+      background: #dcfce7;
+      border: 2px solid #86efac;
+      color: #166534;
+      font-weight: 900;
+      font-size: 0.95rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .u5t2-pill-purple {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      color: #5b21b6;
+    }
+
+    .u5t2-audio-btn {
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      border: 2px solid #c4b5fd;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+      transition: transform 0.12s ease;
+    }
+
+    .u5t2-audio-btn:active {
+      transform: translateY(2px);
+    }
+
+    @keyframes u5t2Pop {
+      0% { transform: scale(0.65); opacity: 0; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes u5t2Shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .u5t2-shake {
+      animation: u5t2Shake 0.42s ease-in-out;
+    }
+
+    /* ============================================================
+       PAGE 1: SPRING OR AUTUMN SORT & STICK
+       ============================================================ */
+    .u5t2-toggle-btn {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      padding: 7px 13px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .u5t2-toggle-btn.blind-on {
+      background: #ede9fe;
+      border-color: #a78bfa;
+      color: #5b21b6;
+    }
+
+    .u5t2-board {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .u5t2-zone {
+      border-radius: 22px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .u5t2-zone-spring {
+      background: linear-gradient(180deg, #fce7f3 0%, #fbcfe8 100%);
+      border: 3px solid #f472b6;
+      box-shadow: 0 5px 0 #db2777;
+    }
+
+    .u5t2-zone-autumn {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border: 3px solid #f59e0b;
+      box-shadow: 0 5px 0 #d97706;
+    }
+
+    .u5t2-zone.drop-active-spring {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 6px rgba(244, 114, 182, 0.45), 0 5px 0 #db2777;
+    }
+
+    .u5t2-zone.drop-active-autumn {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.45), 0 5px 0 #d97706;
+    }
+
+    .u5t2-zone.tap-ready {
+      cursor: pointer;
+    }
+
+    .u5t2-zone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      color: #ffffff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .u5t2-zone-spring .u5t2-zone-head { background: #db2777; }
+    .u5t2-zone-autumn .u5t2-zone-head { background: #d97706; }
+
+    .u5t2-zone-title { font-size: 1.05rem; }
+    .u5t2-zone-tag {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .u5t2-slots {
+      display: grid;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 8px;
+      flex: 1;
+    }
+
+    .u5t2-slot {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .u5t2-zone-spring .u5t2-slot { border: 2px dashed #f472b6; }
+    .u5t2-zone-autumn .u5t2-slot { border: 2px dashed #f59e0b; }
+
+    .u5t2-slot.filled {
+      border-style: solid;
+      background: #ffffff;
+      animation: u5t2Pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .u5t2-slot-placeholder {
+      font-size: 0.82rem;
+      font-weight: 800;
+      opacity: 0.55;
+    }
+
+    .u5t2-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px;
+    }
+
+    .u5t2-bubble {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid #5b21b6;
+      border-radius: 18px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #3b0764;
+      line-height: 1.35;
+      box-shadow: 0 4px 0 #ddd6fe;
+    }
+
+    .u5t2-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border-right: 3px solid #5b21b6;
+      border-bottom: 3px solid #5b21b6;
+    }
+
+    .u5t2-tray {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px dashed #94a3b8;
+      border-radius: 22px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      min-height: 112px;
+    }
+
+    .u5t2-card {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 5px;
+      border-radius: 16px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .u5t2-card.selected {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.28);
+    }
+
+    .u5t2-card.dragging-origin {
+      opacity: 0.35;
+    }
+
+    .u5t2-card-word {
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: #334155;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .u5t2-wrap.hide-words .u5t2-card-word {
+      display: none;
+    }
+
+    .u5t2-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.25);
+    }
+
+    @media (max-width: 680px) {
+      .u5t2-tray {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .u5t2-board {
+        grid-template-columns: 1fr 1fr;
+      }
+      .u5t2-center {
+        grid-column: 1 / -1;
+        order: -1;
+        flex-direction: row;
+      }
+      .u5t2-bubble::after {
+        display: none;
+      }
+    }
+
+    /* ============================================================
+       PAGE 2: FOUR-SEASON TREES STAMP
+       ============================================================ */
+    .u5t2-tree-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .u5t2-tree-card {
+      position: relative;
+      border-radius: 24px;
+      padding: 14px;
+      min-height: 195px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .u5t2-tree-card:active {
+      transform: scale(0.97);
+    }
+
+    .u5t2-tree-spring {
+      background: linear-gradient(180deg, #fff5fa 0%, #fce7f3 100%);
+      border: 4px solid #f472b6;
+      box-shadow: 0 6px 0 #db2777;
+    }
+
+    .u5t2-tree-summer {
+      background: linear-gradient(180deg, #fefce8 0%, #fef08a 100%);
+      border: 4px solid #eab308;
+      box-shadow: 0 6px 0 #ca8a04;
+    }
+
+    .u5t2-tree-autumn {
+      background: linear-gradient(180deg, #fff7ed 0%, #fed7aa 100%);
+      border: 4px solid #f97316;
+      box-shadow: 0 6px 0 #ea580c;
+    }
+
+    .u5t2-tree-winter {
+      background: linear-gradient(180deg, #f0f9ff 0%, #bae6fd 100%);
+      border: 4px solid #38bdf8;
+      box-shadow: 0 6px 0 #0284c7;
+    }
+
+    .u5t2-tree-img {
+      width: 170px;
+      max-width: 92%;
+      height: 170px;
+      object-fit: contain;
+      pointer-events: none;
+      transition: transform 0.3s ease;
+    }
+
+    .u5t2-tree-card.stamped .u5t2-tree-img {
+      transform: scale(1.06);
+    }
+
+    .u5t2-crayon-svg {
+      position: absolute;
+      inset: 6px;
+      width: calc(100% - 12px);
+      height: calc(100% - 12px);
+      pointer-events: none;
+    }
+
+    .u5t2-crayon-path {
+      fill: none;
+      stroke: #ef4444;
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: u5t2DrawCircle 0.55s ease-out forwards;
+    }
+
+    @keyframes u5t2DrawCircle {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .u5t2-stamp-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      color: #78350f;
+      border: 3px solid #ffffff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      box-shadow: 0 4px 10px rgba(180, 83, 9, 0.35);
+      transform: rotate(8deg);
+      animation: u5t2StampSlam 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 3;
+    }
+
+    @keyframes u5t2StampSlam {
+      0% { transform: scale(2.4) rotate(-18deg); opacity: 0; }
+      75% { transform: scale(0.92) rotate(10deg); opacity: 1; }
+      100% { transform: scale(1) rotate(8deg); opacity: 1; }
+    }
+
+    .u5t2-float-particle {
+      position: absolute;
+      font-size: 1.45rem;
+      pointer-events: none;
+      z-index: 4;
+      animation: u5t2FloatFall 1.3s ease-out forwards;
+    }
+
+    @keyframes u5t2FloatFall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(0.8); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(150px) translateX(24px) rotate(160deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ============================================================
+       PAGE 3: RAINBOW MATCH (OPTION A)
+       ============================================================ */
+    .u5t2-match-stage {
+      position: relative;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #c4b5fd;
+      border-radius: 24px;
+      padding: 16px 14px;
+      touch-action: none;
+    }
+
+    .u5t2-match-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .u5t2-match-cols {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 90px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .u5t2-match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .u5t2-match-item {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      min-height: 92px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .u5t2-match-item.selected {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: scale(1.03);
+      box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.22);
+    }
+
+    .u5t2-match-item.matched {
+      border-color: #22c55e;
+      background: #f0fdf4;
+      cursor: default;
+    }
+
+    .u5t2-match-word {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #4c1d95;
+      letter-spacing: 0.4px;
+    }
+
+    .u5t2-anchor-dot {
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .u5t2-match-left .u5t2-anchor-dot { right: -11px; }
+    .u5t2-match-right .u5t2-anchor-dot { left: -11px; background: #a78bfa; }
+
+    .u5t2-match-check {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #22c55e;
+      color: #ffffff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.35);
+    }
+
+    @media (max-width: 560px) {
+      .u5t2-match-cols {
+        grid-template-columns: 1fr 48px 1fr;
+      }
+      .u5t2-match-word {
+        font-size: 1.15rem;
+      }
+    }
+
+    /* ============================================================
+       PAGE 4: MAGIC COLOR POSTCARDS (4 SENTENCES)
+       ============================================================ */
+    .u5t2-postcards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .u5t2-postcard {
+      position: relative;
+      border-radius: 22px;
+      padding: 12px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      border: 4px solid #cbd5e1;
+      transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .u5t2-postcard.active {
+      border-color: #8b5cf6;
+      background: #ffffff;
+      box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.25);
+      transform: scale(1.02);
+    }
+
+    .u5t2-postcard.colored {
+      background: linear-gradient(180deg, #fffbeb 0%, #fce7f3 100%);
+      border-color: #ec4899;
+      box-shadow: 0 6px 0 #db2777;
+    }
+
+    .u5t2-postcard-img {
+      width: 132px;
+      height: 132px;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(1.08) brightness(1.03);
+      opacity: 0.78;
+      transition: filter 0.85s ease, opacity 0.85s ease, transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .u5t2-postcard.colored .u5t2-postcard-img {
+      filter: grayscale(0%) contrast(1.03) saturate(1.12);
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    .u5t2-postcard-label {
+      background: #64748b;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      transition: background-color 0.5s ease;
+    }
+
+    .u5t2-postcard.active .u5t2-postcard-label {
+      background: #6d28d9;
+    }
+
+    .u5t2-postcard.colored .u5t2-postcard-label {
+      background: #db2777;
+    }
+
+    .u5t2-magic-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 1.25rem;
+      animation: u5t2Pop 0.4s ease;
+    }
+
+    .u5t2-spk-panel {
+      background: #ffffff;
+      border: 3px solid #c4b5fd;
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .u5t2-spk-tip {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #4c1d95;
+    }
+
+    .u5t2-spk-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .u5t2-fact-btn {
+      flex: 1 1 180px;
+      max-width: 240px;
+      border: 3px solid transparent;
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .u5t2-fact-btn:active {
+      transform: translateY(2px);
+    }
+
+    .u5t2-fact-self {
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      border-color: #ca8a04;
+      color: #713f12;
+    }
+
+    .u5t2-fact-mom {
+      background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 100%);
+      border-color: #16a34a;
+      color: #14532d;
+    }
+  </style>
+</head>
+<body>
+  <div id="enApp"></div>
+
+  <script>
+    window.LinglingEnEngine.init({
+      subject: '英文闖關測驗',
+      lesson: 'Unit 5 Test 2：Spring & Autumn 電子工作紙',
+      title: '🌸🍁 Unit 5 Test 2：Spring & Autumn 電子工作紙',
+      subtitle: '4 頁立體互動工作紙：貼紙分類 · 四季神樹 · 彩虹連線 · 魔法明信片',
+      heroEmoji: '🌸🍁',
+      startBtnText: '🔊 打開電子工作紙！',
+      backUrl: 'index.html?v=1',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲完成晒四頁春秋電子工作紙，仲幫四張魔法明信片上晒靚色，超級叻女呀！',
+      audioMap: {
+        spring: 'en-spring.mp3',
+        autumn: 'en-autumn.mp3',
+        warm: 'en-warm.mp3',
+        cool: 'en-cool.mp3',
+        it_is_spring: 'en-it-is-spring.mp3',
+        it_is_autumn: 'en-it-is-autumn.mp3',
+        it_is_warm: 'en-it-is-warm.mp3',
+        it_is_cool: 'en-it-is-cool.mp3',
+        flower: 'en-a-pink-flower.mp3',
+        jacket: 'en-a-light-jacket.mp3',
+        cap: 'en-a-spring-cap.mp3',
+        sweater: 'en-an-orange-sweater.mp3',
+        leaf: 'en-a-yellow-leaf.mp3',
+        kite: 'en-a-colorful-kite.mp3'
+      },
+      stages: [
+        /* =========================================================
+           PAGE 1: SPRING OR AUTUMN SORT & STICK (DRAG + TAP + BLIND)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '1·分類',
+          render: function (body, api) {
+            const ITEMS = [
+              { id: 'flower', word: 'pink flower', audio: 'flower', season: 'spring', img: 'image/u5t2-flower.png' },
+              { id: 'jacket', word: 'light jacket', audio: 'jacket', season: 'spring', img: 'image/u5t2-jacket.png' },
+              { id: 'cap', word: 'spring cap', audio: 'cap', season: 'spring', img: 'image/u5t2-cap.png' },
+              { id: 'sweater', word: 'orange sweater', audio: 'sweater', season: 'autumn', img: 'image/u5t2-sweater.png' },
+              { id: 'leaf', word: 'yellow leaf', audio: 'leaf', season: 'autumn', img: 'image/u5t2-leaf.png' },
+              { id: 'kite', word: 'colorful kite', audio: 'kite', season: 'autumn', img: 'image/u5t2-kite.png' }
+            ];
+
+            const shuffled = ITEMS.slice();
+            for (let i = shuffled.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              const tmp = shuffled[i];
+              shuffled[i] = shuffled[j];
+              shuffled[j] = tmp;
+            }
+
+            let sortedCount = 0;
+            let selectedId = null;
+            let anyWrong = false;
+            let blindMode = false;
+            const itemWrongMap = {};
+            const itemStartTime = {};
+            const sortedSet = new Set();
+
+            const nowMs = function () { return Date.now(); };
+            shuffled.forEach(function (it) { itemStartTime[it.id] = nowMs(); });
+
+            const introZh = '第一頁貼紙分類！拖拉或者點選下面嘅物品，幫小女孩分好 Spring 同 Autumn 啦！';
+            api.setAnna(introZh, function () {
+              api.stop();
+              api.voice.playZh(introZh);
+            });
+            api.voice.playZh(introZh);
+
+            body.innerHTML =
+              '<div class="u5t2-wrap" id="u5t2Wrap">' +
+                '<div class="u5t2-topbar">' +
+                  '<button type="button" class="u5t2-toggle-btn" id="u5t2BlindBtn">🔤 顯示英文字</button>' +
+                  '<span class="u5t2-pill" id="u5t2Counter">已分類：0 / 6</span>' +
+                '</div>' +
+                '<div class="u5t2-board">' +
+                  '<div class="u5t2-zone u5t2-zone-spring" id="u5t2ZoneSpring" data-season="spring">' +
+                    '<div class="u5t2-zone-head" id="u5t2HeadSpring">' +
+                      '<span class="u5t2-zone-title">🌸 Spring</span>' +
+                      '<span class="u5t2-zone-tag">Warm 🔊</span>' +
+                    '</div>' +
+                    '<div class="u5t2-slots" id="u5t2SlotsSpring">' +
+                      '<div class="u5t2-slot" data-filled="0"><span class="u5t2-slot-placeholder">🌸 貼呢度</span></div>' +
+                      '<div class="u5t2-slot" data-filled="0"><span class="u5t2-slot-placeholder">🌸 貼呢度</span></div>' +
+                      '<div class="u5t2-slot" data-filled="0"><span class="u5t2-slot-placeholder">🌸 貼呢度</span></div>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="u5t2-center">' +
+                    '<div class="u5t2-bubble" id="u5t2Bubble">幫我分好<br>Spring 同 Autumn！</div>' +
+                    '<img src="image/u5t2-girl.png" alt="春秋小女孩" style="width:128px;max-width:100%;height:auto;object-fit:contain;">' +
+                  '</div>' +
+                  '<div class="u5t2-zone u5t2-zone-autumn" id="u5t2ZoneAutumn" data-season="autumn">' +
+                    '<div class="u5t2-zone-head" id="u5t2HeadAutumn">' +
+                      '<span class="u5t2-zone-title">🍁 Autumn</span>' +
+                      '<span class="u5t2-zone-tag">Cool 🔊</span>' +
+                    '</div>' +
+                    '<div class="u5t2-slots" id="u5t2SlotsAutumn">' +
+                      '<div class="u5t2-slot" data-filled="0"><span class="u5t2-slot-placeholder">🍁 貼呢度</span></div>' +
+                      '<div class="u5t2-slot" data-filled="0"><span class="u5t2-slot-placeholder">🍁 貼呢度</span></div>' +
+                      '<div class="u5t2-slot" data-filled="0"><span class="u5t2-slot-placeholder">🍁 貼呢度</span></div>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="u5t2-tray" id="u5t2Tray"></div>' +
+              '</div>';
+
+            const wrapEl = document.getElementById('u5t2Wrap');
+            const blindBtn = document.getElementById('u5t2BlindBtn');
+            const counterEl = document.getElementById('u5t2Counter');
+            const bubbleEl = document.getElementById('u5t2Bubble');
+            const zoneSpring = document.getElementById('u5t2ZoneSpring');
+            const zoneAutumn = document.getElementById('u5t2ZoneAutumn');
+            const slotsSpring = document.getElementById('u5t2SlotsSpring');
+            const slotsAutumn = document.getElementById('u5t2SlotsAutumn');
+            const trayEl = document.getElementById('u5t2Tray');
+
+            blindBtn.addEventListener('click', function () {
+              blindMode = !blindMode;
+              wrapEl.classList.toggle('hide-words', blindMode);
+              blindBtn.classList.toggle('blind-on', blindMode);
+              blindBtn.textContent = blindMode ? '🙈 純圖盲測' : '🔤 顯示英文字';
+            });
+
+            document.getElementById('u5t2HeadSpring').addEventListener('click', function (e) {
+              e.stopPropagation();
+              api.stop();
+              api.voice.playMp3(api.audioFile('spring'));
+            });
+
+            document.getElementById('u5t2HeadAutumn').addEventListener('click', function (e) {
+              e.stopPropagation();
+              api.stop();
+              api.voice.playMp3(api.audioFile('autumn'));
+            });
+
+            function updateTapReady() {
+              const ready = Boolean(selectedId);
+              zoneSpring.classList.toggle('tap-ready', ready);
+              zoneAutumn.classList.toggle('tap-ready', ready);
+            }
+
+            function selectCard(id) {
+              const prev = trayEl.querySelector('.u5t2-card.selected');
+              if (prev) prev.classList.remove('selected');
+              if (selectedId === id) {
+                selectedId = null;
+                updateTapReady();
+                return;
+              }
+              selectedId = id;
+              const card = trayEl.querySelector('.u5t2-card[data-id="' + id + '"]');
+              if (card) card.classList.add('selected');
+              const item = ITEMS.find(function (x) { return x.id === id; });
+              if (item) {
+                api.stop();
+                api.voice.playMp3(api.audioFile(item.audio));
+              }
+              updateTapReady();
+            }
+
+            function hitTestZone(clientX, clientY) {
+              const pad = 16;
+              const sRect = zoneSpring.getBoundingClientRect();
+              if (clientX >= sRect.left - pad && clientX <= sRect.right + pad &&
+                  clientY >= sRect.top - pad && clientY <= sRect.bottom + pad) {
+                return 'spring';
+              }
+              const aRect = zoneAutumn.getBoundingClientRect();
+              if (clientX >= aRect.left - pad && clientX <= aRect.right + pad &&
+                  clientY >= aRect.top - pad && clientY <= aRect.bottom + pad) {
+                return 'autumn';
+              }
+              return null;
+            }
+
+            function handleDrop(itemId, targetSeason) {
+              if (sortedSet.has(itemId)) return;
+              const item = ITEMS.find(function (x) { return x.id === itemId; });
+              if (!item) return;
+
+              const cardEl = trayEl.querySelector('.u5t2-card[data-id="' + itemId + '"]');
+
+              if (item.season === targetSeason) {
+                sortedSet.add(itemId);
+                sortedCount += 1;
+                selectedId = null;
+                updateTapReady();
+
+                const sec = Math.max(1, Math.round((nowMs() - (itemStartTime[itemId] || nowMs())) / 1000));
+                const hadWrong = Boolean(itemWrongMap[itemId]);
+
+                api.recordSkill(
+                  {
+                    dim: 'VOC',
+                    skill_id: sortedCount <= 3 ? 'EN-VOC-1' : 'EN-VOC-2',
+                    level: sortedCount <= 3 ? 'L1' : 'L2'
+                  },
+                  !hadWrong,
+                  sec
+                );
+
+                counterEl.textContent = '已分類：' + sortedCount + ' / 6';
+
+                const slotContainer = targetSeason === 'spring' ? slotsSpring : slotsAutumn;
+                const openSlot = slotContainer.querySelector('.u5t2-slot[data-filled="0"]');
+                if (openSlot) {
+                  openSlot.dataset.filled = '1';
+                  openSlot.classList.add('filled');
+                  openSlot.innerHTML =
+                    '<img src="' + item.img + '" alt="' + item.word + '" style="width:52px;height:52px;object-fit:contain;">' +
+                    '<span class="u5t2-card-word">' + item.word + '</span>';
+                }
+
+                if (cardEl) cardEl.remove();
+
+                api.fireworks();
+                api.setFeedback(
+                  '🎉 貼啱喇！' + item.word + ' → ' + (targetSeason === 'spring' ? '🌸 Spring' : '🍁 Autumn'),
+                  'ok'
+                );
+
+                api.stop();
+                const isLast = sortedCount === ITEMS.length;
+                api.voice.playQueue([
+                  { type: 'mp3', file: api.audioFile(item.audio) },
+                  { type: 'mp3', file: api.audioFile(targetSeason === 'spring' ? 'it_is_spring' : 'it_is_autumn') }
+                ], function () {
+                  if (isLast) {
+                    api.advanceAfterAudio(function () {
+                      api.next(anyWrong);
+                    });
+                  }
+                });
+
+                if (isLast) {
+                  bubbleEl.innerHTML = '🎉 多謝玲玲！<br>全部貼啱晒！';
+                  api.setFeedback('🏆 第 1 頁完成！準備去第 2 頁搵四季神樹！', 'ok');
+                }
+              } else {
+                itemWrongMap[itemId] = true;
+                anyWrong = true;
+                api.addErrorWord(item.word);
+
+                if (cardEl) {
+                  cardEl.classList.remove('selected', 'u5t2-shake');
+                  void cardEl.offsetWidth;
+                  cardEl.classList.add('u5t2-shake');
+                }
+                const targetZone = targetSeason === 'spring' ? zoneSpring : zoneAutumn;
+                targetZone.classList.remove('u5t2-shake');
+                void targetZone.offsetWidth;
+                targetZone.classList.add('u5t2-shake');
+
+                selectedId = null;
+                updateTapReady();
+
+                api.setFeedback('💡 諗下佢係暖暖春天定涼涼秋天，試下貼隔離嗰邊！', 'hint');
+                api.stop();
+                api.voice.playHybrid('諗下佢係春天定秋天，試下貼隔離嗰邊！', api.audioFile(item.audio));
+              }
+            }
+
+            zoneSpring.addEventListener('click', function () {
+              if (selectedId) handleDrop(selectedId, 'spring');
+            });
+            zoneAutumn.addEventListener('click', function () {
+              if (selectedId) handleDrop(selectedId, 'autumn');
+            });
+
+            shuffled.forEach(function (item) {
+              const card = document.createElement('div');
+              card.className = 'u5t2-card';
+              card.dataset.id = item.id;
+              card.innerHTML =
+                '<img src="' + item.img + '" alt="' + item.word + '" style="width:60px;height:60px;object-fit:contain;pointer-events:none;">' +
+                '<span class="u5t2-card-word" style="pointer-events:none;">' + item.word + '</span>';
+
+              let dragging = false;
+              let startX = 0;
+              let startY = 0;
+              let ghost = null;
+              let activePointerId = null;
+
+              card.addEventListener('pointerdown', function (e) {
+                if (sortedSet.has(item.id)) return;
+                activePointerId = e.pointerId;
+                startX = e.clientX;
+                startY = e.clientY;
+                dragging = false;
+                try { card.setPointerCapture(e.pointerId); } catch (err) {}
+              });
+
+              card.addEventListener('pointermove', function (e) {
+                if (activePointerId !== e.pointerId || sortedSet.has(item.id)) return;
+                const dx = e.clientX - startX;
+                const dy = e.clientY - startY;
+
+                if (!dragging && Math.hypot(dx, dy) > 10) {
+                  dragging = true;
+                  if (selectedId) {
+                    const prev = trayEl.querySelector('.u5t2-card.selected');
+                    if (prev) prev.classList.remove('selected');
+                    selectedId = null;
+                    updateTapReady();
+                  }
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(item.audio));
+                  card.classList.add('dragging-origin');
+                  ghost = card.cloneNode(true);
+                  ghost.classList.remove('dragging-origin');
+                  ghost.classList.add('u5t2-drag-ghost');
+                  ghost.style.width = card.offsetWidth + 'px';
+                  ghost.style.height = card.offsetHeight + 'px';
+                  document.body.appendChild(ghost);
+                }
+
+                if (dragging && ghost) {
+                  ghost.style.left = e.clientX + 'px';
+                  ghost.style.top = e.clientY + 'px';
+                  const hovered = hitTestZone(e.clientX, e.clientY);
+                  zoneSpring.classList.toggle('drop-active-spring', hovered === 'spring');
+                  zoneAutumn.classList.toggle('drop-active-autumn', hovered === 'autumn');
+                }
+              });
+
+              function endDrag(e) {
+                if (activePointerId !== e.pointerId) return;
+                activePointerId = null;
+                try { card.releasePointerCapture(e.pointerId); } catch (err) {}
+                if (dragging) {
+                  dragging = false;
+                  card.classList.remove('dragging-origin');
+                  zoneSpring.classList.remove('drop-active-spring');
+                  zoneAutumn.classList.remove('drop-active-autumn');
+                  if (ghost) { ghost.remove(); ghost = null; }
+                  const dropped = hitTestZone(e.clientX, e.clientY);
+                  if (dropped) handleDrop(item.id, dropped);
+                } else if (!sortedSet.has(item.id)) {
+                  selectCard(item.id);
+                }
+              }
+
+              card.addEventListener('pointerup', endDrag);
+              card.addEventListener('pointercancel', endDrag);
+
+              trayEl.appendChild(card);
+            });
+          }
+        },
+
+        /* =========================================================
+           PAGE 2: FOUR-SEASON TREES STAMP (4 ROUNDS)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '2·神樹',
+          render: function (body, api) {
+            const ROUNDS = [
+              {
+                audio: 'it_is_spring',
+                answer: 'spring',
+                dim: 'LIS',
+                skill_id: 'EN-LIS-1',
+                level: 'L1',
+                promptZh: '留心聽下英文，搵出啱嘅季節大樹，幫佢蓋上星星印章！',
+                praiseZh: '啪！蓋中春天大樹，It is spring！',
+                particle: '🌸',
+                errorTag: 'tree-spring'
+              },
+              {
+                audio: 'it_is_autumn',
+                answer: 'autumn',
+                dim: 'LIS',
+                skill_id: 'EN-LIS-1',
+                level: 'L1',
+                promptZh: '再聽多次，今次要搵出邊一棵大樹呢？',
+                praiseZh: '啪！蓋中秋天黃葉大樹，It is autumn！',
+                particle: '🍂',
+                errorTag: 'tree-autumn'
+              },
+              {
+                audio: 'it_is_warm',
+                answer: 'spring',
+                dim: 'LIS',
+                skill_id: 'EN-LIS-2',
+                level: 'L2',
+                promptZh: '進階題！聽下係邊種天氣感覺，揀出啱嘅大樹！',
+                praiseZh: '好醒目！暖洋洋花開就係 It is warm！',
+                particle: '✨',
+                errorTag: 'tree-warm'
+              },
+              {
+                audio: 'it_is_cool',
+                answer: 'autumn',
+                dim: 'LIS',
+                skill_id: 'EN-LIS-2',
+                level: 'L2',
+                promptZh: '最後一題！聽下呢種天氣感覺，邊棵大樹吹住微風呢？',
+                praiseZh: '全中！秋風涼涼就係 It is cool！',
+                particle: '🍃',
+                errorTag: 'tree-cool'
+              }
+            ];
+
+            const TREES = [
+              { id: 'spring', cls: 'u5t2-tree-spring', img: 'image/u5t2-tree-spring.png', alt: '春天的樹' },
+              { id: 'summer', cls: 'u5t2-tree-summer', img: 'image/u5t2-tree-summer.png', alt: '夏天的樹' },
+              { id: 'autumn', cls: 'u5t2-tree-autumn', img: 'image/u5t2-tree-autumn.png', alt: '秋天的樹' },
+              { id: 'winter', cls: 'u5t2-tree-winter', img: 'image/u5t2-tree-winter.png', alt: '冬天的樹' }
+            ];
+
+            let rIdx = 0;
+            let locked = false;
+            let roundWrong = false;
+            let anyWrong = false;
+            let roundStartMs = Date.now();
+
+            body.innerHTML =
+              '<div class="u5t2-wrap">' +
+                '<div class="u5t2-topbar">' +
+                  '<span class="u5t2-pill u5t2-pill-purple" id="u5t2TreeRound">第 1 / 4 題</span>' +
+                  '<button type="button" class="u5t2-audio-btn" id="u5t2TreeReplay">🔊 聽題目</button>' +
+                '</div>' +
+                '<div class="u5t2-tree-grid" id="u5t2TreeGrid"></div>' +
+              '</div>';
+
+            const roundBadge = document.getElementById('u5t2TreeRound');
+            const replayBtn = document.getElementById('u5t2TreeReplay');
+            const gridEl = document.getElementById('u5t2TreeGrid');
+
+            function playRoundPrompt() {
+              const r = ROUNDS[rIdx];
+              api.stop();
+              api.voice.playHybrid(r.promptZh, api.audioFile(r.audio));
+            }
+
+            replayBtn.addEventListener('click', function () {
+              const r = ROUNDS[rIdx];
+              api.stop();
+              api.voice.playMp3(api.audioFile(r.audio));
+            });
+
+            function spawnParticles(cardEl, emoji) {
+              for (let i = 0; i < 6; i++) {
+                const sp = document.createElement('span');
+                sp.className = 'u5t2-float-particle';
+                sp.textContent = emoji;
+                sp.style.left = (12 + Math.random() * 72) + '%';
+                sp.style.top = (8 + Math.random() * 25) + '%';
+                sp.style.animationDelay = (i * 0.08) + 's';
+                cardEl.appendChild(sp);
+                setTimeout(function () { sp.remove(); }, 1500);
+              }
+            }
+
+            function renderRound() {
+              const r = ROUNDS[rIdx];
+              locked = false;
+              roundWrong = false;
+              roundStartMs = Date.now();
+              roundBadge.textContent = '第 ' + (rIdx + 1) + ' / ' + ROUNDS.length + ' 題';
+              api.setFeedback('', '');
+              api.setAnna(r.promptZh, playRoundPrompt);
+
+              gridEl.innerHTML = '';
+              TREES.forEach(function (t) {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'u5t2-tree-card ' + t.cls;
+                card.dataset.tree = t.id;
+                card.innerHTML = '<img class="u5t2-tree-img" src="' + t.img + '" alt="' + t.alt + '">';
+
+                card.addEventListener('click', function () {
+                  if (locked) return;
+                  if (t.id === r.answer) {
+                    locked = true;
+                    const sec = Math.max(1, Math.round((Date.now() - roundStartMs) / 1000));
+                    api.recordSkill({ dim: r.dim, skill_id: r.skill_id, level: r.level }, !roundWrong, sec);
+
+                    card.classList.add('stamped');
+                    card.insertAdjacentHTML(
+                      'beforeend',
+                      '<svg class="u5t2-crayon-svg" viewBox="0 0 320 200" preserveAspectRatio="none">' +
+                        '<ellipse class="u5t2-crayon-path" cx="160" cy="100" rx="146" ry="86"></ellipse>' +
+                      '</svg>' +
+                      '<span class="u5t2-stamp-badge">⭐ GREAT!</span>'
+                    );
+                    spawnParticles(card, r.particle);
+                    api.fireworks();
+                    api.setFeedback('🎉 ' + r.praiseZh, 'ok');
+
+                    api.stop();
+                    api.voice.playQueue([
+                      { type: 'mp3', file: api.audioFile(r.audio) },
+                      { type: 'zh', text: r.praiseZh }
+                    ], function () {
+                      api.advanceAfterAudio(function () {
+                        rIdx += 1;
+                        if (rIdx < ROUNDS.length) {
+                          renderRound();
+                        } else {
+                          api.next(anyWrong);
+                        }
+                      });
+                    });
+                  } else {
+                    roundWrong = true;
+                    anyWrong = true;
+                    api.addErrorWord(r.errorTag);
+                    card.classList.remove('u5t2-shake');
+                    void card.offsetWidth;
+                    card.classList.add('u5t2-shake');
+                    api.setFeedback('💡 望真啲樹葉同天氣，再聽一次揀過！', 'hint');
+                    api.stop();
+                    api.voice.playHybrid('望真啲樹葉同天氣，再聽一次！', api.audioFile(r.audio));
+                  }
+                });
+
+                gridEl.appendChild(card);
+              });
+
+              playRoundPrompt();
+            }
+
+            renderRound();
+          }
+        },
+
+        /* =========================================================
+           PAGE 3: RAINBOW MATCH WORKSHEET (OPTION A: 4 SCENES <-> 4 WORDS)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '3·連線',
+          render: function (body, api) {
+            const LEFT_ITEMS = [
+              { id: 'spring', img: 'image/u5t2-tree-spring.png', alt: '春天的樹', color: '#ec4899', sentence: 'it_is_spring' },
+              { id: 'warm', img: 'image/u5t2-feel-warm.png', alt: '暖暖的感覺', color: '#f59e0b', sentence: 'it_is_warm' },
+              { id: 'autumn', img: 'image/u5t2-tree-autumn.png', alt: '秋天的樹', color: '#ea580c', sentence: 'it_is_autumn' },
+              { id: 'cool', img: 'image/u5t2-feel-cool.png', alt: '涼涼的感覺', color: '#0ea5e9', sentence: 'it_is_cool' }
+            ];
+
+            // Fixed non-aligned order with distinct starting letters (a / s / c / w)
+            const RIGHT_ITEMS = [
+              { id: 'autumn', word: 'autumn', audio: 'autumn' },
+              { id: 'spring', word: 'spring', audio: 'spring' },
+              { id: 'cool', word: 'cool', audio: 'cool' },
+              { id: 'warm', word: 'warm', audio: 'warm' }
+            ];
+
+            let matchedCount = 0;
+            let selectedLeft = null;
+            let selectedRight = null;
+            let anyWrong = false;
+            const matchedSet = new Set();
+            const wrongMap = {};
+            const startMs = Date.now();
+            const matchedPairs = [];
+
+            const introZh = '第三頁彩虹連線工作紙！點一下左邊幅圖，再點右邊啱嘅英文名牌，或者直接用手指拖線連起佢哋！';
+            api.setAnna(introZh, function () {
+              api.stop();
+              api.voice.playZh(introZh);
+            });
+            api.voice.playZh(introZh);
+
+            body.innerHTML =
+              '<div class="u5t2-wrap">' +
+                '<div class="u5t2-topbar">' +
+                  '<span class="u5t2-pill u5t2-pill-purple">🖍️ 點左邊圖 ➔ 再點右邊字（亦支援拖曳）</span>' +
+                  '<span class="u5t2-pill" id="u5t2MatchCounter">已連線：0 / 4</span>' +
+                '</div>' +
+                '<div class="u5t2-match-stage" id="u5t2MatchStage">' +
+                  '<svg class="u5t2-match-svg" id="u5t2MatchSvg"></svg>' +
+                  '<div class="u5t2-match-cols">' +
+                    '<div class="u5t2-match-col" id="u5t2MatchLeft"></div>' +
+                    '<div></div>' +
+                    '<div class="u5t2-match-col" id="u5t2MatchRight"></div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+
+            const stageEl = document.getElementById('u5t2MatchStage');
+            const svgEl = document.getElementById('u5t2MatchSvg');
+            const leftCol = document.getElementById('u5t2MatchLeft');
+            const rightCol = document.getElementById('u5t2MatchRight');
+            const counterEl = document.getElementById('u5t2MatchCounter');
+
+            function getAnchorCenter(el, side) {
+              const sRect = stageEl.getBoundingClientRect();
+              const r = el.getBoundingClientRect();
+              const x = side === 'left' ? (r.right - sRect.left) : (r.left - sRect.left);
+              const y = (r.top + r.height / 2) - sRect.top;
+              return { x: x, y: y };
+            }
+
+            function makeCurvePath(p1, p2) {
+              const dx = Math.abs(p2.x - p1.x) * 0.45;
+              return 'M ' + p1.x + ' ' + p1.y + ' C ' + (p1.x + dx) + ' ' + p1.y + ', ' + (p2.x - dx) + ' ' + p2.y + ', ' + p2.x + ' ' + p2.y;
+            }
+
+            function redrawLines(tempLine) {
+              let html = '';
+              matchedPairs.forEach(function (pair) {
+                const lEl = leftCol.querySelector('[data-id="' + pair.id + '"]');
+                const rEl = rightCol.querySelector('[data-id="' + pair.id + '"]');
+                if (!lEl || !rEl) return;
+                const p1 = getAnchorCenter(lEl, 'left');
+                const p2 = getAnchorCenter(rEl, 'right');
+                html += '<path d="' + makeCurvePath(p1, p2) + '" fill="none" stroke="' + pair.color + '" stroke-width="7" stroke-linecap="round" stroke-dasharray="10 6" opacity="0.92"></path>';
+              });
+              if (tempLine) {
+                html += '<path d="' + makeCurvePath(tempLine.p1, tempLine.p2) + '" fill="none" stroke="' + tempLine.color + '" stroke-width="6" stroke-linecap="round" stroke-dasharray="8 8" opacity="0.7"></path>';
+              }
+              svgEl.innerHTML = html;
+            }
+
+            function clearSelections() {
+              selectedLeft = null;
+              selectedRight = null;
+              stageEl.querySelectorAll('.u5t2-match-item.selected').forEach(function (el) {
+                el.classList.remove('selected');
+              });
+            }
+
+            function tryConnect(leftId, rightId) {
+              if (!leftId || !rightId || matchedSet.has(leftId) || matchedSet.has(rightId)) return;
+              const lItem = LEFT_ITEMS.find(function (x) { return x.id === leftId; });
+              const rItem = RIGHT_ITEMS.find(function (x) { return x.id === rightId; });
+              const lEl = leftCol.querySelector('[data-id="' + leftId + '"]');
+              const rEl = rightCol.querySelector('[data-id="' + rightId + '"]');
+
+              if (leftId === rightId) {
+                matchedSet.add(leftId);
+                matchedCount += 1;
+                matchedPairs.push({ id: leftId, color: lItem.color });
+                clearSelections();
+
+                if (lEl) {
+                  lEl.classList.add('matched');
+                  lEl.insertAdjacentHTML('beforeend', '<span class="u5t2-match-check">✓</span>');
+                }
+                if (rEl) {
+                  rEl.classList.add('matched');
+                  rEl.insertAdjacentHTML('beforeend', '<span class="u5t2-match-check">✓</span>');
+                }
+                redrawLines(null);
+
+                const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+                api.recordSkill(
+                  {
+                    dim: 'QNA',
+                    skill_id: matchedCount <= 2 ? 'EN-QNA-1' : 'EN-QNA-2',
+                    level: matchedCount <= 2 ? 'L1' : 'L2'
+                  },
+                  !wrongMap[leftId],
+                  sec
+                );
+
+                counterEl.textContent = '已連線：' + matchedCount + ' / 4';
+                api.fireworks();
+                api.setFeedback('🌈 連啱喇！' + rItem.word + '！', 'ok');
+
+                const isDone = matchedCount === LEFT_ITEMS.length;
+                api.stop();
+                api.voice.playMp3(api.audioFile(lItem.sentence), function () {
+                  if (isDone) {
+                    api.advanceAfterAudio(function () {
+                      api.next(anyWrong);
+                    });
+                  }
+                });
+                if (isDone) {
+                  api.setFeedback('🏆 4 條彩虹線全部連好！進入最後一頁魔法明信片！', 'ok');
+                }
+              } else {
+                wrongMap[leftId] = true;
+                anyWrong = true;
+                api.addErrorWord('match-' + rightId);
+                clearSelections();
+                [lEl, rEl].forEach(function (el) {
+                  if (!el) return;
+                  el.classList.remove('u5t2-shake');
+                  void el.offsetWidth;
+                  el.classList.add('u5t2-shake');
+                });
+                api.setFeedback('💡 再望真啲幅圖同聽一次個英文字，試下連另一個！', 'hint');
+                api.stop();
+                api.voice.playHybrid('再望真啲幅圖，試下連另一個！', api.audioFile(rItem.audio));
+              }
+            }
+
+            LEFT_ITEMS.forEach(function (item) {
+              const card = document.createElement('div');
+              card.className = 'u5t2-match-item u5t2-match-left';
+              card.dataset.id = item.id;
+              card.innerHTML =
+                '<img src="' + item.img + '" alt="' + item.alt + '" style="width:74px;height:74px;object-fit:contain;pointer-events:none;">' +
+                '<span class="u5t2-anchor-dot" style="background:' + item.color + ';"></span>';
+
+              let dragging = false;
+              let startX = 0;
+              let startY = 0;
+              let pId = null;
+
+              card.addEventListener('pointerdown', function (e) {
+                if (matchedSet.has(item.id)) return;
+                pId = e.pointerId;
+                startX = e.clientX;
+                startY = e.clientY;
+                dragging = false;
+                try { card.setPointerCapture(e.pointerId); } catch (err) {}
+              });
+
+              card.addEventListener('pointermove', function (e) {
+                if (pId !== e.pointerId || matchedSet.has(item.id)) return;
+                if (!dragging && Math.hypot(e.clientX - startX, e.clientY - startY) > 10) {
+                  dragging = true;
+                }
+                if (dragging) {
+                  const sRect = stageEl.getBoundingClientRect();
+                  const p1 = getAnchorCenter(card, 'left');
+                  const p2 = { x: e.clientX - sRect.left, y: e.clientY - sRect.top };
+                  redrawLines({ p1: p1, p2: p2, color: item.color });
+                }
+              });
+
+              function finishLeft(e) {
+                if (pId !== e.pointerId) return;
+                pId = null;
+                try { card.releasePointerCapture(e.pointerId); } catch (err) {}
+                if (dragging) {
+                  dragging = false;
+                  redrawLines(null);
+                  const rCards = rightCol.querySelectorAll('.u5t2-match-right');
+                  let hitId = null;
+                  rCards.forEach(function (rc) {
+                    const rect = rc.getBoundingClientRect();
+                    if (e.clientX >= rect.left - 16 && e.clientX <= rect.right + 16 &&
+                        e.clientY >= rect.top - 10 && e.clientY <= rect.bottom + 10) {
+                      hitId = rc.dataset.id;
+                    }
+                  });
+                  if (hitId) tryConnect(item.id, hitId);
+                } else if (!matchedSet.has(item.id)) {
+                  if (selectedLeft === item.id) {
+                    clearSelections();
+                    return;
+                  }
+                  leftCol.querySelectorAll('.selected').forEach(function (el) { el.classList.remove('selected'); });
+                  selectedLeft = item.id;
+                  card.classList.add('selected');
+                  if (selectedRight) tryConnect(selectedLeft, selectedRight);
+                }
+              }
+
+              card.addEventListener('pointerup', finishLeft);
+              card.addEventListener('pointercancel', finishLeft);
+              leftCol.appendChild(card);
+            });
+
+            RIGHT_ITEMS.forEach(function (item) {
+              const card = document.createElement('button');
+              card.type = 'button';
+              card.className = 'u5t2-match-item u5t2-match-right';
+              card.dataset.id = item.id;
+              card.innerHTML =
+                '<span class="u5t2-anchor-dot"></span>' +
+                '<span style="font-size:1.1rem;">🔊</span>' +
+                '<span class="u5t2-match-word">' + item.word + '</span>';
+
+              card.addEventListener('click', function () {
+                if (matchedSet.has(item.id)) {
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(item.audio));
+                  return;
+                }
+                api.stop();
+                api.voice.playMp3(api.audioFile(item.audio));
+
+                if (selectedLeft) {
+                  tryConnect(selectedLeft, item.id);
+                } else {
+                  rightCol.querySelectorAll('.selected').forEach(function (el) { el.classList.remove('selected'); });
+                  selectedRight = item.id;
+                  card.classList.add('selected');
+                }
+              });
+
+              rightCol.appendChild(card);
+            });
+
+            window.addEventListener('resize', function () { redrawLines(null); });
+          }
+        },
+
+        /* =========================================================
+           PAGE 4: MAGIC COLOR POSTCARDS (4 SENTENCES, B&W -> FULL COLOR)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '4·明信片',
+          render: function (body, api) {
+            const CARDS = [
+              {
+                id: 'spring',
+                text: 'It is spring.',
+                audio: 'it_is_spring',
+                img: 'image/u5t2-tree-spring.png',
+                skill_id: 'EN-SPK-1',
+                level: 'L1',
+                tprZh: '雙手似小花慢慢張開，微笑大聲讀出：It is spring.'
+              },
+              {
+                id: 'autumn',
+                text: 'It is autumn.',
+                audio: 'it_is_autumn',
+                img: 'image/u5t2-tree-autumn.png',
+                skill_id: 'EN-SPK-1',
+                level: 'L1',
+                tprZh: '望住飄落嘅金黃落葉，微笑大聲讀出：It is autumn.'
+              },
+              {
+                id: 'warm',
+                text: 'It is warm.',
+                audio: 'it_is_warm',
+                img: 'image/u5t2-feel-warm.png',
+                skill_id: 'EN-SPK-2',
+                level: 'L2',
+                tprZh: '張開雙手深呼吸感受暖洋洋太陽，微笑大聲讀出：It is warm.'
+              },
+              {
+                id: 'cool',
+                text: 'It is cool.',
+                audio: 'it_is_cool',
+                img: 'image/u5t2-feel-cool.png',
+                skill_id: 'EN-SPK-2',
+                level: 'L2',
+                tprZh: '雙手輕輕抱住手臂感受涼爽秋風，微笑大聲讀出：It is cool.'
+              }
+            ];
+
+            let cIdx = 0;
+            let locked = false;
+            let cardStartMs = Date.now();
+
+            body.innerHTML =
+              '<div class="u5t2-wrap">' +
+                '<div class="u5t2-topbar">' +
+                  '<span class="u5t2-pill u5t2-pill-purple">🎨 開口讀出英文，幫黑白明信片施魔法變全彩！</span>' +
+                  '<span class="u5t2-pill" id="u5t2CardCounter">已上色：0 / 4</span>' +
+                '</div>' +
+                '<div class="u5t2-postcards-grid" id="u5t2PostcardsGrid"></div>' +
+                '<div class="u5t2-spk-panel" id="u5t2SpkPanel">' +
+                  '<div class="u5t2-spk-tip" id="u5t2SpkTip"></div>' +
+                  '<button type="button" class="u5t2-audio-btn" id="u5t2SpkListen">🔊 聽示範</button>' +
+                  '<div class="u5t2-spk-btns">' +
+                    '<button type="button" class="u5t2-fact-btn u5t2-fact-self" id="u5t2BtnSelf">🌟 自己讀到</button>' +
+                    '<button type="button" class="u5t2-fact-btn u5t2-fact-mom" id="u5t2BtnMom">🌱 跟住媽媽讀</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+
+            const gridEl = document.getElementById('u5t2PostcardsGrid');
+            const counterEl = document.getElementById('u5t2CardCounter');
+            const tipEl = document.getElementById('u5t2SpkTip');
+            const listenBtn = document.getElementById('u5t2SpkListen');
+            const btnSelf = document.getElementById('u5t2BtnSelf');
+            const btnMom = document.getElementById('u5t2BtnMom');
+
+            CARDS.forEach(function (c, i) {
+              const card = document.createElement('div');
+              card.className = 'u5t2-postcard';
+              card.id = 'u5t2Postcard_' + i;
+              card.innerHTML =
+                '<img class="u5t2-postcard-img" src="' + c.img + '" alt="' + c.text + '">' +
+                '<span class="u5t2-postcard-label">' + c.text + '</span>';
+              card.addEventListener('click', function () {
+                api.stop();
+                api.voice.playMp3(api.audioFile(c.audio));
+              });
+              gridEl.appendChild(card);
+            });
+
+            function playCurrentCard() {
+              const c = CARDS[cIdx];
+              api.stop();
+              api.voice.playHybrid(c.tprZh, api.audioFile(c.audio));
+            }
+
+            function activateCard() {
+              locked = false;
+              cardStartMs = Date.now();
+              const c = CARDS[cIdx];
+              CARDS.forEach(function (_, i) {
+                const el = document.getElementById('u5t2Postcard_' + i);
+                if (el) el.classList.toggle('active', i === cIdx);
+              });
+              tipEl.textContent = '✨ 第 ' + (cIdx + 1) + ' 張明信片：' + c.tprZh;
+              listenBtn.textContent = '🔊 聽示範：' + c.text;
+              api.setAnna(c.tprZh, playCurrentCard);
+              playCurrentCard();
+            }
+
+            listenBtn.addEventListener('click', function () {
+              const c = CARDS[cIdx];
+              api.stop();
+              api.voice.playMp3(api.audioFile(c.audio));
+            });
+
+            function completeCard(isSelf) {
+              if (locked) return;
+              locked = true;
+              const c = CARDS[cIdx];
+              const sec = Math.max(1, Math.round((Date.now() - cardStartMs) / 1000));
+              api.recordSkill({ dim: 'SPK', skill_id: c.skill_id, level: c.level }, true, sec);
+
+              const cardEl = document.getElementById('u5t2Postcard_' + cIdx);
+              if (cardEl) {
+                cardEl.classList.remove('active');
+                cardEl.classList.add('colored');
+                cardEl.insertAdjacentHTML('beforeend', '<span class="u5t2-magic-badge">✨🎨</span>');
+              }
+
+              const doneCount = cIdx + 1;
+              counterEl.textContent = '已上色：' + doneCount + ' / 4';
+              api.fireworks();
+              api.setFeedback(
+                (isSelf ? '🌟 自己讀到！' : '🌱 跟住媽媽讀得好清晰！') + '明信片變咗全彩喇！',
+                'ok'
+              );
+
+              api.stop();
+              api.voice.playQueue([
+                { type: 'mp3', file: api.audioFile(c.audio) },
+                { type: 'zh', text: doneCount === CARDS.length ? '嘩！四張魔法明信片全部變靚晒！' : '好叻女！明信片變咗彩色喇！' }
+              ], function () {
+                api.advanceAfterAudio(function () {
+                  cIdx += 1;
+                  if (cIdx < CARDS.length) {
+                    activateCard();
+                  } else {
+                    api.next(false);
+                  }
+                });
+              });
+            }
+
+            btnSelf.addEventListener('click', function () { completeCard(true); });
+            btnMom.addEventListener('click', function () { completeCard(false); });
+
+            activateCard();
+          }
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
