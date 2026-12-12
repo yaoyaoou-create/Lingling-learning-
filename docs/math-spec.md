@@ -68,13 +68,13 @@ updated: 2026-12-07 18:30
 
 ## 四、 出碼技術接口紅線（`math-day*.html`）
 
-編寫任何數學探索島每日測驗 HTML 頁面時，必須 100% 符合 `math-engine.js` v1.0、`theme.css?v=3` 與 `report-hub.js?v=4` 的技術接口契約：
+編寫任何數學探索島每日測驗 HTML 頁面時，必須 100% 符合 `math-engine.js` v2.0、`theme.css?v=3` 與 `report-hub.js?v=4` 的技術接口契約：
 
 1. **共用資源引入（版本號嚴禁擅自改動）**：
    ```html
    <link rel="stylesheet" href="theme.css?v=3">
    <script src="report-hub.js?v=4"></script>
-   <script src="math-engine.js?v=1"></script>
+   <script src="math-engine.js?v=2"></script>
    ```
 2. **主體樣式類別**：
    - `<body>` 標籤必須加上 `class="ll-math"`。
@@ -105,5 +105,8 @@ updated: 2026-12-07 18:30
    - `level`（級別：`L1` 或 `L2`）
    - `reportLabel`（上報戰報表與 JSON 的題型中文標籤）
 6. **嚴禁單頁重寫引擎函數**：
-   - 單頁 HTML **嚴禁**自行定義或覆寫 `startQuiz`、`jumpToQuestion`、`replayCurrentQuestion`、`stopAllAudioAndTimers`、`copyReportCode`、`toggleBlockLit`、`toggleCubeLit`、`speakCantonese` 等引擎函數。
+   - 單頁 HTML **嚴禁**自行定義或覆寫 `startQuiz`、`jumpToQuestion`、`replayCurrentQuestion`、`stopAllAudioAndTimers`、`copyReportCode`、`toggleBlockLit`、`toggleCubeLit`、`speakCantonese`、`speakItem`、`toggleMathPause` 等引擎函數。
    - 頁面底部僅呼叫 `window.LinglingMathEngine.init({ day, theme, term, finishSpeech, quizData })` 完成初始化。
+7. **引擎 v2.0 內置親子互動功能（由 `math-engine.js?v=2` 自動掛載）**：
+   - **物件圖卡與規律純圖案點圖廣東話認名**：引擎自動偵測 `.classify-card`、`.dir-card`、`.parity-title`、`.shelf-fruit`、`.shelf-item`、`[data-speak]` 及規律題純圖案（`.plain-pattern-item`／`.pattern-icon`），過濾 Emoji 符號並查表朗讀純正香港廣東話詞彙（大圖卡右上角自動附輕量 `🔊` 提示）；**嚴格排除 `.tap-item` 與立體積木 `.cube-unit`**，守住靜音自主點數紅線。日後新增冷門純圖案時，可直接於元素上標註 `data-speak="物件名稱"`。
+   - **右上角「媽媽講解暫停／繼續計時」**：引擎自動於 `.top-nav .top-row` 右上角注入 `⏸️ 講解暫停` 按鈕（開場與結算頁自動隱藏）。按下即時停聲並以 `accumulatedMs` 累計有效作答毫秒（支援多次暫停／繼續、跳題自動重置、暫停期間仍可點圖發音，忘按繼續直接答對時以暫停前有效秒數結算）。
