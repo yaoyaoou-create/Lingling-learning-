@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit 5 工作紙 2：春秋公園大搜查 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script src="en-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+      --ll-card-bg: linear-gradient(to bottom, #fffdf8, #fef3c7);
+      --ll-card-border: #ffffff;
+      --ll-card-shadow: #c4b5fd;
+      --ll-accent: #5b21b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      touch-action: manipulation;
+    }
+
+    /* ============================================================
+       SHARED WORKSHEET LAYOUT
+       ============================================================ */
+    .u5ws2-wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .u5ws2-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 8px 14px;
+    }
+
+    .u5ws2-pill {
+      background: #dcfce7;
+      border: 2px solid #86efac;
+      color: #166534;
+      font-weight: 900;
+      font-size: 0.94rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .u5ws2-pill-purple {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      color: #5b21b6;
+    }
+
+    .u5ws2-pill-pink {
+      background: #fce7f3;
+      border: 2px solid #f9a8d4;
+      color: #9d174d;
+    }
+
+    .u5ws2-pill-amber {
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .u5ws2-audio-btn {
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      border: 2px solid #c4b5fd;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+      transition: transform 0.12s ease;
+    }
+
+    .u5ws2-audio-btn:active {
+      transform: translateY(2px);
+    }
+
+    @keyframes u5ws2Pop {
+      0% { transform: scale(0.65); opacity: 0; }
+      75% { transform: scale(1.07); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes u5ws2Shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes u5ws2FlyOut {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      35% { transform: scale(1.16) rotate(-14deg); opacity: 1; }
+      100% { transform: translateY(-90px) translateX(70px) scale(0.35) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes u5ws2BounceBag {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.12, 0.92); }
+      70% { transform: scale(0.96, 1.06); }
+    }
+
+    .u5ws2-shake {
+      animation: u5ws2Shake 0.42s ease-in-out;
+    }
+
+    /* ============================================================
+       PAGE 1: PARK ODD ONE OUT (PURE PICTURE)
+       ============================================================ */
+    .u5ws2-park-box {
+      border-radius: 24px;
+      padding: 14px;
+      transition: background 0.35s ease;
+    }
+
+    .u5ws2-park-spring {
+      background: linear-gradient(180deg, #fff5fa 0%, #fce7f3 100%);
+      border: 4px solid #f472b6;
+      box-shadow: 0 6px 0 #db2777;
+    }
+
+    .u5ws2-park-autumn {
+      background: linear-gradient(180deg, #fffbeb 0%, #fde68a 100%);
+      border: 4px solid #f59e0b;
+      box-shadow: 0 6px 0 #d97706;
+    }
+
+    .u5ws2-odd-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .u5ws2-odd-card {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      border-bottom-width: 6px;
+      border-radius: 22px;
+      min-height: 175px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .u5ws2-odd-card:active {
+      transform: scale(0.96);
+    }
+
+    .u5ws2-odd-card.found-odd {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .u5ws2-odd-card.found-odd img {
+      animation: u5ws2FlyOut 0.85s ease-in forwards;
+    }
+
+    .u5ws2-odd-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ef4444;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      animation: u5ws2Pop 0.35s ease;
+    }
+
+    /* ============================================================
+       PAGE 2: PACK THE PICNIC BACKPACK (DRAG + TAP + BLIND MODE)
+       ============================================================ */
+    .u5ws2-toggle-btn {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      padding: 7px 13px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .u5ws2-toggle-btn.blind-on {
+      background: #ede9fe;
+      border-color: #a78bfa;
+      color: #5b21b6;
+    }
+
+    .u5ws2-pack-board {
+      display: grid;
+      grid-template-columns: 0.92fr 1.25fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .u5ws2-bag-zone {
+      border-radius: 24px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .u5ws2-bag-spring {
+      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 4px solid #34d399;
+      box-shadow: 0 6px 0 #059669;
+    }
+
+    .u5ws2-bag-autumn {
+      background: linear-gradient(180deg, #fff7ed 0%, #fed7aa 100%);
+      border: 4px solid #fb923c;
+      box-shadow: 0 6px 0 #ea580c;
+    }
+
+    .u5ws2-bag-zone.drop-active {
+      transform: scale(1.03);
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.35), 0 6px 0 #059669;
+    }
+
+    .u5ws2-bag-img {
+      width: 175px;
+      max-width: 90%;
+      height: auto;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .u5ws2-bag-img.bounce {
+      animation: u5ws2BounceBag 0.45s ease;
+    }
+
+    .u5ws2-packed-strip {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .u5ws2-packed-slot {
+      width: 66px;
+      height: 66px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px dashed #64748b;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .u5ws2-packed-slot.filled {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #ffffff;
+      animation: u5ws2Pop 0.32s ease;
+    }
+
+    .u5ws2-shelf {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px dashed #94a3b8;
+      border-radius: 22px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-content: center;
+    }
+
+    .u5ws2-pack-card {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 5px;
+      border-radius: 16px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .u5ws2-pack-card.selected {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.28);
+    }
+
+    .u5ws2-pack-card.dragging-origin {
+      opacity: 0.35;
+    }
+
+    .u5ws2-pack-card.packed {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    .u5ws2-card-word {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #334155;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .u5ws2-wrap.hide-words .u5ws2-card-word {
+      display: none;
+    }
+
+    .u5ws2-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.25);
+    }
+
+    @media (max-width: 660px) {
+      .u5ws2-pack-board {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================================
+       PAGE 3: FOREST MAZE TRAIL (4 STEPS -> RAINBOW CHEST)
+       ============================================================ */
+    .u5ws2-trail-bar {
+      background: linear-gradient(90deg, #ede9fe 0%, #dcfce7 50%, #fef3c7 100%);
+      border: 3px solid #a78bfa;
+      border-radius: 22px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .u5ws2-trail-node {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #c4b5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #6d28d9;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+
+    .u5ws2-trail-node.done {
+      background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+      border-color: #d97706;
+      color: #78350f;
+      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.35);
+    }
+
+    .u5ws2-trail-node.current {
+      border-color: #ec4899;
+      box-shadow: 0 0 0 5px rgba(236, 72, 153, 0.28);
+      transform: scale(1.1);
+    }
+
+    .u5ws2-trail-line {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: background 0.35s ease;
+    }
+
+    .u5ws2-trail-line.lit {
+      background: linear-gradient(90deg, #ec4899, #f59e0b, #22c55e);
+    }
+
+    .u5ws2-clue-card {
+      background: #ffffff;
+      border: 4px solid #c4b5fd;
+      border-radius: 24px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 195px;
+    }
+
+    .u5ws2-stones-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .u5ws2-stone-btn {
+      background: #ffffff;
+      border: 3px solid #a78bfa;
+      border-bottom-width: 6px;
+      border-radius: 20px;
+      padding: 14px 8px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #4c1d95;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.2s ease;
+    }
+
+    .u5ws2-stone-btn:active {
+      transform: translateY(2px);
+    }
+
+    .u5ws2-stone-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+    }
+
+    @media (max-width: 560px) {
+      .u5ws2-stones-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .u5ws2-trail-node {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* ============================================================
+       PAGE 4: SMILE Q&A THEATER (QNA + SPK)
+       ============================================================ */
+    .u5ws2-theater-stage {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 4px solid #f59e0b;
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .u5ws2-theater-bubble {
+      background: #ffffff;
+      border: 3px solid #f59e0b;
+      border-radius: 20px;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 240px;
+    }
+
+    .u5ws2-q-text {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: #b45309;
+    }
+
+    .u5ws2-a-text {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .u5ws2-gift-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .u5ws2-gift-card {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 6px;
+      border-radius: 20px;
+      padding: 12px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .u5ws2-gift-card:active {
+      transform: scale(0.96);
+    }
+
+    .u5ws2-gift-card.picked {
+      border-color: #16a34a;
+      background: #f0fdf4;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.28);
+    }
+
+    .u5ws2-spk-box {
+      background: #ffffff;
+      border: 3px solid #c4b5fd;
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+      animation: u5ws2Pop 0.35s ease;
+    }
+
+    .u5ws2-spk-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .u5ws2-fact-btn {
+      flex: 1 1 180px;
+      max-width: 240px;
+      border: 3px solid transparent;
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .u5ws2-fact-btn:active {
+      transform: translateY(2px);
+    }
+
+    .u5ws2-fact-self {
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      border-color: #ca8a04;
+      color: #713f12;
+    }
+
+    .u5ws2-fact-mom {
+      background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 100%);
+      border-color: #16a34a;
+      color: #14532d;
+    }
+  </style>
+</head>
+<body>
+  <div id="enApp"></div>
+
+  <script>
+    window.LinglingEnEngine.init({
+      subject: '英文闖關測驗',
+      lesson: '[工作紙] Unit 5 WS2：春秋公園大搜查（Spring & Autumn）',
+      title: '🎨 Unit 5 工作紙 2：春秋公園大搜查',
+      subtitle: '4 頁全新立體電子工作紙：公園搵錯處 · 郊遊執書包 · 迷宮尋寶 · 微笑小劇場',
+      heroEmoji: '🎒🗺️',
+      startBtnText: '🔊 打開電子工作紙 2！',
+      backUrl: 'index.html?v=1',
+      term: 'K2-T1',
+      finishSpeech: '嘩！玲玲成功完成公園搵錯處、執書包、森林迷宮同微笑小劇場，超級叻女呀！',
+      audioMap: {
+        spring: 'en-spring.mp3',
+        autumn: 'en-autumn.mp3',
+        warm: 'en-warm.mp3',
+        cool: 'en-cool.mp3',
+        it_is_spring: 'en-it-is-spring.mp3',
+        it_is_autumn: 'en-it-is-autumn.mp3',
+        it_is_warm: 'en-it-is-warm.mp3',
+        it_is_cool: 'en-it-is-cool.mp3',
+        do_you_like_spring: 'en-do-you-like-spring.mp3',
+        do_you_like_autumn: 'en-do-you-like-autumn.mp3',
+        yes_i_do: 'en-yes-i-do.mp3',
+        flower: 'en-a-pink-flower.mp3',
+        jacket: 'en-a-light-jacket.mp3',
+        cap: 'en-a-spring-cap.mp3',
+        sweater: 'en-an-orange-sweater.mp3',
+        leaf: 'en-a-yellow-leaf.mp3',
+        kite: 'en-a-colorful-kite.mp3',
+        mittens: 'en-mittens.mp3',
+        sunglasses: 'en-sunglasses.mp3',
+        sandals: 'en-sandals.mp3',
+        hat: 'en-hat.mp3'
+      },
+      stages: [
+        /* =========================================================
+           PAGE 1: PARK ODD ONE OUT (2 ROUNDS, PURE PICTURE, VOC)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '1·搵錯處',
+          render: function (body, api) {
+            const ROUNDS = [
+              {
+                parkCls: 'u5ws2-park-spring',
+                pillCls: 'u5ws2-pill-pink',
+                pillText: '🌸 Spring 春天公園（第 1 / 2 題）',
+                seasonAudio: 'it_is_spring',
+                promptZh: '呢度係春天公園！望真啲四樣物品，搵出 1 個走錯季節嘅搗蛋鬼點走佢！',
+                praiseZh: '醒目女！黃色落葉係秋天嘅，成功送佢返秋天！',
+                oddId: 'leaf',
+                skill_id: 'EN-VOC-1',
+                level: 'L1',
+                errorTag: 'odd-spring-park',
+                items: [
+                  { id: 'flower', img: 'image/u5t2-flower.png', alt: 'pink flower', audio: 'flower' },
+                  { id: 'jacket', img: 'image/u5t2-jacket.png', alt: 'light jacket', audio: 'jacket' },
+                  { id: 'cap', img: 'image/u5t2-cap.png', alt: 'spring cap', audio: 'cap' },
+                  { id: 'leaf', img: 'image/u5t2-leaf.png', alt: 'yellow leaf', audio: 'leaf' }
+                ]
+              },
+              {
+                parkCls: 'u5ws2-park-autumn',
+                pillCls: 'u5ws2-pill-amber',
+                pillText: '🍁 Autumn 秋天公園（第 2 / 2 題）',
+                seasonAudio: 'it_is_autumn',
+                promptZh: '而家嚟到秋天公園！望真啲四樣物品，邊 1 個唔屬於秋天呢？點走佢！',
+                praiseZh: '太叻女！Spring cap 係春天戴嘅，成功搵出搗蛋鬼！',
+                oddId: 'cap',
+                skill_id: 'EN-VOC-2',
+                level: 'L2',
+                errorTag: 'odd-autumn-park',
+                items: [
+                  { id: 'sweater', img: 'image/u5t2-sweater.png', alt: 'orange sweater', audio: 'sweater' },
+                  { id: 'cap', img: 'image/u5t2-cap.png', alt: 'spring cap', audio: 'cap' },
+                  { id: 'leaf', img: 'image/u5t2-leaf.png', alt: 'yellow leaf', audio: 'leaf' },
+                  { id: 'kite', img: 'image/u5t2-kite.png', alt: 'colorful kite', audio: 'kite' }
+                ]
+              }
+            ];
+
+            let rIdx = 0;
+            let locked = false;
+            let roundWrong = false;
+            let anyWrong = false;
+            let startMs = Date.now();
+
+            body.innerHTML =
+              '<div class="u5ws2-wrap">' +
+                '<div class="u5ws2-topbar">' +
+                  '<span class="u5ws2-pill" id="u5ws2OddPill"></span>' +
+                  '<button type="button" class="u5ws2-audio-btn" id="u5ws2OddListen">🔊 聽季節提示</button>' +
+                '</div>' +
+                '<div class="u5ws2-park-box" id="u5ws2ParkBox">' +
+                  '<div class="u5ws2-odd-grid" id="u5ws2OddGrid"></div>' +
+                '</div>' +
+              '</div>';
+
+            const pillEl = document.getElementById('u5ws2OddPill');
+            const listenBtn = document.getElementById('u5ws2OddListen');
+            const parkBox = document.getElementById('u5ws2ParkBox');
+            const gridEl = document.getElementById('u5ws2OddGrid');
+
+            function playPrompt() {
+              const r = ROUNDS[rIdx];
+              api.stop();
+              api.voice.playHybrid(r.promptZh, api.audioFile(r.seasonAudio));
+            }
+
+            listenBtn.addEventListener('click', function () {
+              const r = ROUNDS[rIdx];
+              api.stop();
+              api.voice.playMp3(api.audioFile(r.seasonAudio));
+            });
+
+            function renderRound() {
+              const r = ROUNDS[rIdx];
+              locked = false;
+              roundWrong = false;
+              startMs = Date.now();
+
+              pillEl.className = 'u5ws2-pill ' + r.pillCls;
+              pillEl.textContent = r.pillText;
+              parkBox.className = 'u5ws2-park-box ' + r.parkCls;
+              api.setFeedback('', '');
+              api.setAnna(r.promptZh, playPrompt);
+
+              gridEl.innerHTML = '';
+              r.items.forEach(function (it) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'u5ws2-odd-card';
+                btn.dataset.id = it.id;
+                btn.innerHTML = '<img src="' + it.img + '" alt="' + it.alt + '" style="width:128px;height:128px;object-fit:contain;pointer-events:none;">';
+
+                btn.addEventListener('click', function () {
+                  if (locked) return;
+                  if (it.id === r.oddId) {
+                    locked = true;
+                    const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+                    api.recordSkill({ dim: 'VOC', skill_id: r.skill_id, level: r.level }, !roundWrong, sec);
+
+                    btn.classList.add('found-odd');
+                    btn.insertAdjacentHTML('beforeend', '<span class="u5ws2-odd-badge">✨ 捉到搗蛋鬼！</span>');
+                    api.fireworks();
+                    api.setFeedback('🎉 ' + r.praiseZh, 'ok');
+
+                    api.stop();
+                    api.voice.playQueue([
+                      { type: 'mp3', file: api.audioFile(it.audio) },
+                      { type: 'zh', text: r.praiseZh }
+                    ], function () {
+                      api.advanceAfterAudio(function () {
+                        rIdx += 1;
+                        if (rIdx < ROUNDS.length) {
+                          renderRound();
+                        } else {
+                          api.next(anyWrong);
+                        }
+                      });
+                    });
+                  } else {
+                    roundWrong = true;
+                    anyWrong = true;
+                    api.addErrorWord(r.errorTag);
+                    btn.classList.remove('u5ws2-shake');
+                    void btn.offsetWidth;
+                    btn.classList.add('u5ws2-shake');
+                    api.setFeedback('💡 呢樣係啱季節嘅！再搵下邊 1 個走錯場！', 'hint');
+                    api.stop();
+                    api.voice.playHybrid('呢樣係啱季節嘅，搵另一個走錯場嘅！', api.audioFile(it.audio));
+                  }
+                });
+
+                gridEl.appendChild(btn);
+              });
+
+              playPrompt();
+            }
+
+            renderRound();
+          }
+        },
+
+        /* =========================================================
+           PAGE 2: PACK THE PICNIC BACKPACK (DRAG + TAP + BLIND, LIS)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '2·執書包',
+          render: function (body, api) {
+            const ALL_ITEMS = [
+              { id: 'cap', word: 'spring cap', audio: 'cap', season: 'spring', img: 'image/u5t2-cap.png' },
+              { id: 'jacket', word: 'light jacket', audio: 'jacket', season: 'spring', img: 'image/u5t2-jacket.png' },
+              { id: 'flower', word: 'pink flower', audio: 'flower', season: 'spring', img: 'image/u5t2-flower.png' },
+              { id: 'sweater', word: 'orange sweater', audio: 'sweater', season: 'autumn', img: 'image/u5t2-sweater.png' },
+              { id: 'leaf', word: 'yellow leaf', audio: 'leaf', season: 'autumn', img: 'image/u5t2-leaf.png' },
+              { id: 'kite', word: 'colorful kite', audio: 'kite', season: 'autumn', img: 'image/u5t2-kite.png' }
+            ];
+
+            const ROUNDS = [
+              {
+                season: 'spring',
+                bagCls: 'u5ws2-bag-spring',
+                audios: ['it_is_spring', 'it_is_warm'],
+                skill_id: 'EN-LIS-1',
+                level: 'L1',
+                promptZh: '聽下天氣！拖拉或者點選 3 件啱嘅裝備放入小背囊！',
+                doneZh: '背囊裝好晒春天裝備喇！準備執下一轉！'
+              },
+              {
+                season: 'autumn',
+                bagCls: 'u5ws2-bag-autumn',
+                audios: ['it_is_autumn', 'it_is_cool'],
+                skill_id: 'EN-LIS-2',
+                level: 'L2',
+                promptZh: '換天氣喇！再聽下係邊個季節，幫小背囊裝入 3 件啱嘅裝備！',
+                doneZh: '兩轉背囊全部執得妥妥當當，出發去森林迷宮啦！'
+              }
+            ];
+
+            let rIdx = 0;
+            let blindMode = false;
+            let selectedId = null;
+            let packedCount = 0;
+            let anyWrong = false;
+            let packedSet = new Set();
+            let wrongMap = {};
+            let startMs = Date.now();
+
+            body.innerHTML =
+              '<div class="u5ws2-wrap" id="u5ws2PackWrap">' +
+                '<div class="u5ws2-topbar">' +
+                  '<button type="button" class="u5ws2-toggle-btn" id="u5ws2BlindBtn">🔤 顯示英文字</button>' +
+                  '<button type="button" class="u5ws2-audio-btn" id="u5ws2PackListen">🔊 聽天氣</button>' +
+                  '<span class="u5ws2-pill" id="u5ws2PackCounter">已裝入：0 / 3</span>' +
+                '</div>' +
+                '<div class="u5ws2-pack-board">' +
+                  '<div class="u5ws2-bag-zone" id="u5ws2BagZone">' +
+                    '<span class="u5ws2-pill u5ws2-pill-purple" id="u5ws2BagTag">🎒 郊遊小背囊</span>' +
+                    '<img class="u5ws2-bag-img" id="u5ws2BagImg" src="image/u5ws2-backpack.png" alt="郊遊小背囊">' +
+                    '<div class="u5ws2-packed-strip" id="u5ws2PackedStrip"></div>' +
+                  '</div>' +
+                  '<div class="u5ws2-shelf" id="u5ws2Shelf"></div>' +
+                '</div>' +
+              '</div>';
+
+            const wrapEl = document.getElementById('u5ws2PackWrap');
+            const blindBtn = document.getElementById('u5ws2BlindBtn');
+            const listenBtn = document.getElementById('u5ws2PackListen');
+            const counterEl = document.getElementById('u5ws2PackCounter');
+            const bagZone = document.getElementById('u5ws2BagZone');
+            const bagImg = document.getElementById('u5ws2BagImg');
+            const packedStrip = document.getElementById('u5ws2PackedStrip');
+            const shelfEl = document.getElementById('u5ws2Shelf');
+
+            blindBtn.addEventListener('click', function () {
+              blindMode = !blindMode;
+              wrapEl.classList.toggle('hide-words', blindMode);
+              blindBtn.classList.toggle('blind-on', blindMode);
+              blindBtn.textContent = blindMode ? '🙈 純圖盲測' : '🔤 顯示英文字';
+            });
+
+            function playWeather(withZh) {
+              const r = ROUNDS[rIdx];
+              const q = [];
+              if (withZh) q.push({ type: 'zh', text: r.promptZh });
+              r.audios.forEach(function (a) { q.push({ type: 'mp3', file: api.audioFile(a) }); });
+              api.stop();
+              api.voice.playQueue(q);
+            }
+
+            listenBtn.addEventListener('click', function () { playWeather(false); });
+
+            function hitTestBag(x, y) {
+              const rect = bagZone.getBoundingClientRect();
+              const pad = 18;
+              return x >= rect.left - pad && x <= rect.right + pad && y >= rect.top - pad && y <= rect.bottom + pad;
+            }
+
+            function tryPack(itemId) {
+              const r = ROUNDS[rIdx];
+              if (packedSet.has(itemId)) return;
+              const item = ALL_ITEMS.find(function (x) { return x.id === itemId; });
+              if (!item) return;
+              const cardEl = shelfEl.querySelector('[data-id="' + itemId + '"]');
+
+              if (item.season === r.season) {
+                packedSet.add(itemId);
+                packedCount += 1;
+                selectedId = null;
+
+                const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+                api.recordSkill({ dim: 'LIS', skill_id: r.skill_id, level: r.level }, !wrongMap[itemId], sec);
+
+                if (cardEl) {
+                  cardEl.classList.remove('selected');
+                  cardEl.classList.add('packed');
+                }
+                bagImg.classList.remove('bounce');
+                void bagImg.offsetWidth;
+                bagImg.classList.add('bounce');
+
+                const slot = packedStrip.querySelector('[data-filled="0"]');
+                if (slot) {
+                  slot.dataset.filled = '1';
+                  slot.classList.add('filled');
+                  slot.innerHTML = '<img src="' + item.img + '" alt="' + item.word + '" style="width:52px;height:52px;object-fit:contain;">';
+                }
+
+                counterEl.textContent = '已裝入：' + packedCount + ' / 3';
+                api.fireworks();
+                api.setFeedback('🎒 裝啱喇！' + item.word + '！', 'ok');
+
+                const roundDone = packedCount === 3;
+                api.stop();
+                api.voice.playQueue(
+                  roundDone
+                    ? [{ type: 'mp3', file: api.audioFile(item.audio) }, { type: 'zh', text: r.doneZh }]
+                    : [{ type: 'mp3', file: api.audioFile(item.audio) }],
+                  function () {
+                    if (roundDone) {
+                      api.advanceAfterAudio(function () {
+                        rIdx += 1;
+                        if (rIdx < ROUNDS.length) {
+                          renderRound();
+                        } else {
+                          api.next(anyWrong);
+                        }
+                      });
+                    }
+                  }
+                );
+              } else {
+                wrongMap[itemId] = true;
+                anyWrong = true;
+                api.addErrorWord('pack-' + item.id);
+                selectedId = null;
+                if (cardEl) {
+                  cardEl.classList.remove('selected', 'u5ws2-shake');
+                  void cardEl.offsetWidth;
+                  cardEl.classList.add('u5ws2-shake');
+                }
+                bagZone.classList.remove('u5ws2-shake');
+                void bagZone.offsetWidth;
+                bagZone.classList.add('u5ws2-shake');
+                api.setFeedback('💡 聽真啲天氣再揀，呢件留返另一個季節先帶！', 'hint');
+                api.stop();
+                api.voice.playHybrid('呢件留返另一個季節先帶，聽多次天氣！', api.audioFile(r.audios[0]));
+              }
+            }
+
+            bagZone.addEventListener('click', function () {
+              if (selectedId) tryPack(selectedId);
+            });
+
+            function renderRound() {
+              const r = ROUNDS[rIdx];
+              packedCount = 0;
+              selectedId = null;
+              packedSet = new Set();
+              wrongMap = {};
+              startMs = Date.now();
+
+              bagZone.className = 'u5ws2-bag-zone ' + r.bagCls;
+              counterEl.textContent = '已裝入：0 / 3';
+              packedStrip.innerHTML =
+                '<div class="u5ws2-packed-slot" data-filled="0">1</div>' +
+                '<div class="u5ws2-packed-slot" data-filled="0">2</div>' +
+                '<div class="u5ws2-packed-slot" data-filled="0">3</div>';
+
+              const shuffled = ALL_ITEMS.slice();
+              for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const tmp = shuffled[i];
+                shuffled[i] = shuffled[j];
+                shuffled[j] = tmp;
+              }
+
+              shelfEl.innerHTML = '';
+              shuffled.forEach(function (item) {
+                const card = document.createElement('div');
+                card.className = 'u5ws2-pack-card';
+                card.dataset.id = item.id;
+                card.innerHTML =
+                  '<img src="' + item.img + '" alt="' + item.word + '" style="width:66px;height:66px;object-fit:contain;pointer-events:none;">' +
+                  '<span class="u5ws2-card-word" style="pointer-events:none;">🔊 ' + item.word + '</span>';
+
+                let dragging = false;
+                let sx = 0, sy = 0;
+                let ghost = null;
+                let pId = null;
+
+                card.addEventListener('pointerdown', function (e) {
+                  if (packedSet.has(item.id)) return;
+                  pId = e.pointerId;
+                  sx = e.clientX; sy = e.clientY;
+                  dragging = false;
+                  try { card.setPointerCapture(e.pointerId); } catch (err) {}
+                });
+
+                card.addEventListener('pointermove', function (e) {
+                  if (pId !== e.pointerId || packedSet.has(item.id)) return;
+                  if (!dragging && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) {
+                    dragging = true;
+                    shelfEl.querySelectorAll('.selected').forEach(function (el) { el.classList.remove('selected'); });
+                    selectedId = null;
+                    api.stop();
+                    api.voice.playMp3(api.audioFile(item.audio));
+                    card.classList.add('dragging-origin');
+                    ghost = card.cloneNode(true);
+                    ghost.classList.remove('dragging-origin');
+                    ghost.classList.add('u5ws2-drag-ghost');
+                    ghost.style.width = card.offsetWidth + 'px';
+                    ghost.style.height = card.offsetHeight + 'px';
+                    document.body.appendChild(ghost);
+                  }
+                  if (dragging && ghost) {
+                    ghost.style.left = e.clientX + 'px';
+                    ghost.style.top = e.clientY + 'px';
+                    bagZone.classList.toggle('drop-active', hitTestBag(e.clientX, e.clientY));
+                  }
+                });
+
+                function endPackDrag(e) {
+                  if (pId !== e.pointerId) return;
+                  pId = null;
+                  try { card.releasePointerCapture(e.pointerId); } catch (err) {}
+                  if (dragging) {
+                    dragging = false;
+                    card.classList.remove('dragging-origin');
+                    bagZone.classList.remove('drop-active');
+                    if (ghost) { ghost.remove(); ghost = null; }
+                    if (hitTestBag(e.clientX, e.clientY)) tryPack(item.id);
+                  } else if (!packedSet.has(item.id)) {
+                    // Tap card -> always play English audio & select for tap-to-pack
+                    api.stop();
+                    api.voice.playMp3(api.audioFile(item.audio));
+                    if (selectedId === item.id) {
+                      selectedId = null;
+                      card.classList.remove('selected');
+                    } else {
+                      shelfEl.querySelectorAll('.selected').forEach(function (el) { el.classList.remove('selected'); });
+                      selectedId = item.id;
+                      card.classList.add('selected');
+                    }
+                  }
+                }
+
+                card.addEventListener('pointerup', endPackDrag);
+                card.addEventListener('pointercancel', endPackDrag);
+                shelfEl.appendChild(card);
+              });
+
+              api.setFeedback('', '');
+              api.setAnna(r.promptZh, function () { playWeather(true); });
+              playWeather(true);
+            }
+
+            renderRound();
+          }
+        },
+
+        /* =========================================================
+           PAGE 3: FOREST MAZE TRAIL (4 STEPS -> RAINBOW CHEST, VOC)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '3·迷宮',
+          render: function (body, api) {
+            const STEPS = [
+              {
+                answer: 'warm',
+                sentence: 'it_is_warm',
+                img: 'image/u5t2-feel-warm.png',
+                alt: '暖洋洋的感覺',
+                skill_id: 'EN-VOC-1',
+                level: 'L1',
+                praiseZh: '石頭發光喇！It is warm，向前跳一步！'
+              },
+              {
+                answer: 'autumn',
+                sentence: 'it_is_autumn',
+                img: 'image/u5t2-tree-autumn.png',
+                alt: '秋天的樹',
+                skill_id: 'EN-VOC-1',
+                level: 'L1',
+                praiseZh: '跳得好準！It is autumn，繼續尋寶！'
+              },
+              {
+                answer: 'cool',
+                sentence: 'it_is_cool',
+                img: 'image/u5t2-feel-cool.png',
+                alt: '涼爽的感覺',
+                skill_id: 'EN-VOC-2',
+                level: 'L2',
+                praiseZh: '醒目女！It is cool，仲差最後一步就開寶箱！'
+              },
+              {
+                answer: 'spring',
+                sentence: 'it_is_spring',
+                img: 'image/u5t2-tree-spring.png',
+                alt: '春天的樹',
+                skill_id: 'EN-VOC-2',
+                level: 'L2',
+                praiseZh: '嘩！成功到達彩虹寶箱，It is spring！'
+              }
+            ];
+
+            const STONES = [
+              { id: 'spring', word: 'spring', audio: 'spring' },
+              { id: 'warm', word: 'warm', audio: 'warm' },
+              { id: 'autumn', word: 'autumn', audio: 'autumn' },
+              { id: 'cool', word: 'cool', audio: 'cool' }
+            ];
+
+            let sIdx = 0;
+            let locked = false;
+            let stepWrong = false;
+            let anyWrong = false;
+            let stepStartMs = Date.now();
+
+            const introZh = '森林迷宮尋寶！望住中間幅圖，揀出啱嘅英文石頭路牌，幫小女孩一步步去開彩虹寶箱！';
+
+            body.innerHTML =
+              '<div class="u5ws2-wrap">' +
+                '<div class="u5ws2-topbar">' +
+                  '<span class="u5ws2-pill u5ws2-pill-purple">🗺️ 揀啱石頭點亮彩虹路（點英文字會發聲）</span>' +
+                  '<span class="u5ws2-pill" id="u5ws2StepCounter">第 1 / 4 步</span>' +
+                '</div>' +
+                '<div class="u5ws2-trail-bar" id="u5ws2TrailBar">' +
+                  '<img src="image/u5t2-girl.png" alt="小女孩" style="width:54px;height:66px;object-fit:contain;">' +
+                  '<div class="u5ws2-trail-line" id="u5ws2Line0"></div>' +
+                  '<div class="u5ws2-trail-node" id="u5ws2Node0">1</div>' +
+                  '<div class="u5ws2-trail-line" id="u5ws2Line1"></div>' +
+                  '<div class="u5ws2-trail-node" id="u5ws2Node1">2</div>' +
+                  '<div class="u5ws2-trail-line" id="u5ws2Line2"></div>' +
+                  '<div class="u5ws2-trail-node" id="u5ws2Node2">3</div>' +
+                  '<div class="u5ws2-trail-line" id="u5ws2Line3"></div>' +
+                  '<div class="u5ws2-trail-node" id="u5ws2Node3">4</div>' +
+                  '<div class="u5ws2-trail-line" id="u5ws2Line4"></div>' +
+                  '<img id="u5ws2ChestImg" src="image/u5ws2-chest.png" alt="彩虹寶箱" style="width:68px;height:68px;object-fit:contain;transition:transform 0.4s ease;">' +
+                '</div>' +
+                '<div class="u5ws2-clue-card" id="u5ws2ClueCard"></div>' +
+                '<div class="u5ws2-stones-grid" id="u5ws2StonesGrid"></div>' +
+              '</div>';
+
+            const counterEl = document.getElementById('u5ws2StepCounter');
+            const clueCard = document.getElementById('u5ws2ClueCard');
+            const stonesGrid = document.getElementById('u5ws2StonesGrid');
+            const chestImg = document.getElementById('u5ws2ChestImg');
+
+            function updateTrail() {
+              for (let i = 0; i < 4; i++) {
+                const node = document.getElementById('u5ws2Node' + i);
+                const line = document.getElementById('u5ws2Line' + i);
+                if (node) {
+                  node.classList.toggle('done', i < sIdx);
+                  node.classList.toggle('current', i === sIdx);
+                  node.textContent = i < sIdx ? '⭐' : String(i + 1);
+                }
+                if (line) line.classList.toggle('lit', i <= sIdx);
+              }
+              const lastLine = document.getElementById('u5ws2Line4');
+              if (lastLine) lastLine.classList.toggle('lit', sIdx >= 4);
+              if (sIdx >= 4 && chestImg) chestImg.style.transform = 'scale(1.22) rotate(-4deg)';
+            }
+
+            function renderStep() {
+              const st = STEPS[sIdx];
+              locked = false;
+              stepWrong = false;
+              stepStartMs = Date.now();
+              counterEl.textContent = '第 ' + (sIdx + 1) + ' / 4 步';
+              updateTrail();
+
+              clueCard.innerHTML = '<img src="' + st.img + '" alt="' + st.alt + '" style="width:160px;height:160px;object-fit:contain;">';
+              api.setFeedback('', '');
+              api.setAnna(introZh, function () {
+                api.stop();
+                api.voice.playZh(introZh);
+              });
+
+              stonesGrid.innerHTML = '';
+              STONES.forEach(function (stone) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'u5ws2-stone-btn';
+                btn.dataset.stone = stone.id;
+                btn.innerHTML = '<span>🔊</span><span>' + stone.word + '</span>';
+
+                btn.addEventListener('click', function () {
+                  if (locked) return;
+                  if (stone.id === st.answer) {
+                    locked = true;
+                    const sec = Math.max(1, Math.round((Date.now() - stepStartMs) / 1000));
+                    api.recordSkill({ dim: 'VOC', skill_id: st.skill_id, level: st.level }, !stepWrong, sec);
+
+                    btn.classList.add('correct');
+                    sIdx += 1;
+                    updateTrail();
+                    api.fireworks();
+                    api.setFeedback('🌈 ' + st.praiseZh, 'ok');
+
+                    api.stop();
+                    api.voice.playQueue([
+                      { type: 'mp3', file: api.audioFile(stone.audio) },
+                      { type: 'mp3', file: api.audioFile(st.sentence) }
+                    ], function () {
+                      api.advanceAfterAudio(function () {
+                        if (sIdx < STEPS.length) {
+                          renderStep();
+                        } else {
+                          api.next(anyWrong);
+                        }
+                      });
+                    });
+                  } else {
+                    stepWrong = true;
+                    anyWrong = true;
+                    api.addErrorWord('maze-' + st.answer);
+                    btn.classList.remove('u5ws2-shake');
+                    void btn.offsetWidth;
+                    btn.classList.add('u5ws2-shake');
+                    api.setFeedback('💡 呢粒係 ' + stone.word + '，望下上面幅圖再揀過！', 'hint');
+                    // Text card click ALWAYS plays its English audio
+                    api.stop();
+                    api.voice.playQueue([
+                      { type: 'mp3', file: api.audioFile(stone.audio) },
+                      { type: 'zh', text: '再望下上面幅圖揀另一粒石頭！' }
+                    ]);
+                  }
+                });
+
+                stonesGrid.appendChild(btn);
+              });
+            }
+
+            api.voice.playZh(introZh);
+            renderStep();
+          }
+        },
+
+        /* =========================================================
+           PAGE 4: SMILE Q&A THEATER (2 ROUNDS, QNA + SPK)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '4·小劇場',
+          render: function (body, api) {
+            const ROUNDS = [
+              {
+                qText: 'Do you like spring?',
+                qAudio: 'do_you_like_spring',
+                aText: 'Yes, I do. It is warm.',
+                aAudios: ['yes_i_do', 'it_is_warm'],
+                treeImg: 'image/u5t2-tree-spring.png',
+                feelImg: 'image/u5t2-feel-warm.png',
+                qnaSkill: 'EN-QNA-1',
+                spkSkill: 'EN-SPK-1',
+                level: 'L1',
+                giftAnswer: 'flower',
+                giftPromptZh: '小女孩問你 Do you like spring? 先揀出最啱春天嘅禮物卡！',
+                spkPromptZh: '揀啱喇！而家望住媽媽微笑大聲答：Yes, I do. It is warm.',
+                gifts: [
+                  { id: 'flower', img: 'image/u5t2-flower.png', alt: 'pink flower', audio: 'flower' },
+                  { id: 'mittens', img: 'image/u5t1-mittens.png', alt: 'mittens', audio: 'mittens' },
+                  { id: 'sunglasses', img: 'image/u5t1-sunglasses.png', alt: 'sunglasses', audio: 'sunglasses' }
+                ]
+              },
+              {
+                qText: 'Do you like autumn?',
+                qAudio: 'do_you_like_autumn',
+                aText: 'Yes, I do. It is cool.',
+                aAudios: ['yes_i_do', 'it_is_cool'],
+                treeImg: 'image/u5t2-tree-autumn.png',
+                feelImg: 'image/u5t2-feel-cool.png',
+                qnaSkill: 'EN-QNA-2',
+                spkSkill: 'EN-SPK-2',
+                level: 'L2',
+                giftAnswer: 'kite',
+                giftPromptZh: '第二幕！小女孩問你 Do you like autumn? 揀出最啱秋天嘅禮物卡！',
+                spkPromptZh: '好犀利！微笑大聲答：Yes, I do. It is cool.',
+                gifts: [
+                  { id: 'sandals', img: 'image/u5t1-sandals.png', alt: 'sandals', audio: 'sandals' },
+                  { id: 'kite', img: 'image/u5t2-kite.png', alt: 'colorful kite', audio: 'kite' },
+                  { id: 'hat', img: 'image/u5t1-hat.png', alt: 'winter hat', audio: 'hat' }
+                ]
+              }
+            ];
+
+            let rIdx = 0;
+            let giftPicked = false;
+            let giftWrong = false;
+            let anyWrong = false;
+            let spkLocked = false;
+            let startMs = Date.now();
+
+            body.innerHTML =
+              '<div class="u5ws2-wrap">' +
+                '<div class="u5ws2-topbar">' +
+                  '<span class="u5ws2-pill u5ws2-pill-amber" id="u5ws2TheaterPill">💬 微笑小劇場（第 1 / 2 幕）</span>' +
+                  '<button type="button" class="u5ws2-audio-btn" id="u5ws2TheaterListen">🔊 聽問句</button>' +
+                '</div>' +
+                '<div class="u5ws2-theater-stage" id="u5ws2TheaterStage"></div>' +
+                '<div class="u5ws2-gift-grid" id="u5ws2GiftGrid"></div>' +
+                '<div class="u5ws2-spk-box" id="u5ws2SpkBox" style="display:none;"></div>' +
+              '</div>';
+
+            const pillEl = document.getElementById('u5ws2TheaterPill');
+            const listenBtn = document.getElementById('u5ws2TheaterListen');
+            const stageEl = document.getElementById('u5ws2TheaterStage');
+            const giftGrid = document.getElementById('u5ws2GiftGrid');
+            const spkBox = document.getElementById('u5ws2SpkBox');
+
+            function playQuestion(withZh) {
+              const r = ROUNDS[rIdx];
+              api.stop();
+              if (withZh) {
+                api.voice.playHybrid(r.giftPromptZh, api.audioFile(r.qAudio));
+              } else {
+                api.voice.playMp3(api.audioFile(r.qAudio));
+              }
+            }
+
+            function playAnswerDemo(withZh) {
+              const r = ROUNDS[rIdx];
+              const q = [];
+              if (withZh) q.push({ type: 'zh', text: r.spkPromptZh });
+              r.aAudios.forEach(function (a) { q.push({ type: 'mp3', file: api.audioFile(a) }); });
+              api.stop();
+              api.voice.playQueue(q);
+            }
+
+            listenBtn.addEventListener('click', function () { playQuestion(false); });
+
+            function renderRound() {
+              const r = ROUNDS[rIdx];
+              giftPicked = false;
+              giftWrong = false;
+              spkLocked = false;
+              startMs = Date.now();
+
+              pillEl.textContent = '💬 微笑小劇場（第 ' + (rIdx + 1) + ' / 2 幕）';
+              spkBox.style.display = 'none';
+              spkBox.innerHTML = '';
+              api.setFeedback('', '');
+              api.setAnna(r.giftPromptZh, function () { playQuestion(true); });
+
+              stageEl.innerHTML =
+                '<img src="' + r.treeImg + '" alt="季節大樹" style="width:118px;height:118px;object-fit:contain;">' +
+                '<img src="' + r.feelImg + '" alt="主角小女孩" style="width:108px;height:118px;object-fit:contain;">' +
+                '<div class="u5ws2-theater-bubble">' +
+                  '<div class="u5ws2-q-text">「' + r.qText + '」</div>' +
+                  '<div class="u5ws2-a-text" id="u5ws2AnsPreview" style="opacity:0.45;">先揀下面禮物卡 🎁</div>' +
+                '</div>';
+
+              giftGrid.innerHTML = '';
+              r.gifts.forEach(function (g) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'u5ws2-gift-card';
+                btn.dataset.gift = g.id;
+                btn.innerHTML = '<img src="' + g.img + '" alt="' + g.alt + '" style="width:92px;height:92px;object-fit:contain;pointer-events:none;">';
+
+                btn.addEventListener('click', function () {
+                  if (giftPicked) return;
+                  if (g.id === r.giftAnswer) {
+                    giftPicked = true;
+                    const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+                    api.recordSkill({ dim: 'QNA', skill_id: r.qnaSkill, level: r.level }, !giftWrong, sec);
+
+                    btn.classList.add('picked');
+                    const ansPrev = document.getElementById('u5ws2AnsPreview');
+                    if (ansPrev) {
+                      ansPrev.style.opacity = '1';
+                      ansPrev.textContent = '💬 ' + r.aText;
+                    }
+                    api.fireworks();
+                    api.setFeedback('🎁 禮物揀啱喇！而家微笑大聲答出嚟！', 'ok');
+
+                    const spkStartMs = Date.now();
+                    spkBox.style.display = 'flex';
+                    spkBox.innerHTML =
+                      '<div style="font-size:1.05rem;font-weight:900;color:#4c1d95;">' + r.spkPromptZh + '</div>' +
+                      '<button type="button" class="u5ws2-audio-btn" id="u5ws2SpkDemo">🔊 聽示範：' + r.aText + '</button>' +
+                      '<div class="u5ws2-spk-btns">' +
+                        '<button type="button" class="u5ws2-fact-btn u5ws2-fact-self" id="u5ws2BtnSelf">🌟 自己讀到</button>' +
+                        '<button type="button" class="u5ws2-fact-btn u5ws2-fact-mom" id="u5ws2BtnMom">🌱 跟住媽媽讀</button>' +
+                      '</div>';
+
+                    document.getElementById('u5ws2SpkDemo').addEventListener('click', function () {
+                      playAnswerDemo(false);
+                    });
+
+                    function finishSpeak(isSelf) {
+                      if (spkLocked) return;
+                      spkLocked = true;
+                      const sSec = Math.max(1, Math.round((Date.now() - spkStartMs) / 1000));
+                      api.recordSkill({ dim: 'SPK', skill_id: r.spkSkill, level: r.level }, true, sSec);
+                      api.fireworks();
+                      api.setFeedback(
+                        (isSelf ? '🌟 自己讀到！' : '🌱 跟住媽媽讀得好響亮！') + '微笑對答滿分！',
+                        'ok'
+                      );
+                      api.stop();
+                      const q = r.aAudios.map(function (a) { return { type: 'mp3', file: api.audioFile(a) }; });
+                      api.voice.playQueue(q, function () {
+                        api.advanceAfterAudio(function () {
+                          rIdx += 1;
+                          if (rIdx < ROUNDS.length) {
+                            renderRound();
+                          } else {
+                            api.next(anyWrong);
+                          }
+                        });
+                      });
+                    }
+
+                    document.getElementById('u5ws2BtnSelf').addEventListener('click', function () { finishSpeak(true); });
+                    document.getElementById('u5ws2BtnMom').addEventListener('click', function () { finishSpeak(false); });
+
+                    playAnswerDemo(true);
+                  } else {
+                    giftWrong = true;
+                    anyWrong = true;
+                    api.addErrorWord('gift-' + r.giftAnswer);
+                    btn.classList.remove('u5ws2-shake');
+                    void btn.offsetWidth;
+                    btn.classList.add('u5ws2-shake');
+                    api.setFeedback('💡 呢樣禮物唔啱季節呀，再試下揀另一份！', 'hint');
+                    api.stop();
+                    api.voice.playHybrid('再試下揀另一份禮物！', api.audioFile(g.audio));
+                  }
+                });
+
+                giftGrid.appendChild(btn);
+              });
+
+              playQuestion(true);
+            }
+
+            renderRound();
+          }
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
