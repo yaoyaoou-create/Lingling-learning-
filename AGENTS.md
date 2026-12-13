@@ -70,9 +70,9 @@ updated: 2026-12-12
 ## 六、 分科隔離與專屬工作流指引
 所有科目任務均須嚴守**單科隔離**原則（未經維護者明確指示，嚴禁跨科讀取、修改或刪除其他科目檔案，亦嚴禁改動任何已畢業之舊單元網頁）：
 1. **數學探索島（`math-day*.html`）**：遵循專屬技能 `lingling-math-quiz` 與同步鏡像規範 `docs/math-spec.md`，進度與 21 項微技能快照以 `docs/math-master.md` 為單一真相來源；`index.html` 只准改動 `#sec-math` 區塊。
-2. **英文闖關測驗（`en-unit*-test*.html`）**：遵循專屬技能 `lingling-en-quiz`，嚴禁觸碰英文課堂（`en-unit*-day*.html`）。
+2. **英文闖關測驗（`en-unit*-test*.html`）與英文立體電子工作紙（`en-unit*-ws*.html`）**：分別遵循專屬技能 `lingling-en-quiz` 與 `lingling-en-worksheet`，共用 `docs/en-shared-standards.md`，嚴禁觸碰英文課堂（`en-unit*-day*.html`）。
 3. **魔法貼紙圖鑑（`stickers/`、`sticker-engine.js`、`stickers.html`）**：遵循專屬技能 `lingling-stickers`。
-4. **中文 AI 課堂（`cn-p*-d*.html`）與中文闖關測驗（`cn-p*-test*.html`）**：各自板塊嚴格隔離（互不修改對方檔案），分別遵循 `docs/cn-class-spec.md` 與 `docs/cn-quiz-spec.md`，共用 `docs/cn-master.md`；每次出課／出題前必須先呈交方案並**停下等待媽媽明確回覆「OK」後，方可撰寫 HTML 及開立 `Pull Request（合併請求）`**。
+4. **中文 AI 課堂（`cn-p*-d*.html`）與中文闖關測驗（`cn-p*-test*.html`）**：各自板塊嚴格隔離（互不修改對方檔案），分別遵循專屬技能 `lingling-cn-class` 與 `lingling-cn-quiz`，共用底層規範 `docs/cn-shared-standards.md` 與動態總庫 `docs/cn-master.md`；每次出課／出題前必須先呈交方案並**停下等待媽媽明確回覆「OK」後，方可撰寫 HTML 及開立 `Pull Request（合併請求）`**。
 
 ---
 
@@ -82,6 +82,6 @@ updated: 2026-12-12
 * [三科成長評估儀表板](https://yaoyaoou-create.github.io/Lingling-learning-/dashboard.html?v=4)
 * [數學學習總庫（單一真相來源）](./docs/math-master.md)
 * [數學測驗出題與出碼規範（Skill 同步鏡像）](./docs/math-spec.md)
+* [英文科共用底層規範](./docs/en-shared-standards.md)
 * [中文學習總庫（中文 AI 課堂＋中文闖關測驗共用）](./docs/cn-master.md)
-* [中文 3D 魔法盲測闖關出題與自檢憲法](./docs/cn-quiz-spec.md)
-* [中文 AI 課堂出題與自檢憲法](./docs/cn-class-spec.md)
+* [中文科共用底層規範（`lingling-cn-class`＋`lingling-cn-quiz` 共用）](./docs/cn-shared-standards.md)
