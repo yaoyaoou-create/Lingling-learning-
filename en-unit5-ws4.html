@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit 5 工作紙 4：四季大滿貫狂歡節（6 關）| 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script src="en-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+      --ll-card-bg: linear-gradient(to bottom, #fffdf8, #fef3c7);
+      --ll-card-border: #ffffff;
+      --ll-card-shadow: #c4b5fd;
+      --ll-accent: #5b21b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body { touch-action: manipulation; }
+
+    /* ============================================================
+       SHARED WORKSHEET LAYOUT
+       ============================================================ */
+    .u5ws4-wrap {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .u5ws4-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 8px 14px;
+    }
+
+    .u5ws4-pill {
+      background: #dcfce7;
+      border: 2px solid #86efac;
+      color: #166534;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .u5ws4-pill-purple {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      color: #5b21b6;
+    }
+
+    .u5ws4-audio-btn {
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      border: 2px solid #c4b5fd;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+    }
+
+    .u5ws4-audio-btn:active { transform: translateY(2px); }
+
+    .u5ws4-toggle-btn {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .u5ws4-toggle-btn.blind-on {
+      background: #ede9fe;
+      border-color: #a78bfa;
+      color: #5b21b6;
+    }
+
+    .u5ws4-peek-btn {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-bottom-width: 4px;
+      color: #92400e;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    @keyframes u5ws4Pop {
+      0% { transform: scale(0.65); opacity: 0; }
+      75% { transform: scale(1.07); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes u5ws4Shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .u5ws4-shake { animation: u5ws4Shake 0.42s ease-in-out; }
+
+    .u5ws4-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.1);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.25);
+    }
+
+    /* ============================================================
+       STAGE 1: FOUR-SEASON MAGIC FERRIS WHEEL
+       ============================================================ */
+    .u5ws4-wheel-stage {
+      background: linear-gradient(180deg, #fff5fa 0%, #ede9fe 100%);
+      border: 4px solid #f472b6;
+      border-radius: 24px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .u5ws4-wheel-box {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .u5ws4-wheel-ring {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 42%, #fce7f3 100%);
+      border: 6px solid #ec4899;
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.22);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .u5ws4-cabin {
+      position: absolute;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .u5ws4-cabin.top { top: 8px; left: 50%; transform: translateX(-50%); }
+    .u5ws4-cabin.right { right: 8px; top: 50%; transform: translateY(-50%); }
+    .u5ws4-cabin.bottom { bottom: 8px; left: 50%; transform: translateX(-50%); }
+    .u5ws4-cabin.left { left: 8px; top: 50%; transform: translateY(-50%); }
+
+    .u5ws4-cabin.lit {
+      border-color: #f59e0b;
+      background: #fef9c3;
+      box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.4);
+    }
+
+    .u5ws4-cabin.done {
+      border-color: #22c55e;
+      background: #dcfce7;
+    }
+
+    .u5ws4-wheel-pointer {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.6rem;
+      z-index: 4;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+    }
+
+    .u5ws4-spin-btn {
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+      color: #ffffff;
+      border: 3px solid #fbcfe8;
+      border-bottom-width: 5px;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(219, 39, 119, 0.3);
+    }
+
+    .u5ws4-spin-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .u5ws4-feel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .u5ws4-feel-btn {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 6px;
+      border-radius: 20px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .u5ws4-feel-btn:active { transform: scale(0.95); }
+    .u5ws4-feel-btn.correct { border-color: #22c55e; background: #f0fdf4; }
+
+    @media (max-width: 560px) {
+      .u5ws4-feel-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ============================================================
+       STAGE 2: FOUR-SEASON EXPRESS TRAIN (4 CARRIAGES, 8 ITEMS)
+       ============================================================ */
+    .u5ws4-train-track {
+      display: grid;
+      grid-template-columns: 110px repeat(4, 1fr);
+      gap: 8px;
+      align-items: stretch;
+      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 3px solid #34d399;
+      border-radius: 22px;
+      padding: 10px;
+      transition: transform 0.8s ease;
+    }
+
+    .u5ws4-train-track.depart {
+      animation: u5ws4TrainChug 0.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes u5ws4TrainChug {
+      from { transform: translateX(0); }
+      to { transform: translateX(-8px); }
+    }
+
+    .u5ws4-loco-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .u5ws4-carriage {
+      border-radius: 18px;
+      padding: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .u5ws4-car-spring { background: #fce7f3; border: 3px solid #f472b6; }
+    .u5ws4-car-summer { background: #fef9c3; border: 3px solid #eab308; }
+    .u5ws4-car-autumn { background: #ffedd5; border: 3px solid #f97316; }
+    .u5ws4-car-winter { background: #e0f2fe; border: 3px solid #38bdf8; }
+
+    .u5ws4-carriage.drop-active {
+      transform: scale(1.05);
+      box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.35);
+    }
+
+    .u5ws4-car-head {
+      text-align: center;
+      font-weight: 900;
+      font-size: 0.86rem;
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 4px 4px;
+    }
+
+    .u5ws4-car-spring .u5ws4-car-head { background: #db2777; }
+    .u5ws4-car-summer .u5ws4-car-head { background: #ca8a04; }
+    .u5ws4-car-autumn .u5ws4-car-head { background: #ea580c; }
+    .u5ws4-car-winter .u5ws4-car-head { background: #0284c7; }
+
+    .u5ws4-car-slots {
+      display: grid;
+      grid-template-rows: repeat(2, 1fr);
+      gap: 5px;
+      flex: 1;
+    }
+
+    .u5ws4-car-slot {
+      background: rgba(255,255,255,0.88);
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 800;
+    }
+
+    .u5ws4-car-slot.filled {
+      border-style: solid;
+      border-color: #22c55e;
+      background: #ffffff;
+      animation: u5ws4Pop 0.3s ease;
+    }
+
+    .u5ws4-platform {
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px dashed #94a3b8;
+      border-radius: 22px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .u5ws4-item-card {
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-bottom-width: 5px;
+      border-radius: 16px;
+      padding: 7px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .u5ws4-item-card.selected {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.25);
+    }
+
+    .u5ws4-item-card.dragging-origin { opacity: 0.35; }
+    .u5ws4-item-card.loaded { opacity: 0.22; pointer-events: none; }
+
+    .u5ws4-card-word {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #334155;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .u5ws4-wrap.hide-words .u5ws4-card-word { display: none; }
+
+    @media (max-width: 680px) {
+      .u5ws4-train-track { grid-template-columns: repeat(2, 1fr); }
+      .u5ws4-loco-box { grid-column: 1 / -1; }
+    }
+
+    /* ============================================================
+       STAGE 3: KNOCK-KNOCK MAGIC DOORS (4 3D DOORS)
+       ============================================================ */
+    .u5ws4-doors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      perspective: 1000px;
+    }
+
+    @media (max-width: 620px) {
+      .u5ws4-doors-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .u5ws4-door-frame {
+      position: relative;
+      height: 220px;
+      border-radius: 26px 26px 16px 16px;
+      background: #ffffff;
+      border: 4px solid #cbd5e1;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 6px 8px;
+    }
+
+    .u5ws4-door-leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px 22px 12px 12px;
+      transform-origin: left center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.3, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 8px 14px;
+      z-index: 3;
+    }
+
+    .u5ws4-door-spring .u5ws4-door-leaf { background: linear-gradient(180deg, #f472b6, #db2777); }
+    .u5ws4-door-summer .u5ws4-door-leaf { background: linear-gradient(180deg, #facc15, #ca8a04); }
+    .u5ws4-door-autumn .u5ws4-door-leaf { background: linear-gradient(180deg, #fb923c, #ea580c); }
+    .u5ws4-door-winter .u5ws4-door-leaf { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+
+    .u5ws4-door-frame.opened .u5ws4-door-leaf {
+      transform: rotateY(-108deg);
+      pointer-events: none;
+    }
+
+    .u5ws4-door-knob {
+      align-self: flex-end;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fef08a;
+      border: 2px solid #92400e;
+      margin-right: 6px;
+    }
+
+    .u5ws4-door-sign {
+      background: #ffffff;
+      color: #4c1d95;
+      font-weight: 900;
+      font-size: 1.08rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+
+    /* ============================================================
+       STAGE 4: RAINBOW THERMOMETER BUILDER (cold < cool < warm < hot)
+       ============================================================ */
+    .u5ws4-thermo-bar {
+      height: 18px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+    }
+
+    .u5ws4-thermo-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8 0%, #fb923c 45%, #f472b6 72%, #ef4444 100%);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .u5ws4-thermo-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .u5ws4-thermo-slot {
+      border-radius: 20px;
+      min-height: 148px;
+      padding: 10px 6px;
+      background: rgba(255,255,255,0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .u5ws4-ts-cold { border: 3px dashed #38bdf8; }
+    .u5ws4-ts-cool { border: 3px dashed #fb923c; }
+    .u5ws4-ts-warm { border: 3px dashed #f472b6; }
+    .u5ws4-ts-hot  { border: 3px dashed #ef4444; }
+
+    .u5ws4-thermo-slot.filled { border-style: solid; background: #ffffff; animation: u5ws4Pop 0.32s ease; }
+    .u5ws4-thermo-slot.drop-active { transform: scale(1.04); box-shadow: 0 0 0 5px rgba(124,58,237,0.3); }
+
+    .u5ws4-thermo-tray {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .u5ws4-thermo-card {
+      background: #ffffff;
+      border: 3px solid #a78bfa;
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .u5ws4-thermo-card.selected {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    .u5ws4-thermo-card.placed { opacity: 0.22; pointer-events: none; }
+
+    @media (max-width: 580px) {
+      .u5ws4-thermo-slots, .u5ws4-thermo-tray { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ============================================================
+       STAGE 5: FOUR-SEASON MEMORY FLIP (4 PAIRS / 8 CARDS)
+       ============================================================ */
+    .u5ws4-mem-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      perspective: 1000px;
+    }
+
+    @media (max-width: 600px) {
+      .u5ws4-mem-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .u5ws4-mem-card {
+      position: relative;
+      height: 152px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+      perspective: 900px;
+    }
+
+    .u5ws4-mem-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .u5ws4-mem-card.flipped .u5ws4-mem-inner,
+    .u5ws4-mem-card.matched .u5ws4-mem-inner { transform: rotateY(180deg); }
+
+    .u5ws4-mem-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+
+    .u5ws4-mem-back {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      border: 4px solid #fed7aa;
+      box-shadow: 0 6px 0 #c2410c;
+      color: #ffffff;
+      font-size: 2.2rem;
+      font-weight: 900;
+    }
+
+    .u5ws4-mem-front {
+      transform: rotateY(180deg);
+      background: #ffffff;
+      border: 4px solid #a78bfa;
+      box-shadow: 0 6px 0 #c4b5fd;
+    }
+
+    .u5ws4-mem-card.matched .u5ws4-mem-front {
+      background: #f0fdf4;
+      border-color: #22c55e;
+      box-shadow: 0 6px 0 #16a34a;
+    }
+
+    .u5ws4-mem-word { font-size: 1.32rem; font-weight: 900; color: #4c1d95; }
+
+    .u5ws4-mem-check {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      background: #22c55e;
+      color: #ffffff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       STAGE 6: FOUR-SEASON CROWN GRAND FINALE (SPK)
+       ============================================================ */
+    .u5ws4-crown-stage {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 4px solid #f59e0b;
+      border-radius: 24px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .u5ws4-gems-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .u5ws4-gem-card {
+      background: #f1f5f9;
+      border: 3px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.6;
+      filter: grayscale(85%);
+      transition: all 0.5s ease;
+    }
+
+    .u5ws4-gem-card.active {
+      opacity: 1;
+      filter: grayscale(0%);
+      border-color: #8b5cf6;
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.25);
+    }
+
+    .u5ws4-gem-card.lit {
+      opacity: 1;
+      filter: grayscale(0%);
+      border-color: #f59e0b;
+      background: #fef9c3;
+      box-shadow: 0 5px 0 #d97706;
+    }
+
+    .u5ws4-spk-panel {
+      background: #ffffff;
+      border: 3px solid #c4b5fd;
+      border-radius: 20px;
+      padding: 14px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .u5ws4-spk-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .u5ws4-fact-btn {
+      flex: 1 1 180px;
+      max-width: 240px;
+      border: 3px solid transparent;
+      border-bottom-width: 5px;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 1.04rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .u5ws4-fact-btn:active { transform: translateY(2px); }
+    .u5ws4-fact-self { background: linear-gradient(180deg, #fef08a 0%, #facc15 100%); border-color: #ca8a04; color: #713f12; }
+    .u5ws4-fact-mom  { background: linear-gradient(180deg, #bbf7d0 0%, #4ade80 100%); border-color: #16a34a; color: #14532d; }
+  </style>
+</head>
+<body>
+  <div id="enApp"></div>
+
+  <script>
+    window.LinglingEnEngine.init({
+      subject: '英文闖關測驗',
+      lesson: '[工作紙] Unit 5 WS4：四季大滿貫狂歡節（6 關大冒險）',
+      title: '👑 Unit 5 工作紙 4：四季大滿貫狂歡節',
+      subtitle: '6 關四季全覆蓋：摩天輪 · 小火車 · 魔法門 · 彩虹溫度計 · 翻翻樂 · 點亮皇冠',
+      heroEmoji: '🎡🚂👑',
+      startBtnText: '🔊 進入四季狂歡節！',
+      backUrl: 'index.html?v=1',
+      term: 'K2-T1',
+      finishSpeech: '太犀利喇！玲玲一口氣闖過六關四季大滿貫，成功點亮四季小達人皇冠，滿分畢業呀！',
+      audioMap: {
+        spring: 'en-spring.mp3',
+        summer: 'en-summer.mp3',
+        autumn: 'en-autumn.mp3',
+        winter: 'en-winter.mp3',
+        warm: 'en-warm.mp3',
+        hot: 'en-hot.mp3',
+        cool: 'en-cool.mp3',
+        cold: 'en-cold.mp3',
+        it_is_spring: 'en-it-is-spring.mp3',
+        it_is_summer: 'en-it-is-summer.mp3',
+        it_is_autumn: 'en-it-is-autumn.mp3',
+        it_is_winter: 'en-it-is-winter.mp3',
+        it_is_warm: 'en-it-is-warm.mp3',
+        it_is_hot: 'en-it-is-hot.mp3',
+        it_is_cool: 'en-it-is-cool.mp3',
+        it_is_cold: 'en-it-is-cold.mp3',
+        do_you_like_spring: 'en-do-you-like-spring.mp3',
+        do_you_like_summer: 'en-do-you-like-summer.mp3',
+        do_you_like_autumn: 'en-do-you-like-autumn.mp3',
+        do_you_like_winter: 'en-do-you-like-winter.mp3',
+        yes_i_do: 'en-yes-i-do.mp3',
+        flower: 'en-a-pink-flower.mp3',
+        jacket: 'en-a-light-jacket.mp3',
+        shorts: 'en-shorts.mp3',
+        sunglasses: 'en-sunglasses.mp3',
+        sweater: 'en-an-orange-sweater.mp3',
+        kite: 'en-a-colorful-kite.mp3',
+        scarf: 'en-scarf.mp3',
+        mittens: 'en-mittens.mp3'
+      },
+      stages: [
+        /* =========================================================
+           STAGE 1: FOUR-SEASON MAGIC FERRIS WHEEL (4 ROUNDS, LIS)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '1·摩天輪',
+          render: function (body, api) {
+            const SEASONS = [
+              { id: 'spring', feel: 'warm', pos: 'top', deg: 0, tree: 'image/u5t2-tree-spring.png', audio: 'it_is_spring', feelAudio: 'it_is_warm', skill: 'EN-LIS-1', level: 'L1' },
+              { id: 'summer', feel: 'hot', pos: 'right', deg: 270, tree: 'image/u5t2-tree-summer.png', audio: 'it_is_summer', feelAudio: 'it_is_hot', skill: 'EN-LIS-1', level: 'L1' },
+              { id: 'autumn', feel: 'cool', pos: 'bottom', deg: 180, tree: 'image/u5t2-tree-autumn.png', audio: 'it_is_autumn', feelAudio: 'it_is_cool', skill: 'EN-LIS-2', level: 'L2' },
+              { id: 'winter', feel: 'cold', pos: 'left', deg: 90, tree: 'image/u5t2-tree-winter.png', audio: 'it_is_winter', feelAudio: 'it_is_cold', skill: 'EN-LIS-2', level: 'L2' }
+            ];
+
+            const FEELS = [
+              { id: 'warm', img: 'image/u5t2-feel-warm.png', alt: 'warm' },
+              { id: 'hot', img: 'image/u5ws3-feel-hot.png', alt: 'hot' },
+              { id: 'cool', img: 'image/u5t2-feel-cool.png', alt: 'cool' },
+              { id: 'cold', img: 'image/u5ws3-feel-cold.png', alt: 'cold' }
+            ];
+
+            const order = SEASONS.slice();
+            let rIdx = 0;
+            let spun = false;
+            let locked = false;
+            let roundWrong = false;
+            let anyWrong = false;
+            let totalRot = 0;
+            let startMs = Date.now();
+
+            const introZh = '第一關四季幸運摩天輪！按一下「轉動摩天輪」，聽下停喺邊個季節，再揀出啱嘅天氣小女孩！';
+            api.setAnna(introZh, function () { api.stop(); api.voice.playZh(introZh); });
+            api.voice.playZh(introZh);
+
+            body.innerHTML =
+              '<div class="u5ws4-wrap">' +
+                '<div class="u5ws4-topbar">' +
+                  '<span class="u5ws4-pill u5ws4-pill-purple" id="u5ws4WheelRound">第 1 / 4 季</span>' +
+                  '<button type="button" class="u5ws4-audio-btn" id="u5ws4WheelListen" style="display:none;">🔊 再聽季節</button>' +
+                '</div>' +
+                '<div class="u5ws4-wheel-stage">' +
+                  '<div class="u5ws4-wheel-box">' +
+                    '<div class="u5ws4-wheel-pointer">🔻</div>' +
+                    '<div class="u5ws4-wheel-ring" id="u5ws4WheelRing">' +
+                      SEASONS.map(function (s) {
+                        return '<div class="u5ws4-cabin ' + s.pos + '" id="u5ws4Cabin_' + s.id + '">' +
+                          '<img src="' + s.tree + '" alt="' + s.id + '" style="width:62px;height:62px;object-fit:contain;">' +
+                        '</div>';
+                      }).join('') +
+                    '</div>' +
+                  '</div>' +
+                  '<button type="button" class="u5ws4-spin-btn" id="u5ws4SpinBtn">🎡 轉動摩天輪！</button>' +
+                  '<div class="u5ws4-feel-grid" id="u5ws4FeelGrid"></div>' +
+                '</div>' +
+              '</div>';
+
+            const roundEl = document.getElementById('u5ws4WheelRound');
+            const listenBtn = document.getElementById('u5ws4WheelListen');
+            const ringEl = document.getElementById('u5ws4WheelRing');
+            const spinBtn = document.getElementById('u5ws4SpinBtn');
+            const feelGrid = document.getElementById('u5ws4FeelGrid');
+
+            FEELS.forEach(function (f) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'u5ws4-feel-btn';
+              btn.dataset.feel = f.id;
+              btn.innerHTML = '<img src="' + f.img + '" alt="' + f.alt + '" style="width:88px;height:96px;object-fit:contain;pointer-events:none;">';
+
+              btn.addEventListener('click', function () {
+                if (!spun || locked) return;
+                const target = order[rIdx];
+                if (f.id === target.feel) {
+                  locked = true;
+                  const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+                  api.recordSkill({ dim: 'LIS', skill_id: target.skill, level: target.level }, !roundWrong, sec);
+
+                  btn.classList.add('correct');
+                  const cab = document.getElementById('u5ws4Cabin_' + target.id);
+                  if (cab) { cab.classList.remove('lit'); cab.classList.add('done'); }
+                  api.fireworks();
+                  api.setFeedback('🎡 揀啱喇！車廂亮燈！', 'ok');
+
+                  api.stop();
+                  api.voice.playQueue([
+                    { type: 'mp3', file: api.audioFile(target.audio) },
+                    { type: 'mp3', file: api.audioFile(target.feelAudio) }
+                  ], function () {
+                    api.advanceAfterAudio(function () {
+                      btn.classList.remove('correct');
+                      rIdx += 1;
+                      if (rIdx < order.length) {
+                        spun = false;
+                        locked = false;
+                        roundWrong = false;
+                        roundEl.textContent = '第 ' + (rIdx + 1) + ' / 4 季';
+                        spinBtn.disabled = false;
+                        spinBtn.textContent = '🎡 轉動下一個季節！';
+                        listenBtn.style.display = 'none';
+                        api.setFeedback('', '');
+                      } else {
+                        api.next(anyWrong);
+                      }
+                    });
+                  });
+                } else {
+                  roundWrong = true;
+                  anyWrong = true;
+                  api.addErrorWord('wheel-' + target.id);
+                  btn.classList.remove('u5ws4-shake');
+                  void btn.offsetWidth;
+                  btn.classList.add('u5ws4-shake');
+                  api.setFeedback('💡 再聽一次季節，揀出最啱嘅小女孩！', 'hint');
+                  api.stop();
+                  api.voice.playHybrid('再聽一次係邊個季節！', api.audioFile(target.audio));
+                }
+              });
+
+              feelGrid.appendChild(btn);
+            });
+
+            spinBtn.addEventListener('click', function () {
+              if (spun || locked) return;
+              const target = order[rIdx];
+              spinBtn.disabled = true;
+              spun = true;
+              roundWrong = false;
+              startMs = Date.now();
+
+              totalRot += 360 + ((target.deg - (totalRot % 360) + 360) % 360);
+              ringEl.style.transform = 'rotate(' + totalRot + 'deg)';
+
+              setTimeout(function () {
+                const cab = document.getElementById('u5ws4Cabin_' + target.id);
+                if (cab) cab.classList.add('lit');
+                listenBtn.style.display = 'inline-block';
+                api.setFeedback('🔊 聽一聽，揀下面最啱嘅天氣小女孩！', 'ok');
+                api.stop();
+                api.voice.playMp3(api.audioFile(target.audio));
+              }, 820);
+            });
+
+            listenBtn.addEventListener('click', function () {
+              if (!spun) return;
+              const target = order[rIdx];
+              api.stop();
+              api.voice.playMp3(api.audioFile(target.audio));
+            });
+          }
+        },
+
+        /* =========================================================
+           STAGE 2: FOUR-SEASON EXPRESS TRAIN (8 ITEMS -> 4 CARRIAGES, VOC)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '2·小火車',
+          render: function (body, api) {
+            const ITEMS = [
+              { id: 'flower', word: 'pink flower', audio: 'flower', season: 'spring', img: 'image/u5t2-flower.png' },
+              { id: 'jacket', word: 'light jacket', audio: 'jacket', season: 'spring', img: 'image/u5t2-jacket.png' },
+              { id: 'shorts', word: 'shorts', audio: 'shorts', season: 'summer', img: 'image/u5t1-shorts.png' },
+              { id: 'sunglasses', word: 'sunglasses', audio: 'sunglasses', season: 'summer', img: 'image/u5t1-sunglasses.png' },
+              { id: 'sweater', word: 'orange sweater', audio: 'sweater', season: 'autumn', img: 'image/u5t2-sweater.png' },
+              { id: 'kite', word: 'colorful kite', audio: 'kite', season: 'autumn', img: 'image/u5t2-kite.png' },
+              { id: 'scarf', word: 'scarf', audio: 'scarf', season: 'winter', img: 'image/u5t1-scarf.png' },
+              { id: 'mittens', word: 'mittens', audio: 'mittens', season: 'winter', img: 'image/u5t1-mittens.png' }
+            ];
+
+            const shuffled = ITEMS.slice();
+            for (let i = shuffled.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              const t = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = t;
+            }
+
+            let loadedCount = 0;
+            let selectedId = null;
+            let blindMode = false;
+            let anyWrong = false;
+            const loadedSet = new Set();
+            const wrongMap = {};
+            const startMs = Date.now();
+
+            const introZh = '第二關四季小火車！拖拉或者點選下面 8 件物品，幫春夏秋冬四節車廂裝滿貨物！';
+            api.setAnna(introZh, function () { api.stop(); api.voice.playZh(introZh); });
+            api.voice.playZh(introZh);
+
+            const CARS = [
+              { id: 'spring', label: '🌸 Spring', cls: 'u5ws4-car-spring' },
+              { id: 'summer', label: '☀️ Summer', cls: 'u5ws4-car-summer' },
+              { id: 'autumn', label: '🍁 Autumn', cls: 'u5ws4-car-autumn' },
+              { id: 'winter', label: '❄️ Winter', cls: 'u5ws4-car-winter' }
+            ];
+
+            body.innerHTML =
+              '<div class="u5ws4-wrap" id="u5ws4TrainWrap">' +
+                '<div class="u5ws4-topbar">' +
+                  '<button type="button" class="u5ws4-toggle-btn" id="u5ws4BlindBtn">🔤 顯示英文字</button>' +
+                  '<span class="u5ws4-pill" id="u5ws4TrainCounter">已上車：0 / 8</span>' +
+                '</div>' +
+                '<div class="u5ws4-train-track" id="u5ws4TrainTrack">' +
+                  '<div class="u5ws4-loco-box"><img src="image/u5ws4-locomotive.png" alt="小火車頭" style="width:104px;height:auto;object-fit:contain;"></div>' +
+                  CARS.map(function (c) {
+                    return '<div class="u5ws4-carriage ' + c.cls + '" data-season="' + c.id + '">' +
+                      '<div class="u5ws4-car-head" data-speak="' + c.id + '">' + c.label + ' 🔊</div>' +
+                      '<div class="u5ws4-car-slots">' +
+                        '<div class="u5ws4-car-slot" data-filled="0">+</div>' +
+                        '<div class="u5ws4-car-slot" data-filled="0">+</div>' +
+                      '</div>' +
+                    '</div>';
+                  }).join('') +
+                '</div>' +
+                '<div class="u5ws4-platform" id="u5ws4Platform"></div>' +
+              '</div>';
+
+            const wrapEl = document.getElementById('u5ws4TrainWrap');
+            const blindBtn = document.getElementById('u5ws4BlindBtn');
+            const counterEl = document.getElementById('u5ws4TrainCounter');
+            const trackEl = document.getElementById('u5ws4TrainTrack');
+            const platformEl = document.getElementById('u5ws4Platform');
+            const carEls = Array.prototype.slice.call(trackEl.querySelectorAll('.u5ws4-carriage'));
+
+            blindBtn.addEventListener('click', function () {
+              blindMode = !blindMode;
+              wrapEl.classList.toggle('hide-words', blindMode);
+              blindBtn.classList.toggle('blind-on', blindMode);
+              blindBtn.textContent = blindMode ? '🙈 純圖盲測' : '🔤 顯示英文字';
+            });
+
+            function hitTestCar(x, y) {
+              for (let i = 0; i < carEls.length; i++) {
+                const r = carEls[i].getBoundingClientRect();
+                if (x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8) {
+                  return carEls[i].dataset.season;
+                }
+              }
+              return null;
+            }
+
+            function loadItem(itemId, season) {
+              if (loadedSet.has(itemId)) return;
+              const item = ITEMS.find(function (x) { return x.id === itemId; });
+              if (!item) return;
+              const cardEl = platformEl.querySelector('[data-id="' + itemId + '"]');
+              const carEl = trackEl.querySelector('.u5ws4-carriage[data-season="' + season + '"]');
+
+              if (item.season === season) {
+                loadedSet.add(itemId);
+                loadedCount += 1;
+                selectedId = null;
+                if (cardEl) { cardEl.classList.remove('selected'); cardEl.classList.add('loaded'); }
+
+                const openSlot = carEl.querySelector('.u5ws4-car-slot[data-filled="0"]');
+                if (openSlot) {
+                  openSlot.dataset.filled = '1';
+                  openSlot.classList.add('filled');
+                  openSlot.innerHTML = '<img src="' + item.img + '" alt="' + item.word + '" style="width:44px;height:44px;object-fit:contain;">';
+                }
+
+                const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+                api.recordSkill(
+                  { dim: 'VOC', skill_id: loadedCount <= 4 ? 'EN-VOC-1' : 'EN-VOC-2', level: loadedCount <= 4 ? 'L1' : 'L2' },
+                  !wrongMap[itemId],
+                  sec
+                );
+
+                counterEl.textContent = '已上車：' + loadedCount + ' / 8';
+                api.fireworks();
+                api.setFeedback('🚂 上車喇！' + item.word + ' → ' + season + '！', 'ok');
+
+                const done = loadedCount === ITEMS.length;
+                if (done) trackEl.classList.add('depart');
+
+                api.stop();
+                api.voice.playQueue(
+                  done
+                    ? [{ type: 'mp3', file: api.audioFile(item.audio) }, { type: 'zh', text: '嘟嘟！四季小火車裝滿出發啦！' }]
+                    : [{ type: 'mp3', file: api.audioFile(item.audio) }],
+                  function () {
+                    if (done) {
+                      api.advanceAfterAudio(function () { api.next(anyWrong); });
+                    }
+                  }
+                );
+              } else {
+                wrongMap[itemId] = true;
+                anyWrong = true;
+                api.addErrorWord('train-' + item.id);
+                selectedId = null;
+                if (cardEl) { cardEl.classList.remove('selected', 'u5ws4-shake'); void cardEl.offsetWidth; cardEl.classList.add('u5ws4-shake'); }
+                if (carEl) { carEl.classList.remove('u5ws4-shake'); void carEl.offsetWidth; carEl.classList.add('u5ws4-shake'); }
+                api.setFeedback('💡 呢節車廂唔啱呀，試下裝去另一個季節車廂！', 'hint');
+                api.stop();
+                api.voice.playHybrid('試下裝去另一個季節車廂！', api.audioFile(item.audio));
+              }
+            }
+
+            carEls.forEach(function (car) {
+              car.addEventListener('click', function () {
+                if (selectedId) {
+                  loadItem(selectedId, car.dataset.season);
+                } else {
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(car.dataset.season));
+                }
+              });
+            });
+
+            shuffled.forEach(function (item) {
+              const card = document.createElement('div');
+              card.className = 'u5ws4-item-card';
+              card.dataset.id = item.id;
+              card.innerHTML =
+                '<img src="' + item.img + '" alt="' + item.word + '" style="width:52px;height:52px;object-fit:contain;pointer-events:none;">' +
+                '<span class="u5ws4-card-word" style="pointer-events:none;">🔊 ' + item.word + '</span>';
+
+              let dragging = false, sx = 0, sy = 0, ghost = null, pId = null;
+              card.addEventListener('pointerdown', function (e) {
+                if (loadedSet.has(item.id)) return;
+                pId = e.pointerId; sx = e.clientX; sy = e.clientY; dragging = false;
+                try { card.setPointerCapture(e.pointerId); } catch (err) {}
+              });
+              card.addEventListener('pointermove', function (e) {
+                if (pId !== e.pointerId || loadedSet.has(item.id)) return;
+                if (!dragging && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) {
+                  dragging = true;
+                  platformEl.querySelectorAll('.selected').forEach(function (el) { el.classList.remove('selected'); });
+                  selectedId = null;
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(item.audio));
+                  card.classList.add('dragging-origin');
+                  ghost = card.cloneNode(true);
+                  ghost.classList.remove('dragging-origin');
+                  ghost.classList.add('u5ws4-drag-ghost');
+                  ghost.style.width = card.offsetWidth + 'px';
+                  ghost.style.height = card.offsetHeight + 'px';
+                  document.body.appendChild(ghost);
+                }
+                if (dragging && ghost) {
+                  ghost.style.left = e.clientX + 'px';
+                  ghost.style.top = e.clientY + 'px';
+                  const hov = hitTestCar(e.clientX, e.clientY);
+                  carEls.forEach(function (c) { c.classList.toggle('drop-active', c.dataset.season === hov); });
+                }
+              });
+              function endTrainDrag(e) {
+                if (pId !== e.pointerId) return;
+                pId = null;
+                try { card.releasePointerCapture(e.pointerId); } catch (err) {}
+                if (dragging) {
+                  dragging = false;
+                  card.classList.remove('dragging-origin');
+                  carEls.forEach(function (c) { c.classList.remove('drop-active'); });
+                  if (ghost) { ghost.remove(); ghost = null; }
+                  const dropSeason = hitTestCar(e.clientX, e.clientY);
+                  if (dropSeason) loadItem(item.id, dropSeason);
+                } else if (!loadedSet.has(item.id)) {
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(item.audio));
+                  if (selectedId === item.id) {
+                    selectedId = null; card.classList.remove('selected');
+                  } else {
+                    platformEl.querySelectorAll('.selected').forEach(function (el) { el.classList.remove('selected'); });
+                    selectedId = item.id; card.classList.add('selected');
+                  }
+                }
+              }
+              card.addEventListener('pointerup', endTrainDrag);
+              card.addEventListener('pointercancel', endTrainDrag);
+              platformEl.appendChild(card);
+            });
+          }
+        },
+
+        /* =========================================================
+           STAGE 3: KNOCK-KNOCK MAGIC DOORS (4 ROUNDS, LIS)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '3·魔法門',
+          render: function (body, api) {
+            const ROUNDS = [
+              { audio: 'it_is_warm', answer: 'spring', skill: 'EN-LIS-1', level: 'L1', praiseZh: '叩叩！春天魔法門開咗喇，It is warm！' },
+              { audio: 'it_is_hot', answer: 'summer', skill: 'EN-LIS-1', level: 'L1', praiseZh: '叩叩！夏天魔法門開咗喇，It is hot！' },
+              { audio: 'it_is_cool', answer: 'autumn', skill: 'EN-LIS-2', level: 'L2', praiseZh: '叩叩！秋天魔法門開咗喇，It is cool！' },
+              { audio: 'it_is_cold', answer: 'winter', skill: 'EN-LIS-2', level: 'L2', praiseZh: '叩叩！冬天魔法門開咗喇，It is cold！' }
+            ];
+
+            const DOORS = [
+              { id: 'spring', cls: 'u5ws4-door-spring', tree: 'image/u5t2-tree-spring.png' },
+              { id: 'summer', cls: 'u5ws4-door-summer', tree: 'image/u5t2-tree-summer.png' },
+              { id: 'autumn', cls: 'u5ws4-door-autumn', tree: 'image/u5t2-tree-autumn.png' },
+              { id: 'winter', cls: 'u5ws4-door-winter', tree: 'image/u5t2-tree-winter.png' }
+            ];
+
+            let rIdx = 0;
+            let locked = false;
+            let roundWrong = false;
+            let anyWrong = false;
+            let startMs = Date.now();
+            const openedSet = new Set();
+
+            const promptZh = '第三關叩叩魔法門！留心聽天氣感覺，敲開啱嘅季節魔法門！';
+
+            body.innerHTML =
+              '<div class="u5ws4-wrap">' +
+                '<div class="u5ws4-topbar">' +
+                  '<span class="u5ws4-pill u5ws4-pill-purple" id="u5ws4DoorRound">第 1 / 4 扇門</span>' +
+                  '<button type="button" class="u5ws4-audio-btn" id="u5ws4DoorListen">🔊 聽天氣提示</button>' +
+                '</div>' +
+                '<div class="u5ws4-doors-grid" id="u5ws4DoorsGrid"></div>' +
+              '</div>';
+
+            const roundEl = document.getElementById('u5ws4DoorRound');
+            const listenBtn = document.getElementById('u5ws4DoorListen');
+            const gridEl = document.getElementById('u5ws4DoorsGrid');
+
+            function playPrompt(withZh) {
+              const r = ROUNDS[rIdx];
+              api.stop();
+              if (withZh) api.voice.playHybrid(promptZh, api.audioFile(r.audio));
+              else api.voice.playMp3(api.audioFile(r.audio));
+            }
+
+            listenBtn.addEventListener('click', function () { playPrompt(false); });
+
+            DOORS.forEach(function (d) {
+              const frame = document.createElement('div');
+              frame.className = 'u5ws4-door-frame ' + d.cls;
+              frame.dataset.door = d.id;
+              frame.innerHTML =
+                '<img src="' + d.tree + '" alt="' + d.id + '" style="width:118px;height:132px;object-fit:contain;">' +
+                '<span class="u5ws4-door-sign">' + d.id + '</span>' +
+                '<div class="u5ws4-door-leaf">' +
+                  '<span style="font-size:2rem;">🚪</span>' +
+                  '<span class="u5ws4-door-knob"></span>' +
+                  '<span class="u5ws4-door-sign">🔊 ' + d.id + '</span>' +
+                '</div>';
+
+              frame.addEventListener('click', function () {
+                if (openedSet.has(d.id)) {
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(d.id));
+                  return;
+                }
+                if (locked) return;
+                const r = ROUNDS[rIdx];
+                if (d.id === r.answer) {
+                  locked = true;
+                  openedSet.add(d.id);
+                  const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+                  api.recordSkill({ dim: 'LIS', skill_id: r.skill, level: r.level }, !roundWrong, sec);
+
+                  frame.classList.add('opened');
+                  api.fireworks();
+                  api.setFeedback('🚪 ' + r.praiseZh, 'ok');
+
+                  api.stop();
+                  api.voice.playQueue([
+                    { type: 'mp3', file: api.audioFile(d.id) },
+                    { type: 'mp3', file: api.audioFile(r.audio) }
+                  ], function () {
+                    api.advanceAfterAudio(function () {
+                      rIdx += 1;
+                      if (rIdx < ROUNDS.length) {
+                        locked = false;
+                        roundWrong = false;
+                        startMs = Date.now();
+                        roundEl.textContent = '第 ' + (rIdx + 1) + ' / 4 扇門';
+                        api.setFeedback('', '');
+                        playPrompt(false);
+                      } else {
+                        api.next(anyWrong);
+                      }
+                    });
+                  });
+                } else {
+                  roundWrong = true;
+                  anyWrong = true;
+                  api.addErrorWord('door-' + r.answer);
+                  frame.classList.remove('u5ws4-shake');
+                  void frame.offsetWidth;
+                  frame.classList.add('u5ws4-shake');
+                  api.setFeedback('💡 呢扇係 ' + d.id + '，再聽多次天氣敲另一扇門！', 'hint');
+                  // Word sign click plays its English audio + replays clue
+                  api.stop();
+                  api.voice.playQueue([
+                    { type: 'mp3', file: api.audioFile(d.id) },
+                    { type: 'zh', text: '再聽多次揀另一扇門！' },
+                    { type: 'mp3', file: api.audioFile(r.audio) }
+                  ]);
+                }
+              });
+
+              gridEl.appendChild(frame);
+            });
+
+            api.setAnna(promptZh, function () { playPrompt(true); });
+            playPrompt(true);
+          }
+        },
+
+        /* =========================================================
+           STAGE 4: RAINBOW THERMOMETER BUILDER (cold < cool < warm < hot, VOC)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '4·溫度計',
+          render: function (body, api) {
+            const SLOTS = [
+              { id: 'cold', label: '❄️ 最凍', cls: 'u5ws4-ts-cold', sentence: 'it_is_cold' },
+              { id: 'cool', label: '🍃 涼涼', cls: 'u5ws4-ts-cool', sentence: 'it_is_cool' },
+              { id: 'warm', label: '🌸 暖暖', cls: 'u5ws4-ts-warm', sentence: 'it_is_warm' },
+              { id: 'hot',  label: '☀️ 最熱', cls: 'u5ws4-ts-hot',  sentence: 'it_is_hot'  }
+            ];
+
+            const CARDS = [
+              { id: 'hot',  word: 'hot',  img: 'image/u5ws3-feel-hot.png' },
+              { id: 'cold', word: 'cold', img: 'image/u5ws3-feel-cold.png' },
+              { id: 'warm', word: 'warm', img: 'image/u5t2-feel-warm.png' },
+              { id: 'cool', word: 'cool', img: 'image/u5t2-feel-cool.png' }
+            ];
+
+            let placedCount = 0;
+            let selectedId = null;
+            let anyWrong = false;
+            const placedSet = new Set();
+            const wrongMap = {};
+            const startMs = Date.now();
+
+            const introZh = '第四關彩虹溫度計！由最凍排到最熱，幫溫度計貼好四個天氣小女孩！';
+            api.setAnna(introZh, function () { api.stop(); api.voice.playZh(introZh); });
+            api.voice.playZh(introZh);
+
+            body.innerHTML =
+              '<div class="u5ws4-wrap">' +
+                '<div class="u5ws4-topbar">' +
+                  '<span class="u5ws4-pill u5ws4-pill-purple">🌡️ 由左至右：最凍 ➔ 涼涼 ➔ 暖暖 ➔ 最熱</span>' +
+                  '<span class="u5ws4-pill" id="u5ws4ThermoCounter">已排好：0 / 4</span>' +
+                '</div>' +
+                '<div class="u5ws4-thermo-bar"><div class="u5ws4-thermo-fill" id="u5ws4ThermoFill"></div></div>' +
+                '<div class="u5ws4-thermo-slots" id="u5ws4ThermoSlots"></div>' +
+                '<div class="u5ws4-thermo-tray" id="u5ws4ThermoTray"></div>' +
+              '</div>';
+
+            const counterEl = document.getElementById('u5ws4ThermoCounter');
+            const fillEl = document.getElementById('u5ws4ThermoFill');
+            const slotsEl = document.getElementById('u5ws4ThermoSlots');
+            const trayEl = document.getElementById('u5ws4ThermoTray');
+
+            const slotEls = [];
+            SLOTS.forEach(function (s) {
+              const div = document.createElement('div');
+              div.className = 'u5ws4-thermo-slot ' + s.cls;
+              div.dataset.temp = s.id;
+              div.innerHTML =
+                '<span style="font-weight:900;font-size:0.95rem;color:#334155;">' + s.label + '</span>' +
+                '<span style="font-size:1.6rem;opacity:0.35;">🌡️</span>' +
+                '<span style="font-size:0.8rem;font-weight:800;color:#64748b;">貼呢度</span>';
+              div.addEventListener('click', function () {
+                if (selectedId) tryPlace(selectedId, s.id);
+              });
+              slotsEl.appendChild(div);
+              slotEls.push(div);
+            });
+
+            function hitTestSlot(x, y) {
+              for (let i = 0; i < slotEls.length; i++) {
+                const r = slotEls[i].getBoundingClientRect();
+                if (x >= r.left - 10 && x <= r.right + 10 && y >= r.top - 10 && y <= r.bottom + 10) {
+                  return slotEls[i].dataset.temp;
+                }
+              }
+              return null;
+            }
+
+            function tryPlace(cardId, targetTemp) {
+              if (placedSet.has(cardId)) return;
+              const cardData = CARDS.find(function (c) { return c.id === cardId; });
+              const slotMeta = SLOTS.find(function (s) { return s.id === targetTemp; });
+              const cardEl = trayEl.querySelector('[data-id="' + cardId + '"]');
+              const slotEl = slotsEl.querySelector('[data-temp="' + targetTemp + '"]');
+
+              if (cardId === targetTemp) {
+                placedSet.add(cardId);
+                placedCount += 1;
+                selectedId = null;
+                if (cardEl) { cardEl.classList.remove('selected'); cardEl.classList.add('placed'); }
+                if (slotEl) {
+                  slotEl.classList.add('filled');
+                  slotEl.innerHTML =
+                    '<span style="font-weight:900;font-size:0.92rem;color:#334155;">' + slotMeta.label + '</span>' +
+                    '<img src="' + cardData.img + '" alt="' + cardData.word + '" style="width:76px;height:84px;object-fit:contain;">' +
+                    '<span style="font-weight:900;font-size:1.05rem;color:#4c1d95;">' + cardData.word + '</span>';
+                }
+
+                const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+                api.recordSkill(
+                  { dim: 'VOC', skill_id: placedCount <= 2 ? 'EN-VOC-1' : 'EN-VOC-2', level: placedCount <= 2 ? 'L1' : 'L2' },
+                  !wrongMap[cardId],
+                  sec
+                );
+
+                counterEl.textContent = '已排好：' + placedCount + ' / 4';
+                fillEl.style.width = (placedCount * 25) + '%';
+                api.fireworks();
+                api.setFeedback('🌡️ 排啱喇！' + cardData.word + '！', 'ok');
+
+                const done = placedCount === CARDS.length;
+                api.stop();
+                api.voice.playMp3(api.audioFile(slotMeta.sentence), function () {
+                  if (done) {
+                    api.advanceAfterAudio(function () { api.next(anyWrong); });
+                  }
+                });
+              } else {
+                wrongMap[cardId] = true;
+                anyWrong = true;
+                api.addErrorWord('thermo-' + cardId);
+                selectedId = null;
+                if (cardEl) { cardEl.classList.remove('selected', 'u5ws4-shake'); void cardEl.offsetWidth; cardEl.classList.add('u5ws4-shake'); }
+                if (slotEl) { slotEl.classList.remove('u5ws4-shake'); void slotEl.offsetWidth; slotEl.classList.add('u5ws4-shake'); }
+                api.setFeedback('💡 諗下由最凍到最熱嘅次序，再貼去啱嘅格！', 'hint');
+                api.stop();
+                api.voice.playHybrid('諗下係最凍定最熱，再試下！', api.audioFile(cardData.id));
+              }
+            }
+
+            CARDS.forEach(function (c) {
+              const card = document.createElement('div');
+              card.className = 'u5ws4-thermo-card';
+              card.dataset.id = c.id;
+              card.innerHTML =
+                '<img src="' + c.img + '" alt="' + c.word + '" style="width:74px;height:82px;object-fit:contain;pointer-events:none;">' +
+                '<span style="font-size:1.05rem;font-weight:900;color:#4c1d95;pointer-events:none;">🔊 ' + c.word + '</span>';
+
+              let dragging = false, sx = 0, sy = 0, ghost = null, pId = null;
+              card.addEventListener('pointerdown', function (e) {
+                if (placedSet.has(c.id)) return;
+                pId = e.pointerId; sx = e.clientX; sy = e.clientY; dragging = false;
+                try { card.setPointerCapture(e.pointerId); } catch (err) {}
+              });
+              card.addEventListener('pointermove', function (e) {
+                if (pId !== e.pointerId || placedSet.has(c.id)) return;
+                if (!dragging && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) {
+                  dragging = true;
+                  trayEl.querySelectorAll('.selected').forEach(function (el) { el.classList.remove('selected'); });
+                  selectedId = null;
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(c.id));
+                  ghost = card.cloneNode(true);
+                  ghost.classList.add('u5ws4-drag-ghost');
+                  ghost.style.width = card.offsetWidth + 'px';
+                  document.body.appendChild(ghost);
+                }
+                if (dragging && ghost) {
+                  ghost.style.left = e.clientX + 'px';
+                  ghost.style.top = e.clientY + 'px';
+                  const hov = hitTestSlot(e.clientX, e.clientY);
+                  slotEls.forEach(function (s) { s.classList.toggle('drop-active', s.dataset.temp === hov); });
+                }
+              });
+              function endTDrag(e) {
+                if (pId !== e.pointerId) return;
+                pId = null;
+                try { card.releasePointerCapture(e.pointerId); } catch (err) {}
+                if (dragging) {
+                  dragging = false;
+                  slotEls.forEach(function (s) { s.classList.remove('drop-active'); });
+                  if (ghost) { ghost.remove(); ghost = null; }
+                  const dropT = hitTestSlot(e.clientX, e.clientY);
+                  if (dropT) tryPlace(c.id, dropT);
+                } else if (!placedSet.has(c.id)) {
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(c.id));
+                  if (selectedId === c.id) { selectedId = null; card.classList.remove('selected'); }
+                  else {
+                    trayEl.querySelectorAll('.selected').forEach(function (el) { el.classList.remove('selected'); });
+                    selectedId = c.id; card.classList.add('selected');
+                  }
+                }
+              }
+              card.addEventListener('pointerup', endTDrag);
+              card.addEventListener('pointercancel', endTDrag);
+              trayEl.appendChild(card);
+            });
+          }
+        },
+
+        /* =========================================================
+           STAGE 5: FOUR-SEASON MEMORY FLIP MATCH (4 PAIRS / 8 CARDS, VOC)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '5·翻翻樂',
+          render: function (body, api) {
+            const PAIRS = [
+              { id: 'spring', word: 'spring', audio: 'spring', sentence: 'it_is_spring', img: 'image/u5t2-tree-spring.png', alt: '春天的樹' },
+              { id: 'summer', word: 'summer', audio: 'summer', sentence: 'it_is_summer', img: 'image/u5t2-tree-summer.png', alt: '夏天的樹' },
+              { id: 'autumn', word: 'autumn', audio: 'autumn', sentence: 'it_is_autumn', img: 'image/u5t2-tree-autumn.png', alt: '秋天的樹' },
+              { id: 'winter', word: 'winter', audio: 'winter', sentence: 'it_is_winter', img: 'image/u5t2-tree-winter.png', alt: '冬天的樹' }
+            ];
+
+            const deck = [];
+            PAIRS.forEach(function (p) {
+              deck.push({ uid: p.id + '-img', pairId: p.id, kind: 'img', img: p.img, alt: p.alt, audio: p.audio, sentence: p.sentence });
+              deck.push({ uid: p.id + '-word', pairId: p.id, kind: 'word', word: p.word, audio: p.audio, sentence: p.sentence });
+            });
+            for (let i = deck.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              const t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+            }
+
+            let matchedCount = 0;
+            let firstPick = null;
+            let busy = true;
+            let anyWrong = false;
+            const wrongMap = {};
+            const matchedSet = new Set();
+            const startMs = Date.now();
+
+            const introZh = '第五關四季記憶翻翻樂！記住春夏秋冬大樹同英文名牌嘅位置，翻開配成一對！';
+            api.setAnna(introZh, function () { api.stop(); api.voice.playZh(introZh); });
+            api.voice.playZh(introZh);
+
+            body.innerHTML =
+              '<div class="u5ws4-wrap">' +
+                '<div class="u5ws4-topbar">' +
+                  '<span class="u5ws4-pill u5ws4-pill-purple" id="u5ws4MemStatus">👀 先記住位置！3 秒後蓋牌…</span>' +
+                  '<button type="button" class="u5ws4-peek-btn" id="u5ws4PeekBtn" style="display:none;">👀 偷睇一下</button>' +
+                  '<span class="u5ws4-pill" id="u5ws4MemCounter">已配對：0 / 4</span>' +
+                '</div>' +
+                '<div class="u5ws4-mem-grid" id="u5ws4MemGrid"></div>' +
+              '</div>';
+
+            const statusEl = document.getElementById('u5ws4MemStatus');
+            const peekBtn = document.getElementById('u5ws4PeekBtn');
+            const counterEl = document.getElementById('u5ws4MemCounter');
+            const gridEl = document.getElementById('u5ws4MemGrid');
+            const cardEls = {};
+
+            deck.forEach(function (cardData) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'u5ws4-mem-card flipped';
+              btn.dataset.uid = cardData.uid;
+              btn.dataset.pair = cardData.pairId;
+
+              const frontHtml = cardData.kind === 'img'
+                ? '<img src="' + cardData.img + '" alt="' + cardData.alt + '" style="width:112px;height:112px;object-fit:contain;pointer-events:none;">'
+                : '<span style="font-size:1.1rem;margin-bottom:4px;">🔊</span><span class="u5ws4-mem-word">' + cardData.word + '</span>';
+
+              btn.innerHTML =
+                '<div class="u5ws4-mem-inner">' +
+                  '<div class="u5ws4-mem-face u5ws4-mem-back">?</div>' +
+                  '<div class="u5ws4-mem-face u5ws4-mem-front">' + frontHtml + '</div>' +
+                '</div>';
+
+              btn.addEventListener('click', function () {
+                if (matchedSet.has(cardData.pairId)) {
+                  if (cardData.kind === 'word') { api.stop(); api.voice.playMp3(api.audioFile(cardData.audio)); }
+                  return;
+                }
+                if (busy) return;
+                if (firstPick && firstPick.data.uid === cardData.uid) {
+                  if (cardData.kind === 'word') { api.stop(); api.voice.playMp3(api.audioFile(cardData.audio)); }
+                  return;
+                }
+
+                btn.classList.add('flipped');
+                if (cardData.kind === 'word') { api.stop(); api.voice.playMp3(api.audioFile(cardData.audio)); }
+
+                if (!firstPick) { firstPick = { data: cardData, el: btn }; return; }
+
+                const secondPick = { data: cardData, el: btn };
+                busy = true;
+
+                if (firstPick.data.pairId === secondPick.data.pairId && firstPick.data.kind !== secondPick.data.kind) {
+                  const pid = cardData.pairId;
+                  matchedSet.add(pid);
+                  matchedCount += 1;
+                  firstPick.el.classList.add('matched');
+                  secondPick.el.classList.add('matched');
+                  firstPick.el.querySelector('.u5ws4-mem-front').insertAdjacentHTML('beforeend', '<span class="u5ws4-mem-check">✓</span>');
+                  secondPick.el.querySelector('.u5ws4-mem-front').insertAdjacentHTML('beforeend', '<span class="u5ws4-mem-check">✓</span>');
+                  firstPick = null;
+
+                  const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+                  api.recordSkill(
+                    { dim: 'VOC', skill_id: matchedCount <= 2 ? 'EN-VOC-1' : 'EN-VOC-2', level: matchedCount <= 2 ? 'L1' : 'L2' },
+                    !wrongMap[pid],
+                    sec
+                  );
+
+                  counterEl.textContent = '已配對：' + matchedCount + ' / 4';
+                  api.fireworks();
+                  api.setFeedback('🎉 配對成功！' + pid + '！', 'ok');
+
+                  const isDone = matchedCount === PAIRS.length;
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(cardData.sentence), function () {
+                    busy = false;
+                    if (isDone) {
+                      api.advanceAfterAudio(function () { api.next(anyWrong); });
+                    }
+                  });
+                } else {
+                  wrongMap[firstPick.data.pairId] = true;
+                  anyWrong = true;
+                  api.addErrorWord('mem-' + firstPick.data.pairId);
+                  const aEl = firstPick.el, bEl = secondPick.el;
+                  firstPick = null;
+                  api.setFeedback('💡 唔係一對呀，記住位置再翻過！', 'hint');
+                  setTimeout(function () {
+                    aEl.classList.remove('flipped');
+                    bEl.classList.remove('flipped');
+                    busy = false;
+                  }, 900);
+                }
+              });
+
+              cardEls[cardData.uid] = btn;
+              gridEl.appendChild(btn);
+            });
+
+            setTimeout(function () {
+              Object.keys(cardEls).forEach(function (uid) {
+                if (!matchedSet.has(cardEls[uid].dataset.pair)) cardEls[uid].classList.remove('flipped');
+              });
+              busy = false;
+              statusEl.textContent = '🃏 翻開 1 張四季樹 ＋ 1 張英文字卡配對！';
+              peekBtn.style.display = 'inline-block';
+            }, 3000);
+
+            peekBtn.addEventListener('click', function () {
+              if (busy) return;
+              busy = true; firstPick = null;
+              Object.keys(cardEls).forEach(function (uid) {
+                if (!matchedSet.has(cardEls[uid].dataset.pair)) cardEls[uid].classList.add('flipped');
+              });
+              setTimeout(function () {
+                Object.keys(cardEls).forEach(function (uid) {
+                  if (!matchedSet.has(cardEls[uid].dataset.pair)) cardEls[uid].classList.remove('flipped');
+                });
+                busy = false;
+              }, 1500);
+            });
+          }
+        },
+
+        /* =========================================================
+           STAGE 6: FOUR-SEASON CROWN GRAND FINALE (4 ROUNDS, SPK)
+           ========================================================= */
+        {
+          type: 'custom',
+          dotLabel: '6·皇冠',
+          render: function (body, api) {
+            const FINALE = [
+              { id: 'spring', qText: 'Do you like spring?', qAudio: 'do_you_like_spring', aText: 'Yes, I do. It is warm.', aAudios: ['yes_i_do', 'it_is_warm'], tree: 'image/u5t2-tree-spring.png', gem: '🌸', skill: 'EN-SPK-1', level: 'L1' },
+              { id: 'summer', qText: 'Do you like summer?', qAudio: 'do_you_like_summer', aText: 'Yes, I do. It is hot.',  aAudios: ['yes_i_do', 'it_is_hot'],  tree: 'image/u5t2-tree-summer.png', gem: '☀️', skill: 'EN-SPK-1', level: 'L1' },
+              { id: 'autumn', qText: 'Do you like autumn?', qAudio: 'do_you_like_autumn', aText: 'Yes, I do. It is cool.', aAudios: ['yes_i_do', 'it_is_cool'], tree: 'image/u5t2-tree-autumn.png', gem: '🍁', skill: 'EN-SPK-2', level: 'L2' },
+              { id: 'winter', qText: 'Do you like winter?', qAudio: 'do_you_like_winter', aText: 'Yes, I do. It is cold.', aAudios: ['yes_i_do', 'it_is_cold'], tree: 'image/u5t2-tree-winter.png', gem: '❄️', skill: 'EN-SPK-2', level: 'L2' }
+            ];
+
+            let fIdx = 0;
+            let locked = false;
+            let startMs = Date.now();
+
+            body.innerHTML =
+              '<div class="u5ws4-wrap">' +
+                '<div class="u5ws4-topbar">' +
+                  '<span class="u5ws4-pill u5ws4-pill-purple">👑 最後一關！微笑回答四季問題，點亮四季皇冠！</span>' +
+                  '<span class="u5ws4-pill" id="u5ws4CrownCounter">已點亮：0 / 4 寶石</span>' +
+                '</div>' +
+                '<div class="u5ws4-crown-stage">' +
+                  '<img id="u5ws4CrownImg" src="image/u5ws4-crown.png" alt="四季皇冠" style="width:168px;height:auto;object-fit:contain;transition:transform 0.4s ease;">' +
+                  '<div class="u5ws4-gems-row" id="u5ws4GemsRow"></div>' +
+                  '<div class="u5ws4-spk-panel">' +
+                    '<div style="font-size:1.2rem;font-weight:900;color:#b45309;" id="u5ws4QText"></div>' +
+                    '<div style="font-size:1.1rem;font-weight:900;color:#15803d;background:#dcfce7;padding:5px 16px;border-radius:999px;" id="u5ws4AText"></div>' +
+                    '<button type="button" class="u5ws4-audio-btn" id="u5ws4FinaleListen">🔊 聽問答示範</button>' +
+                    '<div class="u5ws4-spk-btns">' +
+                      '<button type="button" class="u5ws4-fact-btn u5ws4-fact-self" id="u5ws4BtnSelf">🌟 自己讀到</button>' +
+                      '<button type="button" class="u5ws4-fact-btn u5ws4-fact-mom" id="u5ws4BtnMom">🌱 跟住媽媽讀</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+              '</div>';
+
+            const counterEl = document.getElementById('u5ws4CrownCounter');
+            const crownImg = document.getElementById('u5ws4CrownImg');
+            const gemsRow = document.getElementById('u5ws4GemsRow');
+            const qTextEl = document.getElementById('u5ws4QText');
+            const aTextEl = document.getElementById('u5ws4AText');
+            const listenBtn = document.getElementById('u5ws4FinaleListen');
+            const btnSelf = document.getElementById('u5ws4BtnSelf');
+            const btnMom = document.getElementById('u5ws4BtnMom');
+
+            FINALE.forEach(function (f, i) {
+              const card = document.createElement('div');
+              card.className = 'u5ws4-gem-card';
+              card.id = 'u5ws4Gem_' + i;
+              card.innerHTML =
+                '<img src="' + f.tree + '" alt="' + f.id + '" style="width:68px;height:68px;object-fit:contain;">' +
+                '<span style="font-weight:900;font-size:0.86rem;color:#4c1d95;">' + f.gem + ' ' + f.id + '</span>';
+              gemsRow.appendChild(card);
+            });
+
+            function playDemo() {
+              const f = FINALE[fIdx];
+              api.stop();
+              api.voice.playQueue([
+                { type: 'mp3', file: api.audioFile(f.qAudio) },
+                { type: 'mp3', file: api.audioFile(f.aAudios[0]) },
+                { type: 'mp3', file: api.audioFile(f.aAudios[1]) }
+              ]);
+            }
+
+            function activateFinale() {
+              locked = false;
+              startMs = Date.now();
+              const f = FINALE[fIdx];
+              FINALE.forEach(function (_, i) {
+                const el = document.getElementById('u5ws4Gem_' + i);
+                if (el) el.classList.toggle('active', i === fIdx);
+              });
+              qTextEl.textContent = '💬 ' + f.qText;
+              aTextEl.textContent = '✨ ' + f.aText;
+              api.setAnna('聽一聽問題，再微笑大聲答：' + f.aText, playDemo);
+              playDemo();
+            }
+
+            listenBtn.addEventListener('click', playDemo);
+
+            function completeFinale(isSelf) {
+              if (locked) return;
+              locked = true;
+              const f = FINALE[fIdx];
+              const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+              api.recordSkill({ dim: 'SPK', skill_id: f.skill, level: f.level }, true, sec);
+
+              const gemEl = document.getElementById('u5ws4Gem_' + fIdx);
+              if (gemEl) { gemEl.classList.remove('active'); gemEl.classList.add('lit'); }
+              const done = fIdx + 1;
+              counterEl.textContent = '已點亮：' + done + ' / 4 寶石';
+              crownImg.style.transform = 'scale(' + (1 + done * 0.05) + ')';
+              api.fireworks();
+              api.setFeedback((isSelf ? '🌟 自己讀到！' : '🌱 跟住媽媽讀得好響亮！') + '點亮第 ' + done + ' 粒四季寶石！', 'ok');
+
+              api.stop();
+              api.voice.playQueue([
+                { type: 'mp3', file: api.audioFile(f.aAudios[0]) },
+                { type: 'mp3', file: api.audioFile(f.aAudios[1]) }
+              ], function () {
+                api.advanceAfterAudio(function () {
+                  fIdx += 1;
+                  if (fIdx < FINALE.length) {
+                    activateFinale();
+                  } else {
+                    api.next(false);
+                  }
+                });
+              });
+            }
+
+            btnSelf.addEventListener('click', function () { completeFinale(true); });
+            btnMom.addEventListener('click', function () { completeFinale(false); });
+
+            activateFinale();
+          }
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
