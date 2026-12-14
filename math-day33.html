@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 33 · 🐧 企鵝冰雪樂園 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=2"></script>
+  <style>
+    /* 🐧 企鵝冰雪樂園主題變數（冰雪淺藍／極地奶油白） */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 50%, #F8FAFC 100%);
+      --ll-card-border: #38BDF8;
+      --ll-card-shadow: #0284C7;
+      --ll-accent: #0284C7;
+      --ll-accent-soft: #E0F2FE;
+      --ll-accent-dark: #075985;
+    }
+
+    .start-inner,
+    .quiz-inner,
+    .result-inner {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 算式標題徽章 */
+    .eq-badge {
+      display: inline-block;
+      background: #F0F9FF;
+      border: 3px solid #38BDF8;
+      color: #0369A1;
+      font-size: 1.75rem;
+      font-weight: 900;
+      padding: 6px 24px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* 分類配對四格圖示（LOG-2） */
+    .classify-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .classify-card {
+      min-width: 104px;
+      padding: 12px 10px;
+      background: #FFFFFF;
+      border: 3px solid #7DD3FC;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-sizing: border-box;
+    }
+
+    .classify-emoji {
+      font-size: 2.6rem;
+      line-height: 1.1;
+    }
+
+    .classify-name {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 左右方位雙色導引提示牌（SPA-1 · 一致白底卡片） */
+    .dir-guide {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 10px;
+      gap: 12px;
+      box-sizing: border-box;
+    }
+
+    .dir-pill {
+      font-size: 0.98rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .dir-pill.left { background: #3B82F6; }
+    .dir-pill.right { background: #EC4899; }
+
+    .dir-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    .dir-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      font-size: 3.3rem;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+
+    .dir-label {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 單雙數配對辨識三組卡片（NUM-3） */
+    .parity-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 12px;
+    }
+
+    .parity-card {
+      flex: 1 1 132px;
+      max-width: 176px;
+      background: #FFFFFF;
+      border: 3px solid #7DD3FC;
+      border-radius: 20px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+
+    .parity-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #075985;
+      background: #E0F2FE;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .parity-pairs {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .pair-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 靜音點數物件 */
+    .tap-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      font-size: 2rem;
+      background: #FFFFFF;
+      border: 3px solid #7DD3FC;
+      border-radius: 15px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      box-sizing: border-box;
+    }
+
+    .tap-item.compact {
+      width: 42px;
+      height: 42px;
+      font-size: 1.55rem;
+      border-radius: 12px;
+    }
+
+    .tap-item.lit {
+      background: #FEF08A;
+      border-color: #0284C7;
+      transform: scale(1.06);
+    }
+
+    /* 純算式／純聽題情境圖卡（Q4 ADD-2、Q6 SUB-1、Q9 APP-4） */
+    .scene-card {
+      width: 100%;
+      max-width: 320px;
+      background: #FFFFFF;
+      border: 3px solid #7DD3FC;
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .scene-icons {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      letter-spacing: 6px;
+    }
+
+    /* 十位封裝盒＋個位實物點數（Q7 NUM-4） */
+    .ten-boxes-row {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 14px;
+      box-sizing: border-box;
+    }
+
+    .fish-box {
+      flex: 1 1 190px;
+      background: #FFFFFF;
+      border: 3px solid #7DD3FC;
+      border-radius: 20px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .fish-box-label {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #075985;
+      background: #E0F2FE;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .sealed-ten-pack {
+      width: 100%;
+      min-height: 96px;
+      background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+      border: 3px solid #0284C7;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .sealed-ten-icon {
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .sealed-ten-num {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #075985;
+    }
+
+    .fish-grid-ones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 96px;
+    }
+
+    /* 純淨無分組框、無虛線橫排規律（LOG-3 ABCD） */
+    .plain-pattern-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+    }
+
+    .plain-pattern-item {
+      font-size: 2.1rem;
+      line-height: 1.1;
+    }
+
+    .plain-pattern-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #0369A1;
+      background: #E0F2FE;
+      border-radius: 12px;
+    }
+
+    /* 立體冰塊積木（SPA-3） */
+    .cube-svg {
+      width: 240px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .cube-unit {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .cube-unit.lit {
+      filter: drop-shadow(0 0 8px #0284C7) brightness(1.1);
+    }
+  </style>
+</head>
+<body class="ll-math">
+  <nav class="top-nav">
+    <div class="top-row">
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回樂園</a>
+      <h1 class="page-title">🐧 Maths Day 33 · 企鵝冰雪樂園</h1>
+    </div>
+    <div id="stepDots" class="step-dots"></div>
+  </nav>
+
+  <section id="startScreen" class="stage-card">
+    <div class="start-inner">
+      <div class="hero-badge">🐧❄️</div>
+      <h2 class="hero-title">Maths Day 33 · 企鵝冰雪樂園</h2>
+      <p class="hero-sub">歡迎嚟到第五期第一站企鵝冰雪樂園！一齊挑戰分類、左邊方位、單數辨識、純算式加減、四拍規律、立體冰塊、生活聽題同半點時鐘 10 關冰雪大冒險！</p>
+      <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始冰雪挑戰！</button>
+    </div>
+  </section>
+
+  <section id="quizSection" class="stage-card" style="display:none;">
+    <div class="quiz-inner">
+      <div id="feedbackSlot"></div>
+      <div class="q-header">
+        <h2 id="qText" class="q-text"></h2>
+        <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+      </div>
+      <div id="visualBox" class="visual-box"></div>
+      <div id="optionsGrid" class="options-grid"></div>
+    </div>
+  </section>
+
+  <section id="resultCard" class="stage-card" style="display:none;">
+    <div class="result-inner">
+      <div class="hero-badge">🎉🐧</div>
+      <h2 class="hero-title">太犀利喇！企鵝冰雪樂園 10 關大滿貫！</h2>
+      <p class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</p>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>題號</th>
+            <th>能力項目</th>
+            <th>表現</th>
+            <th>耗時</th>
+          </tr>
+        </thead>
+        <tbody id="reportTbody"></tbody>
+      </table>
+      <button type="button" id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+    </div>
+  </section>
+
+  <script>
+    const quizData = [
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-2',
+        level: 'L1',
+        reportLabel: '分類與配對(唔同類)',
+        text: '睇下下面四樣嘢，邊一樣同其他三個唔同類呀？',
+        speech: '第一題！睇下畫面上四樣嘢，邊一樣同其他三個唔同類呀？',
+        hint: '企鵝、雪人同雪橇都係冰雪世界見到嘅，邊一樣係香甜生果呀？',
+        praise: '一眼就睇到！士多啤梨係生果，同其他三樣冰雪物件唔同類！',
+        options: ['🐧 企鵝', '⛄ 雪人', '🍓 士多啤梨'],
+        answer: '🍓 士多啤梨',
+        render: function () {
+          return `
+            <div class="classify-row">
+              <div class="classify-card"><span class="classify-emoji">🐧</span><span class="classify-name">企鵝</span></div>
+              <div class="classify-card"><span class="classify-emoji">⛄</span><span class="classify-name">雪人</span></div>
+              <div class="classify-card"><span class="classify-emoji">🛷</span><span class="classify-name">雪橇</span></div>
+              <div class="classify-card"><span class="classify-emoji">🍓</span><span class="classify-name">士多啤梨</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(左邊)',
+        text: '邊一樣喺「左邊」呀？',
+        speech: '第二題！邊一樣喺左邊呀？',
+        hint: '望一望上面藍色左手箭頭「👈 左邊」指住嗰一邊，係海豹定係企鵝呀？',
+        praise: '好清晰呀！海豹就喺左邊，左右方位越嚟越穩陣！',
+        options: ['🦭 海豹', '🐧 企鵝'],
+        answer: '🦭 海豹',
+        render: function () {
+          return `
+            <div class="dir-guide">
+              <span class="dir-pill left">👈 左邊</span>
+              <span class="dir-pill right">👉 右邊</span>
+            </div>
+            <div class="dir-row">
+              <div class="dir-card"><span>🦭</span><span class="dir-label">海豹</span></div>
+              <div class="dir-card"><span>🐧</span><span class="dir-label">企鵝</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-3',
+        level: 'L2',
+        reportLabel: '單雙數配對辨識(單數7)',
+        text: '睇下下面三組物件，邊一組嘅數量係「單數」呀？',
+        speech: '第三題！睇下下面三組物件，邊一組嘅數量係單數呀？',
+        hint: '兩個兩個咁配成一對，邊一組最尾多出孤零零一個、無朋友配對呀？係雪花、小魚定冰塊呢？',
+        praise: '超犀利呀！小魚有 7 條，兩個兩個配成 3 對多出 1 條，所以係單數！',
+        options: ['❄️ 雪花', '🐟 小魚', '🧊 冰塊'],
+        answer: '🐟 小魚',
+        render: function () {
+          const item = (emoji) => `<span class="tap-item compact" onclick="toggleBlockLit(this)">${emoji}</span>`;
+          return `
+            <div class="parity-row">
+              <div class="parity-card">
+                <span class="parity-title">雪花</span>
+                <div class="parity-pairs">
+                  <div class="pair-row">${item('❄️')}${item('❄️')}</div>
+                  <div class="pair-row">${item('❄️')}${item('❄️')}</div>
+                  <div class="pair-row">${item('❄️')}${item('❄️')}</div>
+                </div>
+              </div>
+              <div class="parity-card">
+                <span class="parity-title">小魚</span>
+                <div class="parity-pairs">
+                  <div class="pair-row">${item('🐟')}${item('🐟')}</div>
+                  <div class="pair-row">${item('🐟')}${item('🐟')}</div>
+                  <div class="pair-row">${item('🐟')}${item('🐟')}</div>
+                  <div class="pair-row">${item('🐟')}</div>
+                </div>
+              </div>
+              <div class="parity-card">
+                <span class="parity-title">冰塊</span>
+                <div class="parity-pairs">
+                  <div class="pair-row">${item('🧊')}${item('🧊')}</div>
+                  <div class="pair-row">${item('🧊')}${item('🧊')}</div>
+                  <div class="pair-row">${item('🧊')}${item('🧊')}</div>
+                  <div class="pair-row">${item('🧊')}${item('🧊')}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-2',
+        level: 'L1',
+        reportLabel: '10以內基礎加法(3+6純算式)',
+        text: '3 加 6 等於幾多呀？',
+        speech: '第四題！三加六等於幾多呀？',
+        hint: '心入面記住大啲嗰個數 6，再伸出 3 隻手指接著數上去：7、8、9，係幾多呀？',
+        praise: '計得又快又準！3 加 6 等於 9！',
+        options: ['8', '9', '10'],
+        answer: '9',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🐧❄️</div>
+              <div class="eq-badge" style="margin-bottom:0;">3 + 6 = ?</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-3',
+        level: 'L2',
+        reportLabel: '進階序列(ABCD四拍規律)',
+        text: '睇下呢排圖案，問號應該係咩呀？',
+        speech: '第五題！睇下呢排圖案，問號應該係咩呀？',
+        hint: '四個一組跟住排：企鵝、星星、頸巾、小魚！企鵝後面應該係邊個呀？',
+        praise: '火眼金睛！四拍規律企鵝後面就係星星！',
+        options: ['🐧', '🌟', '🧣'],
+        answer: '🌟',
+        render: function () {
+          return `
+            <div class="plain-pattern-row">
+              <span class="plain-pattern-item" data-speak="企鵝">🐧</span>
+              <span class="plain-pattern-item" data-speak="星星">🌟</span>
+              <span class="plain-pattern-item" data-speak="頸巾">🧣</span>
+              <span class="plain-pattern-item" data-speak="小魚">🐟</span>
+              <span class="plain-pattern-item" data-speak="企鵝">🐧</span>
+              <span class="plain-pattern-item" data-speak="星星">🌟</span>
+              <span class="plain-pattern-item" data-speak="頸巾">🧣</span>
+              <span class="plain-pattern-item" data-speak="小魚">🐟</span>
+              <span class="plain-pattern-item" data-speak="企鵝">🐧</span>
+              <span class="plain-pattern-q">?</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(9-2純算式)',
+        text: '9 減 2 等於幾多呀？',
+        speech: '第六題！九減二等於幾多呀？',
+        hint: '可以伸出 9 隻手指，收埋其中 2 隻，或者由 9 倒數兩下：8、7，係幾多呀？',
+        praise: '好叻女呀！9 減 2 等於 7，心算越嚟越流暢！',
+        options: ['6', '7', '8'],
+        answer: '7',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🛷❄️</div>
+              <div class="eq-badge" style="margin-bottom:0;">9 - 2 = ?</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(10與4合14)',
+        text: '第一盒有 10 條魚，第二盒有 4 條，咁一共有幾多條魚呀？',
+        speech: '第七題！第一盒有十條魚，第二盒有四條，咁一共有幾多條魚呀？',
+        hint: '第一盒已經有 10 條，再逐條點第二盒嗰 4 條小魚接著數：11、12、13、14！',
+        praise: '答得超準！10 條加埋 4 條一共有 14 條魚！',
+        options: ['13', '14', '15'],
+        answer: '14',
+        render: function () {
+          const fourFish = Array.from({ length: 4 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">🐟</span>').join('');
+          return `
+            <div class="ten-boxes-row">
+              <div class="fish-box">
+                <span class="fish-box-label">第一盒</span>
+                <div class="sealed-ten-pack">
+                  <span class="sealed-ten-icon">📦🐟</span>
+                  <span class="sealed-ten-num">10 條</span>
+                </div>
+              </div>
+              <div class="fish-box">
+                <span class="fish-box-label">第二盒</span>
+                <div class="fish-grid-ones">${fourFish}</div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-3',
+        level: 'L2',
+        reportLabel: '立體積木計數(6粒冰塊)',
+        text: '數下呢堆冰塊積木一共有幾多個呀？',
+        speech: '第八題！數下呢堆冰塊積木一共有幾多個呀？',
+        hint: '最底一排有 3 個冰塊，中間有 2 個，最頂有 1 個，逐個點一下數清楚呀！',
+        praise: '立體空間感超強！3 個加 2 個加 1 個，一共有 6 個冰塊積木！',
+        options: ['5', '6', '7'],
+        answer: '6',
+        render: function () {
+          return `
+            <svg class="cube-svg" viewBox="0 0 240 205" aria-label="6粒立體冰塊積木">
+              <!-- 底層 3 個 -->
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="88,92 120,108 88,124 56,108" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="56,108 88,124 88,158 56,142" fill="#7DD3FC" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="120,108 88,124 88,158 120,142" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="120,108 152,124 120,140 88,124" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="88,124 120,140 120,174 88,158" fill="#7DD3FC" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="152,124 120,140 120,174 152,158" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="152,124 184,140 152,156 120,140" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="120,140 152,156 152,190 120,174" fill="#7DD3FC" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="184,140 152,156 152,190 184,174" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+              <!-- 中層 2 個 -->
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="88,58 120,74 88,90 56,74" fill="#F0F9FF" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="56,74 88,90 88,124 56,108" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="120,74 88,90 88,124 120,108" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="120,74 152,90 120,106 88,90" fill="#F0F9FF" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="88,90 120,106 120,140 88,124" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="152,90 120,106 120,140 152,124" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+              <!-- 頂層 1 個 -->
+              <g class="cube-unit" onclick="toggleCubeLit(this)">
+                <polygon points="88,24 120,40 88,56 56,40" fill="#FFFFFF" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="56,40 88,56 88,90 56,74" fill="#E0F2FE" stroke="#0369A1" stroke-width="2.5"/>
+                <polygon points="120,40 88,56 88,90 120,74" fill="#7DD3FC" stroke="#0369A1" stroke-width="2.5"/>
+              </g>
+            </svg>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-4',
+        level: 'L2',
+        reportLabel: '一步加減生活純聽題(8-5)',
+        text: '雪地上本來有 8 條魚，企鵝仔食咗 5 條，仲剩幾多條魚呀？',
+        speech: '第九題！雪地上本來有八條魚，企鵝仔食咗五條，仲剩幾多條魚呀？',
+        hint: '可以伸出 8 隻手指代表 8 條魚，收埋食咗嗰 5 隻手指，數下仲剩幾多條呀？',
+        praise: '好棒呀！無圖都聽得清清楚楚，8 條食咗 5 條仲剩 3 條魚！',
+        options: ['2', '3', '4'],
+        answer: '3',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🐧🏔️</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(3點半)',
+        text: '睇下呢個時鐘，依家係幾點呀？',
+        speech: '最後一題喇！睇下呢個時鐘，依家係幾點呀？',
+        hint: '藍色長針指住下面 6 字代表「半」點，紅色短針啱啱過咗 3 字、未到 4 字，係幾點半呀？',
+        praise: '超級叻女！係 3 點半，企鵝冰雪樂園十關大滿貫完成喇！',
+        options: ['3 點', '3 點半', '8 點半'],
+        answer: '3 點半',
+        render: function () {
+          return `
+            <svg viewBox="0 0 200 200" width="184" height="184" style="display:block;margin:0 auto;" aria-label="時鐘">
+              <circle cx="100" cy="100" r="90" fill="#E0F2FE" stroke="#0284C7" stroke-width="8"/>
+              <circle cx="100" cy="100" r="80" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="2"/>
+              <text x="100" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">12</text>
+              <text x="135" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">1</text>
+              <text x="160" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">2</text>
+              <text x="170" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">3</text>
+              <text x="160" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">4</text>
+              <text x="135" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">5</text>
+              <text x="100" y="176" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">6</text>
+              <text x="65" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">7</text>
+              <text x="40" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">8</text>
+              <text x="30" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">9</text>
+              <text x="42" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">10</text>
+              <text x="65" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">11</text>
+              <line x1="100" y1="100" x2="100" y2="156" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="142.5" y2="111.4" stroke="#DC2626" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="6" fill="#0F172A"/>
+            </svg>
+          `;
+        }
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 33,
+      theme: '企鵝冰雪樂園',
+      term: 'K2-T1',
+      finishSpeech: '嘩！恭喜玲玲完成晒十題企鵝冰雪樂園大挑戰，分類、左邊方位、單數辨識、純算式加減、四拍規律、立體冰塊、純聽題同三點半都難唔到你，第五期第一關旗開得勝喇！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
