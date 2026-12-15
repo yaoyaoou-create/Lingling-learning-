@@ -947,7 +947,7 @@
           </div>
           <div class="story-action-group">
             <button type="button" class="big-cta-btn btn-soft" onclick="playAct1TreeOnly()">🌳 聽大樹講</button>
-            <button type="button" class="big-cta-btn btn-amber" onclick="playAct1Full()">🔊 聽故事</button>
+            <button type="button" class="big-cta-btn btn-amber" id="act1StoryBtn" onclick="playAct1Full()">🔊 聽故事</button>
           </div>
         </div>
       </div>
@@ -1231,6 +1231,7 @@
         }
         setAct1Speaking(false);
         setAct4Shiver(false);
+        resetAct1StoryBtn();
       }
 
       function playMp3Safe(filename, onEnd) {
@@ -1310,6 +1311,24 @@
       /* ==================== 第 1 幕邏輯 ==================== */
       var act1Season = 'spring';
       var act1Heard = {};
+      var act1StoryState = 'idle'; // idle | playing | paused
+
+      function updateAct1StoryBtn() {
+        var btn = document.getElementById('act1StoryBtn');
+        if (!btn) return;
+        if (act1StoryState === 'playing') {
+          btn.textContent = '⏸ 暫停故事';
+        } else if (act1StoryState === 'paused') {
+          btn.textContent = '▶ 繼續聽故事';
+        } else {
+          btn.textContent = '🔊 聽故事';
+        }
+      }
+
+      function resetAct1StoryBtn() {
+        act1StoryState = 'idle';
+        updateAct1StoryBtn();
+      }
 
       function setAct1Speaking(isOn) {
         var img = document.getElementById('act1Img');
@@ -1338,19 +1357,58 @@
         renderWeather('act1Weather', key);
       };
 
-      window.playAct1Full = function () {
+      window.playAct1Full = function (forceRestart) {
+        var player = document.getElementById('lingling-en-player');
+
+        /* 一按暫停（保留當前進度） */
+        if (!forceRestart && act1StoryState === 'playing') {
+          try {
+            if (player) player.pause();
+          } catch (e) {}
+          act1StoryState = 'paused';
+          setAct1Speaking(false);
+          updateAct1StoryBtn();
+          return;
+        }
+
+        /* 再按由暫停位置繼續播放（iPad Safari 原生觸控恢復） */
+        if (!forceRestart && act1StoryState === 'paused') {
+          if (player && player.src && !player.ended) {
+            act1StoryState = 'playing';
+            setAct1Speaking(true);
+            updateAct1StoryBtn();
+            try {
+              var p = player.play();
+              if (p && typeof p.catch === 'function') {
+                p.catch(function () {
+                  resetAct1StoryBtn();
+                  setAct1Speaking(false);
+                });
+              }
+            } catch (e) {
+              resetAct1StoryBtn();
+              setAct1Speaking(false);
+            }
+            return;
+          }
+        }
+
+        /* 由頭開始播放完整故事 */
         var s = getSeason(act1Season);
         act1Heard[s.key] = true;
         var pill = document.getElementById('s1-' + s.key);
         if (pill) pill.classList.add('heard');
-        setAct1Speaking(true);
         playMp3Safe(s.fullMp3, function () {
           setAct1Speaking(false);
+          resetAct1StoryBtn();
           if (Object.keys(act1Heard).length >= 4) {
             var tab2 = document.getElementById('tab2');
             if (tab2) tab2.classList.add('ready-pulse');
           }
         });
+        act1StoryState = 'playing';
+        setAct1Speaking(true);
+        updateAct1StoryBtn();
       };
 
       window.playAct1TreeOnly = function () {
@@ -1640,7 +1698,7 @@
       /* ==================== 重播按鈕 ==================== */
       window.replayCurrent = function () {
         if (currentAct === 1) {
-          playAct1Full();
+          playAct1Full(true);
         } else if (currentAct === 2) {
           playCurrentClue();
         } else if (currentAct === 3) {
