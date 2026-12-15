@@ -992,100 +992,91 @@
     <section class="act-panel" id="act3" aria-label="第 3 幕：幫冬天大樹著色">
       <div class="colour-layout">
         <div class="canvas-stage-card">
-          <div class="colour-banner" id="colourBanner">🎨 揀隻顏色，再點一點白色大樹幫佢著色啦！</div>
-          <svg id="winterTreeSvg" viewBox="0 0 800 540" xmlns="http://www.w3.org/2000/svg">
+          <div class="colour-banner" id="colourBanner">🎨 揀隻冬日顏色，再點一點白色大樹幫佢著色啦！</div>
+          <svg id="winterTreeSvg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="winterSkyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#BFDBFE" />
-                <stop offset="65%" stop-color="#E0F2FE" />
-                <stop offset="100%" stop-color="#F8FAFC" />
-              </linearGradient>
+              <!-- 精準手繪冬日大樹剪影遮罩（填色 100% 鎖定喺自然樹枝輪廓之內） -->
+              <mask id="treeSilhouetteMask" maskUnits="userSpaceOnUse" x="85" y="75" width="480" height="480">
+                <image href="image/u5d8-tree-mask.png" x="85" y="75" width="480" height="480" />
+              </mask>
             </defs>
-            <!-- 天空背景 -->
-            <rect width="800" height="540" fill="url(#winterSkyGrad)" />
-            <!-- 遠山雪丘 -->
-            <path d="M0 390 Q180 330 380 375 T800 365 L800 540 L0 540 Z" fill="#E2E8F0" />
-            <!-- 飄風線條 -->
-            <path d="M55 150 Q120 130 165 152 T240 142" fill="none" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" opacity="0.7" />
-            <path d="M560 120 Q625 98 670 122 T745 110" fill="none" stroke="#93C5FD" stroke-width="5" stroke-linecap="round" opacity="0.7" />
 
-            <!-- 分區 4：樹腳雪地 -->
-            <ellipse id="zone-ground" class="paint-zone uncoloured" cx="350" cy="468" rx="340" ry="72" fill="#FFFFFF" stroke="#64748B" stroke-width="4" onclick="paintZone('ground')" />
+            <!-- 水彩繪本風冬日公園雪地背景（與第 1、2、4 幕統一畫風） -->
+            <image href="image/u5d8-winter-bg.jpg" x="0" y="0" width="800" height="600" preserveAspectRatio="xMidYMid slice" />
 
-            <!-- 分區 2：左邊樹枝 -->
-            <path id="zone-leftBranch" class="paint-zone uncoloured" d="M312 275 C255 245 205 205 162 152 C178 144 198 158 228 188 C222 152 224 120 236 96 C252 100 256 138 264 185 C286 205 304 226 320 242 Z" fill="#FFFFFF" stroke="#5C4033" stroke-width="4.5" stroke-linejoin="round" onclick="paintZone('leftBranch')" />
+            <!-- 樹腳雪地柔和陰影 -->
+            <ellipse cx="325" cy="520" rx="135" ry="20" fill="#94A3B8" opacity="0.26" pointer-events="none" />
 
-            <!-- 分區 3：右邊樹枝 -->
-            <path id="zone-rightBranch" class="paint-zone uncoloured" d="M372 246 C394 214 416 178 430 112 C448 116 446 156 442 190 C474 166 502 146 530 148 C516 184 468 224 412 262 C446 254 490 244 522 252 C498 278 436 286 384 286 Z" fill="#FFFFFF" stroke="#5C4033" stroke-width="4.5" stroke-linejoin="round" onclick="paintZone('rightBranch')" />
-
-            <!-- 分區 1：大樹樹幹 -->
-            <path id="zone-trunk" class="paint-zone uncoloured" d="M310 242 C308 320 302 385 256 456 C295 458 318 450 342 464 C368 450 398 462 442 454 C396 385 388 320 384 242 C368 232 328 232 310 242 Z" fill="#FFFFFF" stroke="#5C4033" stroke-width="4.5" stroke-linejoin="round" onclick="paintZone('trunk')" />
-
-            <!-- 大樹可愛表情（未完色前微凍，完色後開心笑） -->
-            <g id="treeFace" pointer-events="none">
-              <circle cx="332" cy="336" r="8" fill="#3B2314" />
-              <circle cx="366" cy="336" r="8" fill="#3B2314" />
-              <circle cx="334" cy="333" r="2.6" fill="#FFFFFF" />
-              <circle cx="368" cy="333" r="2.6" fill="#FFFFFF" />
-              <ellipse cx="316" cy="352" rx="10" ry="6" fill="#FDA4AF" opacity="0.7" />
-              <ellipse cx="382" cy="352" rx="10" ry="6" fill="#FDA4AF" opacity="0.7" />
-              <!-- 預設微凍嘴型 -->
-              <path id="treeMouthCold" d="M336 364 Q344 358 350 364 T364 364" fill="none" stroke="#3B2314" stroke-width="4" stroke-linecap="round" />
-              <!-- 完色開心笑臉（預設隱藏） -->
-              <path id="treeMouthHappy" d="M334 358 Q349 378 366 358" fill="none" stroke="#3B2314" stroke-width="4.5" stroke-linecap="round" opacity="0" />
+            <!-- 5 個點按分區填色區域（受大樹剪影遮罩保護，預設純白還原課本 P.23 Colour.） -->
+            <g mask="url(#treeSilhouetteMask)">
+              <!-- 分區 1：左邊自然分叉樹枝 -->
+              <path id="zone-leftBranch" class="paint-zone uncoloured" d="M 85 75 L 258 75 L 280 315 L 85 345 Z" fill="#FFFFFF" onclick="paintZone('leftBranch')" />
+              <!-- 分區 2：頂部樹冠枝幹 -->
+              <path id="zone-topBranch" class="paint-zone uncoloured" d="M 258 75 L 392 75 L 365 315 L 280 315 Z" fill="#FFFFFF" onclick="paintZone('topBranch')" />
+              <!-- 分區 3：右邊自然分叉樹枝 -->
+              <path id="zone-rightBranch" class="paint-zone uncoloured" d="M 392 75 L 565 75 L 565 345 L 365 315 Z" fill="#FFFFFF" onclick="paintZone('rightBranch')" />
+              <!-- 分區 4：大樹樹幹中段 -->
+              <path id="zone-trunk" class="paint-zone uncoloured" d="M 140 315 L 520 315 L 520 455 L 140 455 Z" fill="#FFFFFF" onclick="paintZone('trunk')" />
+              <!-- 分區 5：樹腳與展開樹根 -->
+              <path id="zone-roots" class="paint-zone uncoloured" d="M 140 455 L 520 455 L 520 555 L 140 555 Z" fill="#FFFFFF" onclick="paintZone('roots')" />
             </g>
 
-            <!-- 分區 5：公園長椅 -->
-            <g id="zone-bench" class="paint-zone uncoloured" onclick="paintZone('bench')">
-              <rect x="530" y="388" width="175" height="22" rx="8" fill="#FFFFFF" stroke="#5C4033" stroke-width="4" />
-              <rect x="524" y="418" width="187" height="22" rx="8" fill="#FFFFFF" stroke="#5C4033" stroke-width="4" />
-              <rect x="546" y="440" width="14" height="34" rx="4" fill="#64748B" />
-              <rect x="674" y="440" width="14" height="34" rx="4" fill="#64748B" />
+            <!-- 柔和虛線引導圈（未上色前提示可點擊分區，上色後自動隱藏） -->
+            <g pointer-events="none" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="7 6" opacity="0.55">
+              <ellipse id="hint-leftBranch" cx="215" cy="230" rx="68" ry="52" />
+              <ellipse id="hint-topBranch" cx="325" cy="185" rx="56" ry="52" />
+              <ellipse id="hint-rightBranch" cx="442" cy="235" rx="68" ry="52" />
+              <ellipse id="hint-trunk" cx="326" cy="390" rx="58" ry="52" />
+              <ellipse id="hint-roots" cx="326" cy="495" rx="92" ry="34" />
             </g>
 
-            <!-- 貼紙層 -->
+            <!-- 真實手繪暖啡線條、樹皮紋理、可愛雙眼與紅臉蛋疊層 -->
+            <image href="image/u5d8-tree-ink.png" x="85" y="75" width="480" height="480" pointer-events="none" />
+
+            <!-- 貼紙層（疏落分布，絕不堆疊） -->
             <g id="stickerLayer"></g>
 
-            <!-- 完色彩蛋：春天小嫩芽與小黃花（waits for spring!） -->
+            <!-- 完色彩蛋：疏落分布於枝頭嘅春天小嫩芽與小花（waits for spring!） -->
             <g id="springBudsGroup" pointer-events="none">
               <g class="spring-bud" id="bud1">
-                <ellipse cx="204" cy="170" rx="14" ry="8" transform="rotate(-25 204 170)" fill="#4ADE80" stroke="#15803D" stroke-width="2.5" />
-                <circle cx="192" cy="158" r="10" fill="#FDE047" stroke="#CA8A04" stroke-width="2" />
-                <circle cx="192" cy="158" r="4" fill="#F97316" />
+                <ellipse cx="166" cy="212" rx="13" ry="7" transform="rotate(-24 166 212)" fill="#4ADE80" stroke="#15803D" stroke-width="2.2" />
+                <circle cx="155" cy="202" r="8.5" fill="#FDE047" stroke="#CA8A04" stroke-width="1.8" />
+                <circle cx="155" cy="202" r="3.2" fill="#F97316" />
               </g>
               <g class="spring-bud" id="bud2">
-                <ellipse cx="250" cy="118" rx="14" ry="8" transform="rotate(20 250 118)" fill="#4ADE80" stroke="#15803D" stroke-width="2.5" />
-                <circle cx="242" cy="102" r="9" fill="#F9A8D4" stroke="#DB2777" stroke-width="2" />
-                <circle cx="242" cy="102" r="3.5" fill="#FDE047" />
+                <ellipse cx="242" cy="138" rx="13" ry="7" transform="rotate(-35 242 138)" fill="#4ADE80" stroke="#15803D" stroke-width="2.2" />
+                <circle cx="232" cy="126" r="8" fill="#FBCFE8" stroke="#DB2777" stroke-width="1.8" />
+                <circle cx="232" cy="126" r="3" fill="#FDE047" />
               </g>
               <g class="spring-bud" id="bud3">
-                <ellipse cx="445" cy="145" rx="14" ry="8" transform="rotate(-18 445 145)" fill="#4ADE80" stroke="#15803D" stroke-width="2.5" />
-                <circle cx="458" cy="134" r="10" fill="#FDE047" stroke="#CA8A04" stroke-width="2" />
-                <circle cx="458" cy="134" r="4" fill="#F97316" />
+                <ellipse cx="332" cy="112" rx="13" ry="7" transform="rotate(15 332 112)" fill="#4ADE80" stroke="#15803D" stroke-width="2.2" />
+                <circle cx="342" cy="100" r="8.5" fill="#FDE047" stroke="#CA8A04" stroke-width="1.8" />
+                <circle cx="342" cy="100" r="3.2" fill="#F97316" />
               </g>
               <g class="spring-bud" id="bud4">
-                <ellipse cx="502" cy="168" rx="13" ry="7" transform="rotate(24 502 168)" fill="#4ADE80" stroke="#15803D" stroke-width="2.5" />
-                <circle cx="516" cy="158" r="9" fill="#F9A8D4" stroke="#DB2777" stroke-width="2" />
-                <circle cx="516" cy="158" r="3.5" fill="#FDE047" />
+                <ellipse cx="442" cy="166" rx="13" ry="7" transform="rotate(28 442 166)" fill="#4ADE80" stroke="#15803D" stroke-width="2.2" />
+                <circle cx="454" cy="156" r="8" fill="#FBCFE8" stroke="#DB2777" stroke-width="1.8" />
+                <circle cx="454" cy="156" r="3" fill="#FDE047" />
               </g>
               <g class="spring-bud" id="bud5">
-                <ellipse cx="476" cy="260" rx="14" ry="8" transform="rotate(10 476 260)" fill="#4ADE80" stroke="#15803D" stroke-width="2.5" />
-                <circle cx="490" cy="252" r="9" fill="#FDE047" stroke="#CA8A04" stroke-width="2" />
+                <ellipse cx="486" cy="264" rx="13" ry="7" transform="rotate(12 486 264)" fill="#4ADE80" stroke="#15803D" stroke-width="2.2" />
+                <circle cx="498" cy="256" r="8.5" fill="#FDE047" stroke="#CA8A04" stroke-width="1.8" />
+                <circle cx="498" cy="256" r="3.2" fill="#F97316" />
               </g>
             </g>
           </svg>
         </div>
 
-        <!-- 右側大粒調色盤與貼紙 -->
+        <!-- 右側大粒冬日柔和調色盤與貼紙 -->
         <aside class="palette-sidebar">
-          <div class="palette-title">🖌️ 揀隻顏色（點樹填色）</div>
+          <div class="palette-title">🖌️ 揀隻冬日顏色（點樹填色）</div>
           <div class="swatch-grid">
-            <button type="button" class="swatch-btn selected" style="background:#A0623A;" onclick="pickColour('#A0623A', this)" aria-label="暖啡色"></button>
-            <button type="button" class="swatch-btn" style="background:#7C4A2D;" onclick="pickColour('#7C4A2D', this)" aria-label="深啡色"></button>
-            <button type="button" class="swatch-btn" style="background:#7DD3FC;" onclick="pickColour('#7DD3FC', this)" aria-label="冰藍色"></button>
-            <button type="button" class="swatch-btn" style="background:#A7F3D0;" onclick="pickColour('#A7F3D0', this)" aria-label="薄荷雪色"></button>
-            <button type="button" class="swatch-btn" style="background:#F59E0B;" onclick="pickColour('#F59E0B', this)" aria-label="暖木色"></button>
-            <button type="button" class="swatch-btn" style="background:#F9A8D4;" onclick="pickColour('#F9A8D4', this)" aria-label="粉紅色"></button>
+            <button type="button" class="swatch-btn selected" style="background:#A66B43;" onclick="pickColour('#A66B43', this)" aria-label="暖木啡"></button>
+            <button type="button" class="swatch-btn" style="background:#6F4529;" onclick="pickColour('#6F4529', this)" aria-label="深樹皮啡"></button>
+            <button type="button" class="swatch-btn" style="background:#F8FAFC; border-color:#CBD5E1;" onclick="pickColour('#F8FAFC', this)" aria-label="雪白"></button>
+            <button type="button" class="swatch-btn" style="background:#BAE6FD;" onclick="pickColour('#BAE6FD', this)" aria-label="淡冰藍"></button>
+            <button type="button" class="swatch-btn" style="background:#CBD5E1;" onclick="pickColour('#CBD5E1', this)" aria-label="淺銀灰"></button>
+            <button type="button" class="swatch-btn" style="background:#D96B6B;" onclick="pickColour('#D96B6B', this)" aria-label="柔和聖誕紅"></button>
           </div>
 
           <div class="palette-title">❄️ 貼上冬天貼紙</div>
@@ -1448,7 +1439,7 @@
       };
 
       /* ==================== 第 3 幕邏輯：幫冬天大樹著色（Tap-to-Fill） ==================== */
-      var selectedColour = '#A0623A';
+      var selectedColour = '#A66B43';
       var paintedZones = {};
       var colourEasterTriggered = false;
       var stickerCount = 0;
@@ -1464,14 +1455,10 @@
       window.paintZone = function (zoneKey) {
         var el = document.getElementById('zone-' + zoneKey);
         if (!el) return;
-        if (zoneKey === 'bench') {
-          var rects = el.querySelectorAll('rect');
-          if (rects[0]) rects[0].setAttribute('fill', selectedColour);
-          if (rects[1]) rects[1].setAttribute('fill', selectedColour);
-        } else {
-          el.setAttribute('fill', selectedColour);
-        }
+        el.setAttribute('fill', selectedColour);
         el.classList.remove('uncoloured');
+        var hint = document.getElementById('hint-' + zoneKey);
+        if (hint) hint.setAttribute('opacity', '0');
         paintedZones[zoneKey] = true;
 
         var count = Object.keys(paintedZones).length;
@@ -1486,16 +1473,18 @@
       window.addWinterSticker = function (emoji) {
         var layer = document.getElementById('stickerLayer');
         if (!layer) return;
+        /* 疏落分布於樹枝外側、樹幹旁及右邊長椅，避免互相重疊 */
         var spots = [
-          [210, 195], [465, 192], [350, 275], [275, 225],
-          [425, 240], [185, 160], [515, 255], [600, 385], [310, 445]
+          [212, 204], [492, 232], [308, 165], [408, 148],
+          [256, 290], [442, 295], [278, 456], [420, 464],
+          [635, 456], [348, 250]
         ];
         var pos = spots[stickerCount % spots.length];
         stickerCount += 1;
         var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        t.setAttribute('x', pos[0] + (stickerCount > 9 ? 14 : 0));
+        t.setAttribute('x', pos[0] + (stickerCount > 10 ? 12 : 0));
         t.setAttribute('y', pos[1]);
-        t.setAttribute('font-size', '30');
+        t.setAttribute('font-size', '28');
         t.setAttribute('text-anchor', 'middle');
         t.textContent = emoji;
         layer.appendChild(t);
