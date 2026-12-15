@@ -1,0 +1,363 @@
+# **🇬🇧 玲玲K2\_英文學習總庫 (英文老師 & 英文測試題專屬雲端記憶庫)**
+
+> 📅 最後更新：2026-12-15｜📌 定位：英文三駕馬車（`lingling-en-class` 課堂 ＋ `lingling-en-worksheet` 工作紙 ＋ `lingling-en-quiz` 測驗）共用**單一真相來源（Single Source of Truth）**。
+> 📦 搬遷註記：本檔案於 2026-12-15 由原 Google Doc《玲玲K2_英文學習總庫》**100% 無損搬遷**（保留全部 328 行歷史進度、課本目錄、語音總表與 11 項微技能標準），並追加 Unit 5 Day 8 最新紀錄；嚴禁刪減或覆蓋任何歷史紀錄。
+
+
+本文件由「英文老師」與「英文測試題」Skill 共同讀取與自動更新。每次規劃新單元、設計每日微課堂（`en-unitx-dayx.html`）、製作 3D 魔法闖關網頁（`en-unitx-testx.html`）或接收課後「一鍵複製進度暗號」時，均以此文件為唯一標準依據。
+
+## **一、 當前學習進度與動態調適紀錄**
+
+* **當前主攻單元**：  
+    * **課堂主線 1 — Unit 4《I can do it》(P.17–20)**：Day 1–5 全部已授課完成（✅ 已完成），並已通過 `en-unit4-test1.html` 及 `en-unit4-test2.html` 闖關。  
+    * **課堂與闖關主線 2 — Unit 8《Love at Home》(P.33–36)**：進行中；已完成 `en-unit8-test1.html` 與 `en-unit8-test2.html`（專攻寵物 `cat, dog, hamster, rabbit` ＋ `I love my...` ＋ Tickles Yes/No 問答）。3 天鞏固重溫微課堂 Day 1、Day 2、Day 3 均已全部圓滿完成（✅ 已完成）；並預留 `en-unit8-test3.html`（Unit 7+8 全模組大滿貫綜合盲測）。  
+    * **當前主攻單元 — Unit 9《Time to eat》(P.37–40)**：已完成 Day 1（`en-unit9-day1.html`）與 Day 2（`en-unit9-day2.html`）；Day 3–6 為 📖 實體故事讀本《An Ice Cream Birthday》零屏幕 4 日親子共讀（零評估）；因應補收課本 P.43 Show-and-Tell 與 P.44 Phonics p，網頁微課堂擴充為 5 日排程：新 Day 3（覆蓋 `en-unit9-day3.html`）為 P.44 Phonics p 沉浸專場（pear, pumpkin, potato，✅ 已完成）、新 Day 4（`en-unit9-day4.html`）為 P.43 Show-and-Tell with Tickles 口語演說課（✅ 已完成）、新 Day 5（`en-unit9-day5.html`）為 Unit 9 餐廳點餐與全單元總複習（✅ 已完成，Unit 9 五日微課堂圓滿畢業）；並已通過 `en-unit9-test1.html` 及 `en-unit9-test2.html`（核心五維 100% 滿分圓滿畢業），準備開啟新單元 Unit 10《Healthy food》(P.41–44)。  
+    * **Unit 10《Healthy food》(P.41–44)**：3 日微課堂 Day 1–3 均已圓滿畢業，並已於 2026-12-03 通過 `en-unit10-test1.html` 闖關（核心五維正確率 89%，聽辨認字問答與 Phonics 零失誤），待媽媽決定開啟 Unit 10 Test 2 或進入新單元（Unit 5/6）。  
+    * **新開啟單元 — Unit 5《The four seasons》(P.21–24)**：已完成 Day 1（2026-12-04 首通、12-06 重溫滿分）、Day 2（2026-12-05 滿分），已出碼 Day 3（2026-12-06 四季溫度大配對，暫未見完成戰報）；並已完成 Day 4 夏天實景課（`en-unit5-day4.html`，12-08 首通、12-09 重溫）、Day 5 冬天實景課（`en-unit5-day5.html`，12-09 100 分）、Unit 5 Test 1 冬夏衣物大分類（`en-unit5-test1.html`，12-10 核心 12/12 全對 100% 通關）及 Day 6 春季實景課（`en-unit5-day6.html`，12-11 100 分）；並已於 2026-12-11 完成製作 Day 7 秋季實景課（`en-unit5-day7.html`，夏／冬／春／秋四季實景微課堂全套齊備）；已於 2026-12-12 上線 Unit 5 Test 2 春秋四頁立體電子互動工作紙（`en-unit5-test2.html`，index.html 已解鎖 ?v=1）；並於 2026-12-13 上線 Unit 5 工作紙 2（`en-unit5-ws2.html`，index.html 已解鎖 ?v=1，戰報前綴 \[工作紙\]，Spring & Autumn 春秋公園大搜查，重點鞏固 spring cap 與 warm ↔ Spring），待試玩回報戰報及安排 Phonics c。  
+* **動態調適紀錄（弱點單字與重點加強名單）**：  
+    * **Unit 4 動作單字弱點**：`draw` (畫畫) — 容易忘記，必須在 Unit 4 Day 4 開頭熱身及 Unit 4 Test 1 中重點抽查。  
+    * **Unit 8 寵物拼寫特訓**：`rabbit`, `hamster`（已通過 Unit 8 Test 2，拼寫期間在字母 t 的順序位置曾誤按，日後可持續鞏固長單字拼寫順序；同單元複習字 `cat`, `dog` 已完全掌握）。  
+    * **Unit 7 家庭成員字尾辨析**：`father`, `mother`, `brother`（字尾均為 `-ther`，無圖盲聽時需強化字首音 `f- / m- / br-` 分辨，並與 `sister` 的 `/s/` 音對比）。  
+    * **Unit 4 進階聽力與拼寫**：需加強歲數問答聽力 (How old are you / four) 的直覺反應，以及 run/jump 的字母拼寫準確度。  
+    * **Unit 9 Test 1 表現反映（2026-11-25）**：食物詞彙（bread, eggs, rice, fish, meat）、句型與 /m/ Phonics 核心聽辨與認字 100% 零失誤通關！僅超前拼寫關卡 L5A Q2 拼寫 fish 時曾誤按 h（依香港 K2 標準，拼寫屬超前探索加分項，無須列為弱點或施壓特訓）。  
+    * **Unit 9 Day 5 表現反映（2026-11-28）**：全單元總複習總正確率 92%（均時 12.8s），Phonics /p/ 餐盤 3/3、開口打卡自己讀到 4/4、盲聽選圖 3/3 全對！僅純英文字形認讀 pear 曾試錯 1 次（受同題 potato 相同首字母干擾，已於技能規範加入 K2 認字防同首字母干擾規則）。  
+    * **Unit 9 Test 2 表現反映（2026-11-29）**：核心五維正確率 100% 零失誤畢業！純字形認讀 (EN-VOC-2) 3 秒秒殺，口語打卡自己讀到 2/2，Phonics /p/ 與 Show-and-Tell 問答全對；超前拼寫探索筆記（加分項不亮紅燈）：拼寫 pear、bread 時曾試按字母，無須列為弱點。  
+    * **Unit 10 Test 1 表現反映（2026-12-03）**：核心五維正確率 89%（聽音辨字、純字形認讀、Tickles 問答、Phonics /p/ 全部 100% 零失誤；口語打卡自己讀到 1/2）；超前拼寫探索筆記（加分項不亮紅燈）：拼寫 pear、apple 曾試按字母，無須列為弱點。  
+    * **Unit 5 Test 1 表現反映（2026-12-10）**：冬夏衣物大分類核心聽辨認字 12/12 全對（總正確率 100%，單題均時 40.6s），口語打卡 It is winter. / It is summer. 均為「自己讀到」，零錯題通關，已穩固區分 Summer 與 Winter 概念。  
+* **最新課後暗號回報紀錄**：  
+    * `[2026-11-14 更新]` 媽媽確認 Unit 4 Day 1–3 已授畢，準備進入 Day 4；記錄 `draw` 為易忘詞彙。  
+    * `[2026-11-18 更新]` 媽媽回報 Unit 4 Test 2 (`en-unit4-test2.html`) 已完成！重點考核聽句選圖及拼寫 jump/run 順利通過 (期間曾試錯：L3 Q1 歲數誤判、L5 Q2 拼字錯按)。  
+    * `[2026-11-19 更新]` 媽媽回報 Unit 8 Test 2 (`en-unit8-test2.html`) 已完成！寵物單字、I love my...、Is this your...?、Phonics s 及拼寫 rabbit/hamster 順利通過 (期間曾試錯：L5 Q1 拼寫 rabbit 誤按 t、L5 Q2 拼寫 hamster 誤按 t)。  
+    * `[2026-11-20 更新]` 媽媽回報 Unit 9 Day 1 (en-unit9-day1.html: bread, eggs/an egg, Do you like bread? Yes, I do.) 與 Day 2 (en-unit9-day2.html: rice, fish, meat, I like rice.) 全部順利過關！準備進入 Unit 9 Day 3 繪本故事《An Ice Cream Birthday》上集。  
+    * `[2026-11-21 更新]` 確立「故事讀本零屏幕親子共讀＋網頁留空」新規則！Unit 9《An Ice Cream Birthday》(P.38–39) 改由媽媽以實體書進行 4 日零屏幕共讀（Day 3–6 網頁留空，不設互動網頁），完成後直接銜接 Day 7 Phonics /p/ 專場。  
+    * `[2026-11-22 更新]` 新增 Unit 8《Love at Home》3 天鞏固重溫微課堂排程（Day 1–3），專攻 rabbit/hamster 字母 t 字形記憶、Tickles 口語對答與 Phonics 字母 s 沉浸特訓；已生成 Day 1（en-unit8-day1.html，100% 重用現有 MP3，無須補錄）。  
+    * `[2026-11-22 戰報更新]` Unit 8 Day 1 (`en-unit8-day1.html`) 寵物字形特訓（cat, dog, rabbit, hamster ＋ I love my cat/rabbit）全部完成！盲聽尋寶 6/6 一次全對，總用時 448 秒。準備進入 Unit 8 Day 2。  
+    * `[2026-11-23 戰報更新]` Unit 8 Day 2 (`en-unit8-day2.html`) Tickles 口語對答（Is this your cat/hamster? ＋ Yes, it is. / No, it is not.）全部完成！陷阱題 4/4 一次答對｜盲聽尋寶 6/6 一次全對！（總用時：337秒）。表現極佳，準備進入 Unit 8 Day 3。  
+    * `[2026-11-24 戰報更新]` 【英文AI課堂｜Unit 8 Day 3 完成戰報】Phonics 字母 s 沉浸專場（sss \- sun / sea / sister ＋ 3拍節奏鼓 ＋ Unit 8 速閃總溫習）全部完成！聽音餵怪獸 6/6 一次答對！｜總用時：213秒。  
+    * `[2026-11-25 戰報更新]` 【英文闖關測驗回報】Unit 9 Test 1 (en-unit9-test1.html) | 食物詞彙 (bread, eggs, rice, fish, meat)、句型 (Do you like bread? / I like rice.)、Phonics /m/ 溫故知新與拼寫 (rice, fish) 全部通關！核心聽辨認字零失誤；超前拼寫探索筆記：L5A Q2 拼寫(fish)(誤按 h，屬 K2 超前加分項不列紅燈)。  
+    * `[2026-11-26 戰報更新]` 【英文AI課堂｜Unit 9 Day 3 完成戰報】Phonics 字母 p 沉浸專場（ppp \- pear / pumpkin / potato ＋ 3拍節奏鼓 ＋ 聽音餵怪獸）全部完成！總正確率 100%，開口打卡：自己讀到 3/3｜聽音餵怪獸 6/6 一次答對！｜總用時：151秒（均時 8.8 秒）。  
+    * `[2026-11-27 戰報更新]` 【英文AI課堂｜Unit 9 Day 3 重溫戰報】Phonics 字母 p 沉浸專場再刷滿分！總正確率 100%，開口打卡：自己讀到 3/3｜聽音餵怪獸 6/6 一次答對！｜總用時進一步提速至 131秒（均時 6.6 秒）。  
+    * `[2026-11-27 戰報更新]` 【英文AI課堂｜Unit 9 Day 4 完成戰報】P.43 Show-and-Tell with Tickles!（Stand straight ＋ Hello, I am Tickles. / I have a pear. / It is green. / It is sweet. / Yummy!）全部完成！總正確率 100%，開口打卡：自己讀到 5/5｜聽句尋寶 5/5 一次答對！｜總用時：123秒（均時 4.9 秒）。  
+    * `[2026-11-29 戰報更新]` 【英文闖關測驗回報】Unit 9 Test 2 (en-unit9-test2.html) | 核心五維正確率: 100% | 考核詞彙 (pear, pumpkin, potato, bread, eggs, rice, fish, meat)、Show-and-Tell 問答、Phonics /p/ 捉迷藏與口語打卡（自己讀到 2/2）全部通關！核心聽辨認字零失誤！｜超前拼寫探索筆記(加分項不亮紅燈): L5A Q1 拼寫(pear)曾試按 a, r; L5A Q2 拼寫(bread)曾試按 d, a。  
+    * `[2026-12-02 戰報更新]` 【英文AI課堂｜Unit 10 Day 3 完成戰報】水果店全單元總複習（orange, apple, banana, mango, pear ＋ I have an orange/an apple/a pear）全部完成！總正確率 100%（均時 14.2s）｜Phonics /p/ 捉迷藏 3/3｜純英文字形盲聽 5/5｜開口打卡：自己讀到 3/3｜核心五維零失誤！｜總用時：184秒。  
+    * `[2026-12-03 戰報更新]` 【英文闖關測驗回報】Unit 10 Test 1 (`en-unit10-test1.html`) | 核心五維正確率: 89% | 考核詞彙 (orange, apple, banana, mango, pear)、Tickles 陷阱問答、Phonics /p/ 捉迷藏與口語打卡（自己讀到 1/2）全部通關！核心聽辨認字零失誤！｜超前拼寫探索筆記(加分項不亮紅燈): L5A Q1 拼寫(pear)曾試按 a; L5A Q2 拼寫(apple)曾試按 e | 總用時：310秒。  
+    * `[2026-12-04 戰報更新]` 【英文AI課堂｜Unit 5 Day 1 完成戰報】冰火四季兒歌課（`en-unit5-day1.html`）全部完成！微笑開口：自己讀到 6/6（跟媽媽讀 0）｜聽音尋寶：一次答啱 4/4｜全科表現超棒，無錯題！（註：本筆戰報 F 欄為 K2-T1，G–I 欄正確率與技能 JSON 為空白，屬文字戰報模式）  
+    * `[2026-12-05 戰報更新]` 【英文AI課堂｜Unit 5 Day 2 完成戰報】春暖秋涼兒歌課（`en-unit5-day2.html`）全部完成！微笑開口：自己讀到 6/6（跟媽媽讀 0）｜聽音尋寶：一次答啱 4/4｜全科表現超棒，無錯題！  
+    * `[2026-12-06 戰報更新]` 【英文AI課堂｜Unit 5 Day 1 重溫戰報】冰火四季兒歌課（`en-unit5-day1.html`）重溫滿分！微笑開口：自己讀到 6/6（跟媽媽讀 0）｜聽音尋寶：一次答啱 4/4｜全科表現超棒，無錯題！  
+    * `[2026-12-08 戰報更新]` 【英文AI課堂｜Unit 5 Day 4 完成戰報】夏天 Summer 實景互動（`en-unit5-day4.html`：1. 睇天氣蟬叫實景、2. 魔法換裝猜謎 T-shirt/shorts/sandals/ice cream、3. 好熱 TPR 體感動作）全部完成！（2026-12-09 亦有重溫完成紀錄）  
+    * `[2026-12-09 戰報更新]` 【英文AI課堂｜Unit 5 Day 5 完成戰報】冬天 Winter & Clothes 實景互動（`en-unit5-day5.html`）全部完成！總分 100 分（EN-LIS-1 1/1、EN-VOC-1 4/4，無錯題）。  
+    * `[2026-12-10 戰報更新]` 【英文闖關測驗回報】Unit 5 Test 1：Winter or Summer 衣物分類（`en-unit5-test1.html`）核心聽辨認字 12/12 全對（總正確率 100%，單題均時 40.6 秒）｜口語打卡：It is winter. / It is summer. 均為「自己讀到」，零錯題全通關！  
+    * `[2026-12-11 戰報更新]` 【英文AI課堂｜Unit 5 Day 6 完成戰報】春季 Spring & Clothes 實景微課堂（`en-unit5-day6.html`）全部完成！總分 100 分（完成睇天氣、著春裝、開花暖暖動作）。  
+    * `[2026-12-12 上線同步]` 【英文工作紙上線同步｜Unit 5 Test 2】`en-unit5-test2.html`（index.html 已解鎖 ?v=1）— Spring & Autumn 四頁立體電子互動工作紙已上線！考核範圍：1. 貼紙分類（VOC：Spring pink flower / light jacket / spring cap vs Autumn orange sweater / yellow leaf / colorful kite，含純圖盲測開關）、2. 四季神樹蓋印章（LIS：4 棵四季樹聽辨 spring / autumn / warm / cool）、3. 彩虹連線（4 情景圖 ↔ spring / warm / autumn / cool 字牌）、4. 魔法上色明信片（SPK：4 句微笑口語打卡黑白變全彩）。新增音檔 0 個（100% 重用 Day 6–7 原聲 MP3）；新增插畫 image/u5t2-\*.png 共 13 張透明底繪本插畫。  
+    * `[2026-12-13 上線同步]` 【英文工作紙上線同步｜Unit 5 工作紙 2】`en-unit5-ws2.html`（index.html 已解鎖 ?v=1，戰報前綴 \[工作紙\]）— Spring & Autumn 春秋公園大搜查（重點鞏固 spring cap 與 warm ↔ Spring）已上線！4 頁玩法：1. 公園搵錯處（VOC：Spring / Autumn 公園找不同）、2. 郊遊執書包（LIS：聽 It is spring/warm / autumn/cool 執齊 6 件裝備，附純圖盲測掣）、3. 森林迷宮尋寶（VOC：4 步睇圖揀英文字石頭 spring / warm / autumn / cool 開寶箱）、4. 微笑小劇場（QNA \+ SPK：Do you like spring / autumn? ➔ 揀季節禮物 ➔ Yes, I do. It is warm / cool.）。新增音檔 0 個（100% 重用倉庫 21 個現有原聲 MP3）；新增插畫 image/u5ws2-backpack.png、image/u5ws2-chest.png（重用 15 張舊圖）。
+    * `[2026-12-15 上線同步]` 【英文AI課堂上線同步｜Unit 5 Day 8】`en-unit5-day8.html`（`en-unit5.html` 已解鎖 `?v=2`，PR #37 & PR #38 已合併）— 《Four Seasons in the Park》四幕互動故事微課堂（Antigravity `lingling-en-class` 首課黃金樣板）！4 幕閉環：1. 公園有聲繪本（4 張高一致性水彩繪本圖＋動態天氣＋一按暫停／再按繼續原聲故事）、2. 聽聲搵四季（去頭旁白＋環境音效＋點錯唔出紅交叉改播大樹提示）、3. 幫冬天大樹著色（還原 P.23 Colour.，水彩公園底圖＋手繪暖啡線稿疊層＋剪影遮罩 Tap-to-Fill＋6 色冬日柔和色盤＋春芽彩蛋）、4. 大樹配音員終極演出（旁白／寒風留白接龍＋手動「講完啦 ▶」按鈕控速＋雙事實打卡對齊 `report-hub.js?v=4`）。新增 17 段課本原聲剪輯 MP3（`en-u5-story-*.mp3`）與 7 張繪本圖檔（`u5d8-*.jpg/png`）。
+
+## **二、 K2 英文課本全書總目錄 (Contents: Modules & Units 1–10)**
+
+*(註：課本中斜體字為過往單元/冊數已學詞彙)*
+
+| Module (主題模組) | Unit (單元與頁碼) | Language Focus (核心單字與句型) | Oracy Skill & Phonics (口語技巧與自然拼讀) | 學習狀態 | 對應闖關測驗檔名 |
+| ----- | ----- | ----- | ----- | ----- | ----- |
+| **School** | **Unit 1: Back to school** (p.5–8) | `a boy`, `a girl`, `a teacher`
+句型：`I am a boy.` | Oracy: Wave your hands.
+Phonics: **b** | ✅ 已授 | `en-unit1-test1.html` |
+| **School** | **Unit 2: School is fun** (p.9–12) | `a book`, `a crayon`, `a pencil`, `a ruler`, `a school bag`
+句型：`It is a ruler.` | Oracy: Wave your hands.
+Phonics: **b** | ✅ 已授 | `en-stationery.html` / `en-unit2-test1.html` |
+| **Myself** | **Unit 3: Look at me** (p.13–16) | `ear (ears)`, `eye (eyes)`, `face`, `mouth`, `nose`
+句型：`Look at my nose.` | Oracy: Use fingers to show numbers.
+Phonics: **m** | ✅ 已授 | `en-unit3-test1.html` |
+| **Myself** | **Unit 4: I can do it** (p.17–20) | `draw`, `jump`, `run`, `sing`
+句型：`I can jump.` | Oracy: Use fingers to show numbers. (`How old are you?`)
+Phonics: **m** (`mouth, meat, milk`) | ✅ 已授 (D1–D5 完成) | `en-unit4-test1~2.html` |
+| **Seasons** | **Unit 5: The four seasons** (p.21–24) | `spring`, `summer`, `autumn`, `winter`
+句型：`It is autumn.` | Oracy: Speak with a smile.
+Phonics: **c** | 🔥 進行中（D1–D2、D4–D6 及 Test 1 已完成，D3、D7 秋季、Test 2 及工作紙 2 已上線，待接 Phonics c） | `en-unit5-test1~2.html / en-unit5-ws2.html` |
+| **Seasons** | **Unit 6: Let's have fun** (p.25–28) | `cold`, `cool`, `hot`, `warm`
+句型：`It is cool.` | Oracy: Speak with a smile.
+Phonics: **c** | ⏳ 待授 | `en-unit6-test1.html` |
+| **Family / Animals** | **Unit 7: Happy family** (p.29–32) | `father`, `mother`, `brother`, `sister`
+句型：`This is my mother.` | Oracy: Nod or shake your head to say YES or NO.
+Phonics: **s** | ✅ 已授 | `en-unit7-test1.html` (及 `en-unit8-test1.html`) |
+| **Family / Animals** | **Unit 8: Love at home** (p.33–36) | `cat`, `dog`, `hamster`, `rabbit`
+句型：`I love my cat.` | Oracy: Nod or shake your head to say YES or NO. (`Is this your ...?`)
+Phonics: **s** (`sister, sun, sea`) | 🔥 進行中 | `en-animals.html` / `en-unit8-test1~3.html` |
+| **Food / Healthy living** | **Unit 9: Time to eat** (p.37–40) | `bread`, `eggs (an egg)`, `fish`, `meat`, `rice`
+句型：`I like rice.` | Oracy: Stand straight.
+Phonics: **p** | ✅ 已授（D1–D5 及 Test 1–2 圓滿畢業） | `en-unit9-test1~2.html` |
+| **Food / Healthy living** | **Unit 10: Healthy food** (p.41–44) | `a banana`, `a mango`, `a pear`, `an apple`, `an orange`
+句型：`I have an orange.` | Oracy: Stand straight.
+Phonics: **p** | ✅ 已授（D1–D3 微課堂圓滿畢業） | `en-unit10-test1.html` |
+| **附錄與補充專題** | **Book Supplements & Extras** (p.45–50) | • Step into China: Festivals (p.45)
+• Everyday Fun: Shapes (p.46)
+• Everyday Phonics: `-at`, `-it` (p.48)
+• 額外專題：情緒 (`happy, sad, angry, hungry, afraid`)
+• 繪本：《Thomas Goes Fishing》 | 綜合應用 | 部分已掌握 | `en-emotions.html` / `en-master.html` / `thomas.html` |
+
+## **三、 進行中單元之課本詳情與微課堂排程表**
+
+### **1. 【Unit 4】I can do it (P.17–20) — 5 日微課堂排程表**
+
+* **P.17 Values (品格與生活自理)**：`I can do it` / `How do you take care of your body?` / `Look after your body` / `Can you do it?`（戴安全帽踩單車、戴護具溜冰）。  
+* **P.18 Vocabulary & Language (動作詞彙與句型)**：核心動作單字 `run` (跑), `jump` (跳), `draw` (畫畫 — **重點加強**), `sing` (唱歌)；核心句型 `I can jump.`。  
+* **P.19 Oracy — Talk with Tickles! (口語對答)**：`How old are you?` ➔ `I am four years old.`（Use fingers to show numbers）。  
+* **P.20 Phonics (自然拼讀：字母 m)**：`m` (`/m/` sound) — 示範字：`mouth` (嘴巴), `meat` (肉)；貼紙辨音題：`milk` (牛奶 — 應貼貼紙) vs `hand` (手)。
+
+**📅 Unit 4 全週 5 日排程狀態**：
+
+* **Day 1 (`en-unit4-day1.html`)**：P.17–18 動作上（`run`, `jump`）＋ 句式 `I can jump.` **【✅ 已授課】**  
+* **Day 2 (`en-unit4-day2.html`)**：重溫 Day 1 ＋ P.18 動作下（`draw`, `sing`）＋ 句式 `I can draw.` **【✅ 已授課】**  
+* **Day 3 (`en-unit4-day3.html`)**：重溫 Day 2 ＋ P.19 口語對答 `How old are you?` ➔ `I am four years old.` **【✅ 已授課】**  
+* **Day 4 (`en-unit4-day4.html`)**：動態熱身插槽（重點重溫易忘字 **`draw`**）➔ P.20 Phonics 字母 `m`（`mouth`, `meat`, `milk` vs `hand`）。 **【✅ 已授課】**  
+* **Day 5 (`en-unit4-day5.html`)**：Unit 4 綜合弱項特訓（重點抽查 `draw` 與 `m` 辨音）及 `en-unit4-test1.html / en-unit4-test2.html` 闖關 **【✅ 已授課】**
+
+---
+
+### **2. 【Unit 7 Happy family (p.29–32) & Unit 8 Love at home (p.33–36)】詳情與闖關規劃**
+
+* **Module 整合說明**：課本中 Unit 7 與 Unit 8 同屬 **Family / Animals** 模組，共用 Oracy 技巧（`Nod or shake your head to say YES or NO`）與 Phonics `s`：  
+    * **Unit 7 (p.29–32) Happy family【✅ 已授】**：  
+        * 核心單字：`father`, `mother`, `brother`, `sister`  
+        * 核心句型：`This is my mother.`  
+    * **Unit 8 (p.33–36) Love at home【🔥 進行中】**：  
+        * **P.33 Values**：`Love at Home` / `Help at home` / `Can you do it?`  
+        * **P.34 Vocabulary & Language**：核心寵物單字 **`cat` (小貓), `dog` (小狗), `hamster` (倉鼠), `rabbit` (白兔)**；核心句型 **`I love my cat.`**（並可延伸結合 Unit 7 家人：`I love my father / mother / sister / brother.`）  
+        * **P.35 Oracy — Talk with Tickles!**：`Is this your ...?` ➔ 點頭 `Yes, it is.` / 搖頭 `No, it is not.`  
+        * **P.36 Phonics (字母 s)**：`s` (`/s/` sound) — 示範字：`sister` (家姐/妹妹), `sun` (太陽)；貼紙辨音題：`sea` (大海 — 以 s 開頭) vs `fish` (小魚 — 非 s 開頭)。
+
+**📅 Unit 8 3 日鞏固重溫微課堂排程狀態（配套導覽頁 en-unit8.html?v=1 已建立）**：
+
+* **Day 1 (`en-unit8-day1.html`)**：寵物字形特訓 ＋ 句型鞏固（模式 A：一般單字課）— cat、dog 熱身，重點以視覺字形圖像口訣鎖實 rabbit（尾字 t 似兔仔豎起長耳仔）與 hamster（ham-s-t-er 分節記 t 位置）；重溫核心句型 I love my cat. / I love my rabbit. ＋ 零劇透盲聽尋寶（100% 重用現有 MP3）。**【✅ 已完成】**  
+* **Day 2 (`en-unit8-day2.html`)**：Tickles 口語對答大挑戰（模式 A：口語互動課）— 專攻 P.35 Oracy 技巧（點頭 Yes / 搖頭 No），配合 Is this your cat? / Is this your hamster? 設計指錯寵物陷阱題，訓練直覺回應 Yes, it is. / No, it is not.。**【✅ 已完成】**  
+* **Day 3 (`en-unit8-day3.html`)**：Phonics 字母 s 沉浸專場（模式 B：無中文按鈕高階模板）— 3 拍節奏鼓（sss \- sss \- sun / sea / sister）＋ 聽音餵怪獸（分辨 s 開頭字 vs fish）＋ Unit 8 全單元速閃總溫習，為 Unit 8 Test 3 大滿貫熱身。**【✅ 已完成】**
+
+**🏆 Unit 8 闖關測驗子欄目規劃 (Test 1 – Test 3\)**：
+
+* **`en-unit8-test1.html`（✅ 已建立）**：結合 Unit 7 家庭成員（`father, mother, sister, brother`）與 Unit 8 句型/Phonics `s`（`sister, sun, sea` vs `fish`）。  
+* **`en-unit8-test2.html`（✅ 已完成）**：專攻 Unit 8 P.34 四大寵物單字（`cat, dog, hamster, rabbit`，重點考核 `hamster` 與 `rabbit` 拼寫積木）＋ `I love my cat.` ＋ Tickles Yes/No 陷阱題。  
+    * **`en-unit8-test3.html`（🔒 預留待生成）**：Unit 7 \+ Unit 8（Family & Animals）全模組大滿貫綜合盲測。Unit 7 家庭成員字尾發音辨析：father, mother, brother（字尾均為 \-ther，無圖盲聽時需強化字首音 f- / m- / br- 分辨，並與 sister 的 /s/ 音對比）。
+
+### **3. 【Unit 9】Time to eat (P.37–40) — 8 日零壓力微課堂排程表（故事零屏幕自教版）**
+
+* **P.37 Chant & Song (律動唱遊)**：What do you like to eat? / Do you like bread? ➔ Yes, I do. I like bread.  
+* **P.38–39 Story《An Ice Cream Birthday》(繪本故事)**：Pat 朝早食蛋、晏晝食肉，心入面一直掛住雪糕（I like eggs, but... / I like meat, but...），夜晚生日派對終於食到雪糕（I like ice cream! Yay!）。  
+* **P.40 Vocabulary & Language (食物詞彙與句型)**：bread (麵包), eggs / an egg (雞蛋), rice (白飯), fish (魚), meat (肉)；核心句型：I like rice.  
+* **P.43 Oracy — Show-and-Tell with Tickles! (口語演說)**：Stand straight.（企直講嘢）；示範句：`Hello, I am Tickles. / I have a pear. / It is green. / It is sweet. / Yummy!`  
+* **P.44 Phonics (字母 p)**：示範字 `pear` (啤梨)、`pumpkin` (南瓜)；底部聽音配對題目標字 `potato` (薯仔)。  
+* **視覺字形圖像聯想口訣（已納入教學鐵律）**：  
+    * `eggs`：後面有兩個圓碌碌嘅 `g`，好似兩隻圓圓嘅雞蛋（或者眼鏡）。  
+    * `bread`：前面有個大肚腩 `b`，後面又有個大肚腩 `d`，好似兩塊厚多士夾住中間嘅餡料。  
+    * `fish`：最前面嘅 `f` 彎彎哋好似一支釣魚竿，釣起條魚。  
+    * `meat`：開頭係佢最熟嘅 `m`（摸肚仔閉嘴音），一見到 `m` 就即刻聯想到食肉肉。
+
+**📅 Unit 9 全單元 8 日零壓力微課堂排程狀態（故事日網頁留空，媽媽零屏幕自教）**：
+
+* **Day 1 (`en-unit9-day1.html`)**：P.37 律動唱遊 ＋ P.40 食物認知上（bread, eggs / an egg）＋ 句式 Do you like bread? Yes, I do. ＋ 視覺字形口訣（bread 兩塊厚多士、eggs 兩隻圓雞蛋） **【✅ 已授課】**  
+* **Day 2 (`en-unit9-day2.html`)**：重溫 Day 1 ＋ P.40 食物認知下（rice, fish, meat）＋ 句式 I like rice. ＋ 視覺字形口訣（fish 釣魚竿、meat 摸肚仔 m） **【✅ 已授課】**  
+* **Day 3（網頁留空）**：📖 實體故事讀本《An Ice Cream Birthday》：零屏幕親子共讀 Day 1 — 圖片漫步（Picture Walk）＋ 反轉手機原聲入耳（網頁留空，媽媽自教；網站原已解鎖 `en-unit9-day3.html` 試作頁，改由媽媽自教；屆時 Phonics p 課堂將覆蓋此檔案） **【🔥 進行中／媽媽自教】**  
+* **Day 4（網頁留空）**：📖 實體故事讀本《An Ice Cream Birthday》：零屏幕親子共讀 Day 2 — 戲劇動作 ＋ CROWD/PEER 留白接龍（網頁留空，媽媽自教） **【⏳ 媽媽自教】**  
+* **Day 5（網頁留空）**：📖 實體故事讀本《An Ice Cream Birthday》：零屏幕親子共讀 Day 3 — 時間小偵探 ＋ 便利貼故事排序 Sequencing（網頁留空，媽媽自教） **【⏳ 媽媽自教】**  
+* **Day 6（網頁留空）**：📖 實體故事讀本《An Ice Cream Birthday》：零屏幕親子共讀 Day 4 — 毛公仔小劇場 ＋ 畫夢想泡泡 Draw & Tell（網頁留空，媽媽自教） **【⏳ 媽媽自教】**  
+* **Day 7 (覆蓋修改 `en-unit9-day3.html`)**：P.44 Phonics 字母 p 高階沉浸式專場（pear, pumpkin, potato ＋ 3 拍節奏鼓 ＋ 聽音餵怪獸，嚴格套用無中文按鈕模板） **【✅ 已完成】**  
+* **Day 8 (`en-unit9-day4.html`)**：P.43 Show-and-Tell with Tickles! 口語演說課（Stand straight. 企直儀態 ＋ Tickles 五句演說示範 ＋ 兩粒事實打卡掣） **【✅ 已完成】**  
+* **Day 9 (`en-unit9-day5.html`)**：Unit 9 綜合餐廳點餐遊戲 ＋ 全單元字形口訣、Phonics p 與盲聽總複習，為 en-unit9-test2.html 闖關熱身 **【✅ 已完成】**  
+* **📖 Unit 9 繪本故事《An Ice Cream Birthday》(P.38–39) 完整逐字稿**：  
+    * **圖 1（P.38 — 生日前記夢）**：  
+        * 旁白：Tomorrow is Pat's birthday. She is dreaming about her birthday. In her dream, she eats ice cream all day!  
+        * （意思：聽日係 Pat 嘅生日。佢發緊關於生日嘅夢。喺夢入面，佢成日都喺度食雪糕！）  
+    * **圖 2（P.38 — 朝早食早餐）**：  
+        * 旁白：The next morning,  
+        * Pat：「Yum! I like eggs, but...」  
+        * 旁白：says Pat. Bread, eggs, and juice are yummy, but Pat wants to eat ice cream.  
+        * （意思：第二朝早，Pat 話：「好味！我鍾意食蛋，但係……」麵包、蛋同果汁都好好味，但 Pat 想食雪糕。）  
+    * **圖 3（P.39 — 晏晝食午餐）**：  
+        * 旁白：In the afternoon,  
+        * Pat：「Mmm! I like meat, but...」  
+        * 旁白：says Pat. Meat, rice, and vegetables are yummy, but Pat wants to eat ice cream.  
+        * （意思：到咗晏晝，Pat 話：「嗯！我鍾意食肉，但係……」肉、白飯同蔬菜都好好味，但 Pat 想食雪糕。）  
+    * **圖 4（P.39 — 夜晚生日派對）**：  
+        * 旁白：In the evening,  
+        * 爸爸媽媽：「Time to party!」  
+        * 旁白：say Pat's mother and father.  
+        * Pat：「I like ice cream! Yay!」  
+        * 旁白：says Pat. Pat has ice cream. She is happy. Yummy!  
+        * （意思：到咗夜晚，Pat 嘅爸爸媽媽話：「派對時間到！」Pat 話：「我鍾意食雪糕！耶！」Pat 食到雪糕喇，佢好開心，好好味！）
+
+### **4. 【Unit 10】Healthy food (P.41–44) — 3 日零壓力微課堂排程表**
+
+* **P.41 Values (品格與健康飲食)**：Have a healthy breakfast / What do you eat in the morning? / Can you do it?  
+* **P.42 Vocabulary & Language (水果詞彙與句型)**：an orange (橙), an apple (蘋果), a mango (芒果), a banana (香蕉), a pear (啤梨，重用 Unit 9 MP3)；核心句型：I have an orange.  
+* (註：P.43 Show-and-Tell 與 P.44 Phonics p 已於 Unit 9 學畢並完成測驗，本單元聚焦 5 大水果字形、a/an 語感與 I have... 句型。)  
+* **視覺字形圖像聯想口訣**：  
+    * `orange`：開頭係一個圓碌碌嘅 o，好似一個圓圓嘅大橙。  
+    * `apple`：中間有兩個 p（pp），好似兩粒蘋果核，a 開頭張大口咬蘋果。  
+    * `banana`：好長好彎，入面有三個 a（b-a-n-a-n-a），似一串彎彎嘅香蕉。  
+    * `mango`：m 開頭（摸肚仔），好似食芒果甜到摸肚仔。  
+* **Day 1 (`en-unit10-day1.html`)**：水果認知上（an orange, an apple, a banana ＋ 視覺字形口訣）＋ 句型 I have an orange. / I have an apple. ＋ 兩粒事實口語掣 ＋ 零劇透盲聽尋寶 **【✅ 已完成】**  
+* **Day 2 (`en-unit10-day2.html`)**：重溫 Day 1 ＋ 水果認知下（a mango, a pear）＋ a / an 趣味配對 ＋ P.41 健康早餐分享 **【✅ 已完成】**  
+* **Day 3 (`en-unit10-day3.html`)**：Unit 10 水果店全單元總複習（5 種水果＋Phonics /p/ 溫故知新＋純英文字形認讀） **【✅ 已完成 · 單元畢業（2026-12-02 核心五維 100% 滿分）】**
+
+### **5. 【Unit 5】The four seasons (P.21–24) — 微課堂排程表**
+
+* **核心單字與句型**：`spring, summer, autumn, winter`；`It is autumn.`；Oracy: `Speak with a smile.`；Phonics: **c**  
+* **Day 1 (`en-unit5-day1.html`)**：冰火四季兒歌課（winter/cold、summer/hot ＋ 原曲唱遊）**【✅ 已完成（2026-12-04 戰報：微笑開口自己讀到 6/6、聽音尋寶 4/4 全對；2026-12-06 重溫滿分）】**  
+* **Day 2 (`en-unit5-day2.html`)**：春暖秋涼兒歌課（專輯封面式原生兒歌播放器接入 audio/en-unit5-d2-song.mov，改編歌詞 Spring/Warm ＋ Autumn/Cool ＋ 四季繪本認讀 ＋ 微笑開口對答 ＋ 零劇透聽音尋寶）**【✅ 已完成（2026-12-05 戰報：微笑開口自己讀到 6/6、聽音尋寶 4/4 全對，無錯題）】**  
+* **Day 3 (`en-unit5-day3.html`)**：四季溫度大配對（四季溫度計連播熱身 ＋ 雙向聽音尋寶 ＋ Tickles 搞鬼 Yes/No 陷阱題 ＋ 微笑開口連講兩句 ＋ 第 5 關純文字無圖 SVG 大連線 EN-VOC-2，100% 重用現有 MP3）**【✅ 已出碼（2026-12-06）】**  
+* **Day 4 (`en-unit5-day4.html`)**：夏天 Summer 實景互動微課堂（1. 睇天氣蟬叫實景 It is summer.、2. 魔法換裝猜謎 T-shirt / shorts / sandals / ice cream、3. 好熱 "Phew! So hot!" TPR 體感動作）**【✅ 已完成（2026-12-08 首通、12-09 重溫）】**  
+* **Day 5 (`en-unit5-day5.html`)**：冬天 Winter & Clothes 實景互動微課堂（1. 睇天氣落雪實景 It is winter.、2. 魔法換裝 beanie / scarf / heavy winter coat / warm pants and snow boots、3. 好凍 "Brrr! So cold!" TPR 體感動作）**【✅ 已完成（2026-12-09 戰報：100 分，EN-LIS-1 1/1、EN-VOC-1 4/4，無錯題）】**  
+* **Unit 5 Test 1 (`en-unit5-test1.html`)**：冬夏衣物大分類互動工作紙（Winter or Summer，刻意避開春秋干擾；採 Nano Banana 3 7 張透明圖＋6 個衣物單字 MP3：hat, scarf, mittens, shorts, sandals, sunglasses，含純圖盲測開關與親子 TPR 打卡）**【✅ 已完成（2026-12-10 戰報：核心聽辨認字 12/12 全對 100%，口語打卡 2/2 自己讀到，零錯題通關）】**  
+* **Day 6 (`en-unit5-day6.html`)**：Spring & Clothes 春季實景微課堂（3 步全螢幕互動：第 1 關早春大樹長葉開花縮時 Veo `spring-s1.mp4`＋`It is spring.`、第 2 關 4 件春裝透明圖層零座標換裝、第 3 關開花深呼吸動作 Veo `spring-s3.mp4` "Mmm! So warm!"＋`It is warm.`；採方案 B 頂部天空操作欄＋`position: fixed; inset: 0;` 徹底零遮擋）**【✅ 已完成（2026-12-11 戰報：100 分，完成睇天氣、著春裝、開花暖暖動作）】**  
+* **Day 7 (`en-unit5-day7.html`)**：Autumn & Clothes 秋季實景微課堂（3 步全螢幕互動：第 1 關遠景全樹冠花謝＋2/3 黃葉飄落＋草地變黃與遠處風箏縮時 Veo `autumn-s1.mp4`＋`It is autumn.`、第 2 關 4 件秋裝透明圖層零座標換裝：orange sweater / long pants and sneakers / colorful kite / yellow leaf、第 3 關抱臂吹風動作 Veo `autumn-s3.mp4` "Whoosh! So cool!"＋`It is cool.`；採方案 B 頂部天空操作欄＋`position: fixed; inset: 0;` 零遮擋）**【✅ 已製作完成（2026-12-11，四季實景全套齊備）】**  
+* **Unit 5 Test 2 (`en-unit5-test2.html`)**：Spring & Autumn 四頁立體電子互動工作紙（1. 貼紙分類 VOC：Spring pink flower / light jacket / spring cap vs Autumn orange sweater / yellow leaf / colorful kite，含純圖盲測開關；2. 四季神樹蓋印章 LIS：4 棵四季樹聽辨 It is spring. / It is autumn. / It is warm. / It is cool.；3. 彩虹連線：4 情景圖 ↔ spring / warm / autumn / cool 字牌；4. 魔法上色明信片 SPK：4 句微笑口語打卡黑白變全彩；0 新增音檔，100% 重用 Day 6–7 原聲 MP3；新增 image/u5t2-\*.png 共 13 張透明底繪本插畫；index.html 已解鎖 ?v=1）**【✅ 已上線（2026-12-12，待試玩回報戰報）】**  
+* **Unit 5 工作紙 2 (`en-unit5-ws2.html`)**：Spring & Autumn 春秋公園大搜查（重點鞏固 spring cap 與 warm ↔ Spring；戰報前綴 \[工作紙\]；4 頁玩法：1. 公園搵錯處 VOC：Spring / Autumn 公園找不同；2. 郊遊執書包 LIS：聽 It is spring/warm / autumn/cool 執齊 6 件裝備，附純圖盲測掣；3. 森林迷宮尋寶 VOC：4 步睇圖揀英文字石頭 spring / warm / autumn / cool 開寶箱；4. 微笑小劇場 QNA \+ SPK：Do you like spring / autumn? ➔ 揀季節禮物 ➔ Yes, I do. It is warm / cool.；新增音檔 0 個，100% 重用倉庫 21 個現有原聲 MP3；新增插畫 image/u5ws2-backpack.png、image/u5ws2-chest.png，重用 15 張舊圖；index.html 已解鎖 ?v=1）**【✅ 已上線（2026-12-13，待試玩回報戰報）】**
+* **Day 8 (`en-unit5-day8.html?v=2`)**：Four Seasons in the Park 四幕互動故事劇場課（1. 公園有聲繪本含一按暫停續播；2. 去頭旁白聽聲搵四季；3. 手繪剪影遮罩幫冬天大樹著色＋春芽彩蛋；4. 大樹配音員手動「講完啦 ▶」接龍演出＋雙事實打卡；新增 17 段原聲 `en-u5-story-*.mp3` 與 7 張 `image/u5d8-*` 素材）**【✅ 已上線（2026-12-15，PR #37 & #38 已合併，`lingling-en-class` 1 號樣板）】**
+
+## **四、 ElevenLabs 專屬語音庫 (MP3 檔案總目錄)**
+
+* **語音庫調用與更新規範 (AI 必讀)：**
+
+每次 AI 製作新代碼前，必須先比對此清單。
+
+* 1\. 已有的聲音必須直接重用，嚴禁要求重複生成。  
+* 2\. 若有新增的聲音，AI 需自動將「學習內容 (英文與意思)」及「新檔名」以表格形式補充記錄回此文件，以防遺漏。  
+*   
+*   
+*   
+*   
+*   
+*   
+*   
+*   
+* 
+
+| 類型 | 學習內容 (英文文字與意思) | GitHub 檔案名稱 (audio/...) |
+| ----- | ----- | ----- |
+| **單字母發音** | `a` 到 `z` (26個英文字母) | `en-a.mp3` 至 `en-z.mp3` |
+| **Phonics 首音** | `Mmmm.` (閉嘴鼻音 /m/) | `en-m-sound.mp3` |
+| **Phonics 首音** | `Hhh.` (哈氣音 /h/) | `en-h-sound.mp3` |
+| **動作詞語** | `run` (跑) | `en-run.mp3` |
+| **動作詞語** | `jump` (跳) | `en-jump.mp3` |
+| **動作詞語** | `sing` (唱歌) | `en-sing.mp3` |
+| **動作詞語** | `draw` (畫畫) | `en-draw.mp3` |
+| **名詞** | `mouth` (嘴巴) | `en-mouth.mp3` |
+| **名詞** | `meat` (肉) | `en-meat.mp3` |
+| **名詞** | `milk` (牛奶) | `en-milk.mp3` |
+| **名詞** | `hand` (手) | `en-hand.mp3` |
+| **日常句式 (問)** | `How old are you?` (你幾多歲呀？) | `en-how-old.mp3` |
+| **日常句式 (答)** | `I am four years old.` (我四歲喇。) | `en-four.mp3` |
+| **日常句式** | `I can draw.` (我可以畫畫。) | `en-I-can-draw.mp3` |
+| **寵物單字** | `cat` (小貓) | `en-cat.mp3` |
+| **寵物單字** | `dog` (小狗) | `en-dog.mp3` |
+| **寵物單字** | `hamster` (倉鼠) | `en-hamster.mp3` |
+| **寵物單字** | `rabbit` (白兔) | `en-rabbit.mp3` |
+| **日常句式** | `I love my cat.` (我愛我的小貓。) | `en-I-love-my-cat.mp3` |
+| **日常句式** | `I love my rabbit.` (我愛我的白兔。) | `en-I-love-my-rabbit.mp3` |
+| **日常句式 (問)** | `Is this your cat?` (這是你的小貓嗎？) | `en-is-this-your-cat.mp3` |
+| **日常句式 (問)** | `Is this your hamster?` (這是你的倉鼠嗎？) | `en-is-this-your-hamster.mp3` |
+| **Phonics 首音** | `Ssss.` (輕氣音 /s/) | `en-s-sound.mp3` |
+| **名詞** | `sun` (太陽) | `en-sun.mp3` |
+| **名詞** | `sea` (大海) | `en-sea.mp3` |
+| **名詞** | `fish` (小魚) | `en-fish.mp3` |
+| **食物單字** | `bread` (麵包) (✅ 已就緒) | `en-bread.mp3` |
+| **食物單字** | `eggs / an egg` (雞蛋) (✅ 已就緒) | `en-eggs.mp3` |
+| **食物單字** | `rice` (白飯) (✅ 已就緒) | `en-rice.mp3` |
+| **日常句式 (問)** | `Do you like bread? Yes, I do.` (你鍾意食麵包嗎？係呀，我鍾意。) (✅ 已就緒) | `en-do-you-like-bread.mp3` |
+| **日常句式** | `I like rice.` (我鍾意食白飯。) (✅ 已就緒) | `en-i-like-rice.mp3` |
+| **Phonics 首音** | `Ppp.` (雙唇爆破音 /p/) (✅ 已就緒) | `en-p-sound.mp3` |
+| **繪本原聲 (方案B)** | Unit 9 圖 1：Tomorrow is Pat's birthday... (發夢食雪糕) (✅ 已就緒) | `en-u9-story1.mp3` |
+| **繪本原聲 (方案B)** | Unit 9 圖 2：The next morning... Yum! I like eggs, but... (✅ 已就緒) | `en-u9-story2.mp3` |
+| **繪本原聲 (方案B)** | Unit 9 圖 3：In the afternoon... Mmm! I like meat, but... (✅ 已就緒) | `en-u9-story3.mp3` |
+| **繪本原聲 (方案B)** | Unit 9 圖 4：In the evening... Time to party! I like ice cream! Yay! (✅ 已就緒) | `en-u9-story4.mp3` |
+| **日常句式 (答)** | `Yes, it is.` (係呀，佢係。) (✅ 已就緒) | `en-yes-it-is.mp3` |
+| **日常句式 (答)** | `No, it is not.` (唔係呀，佢唔係。) (✅ 已就緒) | `en-no-it-is-not.mp3` |
+| **名詞** | `sister` (家姐/妹妹) (✅ 已就緒) | `en-sister.mp3` |
+| **食物單字** | `pear` (啤梨) (✅ 已就緒) | `en-pear.mp3` |
+| **食物單字** | `pumpkin` (南瓜) (✅ 已就緒) | `en-pumpkin.mp3` |
+| **食物單字** | `potato` (薯仔) (✅ 已就緒) | `en-potato.mp3` |
+| **口語演說 (P.43)** | `Hello, I am Tickles.` (你好，我係 Tickles。) (✅ 已就緒) | `en-hello-tickles.mp3` |
+| **口語演說 (P.43)** | `I have a pear.` (我有一個啤梨。) (✅ 已就緒) | `en-i-have-a-pear.mp3` |
+| **口語演說 (P.43)** | `It is green.` (佢係綠色嘅。) (✅ 已就緒) | `en-it-is-green.mp3` |
+| **口語演說 (P.43)** | `It is sweet.` (佢係甜甜地嘅。) (✅ 已就緒) | `en-it-is-sweet.mp3` |
+| **口語演說 (P.43)** | `Yummy!` (好味！) (✅ 已就緒) | `en-yummy.mp3` |
+| **食物單字** | `orange` (橙) | `en-orange.mp3` |
+| **食物單字** | `apple` (蘋果) | `en-apple.mp3` |
+| **食物單字** | `banana` (香蕉) | `en-banana.mp3` |
+| **日常句式** | `I have an orange.` (我有一個橙。) | `en-i-have-an-orange.mp3` |
+| **食物單字** | `mango` (芒果) (✅ 已就緒) | `en-mango.mp3` |
+| **日常句式** | `I have an apple.` (我有一個蘋果。) (✅ 已就緒) | `en-i-have-an-apple.mp3` |
+| **兒歌專輯影片** | Unit 5 Day 2 改編兒歌（Spring/Warm \+ Autumn/Cool 封面影片） | `en-unit5-d2-song.mov` |
+| **季節單字** | `spring` (春天) | `en-spring.mp3` |
+| **形容詞** | `warm` (溫暖的) | `en-warm.mp3` |
+| **季節單字** | `autumn` (秋天) | `en-autumn.mp3` |
+| **形容詞** | `cool` (涼爽的) | `en-cool.mp3` |
+| **日常句式** | `It is spring.` (現在是春天。) | `en-it-is-spring.mp3` |
+| **日常句式** | `It is warm.` (天氣好溫暖。) | `en-it-is-warm.mp3` |
+| **日常句式** | `It is autumn.` (現在是秋天。) | `en-it-is-autumn.mp3` |
+| **日常句式** | `It is cool.` (天氣好涼爽。) | `en-it-is-cool.mp3` |
+| **日常句式 (問)** | `Do you like spring?` (你鍾意春天嗎？) | `en-do-you-like-spring.mp3` |
+| **日常句式 (問)** | `Do you like autumn?` (你鍾意秋天嗎？) | `en-do-you-like-autumn.mp3` |
+| **日常句式 (答)** | `Yes, I do.` (係呀，我鍾意。) | `en-yes-i-do.mp3` |
+| **季節單字** | `summer` (夏天) (✅ 已就緒) | `en-summer.mp3` |
+| **季節單字** | `winter` (冬天) (✅ 已就緒) | `en-winter.mp3` |
+| **形容詞** | `hot` (熱的) (✅ 已就緒) | `en-hot.mp3` |
+| **形容詞** | `cold` (冷的) (✅ 已就緒) | `en-cold.mp3` |
+| **日常句式** | `It is summer.` (現在是夏天。) (✅ 已就緒) | `en-it-is-summer.mp3` |
+| **日常句式** | `It is winter.` (現在是冬天。) (✅ 已就緒) | `en-it-is-winter.mp3` |
+| **日常句式** | `It is hot.` (天氣好熱。) (✅ 已就緒) | `en-it-is-hot.mp3` |
+| **日常句式** | `It is cold.` (天氣好凍。) (✅ 已就緒) | `en-it-is-cold.mp3` |
+| **衣物單字 (U5 Test 1\)** | `hat` (冷帽) (✅ 已就緒) | `en-hat.mp3` |
+| **衣物單字 (U5 Test 1\)** | `scarf` (頸巾) (✅ 已就緒) | `en-scarf.mp3` |
+| **衣物單字 (U5 Test 1\)** | `mittens` (手套) (✅ 已就緒) | `en-mittens.mp3` |
+| **衣物單字 (U5 Test 1\)** | `shorts` (短褲) (✅ 已就緒) | `en-shorts.mp3` |
+| **衣物單字 (U5 Test 1\)** | `sandals` (涼鞋) (✅ 已就緒) | `en-sandals.mp3` |
+| **衣物單字 (U5 Test 1\)** | `sunglasses` (太陽眼鏡) (✅ 已就緒) | `en-sunglasses.mp3` |
+| **春季換裝短語 (U5 Day 6\)** | `A light jacket.` (一件薄外套。) (✅ 已就緒) | `en-a-light-jacket.mp3` |
+| **春季換裝短語 (U5 Day 6\)** | `Long pants and sneakers.` (長褲和波鞋。) (✅ 已就緒) | `en-long-pants-and-sneakers.mp3` |
+| **春季換裝短語 (U5 Day 6\)** | `A spring cap.` (一頂春天小帽。) (✅ 已就緒) | `en-a-spring-cap.mp3` |
+| **春季換裝短語 (U5 Day 6\)** | `A pink flower.` (一朵粉紅花。) (✅ 已就緒) | `en-a-pink-flower.mp3` |
+| **夏季換裝短語 (U5 Day 4\)** | `I wear a yellow T-shirt.` (我著黃色 T 恤。) (✅ 已就緒) | `en-i-wear-a-yellow-t-shirt.mp3` |
+| **夏季換裝短語 (U5 Day 4\)** | `I wear shorts.` (我著短褲。) (✅ 已就緒) | `en-i-wear-shorts.mp3` |
+| **夏季換裝短語 (U5 Day 4\)** | `I wear sandals.` (我著涼鞋。) (✅ 已就緒) | `en-i-wear-sandals.mp3` |
+| **夏季換裝單字 (U5 Day 4\)** | `ice cream` (雪糕) (✅ 已就緒) | `en-ice-cream.mp3` |
+| **冬季換裝短語 (U5 Day 5\)** | `A warm beanie.` (一頂暖暖冷帽。) (✅ 已就緒) | `en-a-warm-beanie.mp3` |
+| **冬季換裝短語 (U5 Day 5\)** | `A cozy scarf.` (一條暖笠笠頸巾。) (✅ 已就緒) | `en-a-cozy-scarf.mp3` |
+| **冬季換裝短語 (U5 Day 5\)** | `A heavy winter coat.` (一件厚厚冬日大褸。) (✅ 已就緒) | `en-a-heavy-winter-coat.mp3` |
+| **冬季換裝短語 (U5 Day 5\)** | `Warm pants and snow boots.` (保暖長褲和雪靴。) (✅ 已就緒) | `en-warm-pants-and-snow-boots.mp3` |
+| **秋季換裝短語 (U5 Day 7\)** | `An orange sweater.` (一件橙色衛衣。) (✅ 已就緒) | `en-an-orange-sweater.mp3` |
+| **秋季換裝短語 (U5 Day 7\)** | `A colorful kite.` (一隻七彩風箏。) (✅ 已就緒) | `en-a-colorful-kite.mp3` |
+| **秋季換裝短語 (U5 Day 7\)** | `A yellow leaf.` (一塊黃色樹葉。) (✅ 已就緒) | `en-a-yellow-leaf.mp3` |
+| **四季故事完整版 (U5 Day 8)** | Spring / Summer / Autumn / Winter 課本原裝完整故事 4 段 (✅ 已就緒) | `en-u5-story-spring-full.mp3` / `en-u5-story-summer-full.mp3` / `en-u5-story-autumn-full.mp3` / `en-u5-story-winter-full.mp3` |
+| **四季故事去頭線索 (U5 Day 8)** | 剪去開頭季節名之環境音效＋Alice 生活句 4 段 (✅ 已就緒) | `en-u5-story-spring-clue.mp3` / `en-u5-story-summer-clue.mp3` / `en-u5-story-autumn-clue.mp3` / `en-u5-story-winter-clue.mp3` |
+| **四季故事旁白／寒風／結尾 (U5 Day 8)** | 留白接龍專用旁白 3 段＋Winter 寒風引入＋熱朱古力結尾 (✅ 已就緒) | `en-u5-story-spring-narration.mp3` / `en-u5-story-summer-narration.mp3` / `en-u5-story-autumn-narration.mp3` / `en-u5-story-winter-wind.mp3` / `en-u5-story-winter-ending.mp3` |
+| **四季故事大樹核心句 (U5 Day 8)** | 大樹台詞 `It is [season]. It is [weather].` 獨立原聲 4 段 (✅ 已就緒) | `en-u5-story-spring-tree.mp3` / `en-u5-story-summer-tree.mp3` / `en-u5-story-autumn-tree.mp3` / `en-u5-story-winter-tree.mp3` |
+
+## **五、 成長評估儀表板：香港 K2 英文客觀評估標準、五大核心維度（11 項）與超前拼寫加分區（2 項）**
+
+本總庫自 2026-11-26 起正式對接成長評估儀表板（dashboard.html?v=4 v3.1 英文世界分頁）與 report-hub.js?v=3，參考香港幼稚園 K2 英語教育評估原則，採用「全自動網頁客觀數據＋零線下填表」機制：實體繪本共讀與日常對話徹底零評估、零表格；重獨立辨音與認讀、不逼答題速度。  
+**三級成長標尺與口語打卡規範：**
+
+* 🌟 **獨立做到**：跨 ≥ 2 個學習日、累積 ≥ 4 題，無提示首答準確率 ≥ 85%。  
+* 🌱 **鞏固覆核中**：準確率 65%–84%，或暫僅單日作答待隔日覆核。  
+* 🫧 **浸泡重溫中**：準確率低於 65%，下堂以輕鬆遊戲重溫。  
+* **口語打卡兩粒純事實掣**：課堂與闖關口語關卡配備「🌟 自己讀到」與「🌱 跟住媽媽讀」兩粒均即刻放煙花的按鈕，客觀入數不讓媽媽主觀打分。  
+* ✨ **超前拼寫加分區（BONUS）**：字母積木拼寫（EN-SPE-1、EN-SPE-2）超越香港 K2 基本要求，獨立顯示為超前探索彩蛋，絕不亮紅燈、不拉低核心準確率。
+
+**香港 K2 英文五大客觀核心維度（11 項）＋ 超前拼寫加分區（2 項）代碼對照表：**
+
+| 維度名稱 | 指標代碼 | 層級 | 香港 K2 客觀指標說明與代表關卡 |
+| ----- | ----- | ----- | ----- |
+| **LIS 聽音辨字力** | `EN-LIS-1` | L1 | 單字無圖盲聽辨識（盲聽尋寶） |
+| **LIS 聽音辨字力** | `EN-LIS-2` | L2 | 易混音與跨單元詞彙盲聽辨析（如 \-ther 字尾詞） |
+| **PHO 自然拼讀力** | `EN-PHO-1` | L1 | 單字母首音辨識與節奏律動（聽音餵怪獸） |
+| **PHO 自然拼讀力** | `EN-PHO-2` | L1 | 跨單元首音捉迷藏（避開干擾字） |
+| **PHO 自然拼讀力** | `EN-PHO-3` | L2 | 基礎韻母詞族拼讀（-at / \-it） |
+| **VOC 字形認讀力** | `EN-VOC-1` | L1 | 視覺字形圖像認讀與圖文配對 |
+| **VOC 字形認讀力** | `EN-VOC-2` | L2 | 跨單元純英文單字速閃認讀 |
+| **QNA 聽句對答力** | `EN-QNA-1` | L1 | Tickles 情境陷阱問答（Yes / No） |
+| **QNA 聽句對答力** | `EN-QNA-2` | L2 | 跨單元日常問答聽辨（How old / Do you like） |
+| **SPK 獨立開口力** | `EN-SPK-1` | L1 | 核心單字獨立大聲讀（自己讀到 vs 跟讀） |
+| **SPK 獨立開口力** | `EN-SPK-2` | L2 | 核心句型獨立大聲說（自己讀到 vs 跟讀） |
+| **BONUS 超前拼寫探索（K2加分項）** | `EN-SPE-1` | BONUS | 3–4 字母短單字積木拼寫（cat, rice, fish；永不亮紅燈） |
+| **BONUS 超前拼寫探索（K2加分項）** | `EN-SPE-2` | BONUS | 5–7 字母長單字順序拼寫（rabbit, hamster；永不亮紅燈） |
+
+* 

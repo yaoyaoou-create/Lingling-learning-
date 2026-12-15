@@ -3,12 +3,12 @@ title: 《玲玲學習樂園》雲端工程代理施工守則
 type: sop
 category: 玲玲學習樂園
 tags: [AGENTS, 施工守則, 全站規範, GitHub規範]
-updated: 2026-12-12
+updated: 2026-12-15
 ---
 
 # 《玲玲學習樂園》雲端工程代理施工守則 (AGENTS.md)
 
-> 📅 最後更新：2026-12-12｜📌 來源：《玲玲學習樂園》全站共用工程規範（Antigravity 自動載入全局守則）
+> 📅 最後更新：2026-12-15｜📌 來源：《玲玲學習樂園》全站共用工程規範（Antigravity 自動載入全局守則）
 
 本倉庫為純靜態網頁幼兒教育平台（託管於 GitHub Pages，主要運行環境為 **iPad Safari 橫屏模式**）。所有進入本倉庫執行分析、修改或巡檢的 AI 代理，必須嚴格遵守以下全站共用核心守則：
 
@@ -17,7 +17,7 @@ updated: 2026-12-12
 ## 🎯 核心重點
 
 * **環境與語言**：全繁體中文（香港慣用語）輸出，所有操作指示對齊 iPad Safari 網頁版。
-* **權限分級防線**：進度總庫（`docs/math-master.md`、`docs/cn-master.md`）允許直接提交至 `main` 但嚴禁刪減歷史；網頁代碼（`*.html`、`*.js`、`*.css`）必須開新分支與 `Pull Request（合併請求）` 待人工驗收。
+* **權限分級防線**：進度總庫（`docs/math-master.md`、`docs/cn-master.md`、`docs/en-master.md`）允許直接提交至 `main` 但嚴禁刪減歷史；網頁代碼（`*.html`、`*.js`、`*.css`）必須開新分支與 `Pull Request（合併請求）` 待人工驗收。
 * **分科隔離與防錯**：按當前任務**單科隔離，未經指示嚴禁跨科修改**，嚴禁修改或刪除任何舊單元網頁；嚴格執行共用檔防緩存 `?v=` 版本統一與 iPad 音頻防死鎖。
 
 ---
@@ -63,7 +63,7 @@ updated: 2026-12-12
    - 內部頁面跳轉連結、圖片與音頻檔案路徑（相對路徑大小寫）是否真實存在於倉庫中。
    - 凡引用同一共用引擎之頁面，其 `?v=` 版本號是否完全統一。
 2. **代碼提交分級防線（防直接覆蓋正式網站）**：
-   - **進度總庫檔案（`docs/math-master.md`、`docs/cn-master.md`）**：允許直接提交（Commit）至 `main` 分支，但**嚴禁刪減、精簡或覆蓋任何過往已完成的歷史紀錄**，只准在對應位置追加最新紀錄及更新進度摘要（若做冷熱分層歸檔，舊期紀錄須 100% 無損移入 `docs/archive/`）。
+   - **進度總庫檔案（`docs/math-master.md`、`docs/cn-master.md`、`docs/en-master.md`）**：允許直接提交（Commit）至 `main` 分支，但**嚴禁刪減、精簡或覆蓋任何過往已完成的歷史紀錄**，只准在對應位置追加最新紀錄及更新進度摘要（若做冷熱分層歸檔，舊期紀錄須 100% 無損移入 `docs/archive/`）。
    - **網站網頁代碼（`*.html`、`*.js`、`*.css`）**：**必須先建立新分支並開啟 `Pull Request（合併請求）`**，嚴禁直接寫入或覆蓋 `main` 分支，須待維護者於 iPad Safari 預覽確認排版與語音正常後，方由維護者手動合併入 `main`。
 
 ---
@@ -71,7 +71,7 @@ updated: 2026-12-12
 ## 六、 分科隔離與專屬工作流指引
 所有科目任務均須嚴守**單科隔離**原則（未經維護者明確指示，嚴禁跨科讀取、修改或刪除其他科目檔案，亦嚴禁改動任何已畢業之舊單元網頁）：
 1. **數學探索島（`math-day*.html`）**：遵循專屬技能 `lingling-math-quiz` 與同步鏡像規範 `docs/math-spec.md`，進度與 21 項微技能快照以 `docs/math-master.md` 為單一真相來源；`index.html` 只准改動 `#sec-math` 區塊。
-2. **英文闖關測驗（`en-unit*-test*.html`）與英文立體電子工作紙（`en-unit*-ws*.html`）**：分別遵循專屬技能 `lingling-en-quiz` 與 `lingling-en-worksheet`，共用 `docs/en-shared-standards.md`，嚴禁觸碰英文課堂（`en-unit*-day*.html`）。
+2. **英文 AI 課堂（`en-unit*-day*.html`、`en-unit*.html`）、英文立體電子工作紙（`en-unit*-ws*.html`）與英文闖關測驗（`en-unit*-test*.html`）**：各自板塊嚴格隔離（互不修改對方檔案），分別遵循專屬技能 `lingling-en-class`、`lingling-en-worksheet` 與 `lingling-en-quiz`，共用底層規範 `docs/en-shared-standards.md` 與單一真相總庫 `docs/en-master.md`。
 3. **魔法貼紙圖鑑（`stickers/`、`sticker-engine.js`、`stickers.html`）**：遵循專屬技能 `lingling-stickers`。
 4. **中文 AI 課堂（`cn-p*-d*.html`）與中文闖關測驗（`cn-p*-test*.html`）**：各自板塊嚴格隔離（互不修改對方檔案），分別遵循專屬技能 `lingling-cn-class` 與 `lingling-cn-quiz`，共用底層規範 `docs/cn-shared-standards.md` 與動態總庫 `docs/cn-master.md`；每次出課／出題前必須先呈交方案並**停下等待媽媽明確回覆「OK」後，方可撰寫 HTML 及開立 `Pull Request（合併請求）`**。
 
@@ -83,6 +83,7 @@ updated: 2026-12-12
 * [三科成長評估儀表板](https://yaoyaoou-create.github.io/Lingling-learning-/dashboard.html?v=4)
 * [數學學習總庫（單一真相來源）](./docs/math-master.md)
 * [數學測驗出題與出碼規範（Skill 同步鏡像）](./docs/math-spec.md)
-* [英文科共用底層規範](./docs/en-shared-standards.md)
+* [英文學習總庫（單一真相來源）](./docs/en-master.md)
+* [英文科共用底層規範（三駕馬車共用）](./docs/en-shared-standards.md)
 * [中文學習總庫（中文 AI 課堂＋中文闖關測驗共用）](./docs/cn-master.md)
 * [中文科共用底層規範（`lingling-cn-class`＋`lingling-cn-quiz` 共用）](./docs/cn-shared-standards.md)
