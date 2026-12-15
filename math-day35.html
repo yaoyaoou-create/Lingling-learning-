@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 35 · 🐝 小蜜蜂彩虹花園 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=2"></script>
+  <style>
+    /* 🐝 小蜜蜂彩虹花園主題變數（清新翠綠／向日葵暖金花園風格） */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #ECFDF5 0%, #FEF9C3 52%, #FCE7F3 100%);
+      --ll-card-border: #10B981;
+      --ll-card-shadow: #059669;
+      --ll-accent: #059669;
+      --ll-accent-soft: #D1FAE5;
+      --ll-accent-dark: #065F46;
+    }
+
+    .start-inner,
+    .quiz-inner,
+    .result-inner {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 4 選項橫排對齊（Q3 純數字單雙數辨識：3 / 5 / 7 / 8） */
+    .ll-math .options-grid:has(> button:nth-child(4)) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (max-width: 520px) {
+      .ll-math .options-grid:has(> button:nth-child(4)) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* 算式標題徽章 */
+    .eq-badge {
+      display: inline-block;
+      background: #ECFDF5;
+      border: 3px solid #10B981;
+      color: #065F46;
+      font-size: 1.75rem;
+      font-weight: 900;
+      padding: 6px 24px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* 左右方位雙色導引提示牌（SPA-1 · 一致白底卡片） */
+    .dir-guide {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 10px;
+      gap: 12px;
+      box-sizing: border-box;
+    }
+
+    .dir-pill {
+      font-size: 0.98rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      color: #FFFFFF;
+    }
+
+    .dir-pill.left { background: #3B82F6; }
+    .dir-pill.right { background: #EC4899; }
+
+    .dir-row {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 16px;
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+
+    .dir-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 10px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      font-size: 3.3rem;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+
+    .dir-label {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    /* 純數字單雙數花卡（Q3 NUM-3 · 無實物圖） */
+    .num-cards-row {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      box-sizing: border-box;
+    }
+
+    .num-card {
+      width: 88px;
+      height: 88px;
+      background: #FFFFFF;
+      border: 3px solid #10B981;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #065F46;
+      box-shadow: 0 5px 0 #A7F3D0;
+      box-sizing: border-box;
+    }
+
+    /* 靜音點數物件 */
+    .tap-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      font-size: 1.95rem;
+      background: #FFFFFF;
+      border: 3px solid #34D399;
+      border-radius: 15px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      box-sizing: border-box;
+    }
+
+    .tap-item.lit {
+      background: #FEF08A;
+      border-color: #D97706;
+      transform: scale(1.06);
+    }
+
+    /* 純算式／純聽題情境圖卡（Q4 ADD-2、Q6 SUB-1、Q9 APP-4） */
+    .scene-card {
+      width: 100%;
+      max-width: 320px;
+      background: #FFFFFF;
+      border: 3px solid #34D399;
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .scene-icons {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      letter-spacing: 6px;
+    }
+
+    /* 十位封裝盒＋個位實物點數（Q7 NUM-4） */
+    .ten-boxes-row {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 14px;
+      box-sizing: border-box;
+    }
+
+    .garden-box {
+      flex: 1 1 200px;
+      background: #FFFFFF;
+      border: 3px solid #34D399;
+      border-radius: 20px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .garden-box-label {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #065F46;
+      background: #D1FAE5;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .sealed-ten-pack {
+      width: 100%;
+      min-height: 106px;
+      background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+      border: 3px solid #D97706;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .sealed-ten-icon {
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .sealed-ten-num {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #92400E;
+    }
+
+    .honey-grid-ones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      min-height: 106px;
+    }
+
+    /* 純淨無分組框、無虛線橫排規律（LOG-1 AAB & LOG-3 ABCD） */
+    .plain-pattern-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+    }
+
+    .plain-pattern-item {
+      font-size: 2.1rem;
+      line-height: 1.1;
+    }
+
+    .plain-pattern-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #065F46;
+      background: #D1FAE5;
+      border-radius: 12px;
+    }
+
+    /* 立體彩色木塊階梯塔（SPA-3 · 7 粒無遮擋） */
+    .cube-svg {
+      width: 252px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .cube-unit {
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .cube-unit.lit {
+      filter: drop-shadow(0 0 8px #059669) brightness(1.1);
+    }
+  </style>
+</head>
+<body class="ll-math">
+  <nav class="top-nav">
+    <div class="top-row">
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回樂園</a>
+      <h1 class="page-title">🐝 Maths Day 35 · 小蜜蜂彩虹花園</h1>
+    </div>
+    <div id="stepDots" class="step-dots"></div>
+  </nav>
+
+  <section id="startScreen" class="stage-card">
+    <div class="start-inner">
+      <div class="hero-badge">🐝🌻</div>
+      <h2 class="hero-title">Maths Day 35 · 小蜜蜂彩虹花園</h2>
+      <p class="hero-sub">歡迎嚟到小蜜蜂彩虹花園！一齊挑戰圖案規律、左邊方位、純數字雙數辨識、純算式加減、十位個位、立體木塊、生活純聽題同半點時鐘 10 關花園大冒險！</p>
+      <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始花園挑戰！</button>
+    </div>
+  </section>
+
+  <section id="quizSection" class="stage-card" style="display:none;">
+    <div class="quiz-inner">
+      <div id="feedbackSlot"></div>
+      <div class="q-header">
+        <h2 id="qText" class="q-text"></h2>
+        <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+      </div>
+      <div id="visualBox" class="visual-box"></div>
+      <div id="optionsGrid" class="options-grid"></div>
+    </div>
+  </section>
+
+  <section id="resultCard" class="stage-card" style="display:none;">
+    <div class="result-inner">
+      <div class="hero-badge">🎉🐝</div>
+      <h2 class="hero-title">太犀利喇！小蜜蜂彩虹花園 10 關大滿貫！</h2>
+      <p class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</p>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>題號</th>
+            <th>能力項目</th>
+            <th>表現</th>
+            <th>耗時</th>
+          </tr>
+        </thead>
+        <tbody id="reportTbody"></tbody>
+      </table>
+      <button type="button" id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+    </div>
+  </section>
+
+  <script>
+    const quizData = [
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-1',
+        level: 'L1',
+        reportLabel: '基礎圖形規律(AAB)',
+        text: '睇下呢排圖案，問號應該係咩呀？',
+        speech: '第一題！睇下呢排圖案，問號應該係咩呀？',
+        hint: '三個一組跟住排：太陽花、太陽花、蝴蝶！兩朵太陽花後面應該係邊個呀？',
+        praise: '一眼就睇穿！兩朵太陽花後面就係蝴蝶！',
+        options: ['🌻', '🦋', '🌷'],
+        answer: '🦋',
+        render: function () {
+          return `
+            <div class="plain-pattern-row">
+              <span class="plain-pattern-item" data-speak="太陽花">🌻</span>
+              <span class="plain-pattern-item" data-speak="太陽花">🌻</span>
+              <span class="plain-pattern-item" data-speak="蝴蝶">🦋</span>
+              <span class="plain-pattern-item" data-speak="太陽花">🌻</span>
+              <span class="plain-pattern-item" data-speak="太陽花">🌻</span>
+              <span class="plain-pattern-item" data-speak="蝴蝶">🦋</span>
+              <span class="plain-pattern-item" data-speak="太陽花">🌻</span>
+              <span class="plain-pattern-item" data-speak="太陽花">🌻</span>
+              <span class="plain-pattern-q">?</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-1',
+        level: 'L1',
+        reportLabel: '上下前後左右方位(左邊)',
+        text: '邊一樣喺「左邊」呀？',
+        speech: '第二題！邊一樣喺左邊呀？',
+        hint: '望一望上面藍色左手箭頭「👈 左邊」指住嗰一邊，係小蜜蜂定係瓢蟲呀？',
+        praise: '好清晰呀！小蜜蜂就喺左邊，左右方位好穩陣！',
+        options: ['🐝 小蜜蜂', '🐞 瓢蟲'],
+        answer: '🐝 小蜜蜂',
+        render: function () {
+          return `
+            <div class="dir-guide">
+              <span class="dir-pill left">👈 左邊</span>
+              <span class="dir-pill right">👉 右邊</span>
+            </div>
+            <div class="dir-row">
+              <div class="dir-card"><span>🐝</span><span class="dir-label">小蜜蜂</span></div>
+              <div class="dir-card"><span>🐞</span><span class="dir-label">瓢蟲</span></div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-3',
+        level: 'L2',
+        reportLabel: '純數字單雙數辨識(雙數8)',
+        text: '睇下下面四個數字，邊一個係「雙數」呀？',
+        speech: '第三題！睇下下面四個數字，邊一個係雙數呀？',
+        hint: '試下用手指兩個兩個配對：3、5、7 都會多咗一個落單係單數，邊個數可以啱啱好兩個兩個配成對呀？',
+        praise: '超犀利呀！8 係雙數，單數雙數都難唔到你！',
+        options: ['3', '5', '7', '8'],
+        answer: '8',
+        render: function () {
+          return `
+            <div class="num-cards-row">
+              <span class="num-card">3</span>
+              <span class="num-card">5</span>
+              <span class="num-card">7</span>
+              <span class="num-card">8</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-2',
+        level: 'L1',
+        reportLabel: '10以內基礎加法(4+2純算式)',
+        text: '4 加 2 等於幾多呀？',
+        speech: '第四題！四加二等於幾多呀？',
+        hint: '心入面記住 4，再伸出 2 隻手指接著數上去：5、6，係幾多呀？',
+        praise: '計得又快又準！4 加 2 等於 6！',
+        options: ['5', '6', '7'],
+        answer: '6',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🐝🌻</div>
+              <div class="eq-badge" style="margin-bottom:0;">4 + 2 = ?</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-3',
+        level: 'L2',
+        reportLabel: '進階序列(ABCD四拍規律)',
+        text: '睇下呢排圖案，問號應該係咩呀？',
+        speech: '第五題！睇下呢排圖案，問號應該係咩呀？',
+        hint: '四個一組跟住排：小蜜蜂、鬱金香、士多啤梨、太陽！鬱金香後面應該係邊個呀？',
+        praise: '火眼金睛！四拍規律鬱金香後面就係士多啤梨！',
+        options: ['🐝', '🍓', '☀️'],
+        answer: '🍓',
+        render: function () {
+          return `
+            <div class="plain-pattern-row">
+              <span class="plain-pattern-item" data-speak="小蜜蜂">🐝</span>
+              <span class="plain-pattern-item" data-speak="鬱金香">🌷</span>
+              <span class="plain-pattern-item" data-speak="士多啤梨">🍓</span>
+              <span class="plain-pattern-item" data-speak="太陽">☀️</span>
+              <span class="plain-pattern-item" data-speak="小蜜蜂">🐝</span>
+              <span class="plain-pattern-item" data-speak="鬱金香">🌷</span>
+              <span class="plain-pattern-item" data-speak="士多啤梨">🍓</span>
+              <span class="plain-pattern-item" data-speak="太陽">☀️</span>
+              <span class="plain-pattern-item" data-speak="小蜜蜂">🐝</span>
+              <span class="plain-pattern-item" data-speak="鬱金香">🌷</span>
+              <span class="plain-pattern-q">?</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(7-2純算式)',
+        text: '7 減 2 等於幾多呀？',
+        speech: '第六題！七減二等於幾多呀？',
+        hint: '伸出 7 隻手指，收埋其中 2 隻，或者由 7 倒數兩下：6、5，係幾多呀？',
+        praise: '好叻女呀！7 減 2 等於 5，純算式減法越嚟越純熟！',
+        options: ['4', '5', '6'],
+        answer: '5',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🌷🦋</div>
+              <div class="eq-badge" style="margin-bottom:0;">7 - 2 = ?</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(10與7合17)',
+        text: '第一盒有 10 罐蜂蜜，第二盒有 7 罐，咁一共有幾多罐蜂蜜呀？',
+        speech: '第七題！第一盒有十罐蜂蜜，第二盒有七罐，咁一共有幾多罐蜂蜜呀？',
+        hint: '第一盒已經有 10 罐，再逐罐點第二盒嗰 7 罐蜂蜜接著數：11、12、13、14、15、16、17！',
+        praise: '答得超準！10 罐加埋 7 罐一共有 17 罐蜂蜜！',
+        options: ['16', '17', '18'],
+        answer: '17',
+        render: function () {
+          const sevenHoneys = Array.from({ length: 7 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">🍯</span>').join('');
+          return `
+            <div class="ten-boxes-row">
+              <div class="garden-box">
+                <span class="garden-box-label">第一盒</span>
+                <div class="sealed-ten-pack">
+                  <span class="sealed-ten-icon">📦🍯</span>
+                  <span class="sealed-ten-num">10 罐</span>
+                </div>
+              </div>
+              <div class="garden-box">
+                <span class="garden-box-label">第二盒</span>
+                <div class="honey-grid-ones">${sevenHoneys}</div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-3',
+        level: 'L2',
+        reportLabel: '立體積木計數(7粒階梯木塊)',
+        text: '數下呢堆彩色木塊一共有幾多個呀？',
+        speech: '第八題！數下呢堆彩色木塊一共有幾多個呀？',
+        hint: '最底一排有 4 個木塊，中間疊高咗 2 個，最頂仲有 1 個，逐個點一下數清楚呀！',
+        praise: '立體空間感超強！4 個加 2 個再加 1 個，一共有 7 個彩色木塊！',
+        options: ['6', '7', '8'],
+        answer: '7',
+        render: function () {
+          const blocks = [
+            // 底層 4 粒（由右至左或由左至右畫，令右側面自然銜接無穿模：先畫左再畫右，令右邊正面蓋過左邊右側面）
+            // 底層 4 粒
+            { x: 24,  y: 146, front: '#FCD34D', top: '#FEF3C7', side: '#F59E0B', stroke: '#92400E' },
+            { x: 68,  y: 146, front: '#F9A8D4', top: '#FCE7F3', side: '#EC4899', stroke: '#9D174D' },
+            { x: 112, y: 146, front: '#86EFAC', top: '#DCFCE7', side: '#22C55E', stroke: '#166534' },
+            { x: 156, y: 146, front: '#5EEAD4', top: '#CCFBF1', side: '#14B8A6', stroke: '#115E59' },
+            // 中層 2 粒
+            { x: 24,  y: 104, front: '#7DD3FC', top: '#E0F2FE', side: '#0EA5E9', stroke: '#075985' },
+            { x: 68,  y: 104, front: '#C4B5FD', top: '#EDE9FE', side: '#8B5CF6', stroke: '#5B21B6' },
+            // 頂層 1 粒
+            { x: 24,  y: 62,  front: '#FDBA74', top: '#FFEDD5', side: '#F97316', stroke: '#9A3412' }
+          ];
+          const w = 44, h = 42, dx = 12, dy = -10;
+          const cubesSvg = blocks.map(b => `
+            <g class="cube-unit" onclick="toggleCubeLit(this)">
+              <polygon points="${b.x},${b.y} ${b.x+dx},${b.y+dy} ${b.x+w+dx},${b.y+dy} ${b.x+w},${b.y}" fill="${b.top}" stroke="${b.stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="${b.x+w},${b.y} ${b.x+w+dx},${b.y+dy} ${b.x+w+dx},${b.y+h+dy} ${b.x+w},${b.y+h}" fill="${b.side}" stroke="${b.stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+              <rect x="${b.x}" y="${b.y}" width="${w}" height="${h}" fill="${b.front}" stroke="${b.stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+            </g>
+          `).join('');
+          return `
+            <svg class="cube-svg" viewBox="0 0 232 204" aria-label="7粒立體彩色木塊階梯塔">
+              ${cubesSvg}
+            </svg>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-4',
+        level: 'L2',
+        reportLabel: '一步加減生活純聽題(6+3)',
+        text: '花園入面本來有 6 隻蝴蝶，又飛多 3 隻嚟，依家一共有幾多隻蝴蝶呀？',
+        speech: '第九題！花園入面本來有六隻蝴蝶，又飛多三隻嚟，依家一共有幾多隻蝴蝶呀？',
+        hint: '心入面記住本來嗰 6 隻蝴蝶，再伸出 3 隻手指接著數：7、8、9，一共有幾多隻呀？',
+        praise: '好棒呀！無圖都聽得清清楚楚，6 隻加多 3 隻一共有 9 隻蝴蝶！',
+        options: ['8', '9', '10'],
+        answer: '9',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🐝🌻</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-3',
+        level: 'L2',
+        reportLabel: '半點鐘面(10點半)',
+        text: '睇下呢個時鐘，依家係幾點呀？',
+        speech: '最後一題喇！睇下呢個時鐘，依家係幾點呀？',
+        hint: '藍色長針指住下面 6 字代表「半」點，紅色短針啱啱過咗 10 字、未到 11 字，係幾點半呀？',
+        praise: '超級叻女！係 10 點半，小蜜蜂彩虹花園十關大滿貫完成喇！',
+        options: ['10 點', '10 點半', '3 點半'],
+        answer: '10 點半',
+        render: function () {
+          return `
+            <svg viewBox="0 0 200 200" width="184" height="184" style="display:block;margin:0 auto;" aria-label="時鐘">
+              <circle cx="100" cy="100" r="90" fill="#D1FAE5" stroke="#059669" stroke-width="8"/>
+              <circle cx="100" cy="100" r="80" fill="#FFFFFF" stroke="#34D399" stroke-width="2"/>
+              <text x="100" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">12</text>
+              <text x="135" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">1</text>
+              <text x="160" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">2</text>
+              <text x="170" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">3</text>
+              <text x="160" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">4</text>
+              <text x="135" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">5</text>
+              <text x="100" y="176" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">6</text>
+              <text x="65" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">7</text>
+              <text x="40" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">8</text>
+              <text x="30" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">9</text>
+              <text x="42" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">10</text>
+              <text x="65" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">11</text>
+              <line x1="100" y1="100" x2="100" y2="156" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="68.9" y2="68.9" stroke="#DC2626" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="6" fill="#0F172A"/>
+            </svg>
+          `;
+        }
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 35,
+      theme: '小蜜蜂彩虹花園',
+      term: 'K2-T1',
+      finishSpeech: '嘩！恭喜玲玲完成晒十題小蜜蜂彩虹花園大挑戰，圖案規律、左邊方位、純數字搵雙數、純算式加減、十位個位、七粒立體木塊、生活純聽題同十點半都難唔到你，太犀利喇！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
