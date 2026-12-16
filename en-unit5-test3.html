@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit 5 測驗 1：四季無圖大把關 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script src="en-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+      --ll-card-bg: linear-gradient(to bottom, #fffdf8, #fef3c7);
+      --ll-card-border: #ffffff;
+      --ll-card-shadow: #c4b5fd;
+      --ll-accent: #5b21b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      touch-action: manipulation;
+    }
+
+    /* 純英文字形速閃按鈕加粗放大，更適合 K2 幼兒於 iPad 橫屏點選 */
+    .ll-opt-btn span:only-child {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #1e3a8a;
+      padding: 10px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div id="enApp"></div>
+
+  <script>
+    window.LinglingEnEngine.init({
+      subject: '英文闖關測驗',
+      lesson: '[測驗] Unit 5 Test 3：四季無圖把關與 Phonics 溫故知新',
+      term: 'K2-T1',
+      title: 'Unit 5 測驗 1：四季無圖大把關',
+      subtitle: '無圖真實把關：四季聽辨、純字形速閃、Tickles 是非題、Phonics /s/＋/p/ 捉迷藏與微笑開口！',
+      heroEmoji: '🏆',
+      startBtnText: '🔊 開始無圖闖關！',
+      backUrl: 'index.html',
+      finishSpeech: '嘩！玲玲完成晒 Unit 5 四季無圖大把關喇，聽力、認字同開口都好犀利呀！',
+
+      audioMap: {
+        // 四季與天氣核心音檔（100% 重用倉庫現有 MP3，無 audio/ 前綴）
+        spring: 'en-spring.mp3',
+        summer: 'en-summer.mp3',
+        autumn: 'en-autumn.mp3',
+        winter: 'en-winter.mp3',
+        warm: 'en-warm.mp3',
+        cool: 'en-cool.mp3',
+        hot: 'en-hot.mp3',
+        cold: 'en-cold.mp3',
+        it_is_spring: 'en-it-is-spring.mp3',
+        it_is_summer: 'en-it-is-summer.mp3',
+        it_is_autumn: 'en-it-is-autumn.mp3',
+        it_is_winter: 'en-it-is-winter.mp3',
+        it_is_warm: 'en-it-is-warm.mp3',
+        it_is_cool: 'en-it-is-cool.mp3',
+        it_is_hot: 'en-it-is-hot.mp3',
+        it_is_cold: 'en-it-is-cold.mp3',
+        // 冬夏衣物
+        mittens: 'en-mittens.mp3',
+        hat: 'en-hat.mp3',
+        // Yes / No 回應
+        yes_it_is: 'en-yes-it-is.mp3',
+        no_it_is_not: 'en-no-it-is-not.mp3',
+        // Phonics /s/ 與 /p/ 溫故知新
+        s_sound: 'en-s-sound.mp3',
+        sun: 'en-sun.mp3',
+        sea: 'en-sea.mp3',
+        sister: 'en-sister.mp3',
+        fish: 'en-fish.mp3',
+        p_sound: 'en-p-sound.mp3',
+        pear: 'en-pear.mp3',
+        pumpkin: 'en-pumpkin.mp3',
+        potato: 'en-potato.mp3',
+        meat: 'en-meat.mp3',
+        // 拼寫字母單音
+        letter_h: 'en-h.mp3',
+        letter_o: 'en-o.mp3',
+        letter_t: 'en-t.mp3',
+        letter_a: 'en-a.mp3'
+      },
+
+      stages: [
+        // L1：聽音尋寶（EN-LIS-1 + EN-LIS-2，重點覆核 WS4 待重溫詞彙）
+        {
+          dotLabel: 'L1',
+          type: 'listen_pick',
+          dim: 'LIS',
+          questions: [
+            {
+              dim: 'LIS',
+              skill_id: 'EN-LIS-1',
+              level: 'L1',
+              promptZh: '第 1 關聽音尋寶！留心聽一聽，揀出啱嘅季節圖卡！',
+              audio: 'it_is_spring',
+              centerEmoji: '👂',
+              centerLabel: '🔊 再聽一次',
+              answer: 'spring',
+              revealText: 'It is spring.',
+              praiseZh: '答啱咗，真係好叻女呀！',
+              hintZh: '再留心聽一次，搵出啱嘅季節圖卡啦！',
+              options: [
+                { value: 'spring', emoji: '🌸' },
+                { value: 'summer', emoji: '☀️' },
+                { value: 'autumn', emoji: '🍁' },
+                { value: 'winter', emoji: '❄️' }
+              ]
+            },
+            {
+              dim: 'LIS',
+              skill_id: 'EN-LIS-1',
+              level: 'L1',
+              promptZh: '繼續聽音尋寶！今次係邊一個季節呢？',
+              audio: 'it_is_autumn',
+              centerEmoji: '👂',
+              centerLabel: '🔊 再聽一次',
+              answer: 'autumn',
+              revealText: 'It is autumn.',
+              praiseZh: '好醒目呀，一聽就搵到！',
+              hintZh: '再聽多次，望真啲四季圖卡！',
+              options: [
+                { value: 'winter', emoji: '❄️' },
+                { value: 'autumn', emoji: '🍁' },
+                { value: 'spring', emoji: '🌸' },
+                { value: 'summer', emoji: '☀️' }
+              ]
+            },
+            {
+              dim: 'LIS',
+              skill_id: 'EN-LIS-2',
+              level: 'L2',
+              promptZh: '留心聽下天氣點樣，揀出最啱嘅天氣圖卡！',
+              audio: 'it_is_warm',
+              centerEmoji: '🌡️',
+              centerLabel: '🔊 再聽一次',
+              answer: 'warm',
+              revealText: 'It is warm.',
+              praiseZh: '太叻喇！天氣感覺分得好清楚！',
+              hintZh: '再聽一次句英文，揀出對應嘅天氣感覺！',
+              options: [
+                { value: 'hot', emoji: '🔥☀️' },
+                { value: 'warm', emoji: '🌷🌤️' },
+                { value: 'cool', emoji: '🍃💨' },
+                { value: 'cold', emoji: '⛄❄️' }
+              ]
+            },
+            {
+              dim: 'LIS',
+              skill_id: 'EN-LIS-2',
+              level: 'L2',
+              promptZh: '最後一題聽音尋寶！聽下係邊一件衣物配件？',
+              audio: 'mittens',
+              centerEmoji: '🎧',
+              centerLabel: '🔊 再聽一次',
+              answer: 'mittens',
+              revealText: 'mittens',
+              praiseZh: '答啱咗！聽音辨字零失誤！',
+              hintZh: '再聽清楚個單字，試吓揀另一件衣物！',
+              options: [
+                { value: 'scarf', emoji: '🧣' },
+                { value: 'shorts', emoji: '🩳' },
+                { value: 'mittens', emoji: '🧤' },
+                { value: 'sunglasses', emoji: '🕶️' }
+              ]
+            }
+          ]
+        },
+
+        // L2：純英文字形速閃（EN-VOC-2，無圖盲測，每題 4 選項首字母 100% 互異防干擾）
+        {
+          dotLabel: 'L2',
+          type: 'listen_pick',
+          dim: 'VOC',
+          skill_id: 'EN-VOC-2',
+          level: 'L2',
+          questions: [
+            {
+              dim: 'VOC',
+              skill_id: 'EN-VOC-2',
+              level: 'L2',
+              promptZh: '第 2 關純字形大挑戰！今次冇圖畫，聽聲音搵出啱嘅英文字！',
+              audio: 'spring',
+              centerEmoji: '🔤',
+              centerLabel: '🔊 聽單字',
+              answer: 'spring',
+              revealText: 'spring',
+              praiseZh: '嘩！無圖都認得咁準，超級叻！',
+              hintZh: '望真啲第一個字母，再聽一次個發音！',
+              // 首字母檢查：s / a / w / c（全部不同，避開 summer）
+              options: [
+                { value: 'autumn', label: 'autumn' },
+                { value: 'spring', label: 'spring' },
+                { value: 'winter', label: 'winter' },
+                { value: 'cold', label: 'cold' }
+              ]
+            },
+            {
+              dim: 'VOC',
+              skill_id: 'EN-VOC-2',
+              level: 'L2',
+              promptZh: '繼續純字形挑戰！邊一個字係你聽到嘅發音呢？',
+              audio: 'autumn',
+              centerEmoji: '🔤',
+              centerLabel: '🔊 聽單字',
+              answer: 'autumn',
+              revealText: 'autumn',
+              praiseZh: '好犀利呀！一眼就認到！',
+              hintZh: '再聽一次發音，睇清楚開頭個字母！',
+              // 首字母檢查：w / s / a / h（全部不同）
+              options: [
+                { value: 'winter', label: 'winter' },
+                { value: 'summer', label: 'summer' },
+                { value: 'autumn', label: 'autumn' },
+                { value: 'hot', label: 'hot' }
+              ]
+            },
+            {
+              dim: 'VOC',
+              skill_id: 'EN-VOC-2',
+              level: 'L2',
+              promptZh: '再嚟一題純字形速閃！留心聽清楚！',
+              audio: 'winter',
+              centerEmoji: '🔤',
+              centerLabel: '🔊 聽單字',
+              answer: 'winter',
+              revealText: 'winter',
+              praiseZh: '答啱咗！認字越嚟越穩喇！',
+              hintZh: '望真啲字母形狀，再聽多次個單字！',
+              // 首字母檢查：s / w / a / c（全部不同，避開 warm）
+              options: [
+                { value: 'spring', label: 'spring' },
+                { value: 'winter', label: 'winter' },
+                { value: 'autumn', label: 'autumn' },
+                { value: 'cool', label: 'cool' }
+              ]
+            },
+            {
+              dim: 'VOC',
+              skill_id: 'EN-VOC-2',
+              level: 'L2',
+              promptZh: '最後一題純字形挑戰！聽一聽係邊一個英文字？',
+              audio: 'warm',
+              centerEmoji: '🔤',
+              centerLabel: '🔊 聽單字',
+              answer: 'warm',
+              revealText: 'warm',
+              praiseZh: '太棒喇！純字形大挑戰全數過關！',
+              hintZh: '再留心聽一次發音，睇真啲四個英文字！',
+              // 首字母檢查：h / c / s / w（全部不同，避開 winter）
+              options: [
+                { value: 'hot', label: 'hot' },
+                { value: 'cool', label: 'cool' },
+                { value: 'spring', label: 'spring' },
+                { value: 'warm', label: 'warm' }
+              ]
+            }
+          ]
+        },
+
+        // L3：Tickles 季節是非題（EN-QNA-1，含搞鬼陷阱題）
+        {
+          dotLabel: 'L3',
+          type: 'yes_no',
+          dim: 'QNA',
+          skill_id: 'EN-QNA-1',
+          level: 'L1',
+          questions: [
+            {
+              dim: 'QNA',
+              skill_id: 'EN-QNA-1',
+              level: 'L1',
+              promptZh: '第 3 關 Tickles 是非題！望下幅圖，聽下 Tickles 講得啱唔啱？',
+              sceneEmoji: '❄️⛄',
+              audio: 'it_is_winter',
+              answer: 'yes',
+              answerAudio: 'yes_it_is',
+              errorTag: 'QNA-winter',
+              praiseZh: '答啱咗！好醒目呀！',
+              hintZh: '望真啲幅圖係乜嘢天氣，再聽一次 Tickles 講乜！'
+            },
+            {
+              dim: 'QNA',
+              skill_id: 'EN-QNA-1',
+              level: 'L1',
+              promptZh: '小心呀，Tickles 可能搞鬼講錯！聽真啲係 Yes 定 No？',
+              sceneEmoji: '☀️🏖️',
+              audio: 'it_is_autumn',
+              answer: 'no',
+              answerAudio: 'no_it_is_not',
+              errorTag: 'QNA-summer-trap',
+              praiseZh: '哈哈！呃你唔到，即刻識答 No！',
+              hintZh: '幅圖咁大個太陽喺沙灘，Tickles 講得啱唔啱呢？'
+            },
+            {
+              dim: 'QNA',
+              skill_id: 'EN-QNA-1',
+              level: 'L1',
+              promptZh: '最後一題是非題！望下幅圖，Tickles 講得啱唔啱呢？',
+              sceneEmoji: '🍁🍂',
+              audio: 'it_is_autumn',
+              answer: 'yes',
+              answerAudio: 'yes_it_is',
+              errorTag: 'QNA-autumn',
+              praiseZh: '全中！Tickles 都要拍手讚你！',
+              hintZh: '望下飄落嚟嘅黃葉，再聽一次 Tickles 句話！'
+            }
+          ]
+        },
+
+        // L4A：Phonics /s/ 溫故知新捉迷藏（EN-PHO-2）
+        {
+          dotLabel: '4A',
+          type: 'phonics_hide',
+          dim: 'PHO',
+          skill_id: 'EN-PHO-2',
+          level: 'L1',
+          introZh: '第 4 關 Phonics 溫故知新（上）！聽下呢個首音，捉出全部同佢一樣開頭發音嘅好朋友！',
+          soundAudio: 's_sound',
+          soundLabel: '🔊 聽 /s/ 首音',
+          cards: [
+            { word: 'sun', emoji: '☀️', audio: 'sun', isTarget: true },
+            { word: 'fish', emoji: '🐟', audio: 'fish', isTarget: false, hintZh: 'fish 唔係呢個首音開頭喎，試吓隔離嗰張！' },
+            { word: 'sea', emoji: '🌊', audio: 'sea', isTarget: true },
+            { word: 'sister', emoji: '👧', audio: 'sister', isTarget: true }
+          ]
+        },
+
+        // L4B：Phonics /p/ 溫故知新捉迷藏（EN-PHO-2）
+        {
+          dotLabel: '4B',
+          type: 'phonics_hide',
+          dim: 'PHO',
+          skill_id: 'EN-PHO-2',
+          level: 'L1',
+          introZh: '第 4 關 Phonics 溫故知新（下）！今次換另一個首音，捉出全部同佢一樣開頭發音嘅好朋友！',
+          soundAudio: 'p_sound',
+          soundLabel: '🔊 聽 /p/ 首音',
+          cards: [
+            { word: 'pear', emoji: '🍐', audio: 'pear', isTarget: true },
+            { word: 'pumpkin', emoji: '🎃', audio: 'pumpkin', isTarget: true },
+            { word: 'meat', emoji: '🍖', audio: 'meat', isTarget: false, hintZh: 'meat 唔係呢個首音開頭喎，再試下其他圖卡！' },
+            { word: 'potato', emoji: '🥔', audio: 'potato', isTarget: true }
+          ]
+        },
+
+        // L5A：BONUS 超前拼寫（hot）＋ 微笑開口打卡 1（It is spring.）
+        {
+          dotLabel: '5A',
+          type: 'spell_speak',
+          introZh: '第 5 關超前拼寫彩蛋（一）！聽下 3 字母短單字，按次序揀出字母積木，再微笑開口讀句子！',
+          word: 'hot',
+          wordAudio: 'hot',
+          emoji: '☀️',
+          sentenceText: 'It is spring.',
+          sentenceAudio: 'it_is_spring'
+        },
+
+        // L5B：BONUS 超前拼寫（hat）＋ 微笑開口打卡 2（It is warm.）
+        {
+          dotLabel: '5B',
+          type: 'spell_speak',
+          introZh: '壓軸拼寫彩蛋（二）！拼埋最後一個 3 字母短單字，再微笑開口讀出壓軸句子就大功告成！',
+          word: 'hat',
+          wordAudio: 'hat',
+          emoji: '🧢',
+          sentenceText: 'It is warm.',
+          sentenceAudio: 'it_is_warm'
+        }
+      ]
+    });
+  </script>
+</body>
+</html>
