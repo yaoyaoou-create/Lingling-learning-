@@ -1,6 +1,6 @@
 # **🇬🇧 玲玲K2\_英文學習總庫 (英文老師 & 英文測試題專屬雲端記憶庫)**
 
-> 📅 最後更新：2026-12-17｜📌 定位：英文三駕馬車（`lingling-en-class` 課堂 ＋ `lingling-en-worksheet` 工作紙 ＋ `lingling-en-quiz` 測驗）共用**單一真相來源（Single Source of Truth）**。
+> 📅 最後更新：2026-12-18｜📌 定位：英文三駕馬車（`lingling-en-class` 課堂 ＋ `lingling-en-worksheet` 工作紙 ＋ `lingling-en-quiz` 測驗）共用**單一真相來源（Single Source of Truth）**。
 > 📦 搬遷註記：本檔案於 2026-12-15 由原 Google Doc《玲玲K2_英文學習總庫》**100% 無損搬遷**（保留全部 328 行歷史進度、課本目錄、語音總表與 11 項微技能標準），並追加 Unit 5 Day 8 最新紀錄；嚴禁刪減或覆蓋任何歷史紀錄。
 
 
@@ -14,6 +14,7 @@
     * **當前主攻單元 — Unit 9《Time to eat》(P.37–40)**：已完成 Day 1（`en-unit9-day1.html`）與 Day 2（`en-unit9-day2.html`）；Day 3–6 為 📖 實體故事讀本《An Ice Cream Birthday》零屏幕 4 日親子共讀（零評估）；因應補收課本 P.43 Show-and-Tell 與 P.44 Phonics p，網頁微課堂擴充為 5 日排程：新 Day 3（覆蓋 `en-unit9-day3.html`）為 P.44 Phonics p 沉浸專場（pear, pumpkin, potato，✅ 已完成）、新 Day 4（`en-unit9-day4.html`）為 P.43 Show-and-Tell with Tickles 口語演說課（✅ 已完成）、新 Day 5（`en-unit9-day5.html`）為 Unit 9 餐廳點餐與全單元總複習（✅ 已完成，Unit 9 五日微課堂圓滿畢業）；並已通過 `en-unit9-test1.html` 及 `en-unit9-test2.html`（核心五維 100% 滿分圓滿畢業），準備開啟新單元 Unit 10《Healthy food》(P.41–44)。  
     * **Unit 10《Healthy food》(P.41–44)**：3 日微課堂 Day 1–3 均已圓滿畢業，並已於 2026-12-03 通過 `en-unit10-test1.html` 闖關（核心五維正確率 89%，聽辨認字問答與 Phonics 零失誤），待媽媽決定開啟 Unit 10 Test 2 或進入新單元（Unit 5/6）。  
     * **新開啟單元 — Unit 5《The four seasons》(P.21–24)**：已完成 Day 1（2026-12-04 首通、12-06 重溫滿分）、Day 2（2026-12-05 滿分），已出碼 Day 3（2026-12-06 四季溫度大配對，暫未見完成戰報）；並已完成 Day 4 夏天實景課（`en-unit5-day4.html`，12-08 首通、12-09 重溫）、Day 5 冬天實景課（`en-unit5-day5.html`，12-09 100 分）、Unit 5 Test 1 冬夏衣物大分類（`en-unit5-test1.html`，12-10 核心 12/12 全對 100% 通關）、Day 6 春季實景課（`en-unit5-day6.html`，12-11 100 分）及 Day 7 秋季實景課（`en-unit5-day7.html`，12-12 100 分，夏／冬／春／秋四季實景微課堂全套完成）；已通過 Unit 5 Test 2 春秋四頁立體電子互動工作紙（`en-unit5-test2.html`，12-12 & 12-13 均 100% 滿分）、工作紙 2（`en-unit5-ws2.html`，12-13 實玩 94%）、工作紙 3（`en-unit5-ws3.html`，12-14 實玩 93%）、工作紙 4（`en-unit5-ws4.html`，12-15 實玩 82%，聽力與口語全滿分、純字形認讀小卡關）、Day 8《Four Seasons in the Park》故事劇場課（`en-unit5-day8.html`，12-15 晚 100% 滿分通關）及無圖標準盲測 Unit 5 Test 3（`en-unit5-test3.html`，12-16 晚間實戰核心 12/15 80%、總正確率 82%）。尚待安排 Phonics c 專場及重溫 `warm`、`mittens`。  
+    * **新開啟單元 — Unit 6《Let's have fun》(P.25–28)**：已完成 Day 1《Tickles 嘅冬日 C 派對》（`en-unit6-day1.html`，2026-12-17 晚間 100% 滿分通關，核心五維 7/7 全對、均時 6.9s，Phonics `c` 與微笑口語打卡全「自己讀到」）；待接續 Day 2（P.25 四季溫度活動轉盤）或安排 Unit 5 易混詞彙鞏固。  
 * **動態調適紀錄（弱點單字與重點加強名單）**：  
     * **Unit 4 動作單字弱點**：`draw` (畫畫) — 容易忘記，必須在 Unit 4 Day 4 開頭熱身及 Unit 4 Test 1 中重點抽查。  
     * **Unit 8 寵物拼寫特訓**：`rabbit`, `hamster`（已通過 Unit 8 Test 2，拼寫期間在字母 t 的順序位置曾誤按，日後可持續鞏固長單字拼寫順序；同單元複習字 `cat`, `dog` 已完全掌握）。  
@@ -26,6 +27,7 @@
     * **Unit 5 Test 1 表現反映（2026-12-10）**：冬夏衣物大分類核心聽辨認字 12/12 全對（總正確率 100%，單題均時 40.6s），口語打卡 It is winter. / It is summer. 均為「自己讀到」，零錯題通關，已穩固區分 Summer 與 Winter 概念。  
     * **Unit 5 WS2–WS4 與 Day 8 表現反映（2026-12-13 ~ 2026-12-15）**：四季聽辨（`EN-LIS-1/2`）與口語表達（`EN-SPK-1/2`）全面達標（WS4 聽力 8/8、口語 4/4 全滿分；Day 8 聽聲搵四季 4/4、自己演到大樹 100% 通關）；惟純英文字形認讀（`EN-VOC-2`）於 WS4 記憶翻牌為 5/8（62.5%，均時 81.3s），需於後續測驗／複習重點鞏固 **`spring / autumn / winter`** 純字形認讀，以及 **`warm`**（溫度計）與 **`mittens`**（冬衣詞彙）。  
     * **Unit 5 Test 3 無圖盲測表現反映（2026-12-16）**：晚間實戰核心五維表現 `12/15`（核心正確率 80%，連 BONUS 總正確率 82%，均時 12.3s）：`EN-LIS-1`（2/2）、`EN-QNA-1`（3/3）、`EN-PHO-2`（2/2）及口語打卡 `EN-SPK-2`（2/2 均「自己讀到」）全部滿分！BONUS 超前拼寫 `EN-SPE-1`（`hot`、`hat`）2/2 一次拼啱（加分項不亮紅燈）。惟跨單元／易混盲聽 `EN-LIS-2`（0/2）與純字形認讀 `EN-VOC-2`（3/4）仍有少許失手，待重點鞏固 **`warm`**（與 `cool/cold/hot` 辨析）及 **`mittens`**（冬衣詞彙）。  
+    * **Unit 6 Day 1 表現反映（2026-12-17）**：Phonics `/k/`（`c` sound：`cold/coat/cake` vs `moon` 圈選）`EN-PHO-1` 1/1 一次答啱（6s）；P.27 `Talk with Tickles!` 4 個神秘禮物盒對答（含 `spring / It is warm.` 溫故）`EN-QNA-2` 4/4 全滿分（均時 8s）；口語打卡 `EN-SPK-1`（Phonics `c`）與 `EN-SPK-2`（`Speak with a smile`）均為 1/1「自己讀到」，總正確率 100%、無錯題。  
 * **最新課後暗號回報紀錄**：  
     * `[2026-11-14 更新]` 媽媽確認 Unit 4 Day 1–3 已授畢，準備進入 Day 4；記錄 `draw` 為易忘詞彙。  
     * `[2026-11-18 更新]` 媽媽回報 Unit 4 Test 2 (`en-unit4-test2.html`) 已完成！重點考核聽句選圖及拼寫 jump/run 順利通過 (期間曾試錯：L3 Q1 歲數誤判、L5 Q2 拼字錯按)。  
@@ -61,6 +63,7 @@
     * `[2026-12-12 補錄戰報]` 【英文AI課堂｜Unit 5 Day 7 完成戰報】秋季 Autumn & Clothes 實景微課堂（`en-unit5-day7.html`）**100% 滿分通關**（均時 4.7s，總用時 252s）！`EN-LIS-1` 2/2、`EN-VOC-1` 4/4（秋裝換裝 4/4 件：orange sweater / long pants and sneakers / colorful kite / yellow leaf），無錯題！
     * `[2026-12-16 戰報更新]` 【英文闖關測驗回報】[測驗] Unit 5 Test 3：四季無圖把關與 Phonics 溫故知新（`en-unit5-test3.html`）早段兩次試測（07:33 核心 8/10、連 BONUS 83%，均時 9.7s，待重溫 `winter`、`QNA-autumn`；07:35 12/12 100%，均時 4.2s）；20:01 晚間實戰核心五維 **12/15（80%，連 BONUS 總正確率 82%，均時 12.3s）** — `EN-LIS-1` 2/2、`EN-QNA-1` 3/3、`EN-PHO-2` 2/2 全滿分，口語打卡 `It is spring.` / `It is warm.` 2/2「自己讀到」（`EN-SPK-2` 2/2）；`EN-VOC-2` 3/4、`EN-LIS-2` 0/2（待重溫 `warm`、`mittens`）；✨ 超前拼寫探索筆記（加分項不亮紅燈）：`hot`（一次拼啱）、`hat`（一次拼啱）（`EN-SPE-1` 2/2）。
     * `[2026-12-17 上線同步]` 【英文AI課堂上線同步｜Unit 6 Day 1】`en-unit6-day1.html`（PR #49 已合併；新建 `en-unit6.html` 並於 `index.html` `#sec-en-class` 解鎖 Unit 6 入口）— 《Tickles 嘅冬日 C 派對》（P.28 Phonics `c` ＋ P.27 `Talk with Tickles!` 三合一 4 幕閉環：1. 積雪字母 `c`＋`cold/coat`；2. 3 拍節奏鼓＋`cake` vs `moon` 課本圈選；3. 微笑魔法變臉 `Speak with a smile.`＋4 個神秘禮物盒由玲玲話事講 `Yes, I do! / No, I don't.`［含 `spring` 溫故 `It is warm.`］；4. 雙事實口語打卡自動上報）。新增 8 張透明底繪本插畫（`image/u6d1-*.png`）與 9 個音檔（含 Google Drive 課本原聲擷取之 `en-c-sound.mp3` 及 8 段 Sonia `-10%`／媽媽上傳原聲）。
+    * `[2026-12-17 戰報更新]` 【英文AI課堂｜Unit 6 Day 1 完成戰報】Tickles 嘅冬日 C 派對（`en-unit6-day1.html`，19:38 實戰）**100% 滿分通關**（核心五維 7/7，單題均時 6.9s，總用時 202s）！P.28 Phonics `c`（`cold/coat/cake` vs `moon` 圈選）`EN-PHO-1` 1/1 一次答啱（6s）；P.27 `Talk with Tickles!` 微笑變臉＋4 個神秘禮物盒對答互動 `EN-QNA-2` 4/4 全滿分（均時 8s）；開口打卡：`EN-SPK-1`（Phonics `c`）1/1「自己讀到」、`EN-SPK-2`（`Speak with a smile`）1/1「自己笑住講到」，零錯題！
 
 ## **二、 K2 英文課本全書總目錄 (Contents: Modules & Units 1–10)**
 
@@ -85,7 +88,7 @@ Phonics: **m** (`mouth, meat, milk`) | ✅ 已授 (D1–D5 完成) | `en-unit4-t
 Phonics: **c** | 🔥 進行中（D1–D2、D4–D8 故事課、Test 1–3 及 WS2–4 均已完成，D3 已上線待玩，尚待 Phonics c 與重溫 `warm / mittens`） | `en-unit5-test1~2.html / en-unit5-ws2~4.html / en-unit5-test3.html` |
 | **Seasons** | **Unit 6: Let's have fun** (p.25–28) | `cold`, `cool`, `hot`, `warm`
 句型：`It is cool.` | Oracy: Speak with a smile.
-Phonics: **c** | 🔥 進行中（Day 1 Phonics c & Talk with Tickles 已上線，待接 Day 2 P.25 四季轉盤） | `en-unit6-test1.html` |
+Phonics: **c** | 🔥 進行中（Day 1 Phonics c & Talk with Tickles 已於 2026-12-17 100% 滿分通關，待接 Day 2 P.25 四季轉盤） | `en-unit6-test1.html` |
 | **Family / Animals** | **Unit 7: Happy family** (p.29–32) | `father`, `mother`, `brother`, `sister`
 句型：`This is my mother.` | Oracy: Nod or shake your head to say YES or NO.
 Phonics: **s** | ✅ 已授 | `en-unit7-test1.html` (及 `en-unit8-test1.html`) |
