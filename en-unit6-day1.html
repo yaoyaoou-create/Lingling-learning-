@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Unit 6 Day 1: Phonics c &amp; Talk with Tickles!</title>
+  <link rel="stylesheet" href="theme.css?v=3" />
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "PingFang HK", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #E0F2FE 0%, #EFF6FF 55%, #FFFBEB 100%);
+      color: #1E293B;
+    }
+
+    /* Snowflakes ambient layer */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .flake {
+      position: absolute;
+      top: -24px;
+      color: rgba(147, 197, 253, 0.72);
+      font-size: 20px;
+      animation: snowfall linear infinite;
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Fullscreen app container */
+    .app-shell {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Top sky capsule nav bar */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(125, 211, 252, 0.55);
+    }
+
+    .top-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 2px solid #FFFFFF;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.14);
+      transition: transform 0.12s ease;
+    }
+    .top-btn:active { transform: translateY(2px); }
+    .btn-back { background: #FDA4AF; color: #881337; }
+    .btn-replay { background: #BAE6FD; color: #0C4A6E; }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      background: #E2E8F0;
+      color: #64748B;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 rgba(100, 116, 139, 0.25);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .step-dot.active {
+      background: #0284C7;
+      color: #FFFFFF;
+      transform: scale(1.08);
+      box-shadow: 0 4px 0 #0369A1;
+    }
+    .step-dot.done {
+      background: #10B981;
+      color: #FFFFFF;
+      box-shadow: 0 3px 0 #047857;
+    }
+
+    /* Main stage */
+    .stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .scene {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .scene.active { display: flex; }
+
+    .scene-head {
+      text-align: center;
+    }
+    .scene-pill {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #FDE68A;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .scene-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #0369A1;
+      line-height: 1.25;
+    }
+
+    /* Act 1: Snowy C + Cold / Coat */
+    .act1-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .big-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid #BAE6FD;
+      border-radius: 26px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 0 rgba(14, 165, 233, 0.16);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+    .big-card:active { transform: translateY(4px); }
+    .big-card.visited {
+      border-color: #34D399;
+      box-shadow: 0 8px 0 rgba(16, 185, 129, 0.2);
+    }
+    .big-card.speaking {
+      border-color: #F59E0B;
+      transform: scale(1.03);
+    }
+    .check-badge {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #10B981;
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .big-card.visited .check-badge { display: flex; }
+
+    .card-img {
+      width: 175px;
+      height: 175px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .word-tag {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #0F172A;
+      letter-spacing: 0.02em;
+    }
+    .word-tag .hl-c {
+      color: #15803D;
+      font-size: 1.95rem;
+    }
+    .mini-sub-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #7DD3FC;
+      background: #E0F2FE;
+      color: #0369A1;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .c-note {
+      font-size: 0.82rem;
+      color: #64748B;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    /* Act 2: Rhythm Drum + Listen Circle */
+    .act2-split {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .panel-box {
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid #BAE6FD;
+      border-radius: 26px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 0 rgba(14, 165, 233, 0.14);
+    }
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0369A1;
+      text-align: center;
+    }
+    .drum-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .drum-tab {
+      min-height: 42px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .drum-tab.active {
+      background: #0284C7;
+      border-color: #0284C7;
+      color: #FFFFFF;
+    }
+    .drum-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+    }
+    .drum-pad {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      border: 4px solid #F59E0B;
+      background: radial-gradient(circle at 35% 30%, #FEF3C7, #FDE68A);
+      color: #92400E;
+      font-size: 1.7rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 0 #D97706;
+      transition: transform 0.12s ease;
+    }
+    .drum-pad.word-pad {
+      width: 124px;
+      height: 124px;
+      border-color: #10B981;
+      background: radial-gradient(circle at 35% 30%, #D1FAE5, #A7F3D0);
+      color: #065F46;
+      box-shadow: 0 6px 0 #059669;
+      font-size: 1.35rem;
+    }
+    .drum-pad.hit {
+      transform: scale(1.12);
+      filter: brightness(1.06);
+    }
+    .drum-pad img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    /* Listen & Circle */
+    .circle-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .circle-option {
+      background: #F8FAFC;
+      border: 4px solid #CBD5E1;
+      border-radius: 22px;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease;
+    }
+    .circle-option:active { transform: scale(0.97); }
+    .circle-option img {
+      width: 138px;
+      height: 138px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .circle-option.correct {
+      background: #ECFDF5;
+      border-color: #10B981;
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.22);
+    }
+    .circle-option.wiggle {
+      animation: gentleWiggle 0.42s ease;
+      border-color: #F59E0B;
+    }
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .red-ring {
+      position: absolute;
+      inset: 8px;
+      border: 6px solid #EF4444;
+      border-radius: 50%;
+      pointer-events: none;
+      display: none;
+    }
+    .circle-option.correct .red-ring { display: block; }
+
+    /* Act 3: Talk with Tickles (Magic Smile + Mystery Gift Boxes) */
+    .act3-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      border: 4px solid #FDE68A;
+      border-radius: 28px;
+      padding: 16px 22px;
+      box-shadow: 0 10px 0 rgba(245, 158, 11, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .act3-stage-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .char-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+    .char-img {
+      width: 225px;
+      height: 225px;
+      object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+    .char-img.clickable {
+      cursor: pointer;
+      filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.55));
+      animation: pulseHint 1.4s ease-in-out infinite;
+    }
+    @keyframes pulseHint {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .speech-bubble {
+      background: #EFF6FF;
+      border: 3px solid #60A5FA;
+      border-radius: 20px;
+      padding: 10px 18px;
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #1E3A8A;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 4px 0 rgba(59, 130, 246, 0.2);
+    }
+    .speech-bubble.smile-bubble {
+      background: #FDF2F8;
+      border-color: #F472B6;
+      color: #9D174D;
+    }
+    .q-marks {
+      position: absolute;
+      top: -4px;
+      right: 18%;
+      font-size: 2.2rem;
+      font-weight: 900;
+      animation: floatUpDown 1s ease-in-out infinite;
+      display: none;
+    }
+    .q-marks.show { display: block; }
+    @keyframes floatUpDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .gift-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .gift-progress {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .gift-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: #64748B;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+    .gift-dot.active { background: #F59E0B; color: #FFFFFF; }
+    .gift-dot.done { background: #10B981; color: #FFFFFF; }
+
+    .gift-visual {
+      width: 215px;
+      height: 215px;
+      border-radius: 24px;
+      object-fit: contain;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .gift-visual.scene-photo {
+      object-fit: cover;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+    }
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* Primary 3D buttons */
+    .action-btn {
+      min-height: 54px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 3px solid #FFFFFF;
+      font-size: 1.14rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease;
+    }
+    .action-btn:active { transform: translateY(3px); }
+    .btn-blue {
+      background: linear-gradient(180deg, #38BDF8, #0284C7);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #0369A1;
+    }
+    .btn-green {
+      background: linear-gradient(180deg, #34D399, #059669);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #047857;
+    }
+    .btn-amber {
+      background: linear-gradient(180deg, #FBBF24, #D97706);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #B45309;
+    }
+    .btn-pink {
+      background: linear-gradient(180deg, #F472B6, #DB2777);
+      color: #FFFFFF;
+      box-shadow: 0 6px 0 #9D174D;
+    }
+    .btn-soft {
+      background: #F1F5F9;
+      color: #334155;
+      border-color: #CBD5E1;
+      box-shadow: 0 5px 0 #94A3B8;
+    }
+
+    /* Act 4: Dual Factual Speaking Check-in */
+    .spk-list {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .spk-card {
+      background: rgba(255, 255, 255, 0.95);
+      border: 4px solid #BAE6FD;
+      border-radius: 24px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 7px 0 rgba(14, 165, 233, 0.14);
+    }
+    .spk-card.checked {
+      border-color: #34D399;
+      background: #F0FDF4;
+    }
+    .spk-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .spk-thumb {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+    }
+    .spk-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Start & Finish Overlays */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .overlay.hidden { display: none; }
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: #FFFFFF;
+      border: 5px solid #7DD3FC;
+      border-radius: 32px;
+      padding: 26px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.25);
+    }
+    .modal-card h1 {
+      margin: 0;
+      font-size: 1.7rem;
+      color: #0369A1;
+    }
+    .modal-card p {
+      margin: 0;
+      font-size: 1.05rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    /* Fireworks burst */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+    }
+    .spark {
+      position: absolute;
+      font-size: 1.8rem;
+      animation: burst 0.95s ease-out forwards;
+    }
+    @keyframes burst {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.25); opacity: 0; }
+    }
+
+    @media (max-width: 760px) {
+      .act1-grid, .act2-split, .act3-stage-row {
+        grid-template-columns: 1fr;
+      }
+      .card-img, .char-img, .gift-visual {
+        width: 150px;
+        height: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <!-- Start Overlay (unlocks iPad Safari audio on first tap) -->
+  <div class="overlay" id="startOverlay">
+    <div class="modal-card">
+      <img src="image/u6d1-tickles-happy.png" alt="Tickles" style="width: 150px; height: 150px; object-fit: contain;" />
+      <h1>❄️ Tickles 嘅冬日 C 派對</h1>
+      <p>Unit 6 Day 1｜P.28 Phonics <strong>c</strong> ＋ P.27 <strong>Talk with Tickles!</strong><br />準備好同 Tickles 聽聲、拍鼓、笑住拆禮物盒未呀？</p>
+      <button type="button" class="action-btn btn-blue" id="startLessonBtn">✨ 開始上堂</button>
+    </div>
+  </div>
+
+  <!-- Finish Overlay -->
+  <div class="overlay hidden" id="finishOverlay">
+    <div class="modal-card">
+      <img src="image/u6d1-tickles-happy.png" alt="Tickles" style="width: 145px; height: 145px; object-fit: contain;" />
+      <h1>🎉 滿分通關！Great Job!</h1>
+      <p id="finishSummary">你完成晒 Phonics c 同 Talk with Tickles! 微笑大挑戰，戰報已自動上報！</p>
+      <div class="choice-row">
+        <button type="button" class="action-btn btn-amber" onclick="restartLesson()">🔄 再玩一次</button>
+        <button type="button" class="action-btn btn-green" onclick="goUnitHub()">🏠 返回 Unit 6 課堂</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Sky Capsule Nav -->
+    <header class="top-bar">
+      <button type="button" class="top-btn btn-back" onclick="goUnitHub()">🏠 Unit 6</button>
+      <div class="step-dots" role="navigation" aria-label="課堂進度">
+        <button type="button" class="step-dot active" data-step="1" onclick="goScene(1)">1</button>
+        <button type="button" class="step-dot" data-step="2" onclick="goScene(2)">2</button>
+        <button type="button" class="step-dot" data-step="3" onclick="goScene(3)">3</button>
+        <button type="button" class="step-dot" data-step="4" onclick="goScene(4)">4</button>
+      </div>
+      <button type="button" class="top-btn btn-replay" onclick="replayCurrentHint()">🔊 重播提示</button>
+    </header>
+
+    <main class="stage">
+      <!-- ==================== ACT 1: Snowy C ==================== -->
+      <section class="scene active" id="scene-1">
+        <div class="scene-head">
+          <span class="scene-pill">第 1 幕｜P.28 Phonics</span>
+          <h2 class="scene-title">❄️ Listen. Point. Say. — 積雪字母 c</h2>
+        </div>
+
+        <div class="act1-grid">
+          <!-- Snowy C Card -->
+          <div class="big-card" id="card-c" onclick="tapAct1('c')">
+            <span class="check-badge">✓</span>
+            <svg viewBox="0 0 180 180" width="175" height="175" aria-label="Snowy letter c">
+              <text x="90" y="132" text-anchor="middle" font-size="146" font-weight="900" fill="#2F6F4E" stroke="#5C4033" stroke-width="5" font-family="Arial Rounded MT Bold, system-ui, sans-serif">c</text>
+              <!-- Snow cap on top of c -->
+              <path d="M58 55 Q88 34 122 54 Q112 67 98 61 Q86 68 74 60 Q63 66 58 55 Z" fill="#FFFFFF" stroke="#93C5FD" stroke-width="3" />
+              <circle cx="38" cy="48" r="6" fill="#BAE6FD" />
+              <circle cx="144" cy="46" r="7" fill="#BAE6FD" />
+              <circle cx="140" cy="138" r="5" fill="#BAE6FD" />
+            </svg>
+            <div class="word-tag"><span class="hl-c">c</span></div>
+            <button type="button" class="mini-sub-btn" onclick="event.stopPropagation(); playWord('letterC', null)">🔤 Letter C</button>
+            <div class="c-note" id="cSoundNote">點一點聽 /k/ 音</div>
+          </div>
+
+          <!-- Cold Card -->
+          <div class="big-card" id="card-cold" onclick="tapAct1('cold')">
+            <span class="check-badge">✓</span>
+            <img class="card-img" src="image/u5ws3-feel-cold.png" alt="cold" />
+            <div class="word-tag"><span class="hl-c">c</span>old</div>
+            <div class="c-note">點一點聽發音</div>
+          </div>
+
+          <!-- Coat Card -->
+          <div class="big-card" id="card-coat" onclick="tapAct1('coat')">
+            <span class="check-badge">✓</span>
+            <img class="card-img" src="image/u6d1-coat.png" alt="coat" />
+            <div class="word-tag"><span class="hl-c">c</span>oat</div>
+            <div class="c-note">點一點聽發音</div>
+          </div>
+        </div>
+
+        <button type="button" class="action-btn btn-blue" id="act1NextBtn" onclick="goScene(2)">下一幕：3 拍節奏鼓 ▶</button>
+      </section>
+
+      <!-- ==================== ACT 2: Rhythm Drum + Listen Circle ==================== -->
+      <section class="scene" id="scene-2">
+        <div class="scene-head">
+          <span class="scene-pill">第 2 幕｜P.28 Listen. Circle.</span>
+          <h2 class="scene-title">🥁 3 拍節奏鼓 ＋ 圈出 c 開頭字</h2>
+        </div>
+
+        <div class="act2-split">
+          <!-- Left: 3-beat Rhythm Drum -->
+          <div class="panel-box">
+            <div class="panel-title">🥁 3 拍節奏鼓（跟住拍一拍！）</div>
+            <div class="drum-tabs" id="drumTabs">
+              <button type="button" class="drum-tab active" data-word="cold" onclick="selectDrumWord('cold')">cold</button>
+              <button type="button" class="drum-tab" data-word="coat" onclick="selectDrumWord('coat')">coat</button>
+              <button type="button" class="drum-tab" data-word="cake" onclick="selectDrumWord('cake')">cake</button>
+              <button type="button" class="drum-tab" data-word="cat" onclick="selectDrumWord('cat')">cat</button>
+            </div>
+            <div class="drum-row">
+              <button type="button" class="drum-pad" id="drum-0" onclick="hitDrum(0)">c</button>
+              <button type="button" class="drum-pad" id="drum-1" onclick="hitDrum(1)">c</button>
+              <button type="button" class="drum-pad word-pad" id="drum-2" onclick="hitDrum(2)">
+                <img id="drumWordImg" src="image/u5ws3-feel-cold.png" alt="cold" />
+                <span id="drumWordText">cold</span>
+              </button>
+            </div>
+            <button type="button" class="action-btn btn-amber" onclick="playDrumAuto()">🥁 自動打 3 拍！</button>
+          </div>
+
+          <!-- Right: Listen. Circle. (cake vs moon) -->
+          <div class="panel-box">
+            <div class="panel-title">⭕ Which word starts with the <strong>c</strong> sound?</div>
+            <div class="circle-grid">
+              <div class="circle-option" id="opt-cake" onclick="chooseCircle('cake')">
+                <div class="red-ring"></div>
+                <img src="image/u6d1-cake.png" alt="cake" />
+                <button type="button" class="mini-sub-btn" onclick="event.stopPropagation(); playWord('cake', null)">🔊 聽一聽</button>
+              </div>
+              <div class="circle-option" id="opt-moon" onclick="chooseCircle('moon')">
+                <div class="red-ring"></div>
+                <img src="image/u6d1-moon.png" alt="moon" />
+                <button type="button" class="mini-sub-btn" onclick="event.stopPropagation(); playWord('moon', null)">🔊 聽一聽</button>
+              </div>
+            </div>
+            <div class="c-note" id="circleFeedback" style="font-size: 0.96rem; font-weight: 800; color: #0369A1;">點一下係 c 開頭嘅圖畫圈起佢！</div>
+          </div>
+        </div>
+
+        <button type="button" class="action-btn btn-blue" onclick="goScene(3)">下一幕：Talk with Tickles! ▶</button>
+      </section>
+
+      <!-- ==================== ACT 3: Talk with Tickles! (3-in-1) ==================== -->
+      <section class="scene" id="scene-3">
+        <div class="scene-head">
+          <span class="scene-pill">第 3 幕｜P.27 Talk with Tickles!</span>
+          <h2 class="scene-title" id="act3Heading">🪄 微笑魔法變臉 ＋ 神秘禮物盒</h2>
+        </div>
+
+        <!-- Part A: Magic Smile Transformation -->
+        <div class="act3-card" id="act3PartA">
+          <div class="act3-stage-row">
+            <div class="char-box">
+              <div class="q-marks" id="ticklesQMarks">❓❓</div>
+              <img id="act3TicklesImg" class="char-img" src="image/u6d1-tickles-confused.png" alt="Tickles" />
+              <button type="button" class="speech-bubble" onclick="playWord('doWinter', null)">🔊 Do you like winter?</button>
+            </div>
+            <div class="char-box">
+              <img id="act3GirlImg" class="char-img" src="image/u6d1-girl-blank.png" alt="Girl" onclick="triggerMagicSmile()" />
+              <button type="button" class="speech-bubble" id="girlBubble" onclick="playWord('yesIDo', null)">🔊 Yes, I do.</button>
+            </div>
+          </div>
+          <div class="choice-row" id="partAControls">
+            <button type="button" class="action-btn btn-blue" id="playStoryBtn" onclick="playPartAStory()">▶ 聽 P.27 小劇場</button>
+            <button type="button" class="action-btn btn-pink" id="magicSmileBtn" style="display:none;" onclick="triggerMagicSmile()">✨ 施展微笑魔法！</button>
+            <button type="button" class="action-btn btn-green" id="goGiftBtn" style="display:none;" onclick="enterGiftBoxes()">🎁 去拆 Tickles 神秘禮物盒 ▶</button>
+          </div>
+          <div class="c-note" id="partANote" style="font-size: 0.98rem; font-weight: 800; color: #92400E;">先撳「▶ 聽 P.27 小劇場」，睇下 Tickles 點解一頭霧水！</div>
+        </div>
+
+        <!-- Part B: Mystery Gift Boxes (Real Choice + Speak with a Smile) -->
+        <div class="act3-card" id="act3PartB" style="display:none;">
+          <div class="gift-progress" id="giftProgress">
+            <span class="gift-dot active" data-g="0">1</span>
+            <span class="gift-dot" data-g="1">2</span>
+            <span class="gift-dot" data-g="2">3</span>
+            <span class="gift-dot" data-g="3">4</span>
+          </div>
+
+          <div class="act3-stage-row">
+            <div class="char-box">
+              <img id="giftTicklesImg" class="char-img" src="image/u6d1-tickles-confused.png" alt="Tickles" />
+              <button type="button" class="speech-bubble" id="giftQuestionBtn" onclick="replayGiftQuestion()">🎁 點右邊禮物盒拆開！</button>
+            </div>
+            <div class="gift-stage">
+              <img id="giftVisual" class="gift-visual" src="image/u6d1-giftbox.png" alt="Mystery Gift Box" onclick="openCurrentGift()" />
+              <button type="button" class="mini-sub-btn" id="warmBonusBtn" style="display:none;" onclick="playWord('itIsWarm', null)">🌸 溫故一句：It is warm.</button>
+            </div>
+          </div>
+
+          <!-- Step 1: Open Gift -->
+          <div class="choice-row" id="giftOpenRow">
+            <button type="button" class="action-btn btn-amber" onclick="openCurrentGift()">🎁 拆開神秘禮物盒！</button>
+          </div>
+
+          <!-- Step 2: Real Choice Yes / No -->
+          <div class="choice-row" id="giftChoiceRow" style="display:none;">
+            <button type="button" class="action-btn btn-pink" onclick="pickGiftChoice(true)">😊 Yes, I do!</button>
+            <button type="button" class="action-btn btn-soft" onclick="pickGiftChoice(false)">🙅 No, I don't.</button>
+          </div>
+
+          <!-- Step 3: Speak with a Smile manual button (zero auto-jump) -->
+          <div class="choice-row" id="giftSpeakRow" style="display:none;">
+            <button type="button" class="mini-sub-btn" onclick="playWord('yesIDo', null)">🔊 偷聽：Yes, I do!</button>
+            <button type="button" class="action-btn btn-green" onclick="finishGiftSpeak()">🌟 我笑住講完啦 ▶</button>
+          </div>
+
+          <!-- Step 4: Next Gift -->
+          <div class="choice-row" id="giftNextRow" style="display:none;">
+            <button type="button" class="action-btn btn-blue" id="nextGiftBtn" onclick="nextGift()">下一個禮物盒 ▶</button>
+          </div>
+
+          <div class="c-note" id="giftNote" style="font-size: 0.96rem; font-weight: 800; color: #0369A1;">由你話事：鍾意定唔鍾意都可以！</div>
+        </div>
+      </section>
+
+      <!-- ==================== ACT 4: Dual Factual Speaking Check-in ==================== -->
+      <section class="scene" id="scene-4">
+        <div class="scene-head">
+          <span class="scene-pill">第 4 幕｜微笑開口終極打卡</span>
+          <h2 class="scene-title">🌟 同媽媽一齊大聲講一次！</h2>
+        </div>
+
+        <div class="spk-list">
+          <div class="spk-card" id="spk-card-0">
+            <div class="spk-info">
+              <img class="spk-thumb" src="image/u6d1-coat.png" alt="coat" />
+              <div>
+                <div style="font-size: 1.2rem; font-weight: 900; color: #0369A1;">1. Phonics c：cold / coat / cake</div>
+                <button type="button" class="mini-sub-btn" style="margin-top:6px;" onclick="playPhonicsTrio()">🔊 聽示範讀一次</button>
+              </div>
+            </div>
+            <div class="spk-btns">
+              <button type="button" class="action-btn btn-green" onclick="recordSpeak(0, 'self', event)">🌟 自己讀到</button>
+              <button type="button" class="action-btn btn-amber" onclick="recordSpeak(0, 'guided', event)">🌱 跟住媽媽讀</button>
+            </div>
+          </div>
+
+          <div class="spk-card" id="spk-card-1">
+            <div class="spk-info">
+              <img class="spk-thumb" src="image/u6d1-girl-smile.png" alt="Speak with a smile" />
+              <div>
+                <div style="font-size: 1.2rem; font-weight: 900; color: #9D174D;">2. Speak with a smile：Yes, I do!</div>
+                <button type="button" class="mini-sub-btn" style="margin-top:6px;" onclick="playWord('yesIDo', null)">🔊 聽示範講一次</button>
+              </div>
+            </div>
+            <div class="spk-btns">
+              <button type="button" class="action-btn btn-pink" onclick="recordSpeak(1, 'self', event)">🌟 自己笑住講到</button>
+              <button type="button" class="action-btn btn-amber" onclick="recordSpeak(1, 'guided', event)">🌱 跟住媽媽講</button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="action-btn btn-blue" id="finishBtn" style="display:none;" onclick="completeLesson()">🎉 領取今日星星！</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Audio map (filename only; voice-engine.js?v=1 prepends 'audio/')
+      const audioMap = {
+        cSound: 'en-c-sound.mp3',
+        letterC: 'en-c.mp3',
+        cold: 'en-cold.mp3',
+        coat: 'en-coat.mp3',
+        cake: 'en-cake.mp3',
+        cat: 'en-cat.mp3',
+        moon: 'en-moon.mp3',
+        winter: 'en-winter.mp3',
+        spring: 'en-spring.mp3',
+        warm: 'en-warm.mp3',
+        itIsWarm: 'en-it-is-warm.mp3',
+        doWinter: 'en-do-you-like-winter.mp3',
+        doCake: 'en-do-you-like-cake.mp3',
+        doSpring: 'en-do-you-like-spring.mp3',
+        doCoat: 'en-do-you-like-this-coat.mp3',
+        yesIDo: 'en-yes-i-do.mp3',
+        noIDont: 'en-no-i-dont.mp3',
+        speakSmile: 'en-speak-with-a-smile.mp3'
+      };
+
+      const DRUM_DATA = {
+        cold: { img: 'image/u5ws3-feel-cold.png', key: 'cold' },
+        coat: { img: 'image/u6d1-coat.png', key: 'coat' },
+        cake: { img: 'image/u6d1-cake.png', key: 'cake' },
+        cat:  { img: 'image/u6d1-tickles-happy.png', key: 'cat' }
+      };
+
+      const GIFTS = [
+        { id: 'winter', img: 'image/u5d8-winter.jpg', isPhoto: true, qText: 'Do you like winter?', qKey: 'doWinter', bonusWarm: false },
+        { id: 'cake',   img: 'image/u6d1-cake.png',   isPhoto: false, qText: 'Do you like cake?', qKey: 'doCake', bonusWarm: false },
+        { id: 'spring', img: 'image/u5d8-spring.jpg', isPhoto: true, qText: 'Do you like spring?', qKey: 'doSpring', bonusWarm: true },
+        { id: 'coat',   img: 'image/u6d1-coat.png',   isPhoto: false, qText: 'Do you like this coat?', qKey: 'doCoat', bonusWarm: false }
+      ];
+
+      let currentScene = 1;
+      let startTime = Date.now();
+      let playSeqToken = 0;
+
+      // Progress & Telemetry state
+      const state = {
+        act1Visited: { c: false, cold: false, coat: false },
+        drumWord: 'cold',
+        drumPlayedCount: 0,
+        circleFirstTry: null,
+        circleSolved: false,
+        partASmiled: false,
+        giftIdx: 0,
+        giftOpened: false,
+        giftCompletedCount: 0,
+        giftLog: [],
+        spk: [null, null],
+        reportSent: false
+      };
+
+      // Build subtle falling snowflakes
+      (function initSnow() {
+        const layer = document.getElementById('snowLayer');
+        const chars = ['❄', '❅', '✻'];
+        for (let i = 0; i < 14; i++) {
+          const el = document.createElement('span');
+          el.className = 'flake';
+          el.textContent = chars[i % chars.length];
+          el.style.left = (i * 7 + 3) + '%';
+          el.style.fontSize = (14 + (i % 3) * 6) + 'px';
+          el.style.animationDuration = (8 + (i % 5) * 2.5) + 's';
+          el.style.animationDelay = -(i * 1.1) + 's';
+          layer.appendChild(el);
+        }
+      })();
+
+      function stopAllAudio() {
+        playSeqToken += 1;
+        if (window.LinglingVoice) {
+          window.LinglingVoice.stop();
+        }
+      }
+
+      // Play a single mapped audio safely (with graceful handling if en-c-sound.mp3 not yet uploaded)
+      function playWord(key, onDone) {
+        stopAllAudio();
+        const myToken = playSeqToken;
+        const file = audioMap[key];
+        if (!file || !window.LinglingVoice) {
+          if (onDone) onDone();
+          return;
+        }
+        let called = false;
+        function safeDone() {
+          if (called || myToken !== playSeqToken) return;
+          called = true;
+          if (onDone) onDone();
+        }
+        window.LinglingVoice.playMp3(file, safeDone);
+      }
+      window.playWord = playWord;
+
+      function playCSoundThen(onDone) {
+        stopAllAudio();
+        const myToken = playSeqToken;
+        const player = document.getElementById('lingling-en-player') || new Audio();
+        let finished = false;
+        function done(ok) {
+          if (finished || myToken !== playSeqToken) return;
+          finished = true;
+          if (!ok) {
+            const note = document.getElementById('cSoundNote');
+            if (note) note.textContent = '⏳ 待媽媽上傳 en-c-sound.mp3（可先點 Letter C）';
+          }
+          if (onDone) onDone(ok);
+        }
+        try {
+          if (window.LinglingVoice) {
+            window.LinglingVoice.playMp3(audioMap.cSound, function () {
+              done(true);
+            });
+          } else {
+            done(false);
+          }
+        } catch (e) {
+          done(false);
+        }
+      }
+
+      function burstFireworks(cx, cy) {
+        const layer = document.getElementById('fxLayer');
+        const icons = ['✨', '⭐', '❄️', '💖', '🎉'];
+        const x = typeof cx === 'number' ? cx : window.innerWidth / 2;
+        const y = typeof cy === 'number' ? cy : window.innerHeight / 2;
+        for (let i = 0; i < 14; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'spark';
+          sp.textContent = icons[i % icons.length];
+          const ang = (Math.PI * 2 * i) / 14;
+          const dist = 70 + Math.random() * 80;
+          sp.style.left = x + 'px';
+          sp.style.top = y + 'px';
+          sp.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+          sp.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+          layer.appendChild(sp);
+          setTimeout(function () { sp.remove(); }, 1000);
+        }
+      }
+
+      function updateDots() {
+        const dots = document.querySelectorAll('.step-dot');
+        dots.forEach(function (dot) {
+          const n = Number(dot.getAttribute('data-step'));
+          dot.classList.remove('active', 'done');
+          if (n === currentScene) dot.classList.add('active');
+          else if (n < currentScene) dot.classList.add('done');
+        });
+      }
+
+      function goScene(n) {
+        stopAllAudio();
+        currentScene = n;
+        document.querySelectorAll('.scene').forEach(function (sec) {
+          sec.classList.remove('active');
+        });
+        const target = document.getElementById('scene-' + n);
+        if (target) target.classList.add('active');
+        updateDots();
+      }
+      window.goScene = goScene;
+
+      document.getElementById('startLessonBtn').addEventListener('click', function () {
+        if (window.LinglingVoice) window.LinglingVoice.unlock();
+        startTime = Date.now();
+        document.getElementById('startOverlay').classList.add('hidden');
+        goScene(1);
+      });
+
+      window.goUnitHub = function () {
+        stopAllAudio();
+        window.location.href = 'en-unit6.html?v=1';
+      };
+
+      window.restartLesson = function () {
+        stopAllAudio();
+        document.getElementById('finishOverlay').classList.add('hidden');
+        state.act1Visited = { c: false, cold: false, coat: false };
+        state.circleFirstTry = null;
+        state.circleSolved = false;
+        state.partASmiled = false;
+        state.giftIdx = 0;
+        state.giftOpened = false;
+        state.giftCompletedCount = 0;
+        state.giftLog = [];
+        state.spk = [null, null];
+        state.reportSent = false;
+
+        ['card-c', 'card-cold', 'card-coat'].forEach(function (id) {
+          document.getElementById(id).classList.remove('visited', 'speaking');
+        });
+        document.getElementById('opt-cake').classList.remove('correct', 'wiggle');
+        document.getElementById('opt-moon').classList.remove('correct', 'wiggle');
+        document.getElementById('circleFeedback').textContent = '點一下係 c 開頭嘅圖畫圈起佢！';
+
+        // Reset Act 3
+        document.getElementById('act3PartA').style.display = 'flex';
+        document.getElementById('act3PartB').style.display = 'none';
+        document.getElementById('act3TicklesImg').src = 'image/u6d1-tickles-confused.png';
+        document.getElementById('act3GirlImg').src = 'image/u6d1-girl-blank.png';
+        document.getElementById('act3GirlImg').classList.remove('clickable');
+        document.getElementById('ticklesQMarks').classList.remove('show');
+        document.getElementById('girlBubble').classList.remove('smile-bubble');
+        document.getElementById('girlBubble').textContent = '🔊 Yes, I do.';
+        document.getElementById('magicSmileBtn').style.display = 'none';
+        document.getElementById('goGiftBtn').style.display = 'none';
+        document.getElementById('partANote').textContent = '先撳「▶ 聽 P.27 小劇場」，睇下 Tickles 點解一頭霧水！';
+
+        // Reset Act 4
+        ['spk-card-0', 'spk-card-1'].forEach(function (id) {
+          document.getElementById(id).classList.remove('checked');
+        });
+        document.getElementById('finishBtn').style.display = 'none';
+
+        goScene(1);
+      };
+
+      window.replayCurrentHint = function () {
+        if (currentScene === 1) {
+          tapAct1('c');
+        } else if (currentScene === 2) {
+          playDrumAuto();
+        } else if (currentScene === 3) {
+          if (document.getElementById('act3PartB').style.display !== 'none') {
+            replayGiftQuestion();
+          } else {
+            playPartAStory();
+          }
+        } else if (currentScene === 4) {
+          playWord('speakSmile', null);
+        }
+      };
+
+      /* ==================== ACT 1 ==================== */
+      window.tapAct1 = function (item) {
+        const card = document.getElementById('card-' + item);
+        ['card-c', 'card-cold', 'card-coat'].forEach(function (id) {
+          document.getElementById(id).classList.remove('speaking');
+        });
+        if (card) {
+          card.classList.add('speaking', 'visited');
+        }
+        state.act1Visited[item] = true;
+
+        if (item === 'c') {
+          playCSoundThen(function () {
+            if (card) card.classList.remove('speaking');
+          });
+        } else {
+          playWord(item, function () {
+            if (card) card.classList.remove('speaking');
+          });
+        }
+      };
+
+      /* ==================== ACT 2 ==================== */
+      window.selectDrumWord = function (word) {
+        stopAllAudio();
+        state.drumWord = word;
+        document.querySelectorAll('.drum-tab').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-word') === word);
+        });
+        const info = DRUM_DATA[word];
+        document.getElementById('drumWordImg').src = info.img;
+        document.getElementById('drumWordText').textContent = word;
+        playWord(info.key, null);
+      };
+
+      function flashDrum(idx) {
+        const pad = document.getElementById('drum-' + idx);
+        if (!pad) return;
+        pad.classList.add('hit');
+        setTimeout(function () { pad.classList.remove('hit'); }, 260);
+      }
+
+      window.hitDrum = function (idx) {
+        flashDrum(idx);
+        state.drumPlayedCount += 1;
+        if (idx === 0 || idx === 1) {
+          playCSoundThen(null);
+        } else {
+          playWord(DRUM_DATA[state.drumWord].key, null);
+        }
+      };
+
+      window.playDrumAuto = function () {
+        stopAllAudio();
+        const myToken = playSeqToken;
+        state.drumPlayedCount += 1;
+        const wordKey = DRUM_DATA[state.drumWord].key;
+
+        flashDrum(0);
+        window.LinglingVoice.playMp3(audioMap.cSound, function () {
+          if (myToken !== playSeqToken) return;
+          setTimeout(function () {
+            if (myToken !== playSeqToken) return;
+            flashDrum(1);
+            window.LinglingVoice.playMp3(audioMap.cSound, function () {
+              if (myToken !== playSeqToken) return;
+              setTimeout(function () {
+                if (myToken !== playSeqToken) return;
+                flashDrum(2);
+                window.LinglingVoice.playMp3(audioMap[wordKey], null);
+              }, 220);
+            });
+          }, 220);
+        });
+      };
+
+      window.chooseCircle = function (choice) {
+        const cakeEl = document.getElementById('opt-cake');
+        const moonEl = document.getElementById('opt-moon');
+        const fb = document.getElementById('circleFeedback');
+
+        if (choice === 'cake') {
+          if (state.circleFirstTry === null) state.circleFirstTry = true;
+          state.circleSolved = true;
+          cakeEl.classList.add('correct');
+          fb.style.color = '#059669';
+          fb.textContent = '🎉 答啱喇！cake 係 c 開頭，已送入第 3 幕禮物盒！';
+          const rect = cakeEl.getBoundingClientRect();
+          burstFireworks(rect.left + rect.width / 2, rect.top + rect.height / 2);
+          playWord('cake', null);
+        } else {
+          if (state.circleFirstTry === null) state.circleFirstTry = false;
+          moonEl.classList.remove('wiggle');
+          void moonEl.offsetWidth;
+          moonEl.classList.add('wiggle');
+          fb.style.color = '#D97706';
+          fb.textContent = '🌙 呢個係 moon，再聽下邊個係 c 開頭呀？';
+          playWord('moon', null);
+        }
+      };
+
+      /* ==================== ACT 3: PART A ==================== */
+      window.playPartAStory = function () {
+        stopAllAudio();
+        const myToken = playSeqToken;
+        document.getElementById('act3TicklesImg').src = 'image/u6d1-tickles-confused.png';
+        document.getElementById('act3GirlImg').src = 'image/u6d1-girl-blank.png';
+        document.getElementById('girlBubble').classList.remove('smile-bubble');
+        document.getElementById('girlBubble').textContent = '🔊 Yes, I do.';
+        document.getElementById('ticklesQMarks').classList.remove('show');
+        document.getElementById('partANote').textContent = 'Tickles 問緊：Do you like winter? ...';
+
+        window.LinglingVoice.playQueue([
+          { type: 'mp3', file: audioMap.doWinter },
+          { type: 'mp3', file: audioMap.yesIDo }
+        ], function () {
+          if (myToken !== playSeqToken) return;
+          document.getElementById('ticklesQMarks').classList.add('show');
+          document.getElementById('act3GirlImg').classList.add('clickable');
+          document.getElementById('magicSmileBtn').style.display = 'inline-flex';
+          document.getElementById('partANote').textContent = '❓ Tickles 唔知佢開唔開心！點一下小女孩塊面施展微笑魔法！';
+        });
+      };
+
+      window.triggerMagicSmile = function () {
+        stopAllAudio();
+        const myToken = playSeqToken;
+        state.partASmiled = true;
+        document.getElementById('ticklesQMarks').classList.remove('show');
+        document.getElementById('act3GirlImg').classList.remove('clickable');
+        document.getElementById('act3GirlImg').src = 'image/u6d1-girl-smile.png';
+        document.getElementById('act3TicklesImg').src = 'image/u6d1-tickles-happy.png';
+        document.getElementById('girlBubble').classList.add('smile-bubble');
+        document.getElementById('girlBubble').textContent = '🔊 Yes, I do! ❤️❤️';
+        document.getElementById('magicSmileBtn').style.display = 'none';
+        document.getElementById('goGiftBtn').style.display = 'inline-flex';
+        document.getElementById('partANote').textContent = '🌟 Speak with a smile! 笑住講嘢，Tickles 即刻開心晒！';
+
+        burstFireworks(window.innerWidth * 0.5, window.innerHeight * 0.45);
+        window.LinglingVoice.playQueue([
+          { type: 'mp3', file: audioMap.speakSmile },
+          { type: 'mp3', file: audioMap.yesIDo }
+        ], function () {
+          if (myToken !== playSeqToken) return;
+        });
+      };
+
+      /* ==================== ACT 3: PART B (Mystery Gift Boxes) ==================== */
+      window.enterGiftBoxes = function () {
+        stopAllAudio();
+        document.getElementById('act3PartA').style.display = 'none';
+        document.getElementById('act3PartB').style.display = 'flex';
+        document.getElementById('act3Heading').textContent = '🎁 Tickles 神秘禮物盒（由你話事！）';
+        state.giftIdx = 0;
+        renderGiftBox();
+      };
+
+      function renderGiftBox() {
+        const idx = state.giftIdx;
+        state.giftOpened = false;
+
+        document.querySelectorAll('.gift-dot').forEach(function (dot) {
+          const g = Number(dot.getAttribute('data-g'));
+          dot.classList.remove('active', 'done');
+          if (g === idx) dot.classList.add('active');
+          else if (g < idx) dot.classList.add('done');
+        });
+
+        document.getElementById('giftTicklesImg').src = 'image/u6d1-tickles-confused.png';
+        document.getElementById('giftQuestionBtn').textContent = '🎁 點禮物盒拆開佢！';
+        const vis = document.getElementById('giftVisual');
+        vis.src = 'image/u6d1-giftbox.png';
+        vis.classList.remove('scene-photo');
+
+        document.getElementById('warmBonusBtn').style.display = 'none';
+        document.getElementById('giftOpenRow').style.display = 'flex';
+        document.getElementById('giftChoiceRow').style.display = 'none';
+        document.getElementById('giftSpeakRow').style.display = 'none';
+        document.getElementById('giftNextRow').style.display = 'none';
+        document.getElementById('giftNote').textContent = '禮物盒 ' + (idx + 1) + ' / 4：拆開睇下 Tickles 準備咗咩！';
+      }
+
+      window.openCurrentGift = function () {
+        if (state.giftOpened) {
+          replayGiftQuestion();
+          return;
+        }
+        state.giftOpened = true;
+        const g = GIFTS[state.giftIdx];
+        const vis = document.getElementById('giftVisual');
+        vis.src = g.img;
+        if (g.isPhoto) vis.classList.add('scene-photo');
+        document.getElementById('giftQuestionBtn').textContent = '🔊 ' + g.qText;
+        document.getElementById('warmBonusBtn').style.display = g.bonusWarm ? 'inline-flex' : 'none';
+
+        document.getElementById('giftOpenRow').style.display = 'none';
+        document.getElementById('giftChoiceRow').style.display = 'flex';
+        document.getElementById('giftNote').textContent = '你鍾唔鍾意呀？按自己心意揀！';
+
+        playWord(g.qKey, null);
+      };
+
+      window.replayGiftQuestion = function () {
+        if (!state.giftOpened) {
+          openCurrentGift();
+          return;
+        }
+        playWord(GIFTS[state.giftIdx].qKey, null);
+      };
+
+      window.pickGiftChoice = function (isYes) {
+        const g = GIFTS[state.giftIdx];
+        state.giftLog.push(g.id + ':' + (isYes ? 'Yes' : 'No'));
+        document.getElementById('giftChoiceRow').style.display = 'none';
+
+        if (isYes) {
+          playWord('yesIDo', null);
+          document.getElementById('giftSpeakRow').style.display = 'flex';
+          document.getElementById('giftNote').textContent = '😊 對住媽媽露出大笑容講一次「Yes, I do!」，講完撳綠色掣！';
+        } else {
+          playWord('noIDont', null);
+          document.getElementById('giftTicklesImg').src = 'image/u6d1-tickles-happy.png';
+          state.giftCompletedCount += 1;
+          showGiftNextButton('👌 明白晒！Tickles 幫你收埋佢，睇下一個盒！');
+        }
+      };
+
+      window.finishGiftSpeak = function () {
+        document.getElementById('giftSpeakRow').style.display = 'none';
+        document.getElementById('giftTicklesImg').src = 'image/u6d1-tickles-happy.png';
+        state.giftCompletedCount += 1;
+        burstFireworks(window.innerWidth * 0.5, window.innerHeight * 0.42);
+        playWord('speakSmile', null);
+        showGiftNextButton('💖 笑得好靚呀！Tickles 拍晒手掌！');
+      };
+
+      function showGiftNextButton(msg) {
+        document.getElementById('giftNote').textContent = msg;
+        const nextBtn = document.getElementById('nextGiftBtn');
+        if (state.giftIdx >= GIFTS.length - 1) {
+          nextBtn.textContent = '最後一幕：微笑開口打卡 ▶';
+        } else {
+          nextBtn.textContent = '下一個禮物盒 ▶';
+        }
+        document.getElementById('giftNextRow').style.display = 'flex';
+      }
+
+      window.nextGift = function () {
+        stopAllAudio();
+        if (state.giftIdx >= GIFTS.length - 1) {
+          goScene(4);
+        } else {
+          state.giftIdx += 1;
+          renderGiftBox();
+        }
+      };
+
+      /* ==================== ACT 4: Speaking Check-in & Report ==================== */
+      window.playPhonicsTrio = function () {
+        stopAllAudio();
+        window.LinglingVoice.playQueue([
+          { type: 'mp3', file: audioMap.cold },
+          { type: 'mp3', file: audioMap.coat },
+          { type: 'mp3', file: audioMap.cake }
+        ], null);
+      };
+
+      window.recordSpeak = function (idx, mode, ev) {
+        state.spk[idx] = mode;
+        const card = document.getElementById('spk-card-' + idx);
+        if (card) card.classList.add('checked');
+        const cx = ev && ev.clientX ? ev.clientX : window.innerWidth / 2;
+        const cy = ev && ev.clientY ? ev.clientY : window.innerHeight / 2;
+        burstFireworks(cx, cy);
+        playWord(idx === 0 ? 'cake' : 'yesIDo', null);
+
+        if (state.spk[0] && state.spk[1]) {
+          document.getElementById('finishBtn').style.display = 'inline-flex';
+        }
+      };
+
+      window.completeLesson = function () {
+        stopAllAudio();
+        const elapsedSec = Math.max(10, Math.round((Date.now() - startTime) / 1000));
+        const phoCorrect = state.circleFirstTry === false ? 0 : 1;
+        const spk1Self = state.spk[0] === 'self' ? 1 : 0;
+        const spk2Self = state.spk[1] === 'self' ? 1 : 0;
+        const qnaTotal = Math.max(1, state.giftCompletedCount);
+
+        const spk1Label = spk1Self ? '自己讀到' : '跟住媽媽讀';
+        const spk2Label = spk2Self ? '自己笑住講到' : '跟住媽媽講';
+
+        const finalReportText =
+          '【英文AI課堂｜Unit 6 Day 1 完成戰報】Tickles 嘅冬日 C 派對（P.28 Phonics c：cold/coat/cake vs moon 圈選' +
+          (phoCorrect ? '一次答啱' : '試錯後答啱') +
+          '；P.27 Talk with Tickles! 微笑變臉＋' + qnaTotal + ' 個神秘禮物盒互動；開口打卡：Phonics c ' +
+          spk1Label + '、Speak with a smile ' + spk2Label + '）全部完成！｜總用時：' + elapsedSec + '秒。';
+
+        const skillStats = [
+          { dim: 'PHO', skill_id: 'EN-PHO-1', level: 'L1', total: 1, correct: phoCorrect, avg_sec: 6 },
+          { dim: 'QNA', skill_id: 'EN-QNA-2', level: 'L2', total: qnaTotal, correct: qnaTotal, avg_sec: 8 },
+          { dim: 'SPK', skill_id: 'EN-SPK-1', level: 'L1', total: 1, correct: spk1Self, avg_sec: 5 },
+          { dim: 'SPK', skill_id: 'EN-SPK-2', level: 'L2', total: 1, correct: spk2Self, avg_sec: 5 }
+        ];
+
+        if (!state.reportSent && window.LinglingReport && typeof window.LinglingReport.save === 'function') {
+          state.reportSent = true;
+          try {
+            window.LinglingReport.save(
+              '英文AI課堂',
+              'Unit 6 Day 1: Phonics c & Talk with Tickles',
+              finalReportText,
+              {
+                term: 'K2-T1',
+                total_score: 100,
+                skill_stats: skillStats
+              }
+            );
+          } catch (e) {}
+        }
+
+        document.getElementById('finishSummary').textContent =
+          'Phonics c：' + spk1Label + '｜Speak with a smile：' + spk2Label + '｜總用時 ' + elapsedSec + ' 秒，戰報已自動上報！';
+        document.getElementById('finishOverlay').classList.remove('hidden');
+        burstFireworks(window.innerWidth * 0.35, window.innerHeight * 0.4);
+        burstFireworks(window.innerWidth * 0.65, window.innerHeight * 0.4);
+      };
+    })();
+  </script>
+</body>
+</html>
