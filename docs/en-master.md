@@ -1,6 +1,6 @@
 # **🇬🇧 玲玲K2\_英文學習總庫 (英文老師 & 英文測試題專屬雲端記憶庫)**
 
-> 📅 最後更新：2026-12-16｜📌 定位：英文三駕馬車（`lingling-en-class` 課堂 ＋ `lingling-en-worksheet` 工作紙 ＋ `lingling-en-quiz` 測驗）共用**單一真相來源（Single Source of Truth）**。
+> 📅 最後更新：2026-12-17｜📌 定位：英文三駕馬車（`lingling-en-class` 課堂 ＋ `lingling-en-worksheet` 工作紙 ＋ `lingling-en-quiz` 測驗）共用**單一真相來源（Single Source of Truth）**。
 > 📦 搬遷註記：本檔案於 2026-12-15 由原 Google Doc《玲玲K2_英文學習總庫》**100% 無損搬遷**（保留全部 328 行歷史進度、課本目錄、語音總表與 11 項微技能標準），並追加 Unit 5 Day 8 最新紀錄；嚴禁刪減或覆蓋任何歷史紀錄。
 
 
@@ -13,7 +13,7 @@
     * **課堂與闖關主線 2 — Unit 8《Love at Home》(P.33–36)**：進行中；已完成 `en-unit8-test1.html` 與 `en-unit8-test2.html`（專攻寵物 `cat, dog, hamster, rabbit` ＋ `I love my...` ＋ Tickles Yes/No 問答）。3 天鞏固重溫微課堂 Day 1、Day 2、Day 3 均已全部圓滿完成（✅ 已完成）；並預留 `en-unit8-test3.html`（Unit 7+8 全模組大滿貫綜合盲測）。  
     * **當前主攻單元 — Unit 9《Time to eat》(P.37–40)**：已完成 Day 1（`en-unit9-day1.html`）與 Day 2（`en-unit9-day2.html`）；Day 3–6 為 📖 實體故事讀本《An Ice Cream Birthday》零屏幕 4 日親子共讀（零評估）；因應補收課本 P.43 Show-and-Tell 與 P.44 Phonics p，網頁微課堂擴充為 5 日排程：新 Day 3（覆蓋 `en-unit9-day3.html`）為 P.44 Phonics p 沉浸專場（pear, pumpkin, potato，✅ 已完成）、新 Day 4（`en-unit9-day4.html`）為 P.43 Show-and-Tell with Tickles 口語演說課（✅ 已完成）、新 Day 5（`en-unit9-day5.html`）為 Unit 9 餐廳點餐與全單元總複習（✅ 已完成，Unit 9 五日微課堂圓滿畢業）；並已通過 `en-unit9-test1.html` 及 `en-unit9-test2.html`（核心五維 100% 滿分圓滿畢業），準備開啟新單元 Unit 10《Healthy food》(P.41–44)。  
     * **Unit 10《Healthy food》(P.41–44)**：3 日微課堂 Day 1–3 均已圓滿畢業，並已於 2026-12-03 通過 `en-unit10-test1.html` 闖關（核心五維正確率 89%，聽辨認字問答與 Phonics 零失誤），待媽媽決定開啟 Unit 10 Test 2 或進入新單元（Unit 5/6）。  
-    * **新開啟單元 — Unit 5《The four seasons》(P.21–24)**：已完成 Day 1（2026-12-04 首通、12-06 重溫滿分）、Day 2（2026-12-05 滿分），已出碼 Day 3（2026-12-06 四季溫度大配對，暫未見完成戰報）；並已完成 Day 4 夏天實景課（`en-unit5-day4.html`，12-08 首通、12-09 重溫）、Day 5 冬天實景課（`en-unit5-day5.html`，12-09 100 分）、Unit 5 Test 1 冬夏衣物大分類（`en-unit5-test1.html`，12-10 核心 12/12 全對 100% 通關）及 Day 6 春季實景課（`en-unit5-day6.html`，12-11 100 分）；並已於 2026-12-11 完成製作 Day 7 秋季實景課（`en-unit5-day7.html`，夏／冬／春／秋四季實景微課堂全套齊備）；已通過 Unit 5 Test 2 春秋四頁立體電子互動工作紙（`en-unit5-test2.html`，12-12 & 12-13 均 100% 滿分）、工作紙 2（`en-unit5-ws2.html`，12-13 實玩 94%）、工作紙 3（`en-unit5-ws3.html`，12-14 實玩 93%）、工作紙 4（`en-unit5-ws4.html`，12-15 實玩 82%，聽力與口語全滿分、純字形認讀小卡關）及 Day 8《Four Seasons in the Park》故事劇場課（`en-unit5-day8.html`，12-15 晚 100% 滿分通關）。尚待安排 Phonics c 及無圖標準盲測（`en-unit5-test3.html`）。  
+    * **新開啟單元 — Unit 5《The four seasons》(P.21–24)**：已完成 Day 1（2026-12-04 首通、12-06 重溫滿分）、Day 2（2026-12-05 滿分），已出碼 Day 3（2026-12-06 四季溫度大配對，暫未見完成戰報）；並已完成 Day 4 夏天實景課（`en-unit5-day4.html`，12-08 首通、12-09 重溫）、Day 5 冬天實景課（`en-unit5-day5.html`，12-09 100 分）、Unit 5 Test 1 冬夏衣物大分類（`en-unit5-test1.html`，12-10 核心 12/12 全對 100% 通關）、Day 6 春季實景課（`en-unit5-day6.html`，12-11 100 分）及 Day 7 秋季實景課（`en-unit5-day7.html`，12-12 100 分，夏／冬／春／秋四季實景微課堂全套完成）；已通過 Unit 5 Test 2 春秋四頁立體電子互動工作紙（`en-unit5-test2.html`，12-12 & 12-13 均 100% 滿分）、工作紙 2（`en-unit5-ws2.html`，12-13 實玩 94%）、工作紙 3（`en-unit5-ws3.html`，12-14 實玩 93%）、工作紙 4（`en-unit5-ws4.html`，12-15 實玩 82%，聽力與口語全滿分、純字形認讀小卡關）、Day 8《Four Seasons in the Park》故事劇場課（`en-unit5-day8.html`，12-15 晚 100% 滿分通關）及無圖標準盲測 Unit 5 Test 3（`en-unit5-test3.html`，12-16 晚間實戰核心 12/15 80%、總正確率 82%）。尚待安排 Phonics c 專場及重溫 `warm`、`mittens`。  
 * **動態調適紀錄（弱點單字與重點加強名單）**：  
     * **Unit 4 動作單字弱點**：`draw` (畫畫) — 容易忘記，必須在 Unit 4 Day 4 開頭熱身及 Unit 4 Test 1 中重點抽查。  
     * **Unit 8 寵物拼寫特訓**：`rabbit`, `hamster`（已通過 Unit 8 Test 2，拼寫期間在字母 t 的順序位置曾誤按，日後可持續鞏固長單字拼寫順序；同單元複習字 `cat`, `dog` 已完全掌握）。  
@@ -25,6 +25,7 @@
     * **Unit 10 Test 1 表現反映（2026-12-03）**：核心五維正確率 89%（聽音辨字、純字形認讀、Tickles 問答、Phonics /p/ 全部 100% 零失誤；口語打卡自己讀到 1/2）；超前拼寫探索筆記（加分項不亮紅燈）：拼寫 pear、apple 曾試按字母，無須列為弱點。  
     * **Unit 5 Test 1 表現反映（2026-12-10）**：冬夏衣物大分類核心聽辨認字 12/12 全對（總正確率 100%，單題均時 40.6s），口語打卡 It is winter. / It is summer. 均為「自己讀到」，零錯題通關，已穩固區分 Summer 與 Winter 概念。  
     * **Unit 5 WS2–WS4 與 Day 8 表現反映（2026-12-13 ~ 2026-12-15）**：四季聽辨（`EN-LIS-1/2`）與口語表達（`EN-SPK-1/2`）全面達標（WS4 聽力 8/8、口語 4/4 全滿分；Day 8 聽聲搵四季 4/4、自己演到大樹 100% 通關）；惟純英文字形認讀（`EN-VOC-2`）於 WS4 記憶翻牌為 5/8（62.5%，均時 81.3s），需於後續測驗／複習重點鞏固 **`spring / autumn / winter`** 純字形認讀，以及 **`warm`**（溫度計）與 **`mittens`**（冬衣詞彙）。  
+    * **Unit 5 Test 3 無圖盲測表現反映（2026-12-16）**：晚間實戰核心五維表現 `12/15`（核心正確率 80%，連 BONUS 總正確率 82%，均時 12.3s）：`EN-LIS-1`（2/2）、`EN-QNA-1`（3/3）、`EN-PHO-2`（2/2）及口語打卡 `EN-SPK-2`（2/2 均「自己讀到」）全部滿分！BONUS 超前拼寫 `EN-SPE-1`（`hot`、`hat`）2/2 一次拼啱（加分項不亮紅燈）。惟跨單元／易混盲聽 `EN-LIS-2`（0/2）與純字形認讀 `EN-VOC-2`（3/4）仍有少許失手，待重點鞏固 **`warm`**（與 `cool/cold/hot` 辨析）及 **`mittens`**（冬衣詞彙）。  
 * **最新課後暗號回報紀錄**：  
     * `[2026-11-14 更新]` 媽媽確認 Unit 4 Day 1–3 已授畢，準備進入 Day 4；記錄 `draw` 為易忘詞彙。  
     * `[2026-11-18 更新]` 媽媽回報 Unit 4 Test 2 (`en-unit4-test2.html`) 已完成！重點考核聽句選圖及拼寫 jump/run 順利通過 (期間曾試錯：L3 Q1 歲數誤判、L5 Q2 拼字錯按)。  
@@ -57,6 +58,9 @@
     * `[2026-12-13 & 12-14 戰報更新]` 【英文工作紙回報】[工作紙] Unit 5 WS3：冰火夏冬大冒險（`en-unit5-ws3.html`）12-13 首通 100%（14/14，均時 7.8s）；12-14 實玩 **93%**（13/14，均時 13.4s），LIS / SPK 全對，僅 `flip-hot` 翻牌 1 次小失誤（VOC-2 2/3）。
     * `[2026-12-15 戰報更新]` 【英文工作紙回報】[工作紙] Unit 5 WS4：四季大滿貫狂歡節 6 關大冒險（`en-unit5-ws4.html`）早上首通 100%（28/28，均時 12.8s）；傍晚 18:32 實玩 **82%**（23/28，均時 40.7s）— **聽力（EN-LIS-1/2 8/8）與口語（EN-SPK-1/2 4/4）全滿分**！小卡關集中於純英文字形認讀 `EN-VOC-2`（5/8＝62.5%，均時 81.3s）與 `EN-VOC-1`（6/8＝75%），待重溫詞彙：`mem-winter`, `mem-spring`, `mem-autumn`, `thermo-warm`, `train-mittens`。
     * `[2026-12-15 戰報更新]` 【英文AI課堂｜Unit 5 Day 8 完成戰報】Four Seasons in the Park 四季故事微課堂（`en-unit5-day8.html`）**100% 滿分通關**（均時 5.5s，總用時 336s）！聽聲搵四季首次答對 4/4（`EN-LIS-1` 4/4）、冬天大樹分區著色 5/5 區＋春芽彩蛋、大樹配音員終極演出揀選「🌟 自己演到大樹」（`EN-SPK-1` 4/4）！
+    * `[2026-12-12 補錄戰報]` 【英文AI課堂｜Unit 5 Day 7 完成戰報】秋季 Autumn & Clothes 實景微課堂（`en-unit5-day7.html`）**100% 滿分通關**（均時 4.7s，總用時 252s）！`EN-LIS-1` 2/2、`EN-VOC-1` 4/4（秋裝換裝 4/4 件：orange sweater / long pants and sneakers / colorful kite / yellow leaf），無錯題！
+    * `[2026-12-16 戰報更新]` 【英文闖關測驗回報】[測驗] Unit 5 Test 3：四季無圖把關與 Phonics 溫故知新（`en-unit5-test3.html`）早段兩次試測（07:33 核心 8/10、連 BONUS 83%，均時 9.7s，待重溫 `winter`、`QNA-autumn`；07:35 12/12 100%，均時 4.2s）；20:01 晚間實戰核心五維 **12/15（80%，連 BONUS 總正確率 82%，均時 12.3s）** — `EN-LIS-1` 2/2、`EN-QNA-1` 3/3、`EN-PHO-2` 2/2 全滿分，口語打卡 `It is spring.` / `It is warm.` 2/2「自己讀到」（`EN-SPK-2` 2/2）；`EN-VOC-2` 3/4、`EN-LIS-2` 0/2（待重溫 `warm`、`mittens`）；✨ 超前拼寫探索筆記（加分項不亮紅燈）：`hot`（一次拼啱）、`hat`（一次拼啱）（`EN-SPE-1` 2/2）。
+    * `[2026-12-17 上線同步]` 【英文AI課堂上線同步｜Unit 6 Day 1】`en-unit6-day1.html`（PR #49 已合併；新建 `en-unit6.html` 並於 `index.html` `#sec-en-class` 解鎖 Unit 6 入口）— 《Tickles 嘅冬日 C 派對》（P.28 Phonics `c` ＋ P.27 `Talk with Tickles!` 三合一 4 幕閉環：1. 積雪字母 `c`＋`cold/coat`；2. 3 拍節奏鼓＋`cake` vs `moon` 課本圈選；3. 微笑魔法變臉 `Speak with a smile.`＋4 個神秘禮物盒由玲玲話事講 `Yes, I do! / No, I don't.`［含 `spring` 溫故 `It is warm.`］；4. 雙事實口語打卡自動上報）。新增 8 張透明底繪本插畫（`image/u6d1-*.png`）與 9 個音檔（含 Google Drive 課本原聲擷取之 `en-c-sound.mp3` 及 8 段 Sonia `-10%`／媽媽上傳原聲）。
 
 ## **二、 K2 英文課本全書總目錄 (Contents: Modules & Units 1–10)**
 
@@ -78,10 +82,10 @@ Phonics: **m** | ✅ 已授 | `en-unit3-test1.html` |
 Phonics: **m** (`mouth, meat, milk`) | ✅ 已授 (D1–D5 完成) | `en-unit4-test1~2.html` |
 | **Seasons** | **Unit 5: The four seasons** (p.21–24) | `spring`, `summer`, `autumn`, `winter`
 句型：`It is autumn.` | Oracy: Speak with a smile.
-Phonics: **c** | 🔥 進行中（D1–D2、D4–D6、D8 故事課、Test 1–2 及 WS2–4 均已完成，待接 Phonics c 與無圖盲測 Test 3） | `en-unit5-test1~2.html / en-unit5-ws2~4.html / en-unit5-test3.html` |
+Phonics: **c** | 🔥 進行中（D1–D2、D4–D8 故事課、Test 1–3 及 WS2–4 均已完成，D3 已上線待玩，尚待 Phonics c 與重溫 `warm / mittens`） | `en-unit5-test1~2.html / en-unit5-ws2~4.html / en-unit5-test3.html` |
 | **Seasons** | **Unit 6: Let's have fun** (p.25–28) | `cold`, `cool`, `hot`, `warm`
 句型：`It is cool.` | Oracy: Speak with a smile.
-Phonics: **c** | ⏳ 待授 | `en-unit6-test1.html` |
+Phonics: **c** | 🔥 進行中（Day 1 Phonics c & Talk with Tickles 已上線，待接 Day 2 P.25 四季轉盤） | `en-unit6-test1.html` |
 | **Family / Animals** | **Unit 7: Happy family** (p.29–32) | `father`, `mother`, `brother`, `sister`
 句型：`This is my mother.` | Oracy: Nod or shake your head to say YES or NO.
 Phonics: **s** | ✅ 已授 | `en-unit7-test1.html` (及 `en-unit8-test1.html`) |
@@ -213,12 +217,13 @@ Phonics: **p** | ✅ 已授（D1–D3 微課堂圓滿畢業） | `en-unit10-test
 * **Day 5 (`en-unit5-day5.html`)**：冬天 Winter & Clothes 實景互動微課堂（1. 睇天氣落雪實景 It is winter.、2. 魔法換裝 beanie / scarf / heavy winter coat / warm pants and snow boots、3. 好凍 "Brrr! So cold!" TPR 體感動作）**【✅ 已完成（2026-12-09 戰報：100 分，EN-LIS-1 1/1、EN-VOC-1 4/4，無錯題）】**  
 * **Unit 5 Test 1 (`en-unit5-test1.html`)**：冬夏衣物大分類互動工作紙（Winter or Summer，刻意避開春秋干擾；採 Nano Banana 3 7 張透明圖＋6 個衣物單字 MP3：hat, scarf, mittens, shorts, sandals, sunglasses，含純圖盲測開關與親子 TPR 打卡）**【✅ 已完成（2026-12-10 戰報：核心聽辨認字 12/12 全對 100%，口語打卡 2/2 自己讀到，零錯題通關）】**  
 * **Day 6 (`en-unit5-day6.html`)**：Spring & Clothes 春季實景微課堂（3 步全螢幕互動：第 1 關早春大樹長葉開花縮時 Veo `spring-s1.mp4`＋`It is spring.`、第 2 關 4 件春裝透明圖層零座標換裝、第 3 關開花深呼吸動作 Veo `spring-s3.mp4` "Mmm! So warm!"＋`It is warm.`；採方案 B 頂部天空操作欄＋`position: fixed; inset: 0;` 徹底零遮擋）**【✅ 已完成（2026-12-11 戰報：100 分，完成睇天氣、著春裝、開花暖暖動作）】**  
-* **Day 7 (`en-unit5-day7.html`)**：Autumn & Clothes 秋季實景微課堂（3 步全螢幕互動：第 1 關遠景全樹冠花謝＋2/3 黃葉飄落＋草地變黃與遠處風箏縮時 Veo `autumn-s1.mp4`＋`It is autumn.`、第 2 關 4 件秋裝透明圖層零座標換裝：orange sweater / long pants and sneakers / colorful kite / yellow leaf、第 3 關抱臂吹風動作 Veo `autumn-s3.mp4` "Whoosh! So cool!"＋`It is cool.`；採方案 B 頂部天空操作欄＋`position: fixed; inset: 0;` 零遮擋）**【✅ 已製作完成（2026-12-11，四季實景全套齊備）】**  
+* **Day 7 (`en-unit5-day7.html`)**：Autumn & Clothes 秋季實景微課堂（3 步全螢幕互動：第 1 關遠景全樹冠花謝＋2/3 黃葉飄落＋草地變黃與遠處風箏縮時 Veo `autumn-s1.mp4`＋`It is autumn.`、第 2 關 4 件秋裝透明圖層零座標換裝：orange sweater / long pants and sneakers / colorful kite / yellow leaf、第 3 關抱臂吹風動作 Veo `autumn-s3.mp4` "Whoosh! So cool!"＋`It is cool.`；採方案 B 頂部天空操作欄＋`position: fixed; inset: 0;` 零遮擋）**【✅ 已完成（2026-12-12 補錄戰報：100% 滿分，均時 4.7s，EN-LIS-1 2/2、EN-VOC-1 4/4，無錯題）】**  
 * **Unit 5 Test 2 (`en-unit5-test2.html`)**：Spring & Autumn 四頁立體電子互動工作紙（1. 貼紙分類 VOC：Spring pink flower / light jacket / spring cap vs Autumn orange sweater / yellow leaf / colorful kite，含純圖盲測開關；2. 四季神樹蓋印章 LIS：4 棵四季樹聽辨 It is spring. / It is autumn. / It is warm. / It is cool.；3. 彩虹連線：4 情景圖 ↔ spring / warm / autumn / cool 字牌；4. 魔法上色明信片 SPK：4 句微笑口語打卡黑白變全彩；0 新增音檔，100% 重用 Day 6–7 原聲 MP3；新增 image/u5t2-\*.png 共 13 張透明底繪本插畫；index.html 已解鎖 ?v=1）**【✅ 已完成（2026-12-12 14/14 100%、12-13 18/18 100% 零錯題通關）】**  
 * **Unit 5 工作紙 2 (`en-unit5-ws2.html`)**：Spring & Autumn 春秋公園大搜查（重點鞏固 spring cap 與 warm ↔ Spring；戰報前綴 \[工作紙\]；4 頁玩法：1. 公園搵錯處 VOC：Spring / Autumn 公園找不同；2. 郊遊執書包 LIS：聽 It is spring/warm / autumn/cool 執齊 6 件裝備，附純圖盲測掣；3. 森林迷宮尋寶 VOC：4 步睇圖揀英文字石頭 spring / warm / autumn / cool 開寶箱；4. 微笑小劇場 QNA \+ SPK：Do you like spring / autumn? ➔ 揀季節禮物 ➔ Yes, I do. It is warm / cool.；新增音檔 0 個，100% 重用倉庫 21 個現有原聲 MP3；新增插畫 image/u5ws2-backpack.png、image/u5ws2-chest.png，重用 15 張舊圖；index.html 已解鎖 ?v=1）**【✅ 已完成（2026-12-13 首通 100%、中午實玩 94% 15/16）】**
 * **Unit 5 工作紙 3 (`en-unit5-ws3.html`)**：冰火夏冬大冒險（Summer & Winter；戰報前綴 \[工作紙\]；index.html 已解鎖 ?v=1）**【✅ 已完成（2026-12-13 首通 100%、12-14 實玩 93% 13/14，僅 flip-hot 小失誤）】**
 * **Unit 5 工作紙 4 (`en-unit5-ws4.html`)**：四季大滿貫狂歡節（6 關大冒險；戰報前綴 \[工作紙\]；index.html 已解鎖 ?v=1）**【✅ 已完成（2026-12-15 首通 100%、傍晚實玩 82% 23/28，LIS 8/8 與 SPK 4/4 全滿分，純字形 VOC-2 5/8 待鞏固 spring/autumn/winter/warm/mittens）】**
 * **Day 8 (`en-unit5-day8.html?v=2`)**：Four Seasons in the Park 四幕互動故事劇場課（1. 公園有聲繪本含一按暫停續播；2. 去頭旁白聽聲搵四季；3. 手繪剪影遮罩幫冬天大樹著色＋春芽彩蛋；4. 大樹配音員手動「講完啦 ▶」接龍演出＋雙事實打卡；新增 17 段原聲 `en-u5-story-*.mp3` 與 7 張 `image/u5d8-*` 素材）**【✅ 已完成（2026-12-15 晚戰報：100% 滿分通關，均時 5.5s，聽聲搵四季 4/4、自己演到大樹）】**
+* **Unit 5 Test 3 (`en-unit5-test3.html`)**：四季無圖把關與 Phonics 溫故知新（無圖標準盲測，考核 `EN-LIS-1/2`、`EN-VOC-2`、`EN-QNA-1`、`EN-PHO-2`、`EN-SPK-2` 與 BONUS `EN-SPE-1`；2026-12-16 PR #44 已合併）**【✅ 已完成（2026-12-16 晚間實戰：核心 12/15 80%、連 BONUS 總正確率 82%，均時 12.3s；口語 2/2 自己讀到、QNA/PHO/LIS-1 滿分、BONUS hot/hat 一次拼啱；待重溫 warm/mittens）】**
 
 ## **四、 ElevenLabs 專屬語音庫 (MP3 檔案總目錄)**
 
@@ -338,6 +343,9 @@ Phonics: **p** | ✅ 已授（D1–D3 微課堂圓滿畢業） | `en-unit10-test
 | **四季故事去頭線索 (U5 Day 8)** | 剪去開頭季節名之環境音效＋Alice 生活句 4 段 (✅ 已就緒) | `en-u5-story-spring-clue.mp3` / `en-u5-story-summer-clue.mp3` / `en-u5-story-autumn-clue.mp3` / `en-u5-story-winter-clue.mp3` |
 | **四季故事旁白／寒風／結尾 (U5 Day 8)** | 留白接龍專用旁白 3 段＋Winter 寒風引入＋熱朱古力結尾 (✅ 已就緒) | `en-u5-story-spring-narration.mp3` / `en-u5-story-summer-narration.mp3` / `en-u5-story-autumn-narration.mp3` / `en-u5-story-winter-wind.mp3` / `en-u5-story-winter-ending.mp3` |
 | **四季故事大樹核心句 (U5 Day 8)** | 大樹台詞 `It is [season]. It is [weather].` 獨立原聲 4 段 (✅ 已就緒) | `en-u5-story-spring-tree.mp3` / `en-u5-story-summer-tree.mp3` / `en-u5-story-autumn-tree.mp3` / `en-u5-story-winter-tree.mp3` |
+| **Phonics 首音 (U6 Day 1)** | 課本原裝純爆破音 `/k/` (`c` sound) (✅ 已就緒) | `en-c-sound.mp3` |
+| **單字 (U6 Day 1)** | `coat` (大褸) / `cake` (蛋糕) / `moon` (月亮) (✅ 已就緒) | `en-coat.mp3` / `en-cake.mp3` / `en-moon.mp3` |
+| **日常句式 (U6 Day 1)** | `Do you like winter?` / `Do you like cake?` / `Do you like this coat?` / `No, I don't.` / `Speak with a smile.` (✅ 已就緒) | `en-do-you-like-winter.mp3` / `en-do-you-like-cake.mp3` / `en-do-you-like-this-coat.mp3` / `en-no-i-dont.mp3` / `en-speak-with-a-smile.mp3` |
 
 ## **五、 成長評估儀表板：香港 K2 英文客觀評估標準、五大核心維度（11 項）與超前拼寫加分區（2 項）**
 
