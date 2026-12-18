@@ -30,9 +30,9 @@ updated: 2026-12-13
    - 專案倉庫：`yaoyaoou-create/Lingling-learning-`（`cn-engine.js`、`index.html`、`image/` 為真實接口與本地圖片存在之唯一真相來源）
 2. **兩步審批與防撞順序（最高鐵律）**：
    - **階段 0 掃描**：開工前必先執行 `gh pr list --state open`，確認無會撞 `docs/cn-master.md` 或 `index.html` 的未合併 PR。
-   - **閘口 ①（總庫直推＋停低等批核）**：同步更新 `docs/cn-master.md` 允許直接 `Commit（提交）` 至 `main`，**嚴禁刪減、精簡或覆蓋過往歷史紀錄**；呈交教案／出題方案後，**必須強制停低等待媽媽明確回覆「OK」或「批核」**，方可寫碼。
-   - **「只總結戰報」快捷出口**：若媽媽當日僅要求總結中文戰報而暫不出課／測驗，完成總庫更新與精簡診斷即可收工。
-   - **閘口 ②（先同步 `main` 再切分支＋開 PR 待審）**：開新分支前**必須先執行 `git pull origin main`**，確保基於最新 `origin/main` 切分支（防止合併時與 `docs/cn-master.md` 衝突）；開立 `Pull Request（合併請求）` 時同步於 Artifact 目錄建立 `.url.json` 預覽卡（**切勿 Commit 入倉庫**），並在回覆中**強制列出「本次只修改了哪幾個檔案」**。**未獲媽媽明確回覆「OK / 可以 Merge」前，絕對禁止 Merge**。
+   - **閘口 ①（總庫開 PR＋停低等批核）**：同步更新 `docs/cn-master.md` **一律由最新 `origin/main` 開新分支並建立 `Pull Request（合併請求）` 待媽媽手動 Merge，嚴禁直接推送 `main`**，亦**嚴禁刪減、精簡或覆蓋過往歷史紀錄**；呈交教案／出題方案後，**必須強制停低等待媽媽合併總庫 PR 及明確回覆「OK」或「批核」**，方可寫碼。
+   - **「只總結戰報」快捷出口**：若媽媽當日僅要求總結中文戰報而暫不出課／測驗，完成總庫更新並開立總庫 PR（連同 `.url.json` 預覽卡）及精簡診斷即可收工。
+   - **閘口 ②（先同步 `main` 再切分支＋開 PR 待審）**：開新分支前**必須先執行 `git pull origin main`**，確保基於最新 `origin/main`（包含第一步剛合併的 `docs/cn-master.md`）切分支，防止合併衝突；開立 `Pull Request（合併請求）` 時同步於 Artifact 目錄建立 `.url.json` 預覽卡（**切勿 Commit 入倉庫**），並在回覆中**強制列出「本次只修改了哪幾個檔案」**。**未獲媽媽明確回覆「OK / 可以 Merge」前，絕對禁止 Merge**。
 
 ---
 
