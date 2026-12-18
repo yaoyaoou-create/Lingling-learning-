@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文 AI 課堂 · K2 熟字大匯總（隨機字寶寶派對）｜玲玲學習樂園</title>
+  <!-- 引入全站共用樣式、戰報系統與中文互動引擎 -->
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    /* 暖陽彩虹熟字派對主題變數（不覆寫引擎核心觸控與佈局類別） */
+    :root {
+      --ll-page-bg: linear-gradient(155deg, #FFFBEB 0%, #FEF3C7 45%, #E0F2FE 100%);
+      --ll-primary: #D97706;
+      --ll-primary-dark: #B45309;
+      --ll-primary-light: #FEF3C7;
+      --ll-accent: #0284C7;
+      --ll-card-border: #F59E0B;
+      --ll-shadow-color: rgba(217, 119, 6, 0.22);
+    }
+  </style>
+</head>
+<body>
+  <!-- 中文互動引擎掛載容器 -->
+  <div id="cnApp"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. 玲玲已掌握之 104 個中文熟字總庫（按五大主題分組，對齊 docs/cn-master.md）
+      // ==========================================
+      const LEARNED_GROUPS = {
+        family: ['我','你','爸','媽','哥','姐','弟','妹','朋','友','人','家','庭','子','士','老','師'],
+        body:   ['眼','耳','口','鼻','手','唱','歌','玩','出','遊','腳','頭','睛','朵','牙','巴','抱','親'],
+        food:   ['米','飯','牛','奶','肉','蛋','菜','豆','水','果','香','甜','蜜','糖','紅','白','蔬','食','物','蝸','翠','綠','新','鮮','羊','花','月','光'],
+        common: ['一','二','三','四','大','小','多','少','上','下','中','不','的','和','高','矮','長','尖','圓','有','同'],
+        school: ['學','校','室','課','書','圖','畫','愛','好','樂','電','主','禮','耶','穌','快','聖','誕','節','心']
+      };
+
+      const ALL_LEARNED_WORDS = [].concat(
+        LEARNED_GROUPS.family,
+        LEARNED_GROUPS.body,
+        LEARNED_GROUPS.food,
+        LEARNED_GROUPS.common,
+        LEARNED_GROUPS.school
+      );
+
+      // 每個熟字配自然廣東話詞組（防止單字孤讀多音字誤讀）
+      const CHAR_PHRASE = {
+        '我':'我的家', '你':'你好呀', '爸':'爸爸', '媽':'媽媽', '哥':'哥哥',
+        '姐':'姐姐', '弟':'弟弟', '妹':'妹妹', '朋':'好朋友', '友':'好朋友',
+        '人':'一家人', '家':'我的家', '庭':'家庭', '子':'鼻子', '士':'博士',
+        '老':'老師', '師':'老師',
+        '眼':'眼睛', '耳':'耳朵', '口':'開口笑', '鼻':'鼻子', '手':'拍拍手',
+        '唱':'唱歌', '歌':'唱兒歌', '玩':'玩遊戲', '出':'出門去', '遊':'玩遊戲',
+        '腳':'一雙腳', '頭':'點點頭', '睛':'眼睛', '朵':'耳朵', '牙':'刷牙',
+        '巴':'嘴巴', '抱':'抱抱我', '親':'親親我',
+        '米':'白米飯', '飯':'吃米飯', '牛':'喝牛奶', '奶':'鮮牛奶', '肉':'吃肉肉',
+        '蛋':'香蛋糕', '菜':'吃蔬菜', '豆':'小紅豆', '水':'喝清水', '果':'甜水果',
+        '香':'香香的', '甜':'甜甜的', '蜜':'甜蜜糖', '糖':'甜甜糖', '紅':'紅蘿蔔',
+        '白':'白米飯', '蔬':'吃蔬菜', '食':'新食物', '物':'好食物', '蝸':'小蝸牛',
+        '翠':'翠綠色', '綠':'翠綠色', '新':'新鮮的', '鮮':'新鮮的', '羊':'小綿羊',
+        '花':'玩花燈', '月':'明月光', '光':'明月光',
+        '一':'一二三', '二':'一二三', '三':'一二三', '四':'照四方', '大':'大小',
+        '小':'大小', '多':'多吃菜', '少':'少吃零食', '上':'上學去', '下':'坐下來',
+        '中':'中秋節', '不':'不會做', '的':'圓圓的', '和':'和睦開心', '高':'長高了',
+        '矮':'高和矮', '長':'長高了', '尖':'尖尖的', '圓':'圓圓的', '有':'我的家有',
+        '同':'好同學',
+        '學':'返學校', '校':'返學校', '室':'課室裏', '課':'上課堂', '書':'看圖書',
+        '圖':'看圖書', '畫':'畫圖畫', '愛':'愛家人', '好':'好朋友', '樂':'真快樂',
+        '電':'玩電腦', '主':'主耶穌', '禮':'拆禮物', '耶':'主耶穌', '穌':'主耶穌',
+        '快':'真快樂', '聖':'聖誕節', '誕':'聖誕節', '節':'聖誕節', '心':'好開心'
+      };
+
+      // 上學期 32 個經典雙字熟詞池（所有字均 100% 屬於 ALL_LEARNED_WORDS）
+      const WORD_POOL = [
+        { word: '爸爸', fixed: '爸', answer: '爸', blankPos: 'second', emoji: '👨', clue: '屋企入面好錫你嘅男屋企人' },
+        { word: '媽媽', fixed: '媽', answer: '媽', blankPos: 'second', emoji: '👩', clue: '屋企入面好溫柔嘅女屋企人' },
+        { word: '哥哥', fixed: '哥', answer: '哥', blankPos: 'second', emoji: '👦', clue: '大過你少少嘅男仔屋企人' },
+        { word: '姐姐', fixed: '姐', answer: '姐', blankPos: 'second', emoji: '👧', clue: '大過你少少嘅女仔屋企人' },
+        { word: '弟弟', fixed: '弟', answer: '弟', blankPos: 'second', emoji: '👶', clue: '細過你嘅男仔屋企人' },
+        { word: '妹妹', fixed: '妹', answer: '妹', blankPos: 'second', emoji: '👧', clue: '細過你嘅女仔屋企人' },
+        { word: '朋友', fixed: '朋', answer: '友', blankPos: 'second', emoji: '🤝', clue: '喺學校一齊玩得好開心嘅同伴' },
+        { word: '家庭', fixed: '家', answer: '庭', blankPos: 'second', emoji: '🏡', clue: '爸爸媽媽同你一齊住嘅溫暖地方' },
+        { word: '老師', fixed: '老', answer: '師', blankPos: 'second', emoji: '👩‍🏫', clue: '喺學校教你唱歌認字嘅大人' },
+        { word: '學校', fixed: '學', answer: '校', blankPos: 'second', emoji: '🏫', clue: '每日孭書包返去上堂玩耍嘅地方' },
+        { word: '課室', fixed: '課', answer: '室', blankPos: 'second', emoji: '🪑', clue: '喺學校入面坐低一齊上堂嘅房間' },
+        { word: '圖書', fixed: '圖', answer: '書', blankPos: 'second', emoji: '📚', clue: '打開嚟睇故事同靚圖畫嘅書本' },
+        { word: '圖畫', fixed: '圖', answer: '畫', blankPos: 'second', emoji: '🎨', clue: '用顏色筆畫出嚟嘅靚作品' },
+        { word: '唱歌', fixed: '唱', answer: '歌', blankPos: 'second', emoji: '🎵', clue: '張開嘴巴發出好聽旋律嘅活動' },
+        { word: '眼睛', fixed: '眼', answer: '睛', blankPos: 'second', emoji: '👀', clue: '面上面一雙水汪汪用嚟睇嘢嘅部份' },
+        { word: '耳朵', fixed: '耳', answer: '朵', blankPos: 'second', emoji: '👂', clue: '面旁邊一對用嚟聽聲音嘅部份' },
+        { word: '鼻子', fixed: '鼻', answer: '子', blankPos: 'second', emoji: '👃', clue: '面正中間用嚟聞香味嘅部份' },
+        { word: '高矮', fixed: '高', answer: '矮', blankPos: 'second', emoji: '📏', clue: '兩個企埋一齊比一比嘅相反詞' },
+        { word: '米飯', fixed: '米', answer: '飯', blankPos: 'second', emoji: '🍚', clue: '電飯鍋一打開飄出香氣嘅主食' },
+        { word: '牛奶', fixed: '牛', answer: '奶', blankPos: 'second', emoji: '🥛', clue: '白雪雪、朝早飲落好有營養嘅飲品' },
+        { word: '水果', fixed: '水', answer: '果', blankPos: 'second', emoji: '🍎', clue: '蘋果香蕉橙都屬於呢類健康食物' },
+        { word: '蜜糖', fixed: '蜜', answer: '糖', blankPos: 'second', emoji: '🍯', clue: '小蜜蜂採花蜜整出嚟甜甜嘅食物' },
+        { word: '蔬菜', fixed: '蔬', answer: '菜', blankPos: 'second', emoji: '🥦', clue: '翠綠色、少吃零食要多吃嘅健康食物' },
+        { word: '食物', fixed: '食', answer: '物', blankPos: 'second', emoji: '🍱', clue: '每日一日三餐放入口肚飽飽嘅嘢食' },
+        { word: '新鮮', fixed: '新', answer: '鮮', blankPos: 'second', emoji: '🥬', clue: '剛剛買返嚟最新最靚嘅蔬果形容詞' },
+        { word: '月光', fixed: '月', answer: '光', blankPos: 'second', emoji: '🌕', clue: '中秋節夜晚牀前照四方嘅亮光' },
+        { word: '快樂', fixed: '快', answer: '樂', blankPos: 'second', emoji: '😄', clue: '每日笑呵呵、好開心嘅感覺' },
+        { word: '禮物', fixed: '禮', answer: '物', blankPos: 'second', emoji: '🎁', clue: '節日收到拆開會好驚喜嘅盒子' },
+        { word: '愛心', fixed: '愛', answer: '心', blankPos: 'second', emoji: '❤️', clue: '大家用心互相錫對方嘅溫暖心意' },
+        { word: '抱抱', fixed: '抱', answer: '抱', blankPos: 'second', emoji: '🤗', clue: '張開雙手攬住屋企人嘅溫暖動作' },
+        { word: '親親', fixed: '親', answer: '親', blankPos: 'second', emoji: '😘', clue: '媽媽錫錫你面珠仔嘅溫暖動作' },
+        { word: '出遊', fixed: '出', answer: '遊', blankPos: 'second', emoji: '🎒', clue: '星期日同屋企人出去郊遊玩耍' }
+      ];
+
+      // ==========================================
+      // 2. 隨機抽題工具（確保不重複、跨主題均衡、零撞題）
+      // ==========================================
+      function shuffleArr(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function pickDistractors(pool, exclude, count) {
+        const filtered = pool.filter(function (x) { return exclude.indexOf(x) === -1; });
+        return shuffleArr(filtered).slice(0, count);
+      }
+
+      function pickBalancedChars(perGroupCount, totalCount) {
+        const keys = ['family', 'body', 'food', 'common', 'school'];
+        const chosen = [];
+        keys.forEach(function (k) {
+          const picked = shuffleArr(LEARNED_GROUPS[k]).slice(0, perGroupCount);
+          picked.forEach(function (ch) {
+            if (chosen.indexOf(ch) === -1) chosen.push(ch);
+          });
+        });
+        if (chosen.length < totalCount) {
+          const extras = pickDistractors(ALL_LEARNED_WORDS, chosen, totalCount - chosen.length);
+          extras.forEach(function (ch) { chosen.push(ch); });
+        }
+        return shuffleArr(chosen.slice(0, totalCount));
+      }
+
+      function maskPhrase(phrase, ch) {
+        if (!phrase || phrase.indexOf(ch) === -1) return '（？）';
+        return phrase.split(ch).join('（？）');
+      }
+
+      // ==========================================
+      // 3. 動態隨機組裝 5 大關卡（每次打開都會換全新熟字組合！）
+      // ==========================================
+
+      // Stage 1: 10 秒魔法蛋閃卡（每大類隨機抽 1 字 ＋ 隨機 1 個雙字熟詞 ＝ 6 題）
+      const flashChars = pickBalancedChars(1, 5);
+      const flashExtraWord = shuffleArr(WORD_POOL)[0].word;
+      const flashItems = shuffleArr(
+        flashChars.map(function (ch) { return { word: ch }; }).concat([{ word: flashExtraWord }])
+      );
+
+      // Stage 2: 隨機無圖盲聽（L1 單字 3 題 ＋ L2 雙字熟詞 2 題 ＝ 5 題，嚴格零劇透）
+      const listenChars = pickBalancedChars(1, 3);
+      const listenWords = shuffleArr(WORD_POOL).slice(0, 2);
+      const allWordStrings = WORD_POOL.map(function (w) { return w.word; });
+
+      const listenQuestions = listenChars.map(function (ch, idx) {
+        const phrase = CHAR_PHRASE[ch] || ch;
+        const opts = shuffleArr([ch].concat(pickDistractors(ALL_LEARNED_WORDS, [ch], 2)));
+        return {
+          bannerText: '隨機盲聽（第 ' + (idx + 1) + ' 題）：細聽語音，揀啱對應字卡！',
+          speech: '第' + (idx + 1) + '題：請你搵出「' + ch + '」字，' + phrase + '嘅「' + ch + '」！',
+          sceneEmoji: '👂',
+          options: opts,
+          answer: ch,
+          hint: '再細聽語音發音，試吓隔離嗰張字卡啦！',
+          praise: '好眼力呀！答啱咗係「' + ch + '」字，' + phrase + '！',
+          dim: 'LIS',
+          skill_id: 'CN-LIS-1',
+          level: 'L1'
+        };
+      }).concat(listenWords.map(function (item, idx) {
+        const qNum = idx + 4;
+        const opts = shuffleArr([item.word].concat(pickDistractors(allWordStrings, [item.word], 3)));
+        return {
+          bannerText: 'L2 熟詞盲聽（第 ' + qNum + ' 題）：細聽語音，揀啱對應詞卡！',
+          speech: '第' + qNum + '題：請你搵出「' + item.word + '」呢個詞語！',
+          sceneEmoji: item.emoji || '🌟',
+          options: opts,
+          answer: item.word,
+          hint: '再細聽語音發音，係' + item.clue + '，試多一次！',
+          praise: '犀利呀！答啱咗係「' + item.word + '」！',
+          dim: 'LIS',
+          skill_id: 'CN-LIS-2',
+          level: 'L2'
+        };
+      }));
+
+      // Stage 3: 隨機雙字詞語小火車（隨機抽 4 個唔同熟詞：前 2 題 L1、後 2 題 L2）
+      const trainPicked = [];
+      shuffleArr(WORD_POOL).forEach(function (item) {
+        if (trainPicked.length < 4 && trainPicked.every(function (p) { return p.answer !== item.answer && p.word !== item.word; })) {
+          trainPicked.push(item);
+        }
+      });
+
+      const trainQuestions = trainPicked.map(function (item, idx) {
+        const isL2 = idx >= 2;
+        const opts = shuffleArr([item.answer].concat(pickDistractors(ALL_LEARNED_WORDS, [item.answer, item.fixed], 3)));
+        return {
+          fixed: item.fixed,
+          blankPos: item.blankPos,
+          answer: item.answer,
+          fullWord: item.word,
+          options: opts,
+          bannerText: '隨機小火車（第 ' + (idx + 1) + '/4 題）：幫「' + item.fixed + '」字搵返好朋友車廂，拼成' + item.clue + '！',
+          speech: '第' + (idx + 1) + '題：請幫「' + item.fixed + '」字搵佢嘅好朋友，拼成「' + item.word + '」！',
+          praise: '嘟嘟！拼成咗「' + item.word + '」，好叻女呀！',
+          dim: 'MOR',
+          skill_id: isL2 ? 'CN-MOR-3' : 'CN-MOR-2',
+          level: isL2 ? 'L2' : 'L1'
+        };
+      });
+
+      // Stage 4: 4×4 熟字大尋寶（隨機抽 4 個不同主題熟字，嚴格零劇透）
+      const huntChars = pickBalancedChars(1, 4);
+      const huntQuestions = huntChars.map(function (ch, idx) {
+        const phrase = CHAR_PHRASE[ch] || ch;
+        const masked = maskPhrase(phrase, ch);
+        return {
+          answer: ch,
+          bannerText: '4×4 熟字尋寶（' + (idx + 1) + '/4）：喺字陣列搵返「' + masked + '」嗰隻字！',
+          speech: '熟字尋寶第' + (idx + 1) + '題：請你喺字寶寶陣列入面，搵出「' + ch + '」字，' + phrase + '嘅「' + ch + '」！',
+          praise: '尋寶成功！搵到「' + ch + '」字，' + phrase + '！',
+          dim: 'CTX',
+          skill_id: 'CN-CTX-2',
+          level: 'L2'
+        };
+      });
+
+      // Stage 5: 16 格隨機靜音紅圈認字牆（五大類每類抽 3 字＋補 1 字＝16 字，點擊絕對靜音）
+      const redCircleChars = pickBalancedChars(3, 16);
+
+      // ==========================================
+      // 4. 初始化共用中文引擎 (cn-engine.js?v=2)
+      // ==========================================
+      window.LinglingCnEngine.init({
+        subject: '中文AI課堂',
+        lesson: 'K2 中文熟字大匯總（隨機字寶寶派對）',
+        title: '🌟 K2 熟字大匯總 · 隨機字寶寶派對',
+        subtitle: '歡迎嚟到熟字隨機大派對！每次打開都會從你學過嘅 104 個字寶寶入面隨機抽新題，玩出自信又好玩！',
+        heroEmoji: '🎉',
+        startBtnText: '🎲 開始隨機熟字派對！',
+        backUrl: 'index.html?v=1',
+        term: 'K2-T1',
+        rate: 0.76,
+        enableShuffle: true,
+        allLearnedWords: ALL_LEARNED_WORDS,
+        finishSpeech: '嘩！玲玲完成晒今次 K2 熟字大匯總隨機派對喇！咁多學過嘅字寶寶你都認得咁醒目，真係好叻女呀！下次再入嚟又會有全新隨機題目等你挑戰！',
+        stages: [
+          {
+            dotLabel: '1.閃卡',
+            type: 'flashcard',
+            dim: 'REC',
+            skill_id: 'CN-REC-1',
+            level: 'L1',
+            items: flashItems
+          },
+          {
+            dotLabel: '2.聽音',
+            type: 'listen_pick',
+            stageIntro: '第二關隨機無圖盲聽！留心聽 Anna 老師讀邊個字寶寶，揀出啱嘅字卡！',
+            questions: listenQuestions
+          },
+          {
+            dotLabel: '3.火車',
+            type: 'word_train',
+            stageIntro: '第三關隨機詞語小火車出發！幫車頭搵返啱嘅好朋友車廂！',
+            questions: trainQuestions
+          },
+          {
+            dotLabel: '4.尋寶',
+            type: 'grid_hunt',
+            dim: 'CTX',
+            skill_id: 'CN-CTX-2',
+            level: 'L2',
+            questions: huntQuestions
+          },
+          {
+            dotLabel: '5.紅圈',
+            type: 'red_circle',
+            dim: 'REC',
+            skill_id: 'CN-REC-3',
+            level: 'L2',
+            introZh: '最後一關：隨機 16 格靜音紅圈認字牆！睇下今次抽出嚟嘅熟字邊啲你一眼就認得，大聲讀出嚟再點佢畫個紅圈！',
+            chars: redCircleChars,
+            nextLabel: '🎉 圈好晒，完成今日熟字大匯總！'
+          }
+        ]
+      });
+    })();
+  </script>
+</body>
+</html>
