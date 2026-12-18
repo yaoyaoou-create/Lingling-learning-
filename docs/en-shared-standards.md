@@ -17,7 +17,7 @@
 2. **PR 審批鐵律**：所有網頁與規範修改一律開新分支（`feat/en-unitX-dayX`、`feat/en-unitX-wsX`、`feat/en-unitX-testX` 或 `docs/...`）並建立 `Pull Request（合併請求）`；**未獲媽媽明確回覆「OK / 可以 Merge」前，絕對禁止 Merge**。
 3. **閘口停步鐵律**：每個審批閘口必須停低等媽媽確認，未獲點頭絕不偷跑進入下一步。
 4. **權威資料來源（嚴禁亂搜或新建同名檔；按需只讀英文資料以省 Token）**：
-   - **英文學習總庫（單一真相來源）**：倉庫 `docs/en-master.md`（由原 Google Doc 於 2026-12-15 100% 無損搬遷；允許直接追加最新紀錄至 `main`，但嚴禁刪減歷史）。
+   - **英文學習總庫（單一真相來源）**：倉庫 `docs/en-master.md`（由原 Google Doc 於 2026-12-15 100% 無損搬遷；一律由最新 `origin/main` 開新分支並建立 `Pull Request（合併請求）` 待媽媽手動 Merge，嚴禁直接推送 `main` 或刪減歷史）。
    - **每日學習戰報（讀取最新錯題）**：`https://docs.google.com/spreadsheets/d/1Gh0HwlkfsD4KHEdQvEGun5ZHSRQD80KQrewtnG57dRE/edit`
    - **網站解鎖總表（唯讀參考）**：`https://docs.google.com/document/d/1ORIEP0ndwMiFko6Wz7vqJFLZoai3pHh9uHiK75nItD0/edit`
    - **專案倉庫**：`yaoyaoou-create/Lingling-learning-` 根目錄（`audio/` 與 `image/` 資料夾為檔案存在與命名的唯一真相來源）。
