@@ -79,7 +79,8 @@
       themes: {
         cn: { name: "中文", themeName: "Hello Kitty", icon: "🎀", color: "#E11D48", bg: "#FFE4E6", border: "#FDA4AF" },
         en: { name: "英文", themeName: "美樂蒂", icon: "🌸", color: "#DB2777", bg: "#FCE7F3", border: "#F9A8D4" },
-        math: { name: "數學", themeName: "夢幻獨角獸", icon: "🦄", color: "#7C3AED", bg: "#F3E8FF", border: "#C4B5FD" }
+        math: { name: "數學", themeName: "夢幻獨角獸", icon: "🦄", color: "#7C3AED", bg: "#F3E8FF", border: "#C4B5FD" },
+        mystery: { name: "神秘盲盒", themeName: "夢幻公主", icon: "👑", color: "#9333EA", bg: "#FAF5FF", border: "#D8B4FE" }
       },
       stickers: [
         // 中文：Hello Kitty (10)
@@ -114,7 +115,18 @@
         { id: "math-s2-7", subject: "math", label: "月亮獨角獸", img: "stickers/s2/math-7.png" },
         { id: "math-s2-8", subject: "math", label: "氣球獨角獸", img: "stickers/s2/math-8.png" },
         { id: "math-s2-9", subject: "math", label: "蛋糕獨角獸", img: "stickers/s2/math-9.png" },
-        { id: "math-s2-10", subject: "math", label: "皇冠公主獨角獸", img: "stickers/s2/math-10.png" }
+        { id: "math-s2-10", subject: "math", label: "皇冠公主獨角獸", img: "stickers/s2/math-10.png" },
+        // 神秘盲盒：夢幻公主 (10)
+        { id: "mystery-s2-1", subject: "mystery", label: "玫瑰公主", img: "stickers/s2/mystery-1.png" },
+        { id: "mystery-s2-2", subject: "mystery", label: "冰雪公主", img: "stickers/s2/mystery-2.png" },
+        { id: "mystery-s2-3", subject: "mystery", label: "人魚公主", img: "stickers/s2/mystery-3.png" },
+        { id: "mystery-s2-4", subject: "mystery", label: "星月公主", img: "stickers/s2/mystery-4.png" },
+        { id: "mystery-s2-5", subject: "mystery", label: "陽光公主", img: "stickers/s2/mystery-5.png" },
+        { id: "mystery-s2-6", subject: "mystery", label: "蝴蝶公主", img: "stickers/s2/mystery-6.png" },
+        { id: "mystery-s2-7", subject: "mystery", label: "糖果公主", img: "stickers/s2/mystery-7.png" },
+        { id: "mystery-s2-8", subject: "mystery", label: "天鵝公主", img: "stickers/s2/mystery-8.png" },
+        { id: "mystery-s2-9", subject: "mystery", label: "彩虹公主", img: "stickers/s2/mystery-9.png" },
+        { id: "mystery-s2-10", subject: "mystery", label: "水晶女王公主", img: "stickers/s2/mystery-10.png" }
       ]
     }
   ];
@@ -517,7 +529,7 @@
       triggerWish ? '<div class="ll-st-bonus" style="background:#FCE7F3;color:#BE185D;border-color:#F9A8D4;">🎟️ 嘩！' + subjTheme.name + ' 儲滿 10 張啦！仲有一張「魔法許願券」等緊你！</div>' : '',
       '  <div class="ll-st-btns">',
       '    <button type="button" id="ll-st-ok-btn" class="ll-st-btn ll-st-btn-primary">' + (triggerWish ? '🎟️ 即刻拆開魔法許願券！' : '✨ 貼落貼紙簿！') + '</button>',
-      '    <a href="stickers.html?v=4" class="ll-st-btn ll-st-btn-secondary">📖 去睇我的魔法貼紙圖鑑</a>',
+      '    <a href="stickers.html?v=5" class="ll-st-btn ll-st-btn-secondary">📖 去睇我的魔法貼紙圖鑑</a>',
       '  </div>',
       '</div>'
     ].join("");
@@ -791,7 +803,7 @@
   }
 
   window.StickerEngine = {
-    version: "3.2",
+    version: "3.3",
     SEASONS: SEASONS,
     WISH_PRESETS: WISH_PRESETS,
     SUBJECT_LABELS: SUBJECT_LABELS,
