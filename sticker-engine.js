@@ -128,6 +128,28 @@
         { id: "mystery-s2-9", subject: "mystery", label: "彩虹公主", img: "stickers/s2/mystery-9.png" },
         { id: "mystery-s2-10", subject: "mystery", label: "水晶女王公主", img: "stickers/s2/mystery-10.png" }
       ]
+    },
+    {
+      id: "s3",
+      title: "第 3 季",
+      subtitle: "可愛好朋友季",
+      folder: "stickers/s3",
+      themes: {
+        en: { name: "英文", themeName: "Chiikawa", icon: "🐹", color: "#DB2777", bg: "#FCE7F3", border: "#F9A8D4" }
+      },
+      stickers: [
+        // 英文：Chiikawa 全員大集合 (10)
+        { id: "en-s3-1", subject: "en", label: "開心吉伊", img: "stickers/s3/en-1.png" },
+        { id: "en-s3-2", subject: "en", label: "唱歌小八貓", img: "stickers/s3/en-2.png" },
+        { id: "en-s3-3", subject: "en", label: "精靈兔兔", img: "stickers/s3/en-3.png" },
+        { id: "en-s3-4", subject: "en", label: "撒嬌飛鼠", img: "stickers/s3/en-4.png" },
+        { id: "en-s3-5", subject: "en", label: "暖茶栗子饅頭", img: "stickers/s3/en-5.png" },
+        { id: "en-s3-6", subject: "en", label: "勇敢海獺師傅", img: "stickers/s3/en-6.png" },
+        { id: "en-s3-7", subject: "en", label: "勤力獅薩", img: "stickers/s3/en-7.png" },
+        { id: "en-s3-8", subject: "en", label: "睇書古本屋", img: "stickers/s3/en-8.png" },
+        { id: "en-s3-9", subject: "en", label: "溫柔盔甲先生", img: "stickers/s3/en-9.png" },
+        { id: "en-s3-10", subject: "en", label: "皇冠好朋友", img: "stickers/s3/en-10.png" }
+      ]
     }
   ];
 
@@ -443,10 +465,19 @@
     return null;
   }
 
-  // 檢查是否剛儲滿最新一季的某科（10/10）而觸發魔法許願券
+  // 取得指定科目最後一個有貼紙嘅季度（支援單科先行開新季時，其餘科目儲滿舊季仍可觸發許願券）
+  function getLatestSeasonForSubject(subjCode) {
+    for (var i = SEASONS.length - 1; i >= 0; i--) {
+      var hasSubj = SEASONS[i].stickers.some(function (s) { return s.subject === subjCode; });
+      if (hasSubj) return SEASONS[i];
+    }
+    return SEASONS[SEASONS.length - 1];
+  }
+
+  // 檢查是否剛儲滿該科最新一季（10/10）而觸發魔法許願券
   function checkNewWishEligibility(state, seasonId, subjCode) {
     if (subjCode === "mystery") return false;
-    var latestSeason = SEASONS[SEASONS.length - 1];
+    var latestSeason = getLatestSeasonForSubject(subjCode);
     if (seasonId !== latestSeason.id) return false;
     if (!isSubjectCompleteInSeason(state, seasonId, subjCode)) return false;
     var key = seasonId + "|" + subjCode;
@@ -529,7 +560,7 @@
       triggerWish ? '<div class="ll-st-bonus" style="background:#FCE7F3;color:#BE185D;border-color:#F9A8D4;">🎟️ 嘩！' + subjTheme.name + ' 儲滿 10 張啦！仲有一張「魔法許願券」等緊你！</div>' : '',
       '  <div class="ll-st-btns">',
       '    <button type="button" id="ll-st-ok-btn" class="ll-st-btn ll-st-btn-primary">' + (triggerWish ? '🎟️ 即刻拆開魔法許願券！' : '✨ 貼落貼紙簿！') + '</button>',
-      '    <a href="stickers.html?v=5" class="ll-st-btn ll-st-btn-secondary">📖 去睇我的魔法貼紙圖鑑</a>',
+      '    <a href="stickers.html?v=6" class="ll-st-btn ll-st-btn-secondary">📖 去睇我的魔法貼紙圖鑑</a>',
       '  </div>',
       '</div>'
     ].join("");
@@ -674,7 +705,7 @@
     var pickedObj = pickNextLockedSticker(state, subjCode);
     if (!pickedObj) {
       // 如果該科所有現有季度都已經儲滿，檢查有冇未許願，順便打開許願券
-      var latest = SEASONS[SEASONS.length - 1];
+      var latest = getLatestSeasonForSubject(subjCode);
       if (!isTest) {
         openWishModal(subjCode, latest.id, false, onClose);
       }
@@ -787,12 +818,12 @@
     return saveToCloud(empty).then(function () { return empty; });
   }
 
-  // 取得最新一季中「已儲滿 10/10 但未許願」的科目清單
+  // 取得各科最新一季中「已儲滿 10/10 但未許願」的科目清單
   function getPendingWishSubjects(state) {
-    var latest = SEASONS[SEASONS.length - 1];
     var out = [];
     ["cn", "en", "math"].forEach(function (subj) {
-      if (isSubjectCompleteInSeason(state, latest.id, subj)) {
+      var latest = getLatestSeasonForSubject(subj);
+      if (latest && isSubjectCompleteInSeason(state, latest.id, subj)) {
         var key = latest.id + "|" + subj;
         if (!state.wishTriggeredKeys[key]) {
           out.push({ seasonId: latest.id, subject: subj, subjectName: SUBJECT_LABELS[subj] });
@@ -803,7 +834,7 @@
   }
 
   window.StickerEngine = {
-    version: "3.3",
+    version: "3.4",
     SEASONS: SEASONS,
     WISH_PRESETS: WISH_PRESETS,
     SUBJECT_LABELS: SUBJECT_LABELS,
