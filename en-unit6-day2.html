@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Unit 6 Day 2: Four Seasons Activity Wheel</title>
+  <link rel="stylesheet" href="theme.css?v=3" />
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "PingFang HK", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #E0F2FE 0%, #FEF9C3 52%, #FFEDD5 100%);
+      color: #1E293B;
+    }
+
+    .app-shell {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    /* Top sky capsule nav bar (40px dots, zero bottom obstruction) */
+    .top-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(125, 211, 252, 0.6);
+    }
+
+    .top-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      border: 2px solid #FFFFFF;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.14);
+      transition: transform 0.12s ease;
+    }
+    .top-btn:active { transform: translateY(2px); }
+    .btn-back { background: #FDA4AF; color: #881337; }
+    .btn-replay { background: #BAE6FD; color: #0C4A6E; }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .step-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #64748B;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .step-dot.active {
+      background: #0284C7;
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.35);
+      transform: scale(1.08);
+    }
+    .step-dot.done {
+      background: #22C55E;
+      border-color: #FFFFFF;
+      color: #FFFFFF;
+    }
+
+    /* Main stage area */
+    .stage-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 12px 18px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scene {
+      display: none;
+      flex: 1 1 auto;
+      min-height: 0;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .scene.active {
+      display: flex;
+    }
+
+    /* Guide ribbon */
+    .guide-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid #7DD3FC;
+      border-radius: 20px;
+      padding: 10px 16px;
+      box-shadow: 0 5px 0 rgba(14, 165, 233, 0.14);
+    }
+    .guide-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .guide-pill {
+      flex-shrink: 0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 2px solid #FDE68A;
+      color: #B45309;
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+
+    /* Primary action buttons */
+    .big-btn {
+      min-height: 50px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 3px solid #FFFFFF;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.18);
+      transition: transform 0.12s ease;
+    }
+    .big-btn:active { transform: translateY(3px); }
+    .btn-sky { background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%); color: #FFFFFF; }
+    .btn-amber { background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%); color: #FFFFFF; }
+    .btn-green { background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%); color: #FFFFFF; }
+    .btn-pink { background: linear-gradient(180deg, #F472B6 0%, #DB2777 100%); color: #FFFFFF; }
+    .btn-soft { background: #FFFFFF; color: #0369A1; border-color: #BAE6FD; }
+
+    /* ==================== ACT 1: P.25 Four Seasons Wheel ==================== */
+    .act1-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .wheel-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 3px solid #FFFFFF;
+      border-radius: 28px;
+      padding: 14px;
+      height: 100%;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 26px solid #EF4444;
+      filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.25));
+      z-index: 6;
+    }
+
+    .wheel-rotor {
+      width: 320px;
+      height: 320px;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .wheel-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .wheel-slice {
+      cursor: pointer;
+    }
+
+    .wheel-center-badge {
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: #FEF08A;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 5px 12px rgba(15, 23, 42, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #854D0E;
+      line-height: 1.15;
+      z-index: 5;
+      cursor: pointer;
+    }
+    .wheel-center-badge:active { transform: scale(0.95); }
+
+    .sticker-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mini-sticker {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px dashed #CBD5E1;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .mini-sticker.earned {
+      border-style: solid;
+      border-color: #FFFFFF;
+      transform: scale(1.08);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+    }
+    .mini-sticker.earned.s-spring { background: #86EFAC; }
+    .mini-sticker.earned.s-summer { background: #7DD3FC; }
+    .mini-sticker.earned.s-autumn { background: #FCD34D; }
+    .mini-sticker.earned.s-winter { background: #D8B4FE; }
+
+    .detail-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 4px solid #BAE6FD;
+      border-radius: 28px;
+      padding: 16px;
+      height: 100%;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+      text-align: center;
+    }
+    .detail-panel.theme-spring { background: #F0FDF4; border-color: #86EFAC; }
+    .detail-panel.theme-summer { background: #F0F9FF; border-color: #7DD3FC; }
+    .detail-panel.theme-autumn { background: #FFFBEB; border-color: #FCD34D; }
+    .detail-panel.theme-winter { background: #FAF5FF; border-color: #D8B4FE; }
+
+    .detail-art {
+      width: 240px;
+      height: 240px;
+      object-fit: contain;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .detail-art:active { transform: scale(0.96); }
+
+    .word-chips-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .word-chip {
+      min-height: 48px;
+      padding: 8px 22px;
+      border-radius: 16px;
+      border: 3px solid #38BDF8;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 1.38rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #BAE6FD;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .word-chip:active { transform: translateY(2px); }
+
+    .sentence-btn {
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 2px solid #93C5FD;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .sentence-btn:active { transform: scale(0.97); }
+
+    /* ==================== ACT 2: Listen & Pick Activity ==================== */
+    .act2-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .listen-hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .act2-grid {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .art-opt-card {
+      position: relative;
+      border-radius: 26px;
+      border: 4px solid #FFFFFF;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 0 rgba(15, 23, 42, 0.1);
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .art-opt-card:active { transform: translateY(3px); }
+    .art-opt-card.bg-spring { background: #DCFCE7; }
+    .art-opt-card.bg-summer { background: #E0F2FE; }
+    .art-opt-card.bg-autumn { background: #FEF3C7; }
+    .art-opt-card.bg-winter { background: #F3E8FF; }
+    .art-opt-card img {
+      width: 100%;
+      max-width: 205px;
+      max-height: 230px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .art-opt-card.solved {
+      border-color: #16A34A;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.28), 0 8px 0 rgba(22, 163, 74, 0.25);
+    }
+    .art-reveal-tag {
+      min-height: 32px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #16A34A;
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 900;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .art-opt-card.solved .art-reveal-tag { opacity: 1; }
+
+    /* Gentle wiggle (NO red cross!) */
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px) rotate(-1.5deg); }
+      75% { transform: translateX(7px) rotate(1.5deg); }
+    }
+    .wiggle {
+      animation: gentleWiggle 0.38s ease;
+    }
+
+    .feedback-banner {
+      min-height: 36px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #0369A1;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ==================== ACT 3: Word-to-Wheel Sticker Matching + Mittens Bonus ==================== */
+    .act3-sub {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .act3-sub.hidden { display: none; }
+
+    .match-slots-grid {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .match-slot {
+      position: relative;
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 7px 0 rgba(15, 23, 42, 0.1);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .match-slot.bg-spring { background: #DCFCE7; }
+    .match-slot.bg-summer { background: #E0F2FE; }
+    .match-slot.bg-autumn { background: #FEF3C7; }
+    .match-slot.bg-winter { background: #F3E8FF; }
+    .match-slot.ready-target {
+      border-color: #0284C7;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28);
+    }
+    .match-slot.matched {
+      border-color: #16A34A;
+      cursor: default;
+    }
+    .match-slot img {
+      width: 100%;
+      max-width: 175px;
+      max-height: 180px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .slot-badge {
+      min-height: 40px;
+      min-width: 112px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 3px dashed #94A3B8;
+      background: rgba(255, 255, 255, 0.85);
+      color: #64748B;
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .match-slot.matched .slot-badge {
+      border-style: solid;
+      border-color: #16A34A;
+      background: #22C55E;
+      color: #FFFFFF;
+    }
+
+    .word-tray {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 3px solid #BAE6FD;
+      border-radius: 22px;
+    }
+
+    .tray-word {
+      min-width: 138px;
+      min-height: 54px;
+      padding: 8px 20px;
+      border-radius: 18px;
+      border: 3px solid #38BDF8;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-size: 1.45rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #7DD3FC;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .tray-word:active { transform: translateY(2px); }
+    .tray-word.selected {
+      background: #FEF08A;
+      border-color: #D97706;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.45), 0 5px 0 #D97706;
+      transform: translateY(-3px);
+    }
+    .tray-word.used {
+      opacity: 0.35;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    /* Part B: Mittens bonus */
+    .bonus-box {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 4px solid #D8B4FE;
+      border-radius: 28px;
+      padding: 18px;
+    }
+    .bonus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+      max-width: 720px;
+    }
+    .bonus-card {
+      background: #FAF5FF;
+      border: 4px solid #E9D5FF;
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #D8B4FE;
+    }
+    .bonus-card:active { transform: translateY(3px); }
+    .bonus-card img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+    }
+    .bonus-card.solved {
+      border-color: #16A34A;
+      background: #F0FDF4;
+    }
+
+    /* ==================== ACT 4: Wheel Host Speaking ==================== */
+    .act4-card {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      border: 4px solid #FDE68A;
+      border-radius: 28px;
+      padding: 18px 22px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+    }
+
+    .spk-art-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .spk-main-img {
+      width: 260px;
+      height: 260px;
+      object-fit: contain;
+      border-radius: 28px;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .spk-main-img.bg-spring { background: #DCFCE7; }
+    .spk-main-img.bg-summer { background: #E0F2FE; }
+    .spk-main-img.bg-autumn { background: #FEF3C7; }
+    .spk-main-img.bg-winter { background: #F3E8FF; }
+
+    .spk-right-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .tickles-smile-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FEF3C7;
+      border: 2px solid #FCD34D;
+      border-radius: 999px;
+      padding: 6px 18px 6px 10px;
+      cursor: pointer;
+    }
+    .tickles-smile-row img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+    .tickles-smile-row span {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #92400E;
+    }
+
+    .spk-sentence-card {
+      width: 100%;
+      background: #EFF6FF;
+      border: 3px solid #93C5FD;
+      border-radius: 22px;
+      padding: 16px 18px;
+      cursor: pointer;
+    }
+    .spk-sentence-card:active { transform: scale(0.98); }
+    .spk-sentence-big {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.35;
+    }
+    .spk-sentence-sub {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0284C7;
+    }
+
+    .fact-btn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .fact-btn {
+      flex: 1 1 190px;
+      min-height: 58px;
+      padding: 12px 16px;
+      border-radius: 20px;
+      border: 3px solid #FFFFFF;
+      font-size: 1.12rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.16);
+      transition: transform 0.12s ease;
+    }
+    .fact-btn:active { transform: translateY(3px); }
+    .fact-self { background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%); color: #FFFFFF; }
+    .fact-mom { background: linear-gradient(180deg, #60A5FA 0%, #2563EB 100%); color: #FFFFFF; }
+
+    /* Overlays (Start + Finish) */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .overlay.hidden { display: none; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: #FFFFFF;
+      border: 5px solid #7DD3FC;
+      border-radius: 32px;
+      padding: 26px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .modal-hero-img {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #0369A1;
+    }
+    .modal-desc {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.55;
+    }
+
+    /* Fireworks layer */
+    #fxLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+    }
+    .spark {
+      position: absolute;
+      font-size: 28px;
+      animation: popSpark 0.9s ease-out forwards;
+    }
+    @keyframes popSpark {
+      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25); opacity: 0; }
+    }
+
+    @media (max-width: 820px) {
+      .act1-grid, .act4-card { grid-template-columns: 1fr; overflow-y: auto; }
+      .act2-grid, .match-slots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wheel-stage { width: 270px; height: 270px; }
+      .wheel-rotor { width: 256px; height: 256px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="fxLayer"></div>
+
+  <!-- Start Overlay (unlocks iPad Safari audio cleanly on user gesture) -->
+  <div id="startOverlay" class="overlay">
+    <div class="modal-card">
+      <img class="modal-hero-img" src="image/u6d1-tickles-happy.png" alt="Tickles" />
+      <h1 class="modal-title">🎡 Unit 6 Day 2 · 四季活動轉盤</h1>
+      <p class="modal-desc">
+        歡迎來到課本 P.25 <b>Let's have fun!</b><br />
+        一齊轉動四季大轉盤，玩齊 4 個季節活動、貼上笑臉貼紙，再笑住大聲講英文！
+      </p>
+      <button id="startLessonBtn" type="button" class="big-btn btn-amber">
+        🎡 開始上課！Let's have fun!
+      </button>
+    </div>
+  </div>
+
+  <!-- Finish Overlay -->
+  <div id="finishOverlay" class="overlay hidden">
+    <div class="modal-card">
+      <img class="modal-hero-img" src="image/u6d1-tickles-happy.png" alt="Tickles" />
+      <h2 class="modal-title">🎉 Enjoy the seasons! 通關成功！</h2>
+      <p id="finishSummary" class="modal-desc">玲玲完成晒 4 幕四季活動轉盤大挑戰！</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+        <button type="button" class="big-btn btn-sky" onclick="playWord('enjoySeasons')">🔊 Enjoy the seasons!</button>
+        <button type="button" class="big-btn btn-green" onclick="restartLesson()">🔄 再玩一次</button>
+        <button type="button" class="big-btn btn-pink" onclick="goUnitHub()">🏠 返回 Unit 6</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Sky Capsule Nav -->
+    <header class="top-bar">
+      <button type="button" class="top-btn btn-back" onclick="goUnitHub()">⬅️ Unit 6</button>
+      <nav class="step-dots" aria-label="課堂進度">
+        <button type="button" class="step-dot active" data-step="1" onclick="goScene(1)">1</button>
+        <button type="button" class="step-dot" data-step="2" onclick="goScene(2)">2</button>
+        <button type="button" class="step-dot" data-step="3" onclick="goScene(3)">3</button>
+        <button type="button" class="step-dot" data-step="4" onclick="goScene(4)">4</button>
+      </nav>
+      <button type="button" class="top-btn btn-replay" onclick="replayCurrentHint()">🔊 重播</button>
+    </header>
+
+    <main class="stage-wrap">
+      <!-- ==================== ACT 1: P.25 Four Seasons Wheel ==================== -->
+      <section id="scene-1" class="scene active">
+        <div class="guide-bar">
+          <div class="guide-left">
+            <span>🎡</span>
+            <span id="act1GuideText">第 1 幕 Turn.：撳「轉動轉盤」或者點轉盤手柄，睇下四季可以玩啲咩！</span>
+          </div>
+          <span class="guide-pill" id="act1CountPill">笑臉貼紙 0 / 4</span>
+        </div>
+
+        <div class="act1-grid">
+          <div class="wheel-panel">
+            <div class="wheel-stage">
+              <div class="wheel-pointer"></div>
+              <div id="wheelRotor" class="wheel-rotor">
+                <svg class="wheel-svg" viewBox="-160 -160 320 320" aria-label="四季活動轉盤">
+                  <!-- 4 handles matching P.25 textbook colors -->
+                  <rect class="wheel-slice" x="-16" y="-154" width="32" height="36" rx="14" fill="#F97316" onclick="selectSeasonOnWheel('autumn')" />
+                  <rect class="wheel-slice" x="118" y="-16" width="36" height="32" rx="14" fill="#9333EA" onclick="selectSeasonOnWheel('winter')" />
+                  <rect class="wheel-slice" x="-16" y="118" width="32" height="36" rx="14" fill="#22C55E" onclick="selectSeasonOnWheel('spring')" />
+                  <rect class="wheel-slice" x="-154" y="-16" width="36" height="32" rx="14" fill="#0284C7" onclick="selectSeasonOnWheel('summer')" />
+
+                  <!-- 4 quadrant sectors:
+                       Top (centred -90deg): Autumn (-135 to -45)
+                       Right (centred 0deg): Winter (-45 to 45)
+                       Bottom (centred 90deg): Spring (45 to 135)
+                       Left (centred 180deg): Summer (135 to 225) -->
+                  <path class="wheel-slice" d="M 0 0 L -91.9 -91.9 A 130 130 0 0 1 91.9 -91.9 Z" fill="#FCD34D" stroke="#FFFFFF" stroke-width="5" onclick="selectSeasonOnWheel('autumn')" />
+                  <path class="wheel-slice" d="M 0 0 L 91.9 -91.9 A 130 130 0 0 1 91.9 91.9 Z" fill="#D8B4FE" stroke="#FFFFFF" stroke-width="5" onclick="selectSeasonOnWheel('winter')" />
+                  <path class="wheel-slice" d="M 0 0 L 91.9 91.9 A 130 130 0 0 1 -91.9 91.9 Z" fill="#86EFAC" stroke="#FFFFFF" stroke-width="5" onclick="selectSeasonOnWheel('spring')" />
+                  <path class="wheel-slice" d="M 0 0 L -91.9 91.9 A 130 130 0 0 1 -91.9 -91.9 Z" fill="#7DD3FC" stroke="#FFFFFF" stroke-width="5" onclick="selectSeasonOnWheel('summer')" />
+
+                  <!-- Sector icons (pure visual, zero text) -->
+                  <text x="0" y="-82" text-anchor="middle" dominant-baseline="central" font-size="42" style="pointer-events:none;">🍁</text>
+                  <text x="82" y="0" text-anchor="middle" dominant-baseline="central" font-size="42" style="pointer-events:none;">❄️</text>
+                  <text x="0" y="82" text-anchor="middle" dominant-baseline="central" font-size="42" style="pointer-events:none;">🌸</text>
+                  <text x="-82" y="0" text-anchor="middle" dominant-baseline="central" font-size="42" style="pointer-events:none;">☀️</text>
+                </svg>
+              </div>
+              <div class="wheel-center-badge" onclick="spinWheel()">
+                <span>Can you</span>
+                <span>do it?</span>
+              </div>
+            </div>
+
+            <div class="sticker-strip" aria-label="微笑貼紙收集">
+              <div id="st-spring" class="mini-sticker s-spring">○</div>
+              <div id="st-summer" class="mini-sticker s-summer">○</div>
+              <div id="st-autumn" class="mini-sticker s-autumn">○</div>
+              <div id="st-winter" class="mini-sticker s-winter">○</div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
+              <button id="spinBtn" type="button" class="big-btn btn-amber" onclick="spinWheel()">🔄 轉動轉盤</button>
+              <button id="act1NextBtn" type="button" class="big-btn btn-green" style="display:none;" onclick="goScene(2)">✨ 去第 2 幕 ➡️</button>
+            </div>
+          </div>
+
+          <div id="detailPanel" class="detail-panel theme-spring">
+            <img id="detailArt" class="detail-art" src="image/u6d2-spring-ball.png" alt="Season activity" onclick="playCurrentDetailPair()" />
+            <div class="word-chips-row">
+              <button id="chipSeason" type="button" class="word-chip" onclick="playChip('season')">🔊 spring</button>
+              <button id="chipTemp" type="button" class="word-chip" onclick="playChip('temp')">🔊 warm</button>
+            </div>
+            <button id="detailSentenceBtn" type="button" class="sentence-btn" onclick="playCurrentDetailPair()">
+              🔊 It is spring. It is warm.
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ACT 2: Listen & Pick (EN-LIS-1) ==================== -->
+      <section id="scene-2" class="scene">
+        <div class="guide-bar">
+          <div class="guide-left">
+            <span>👂</span>
+            <span>第 2 幕：留心聽英文天氣感覺，揀出啱嘅四季活動圖！</span>
+          </div>
+          <span class="guide-pill" id="act2ProgressPill">第 1 / 4 題</span>
+        </div>
+
+        <div class="act2-body">
+          <div class="listen-hero">
+            <button type="button" class="big-btn btn-sky" onclick="playAct2Prompt()">🔊 聽一聽天氣句子</button>
+          </div>
+
+          <div id="act2Grid" class="act2-grid"></div>
+
+          <div class="feedback-banner">
+            <span id="act2Feedback">點一下喇叭聽句子，再揀一幅圖！</span>
+            <button id="act2NextBtn" type="button" class="big-btn btn-green" style="display:none; min-height:44px; padding:6px 18px;" onclick="advanceAct2()">下一題 ➡️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ACT 3: Word-to-Wheel Sticker Matching + Mittens Bonus ==================== -->
+      <section id="scene-3" class="scene">
+        <div class="guide-bar">
+          <div class="guide-left">
+            <span>😊</span>
+            <span id="act3GuideText">第 3 幕：先點下面一個英文溫度字牌，再點上面對應嘅活動圖貼上笑臉！</span>
+          </div>
+          <span class="guide-pill" id="act3Pill">已貼笑臉 0 / 4</span>
+        </div>
+
+        <!-- Part A: 4 Temperature Words Matching (EN-VOC-2) -->
+        <div id="act3PartA" class="act3-sub">
+          <div id="matchSlotsGrid" class="match-slots-grid"></div>
+          <div id="wordTray" class="word-tray"></div>
+          <div class="feedback-banner">
+            <span id="act3Feedback">點下面字牌聽發音，再點上面圖卡貼笑臉！</span>
+            <button id="goBonusBtn" type="button" class="big-btn btn-amber" style="display:none; min-height:44px; padding:6px 18px;" onclick="openMittensBonus()">❄️ 冬日小彩蛋 ➡️</button>
+          </div>
+        </div>
+
+        <!-- Part B: Mittens Winter Bonus (EN-VOC-1) -->
+        <div id="act3PartB" class="act3-sub hidden">
+          <div class="bonus-box">
+            <button type="button" class="big-btn btn-sky" onclick="playWord('mittens')">🔊 聽一聽冬天要戴啲咩？</button>
+            <div id="bonusGrid" class="bonus-grid"></div>
+            <div class="feedback-banner">
+              <span id="bonusFeedback">聽下呢個冬天字，揀出啱嘅保暖裝備！</span>
+              <button id="act3To4Btn" type="button" class="big-btn btn-green" style="display:none; min-height:44px; padding:6px 18px;" onclick="goScene(4)">去最後一幕：微笑講英文 ➡️</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== ACT 4: Wheel Host Speaking (EN-SPK-2) ==================== -->
+      <section id="scene-4" class="scene">
+        <div class="guide-bar">
+          <div class="guide-left">
+            <span>🎤</span>
+            <span>第 4 幕 Talk.：輪到玲玲做轉盤小主持！笑住大聲講出呢兩句英文！</span>
+          </div>
+          <span class="guide-pill" id="act4ProgressPill">第 1 / 4 輪</span>
+        </div>
+
+        <div class="act4-card">
+          <div class="spk-art-col">
+            <img id="spkMainImg" class="spk-main-img bg-spring" src="image/u6d2-spring-ball.png" alt="Season activity" onclick="playAct4Model()" />
+          </div>
+
+          <div class="spk-right-col">
+            <div class="tickles-smile-row" onclick="playWord('smile')">
+              <img src="image/u6d1-tickles-happy.png" alt="Tickles" />
+              <span>😊 Speak with a smile!</span>
+            </div>
+
+            <div class="spk-sentence-card" onclick="playAct4Model()">
+              <div id="spkSentenceBig" class="spk-sentence-big">It is spring. It is warm.</div>
+              <div class="spk-sentence-sub">🔊 點擊偷聽示範（講完先按下面打卡掣）</div>
+            </div>
+
+            <div class="fact-btn-row">
+              <button type="button" class="fact-btn fact-self" onclick="recordSpeakRound(true, event)">🌟 自己笑住講到</button>
+              <button type="button" class="fact-btn fact-mom" onclick="recordSpeakRound(false, event)">🌱 跟住媽媽講</button>
+            </div>
+
+            <div class="feedback-banner" id="act4Feedback">準備好就對住媽媽笑住講一次！</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==================== Audio & Season Data ==================== */
+      const audioMap = {
+        spring: 'en-spring.mp3',
+        summer: 'en-summer.mp3',
+        autumn: 'en-autumn.mp3',
+        winter: 'en-winter.mp3',
+        warm: 'en-warm.mp3',
+        hot: 'en-hot.mp3',
+        cool: 'en-cool.mp3',
+        cold: 'en-cold.mp3',
+        it_spring: 'en-it-is-spring.mp3',
+        it_summer: 'en-it-is-summer.mp3',
+        it_autumn: 'en-it-is-autumn.mp3',
+        it_winter: 'en-it-is-winter.mp3',
+        it_warm: 'en-it-is-warm.mp3',
+        it_hot: 'en-it-is-hot.mp3',
+        it_cool: 'en-it-is-cool.mp3',
+        it_cold: 'en-it-is-cold.mp3',
+        mittens: 'en-mittens.mp3',
+        smile: 'en-speak-with-a-smile.mp3',
+        letsFun: 'en-lets-have-fun.mp3',
+        enjoySeasons: 'en-enjoy-the-seasons.mp3'
+      };
+
+      const SEASONS = [
+        {
+          id: 'spring',
+          temp: 'warm',
+          img: 'image/u6d2-spring-ball.png',
+          bgClass: 'bg-spring',
+          themeClass: 'theme-spring',
+          wheelTargetDeg: 180,
+          sentence: 'It is spring. It is warm.'
+        },
+        {
+          id: 'summer',
+          temp: 'hot',
+          img: 'image/u6d2-summer-swim.png',
+          bgClass: 'bg-summer',
+          themeClass: 'theme-summer',
+          wheelTargetDeg: 90,
+          sentence: 'It is summer. It is hot.'
+        },
+        {
+          id: 'autumn',
+          temp: 'cool',
+          img: 'image/u6d2-autumn-hike.png',
+          bgClass: 'bg-autumn',
+          themeClass: 'theme-autumn',
+          wheelTargetDeg: 0,
+          sentence: 'It is autumn. It is cool.'
+        },
+        {
+          id: 'winter',
+          temp: 'cold',
+          img: 'image/u6d2-winter-cozy.png',
+          bgClass: 'bg-winter',
+          themeClass: 'theme-winter',
+          wheelTargetDeg: 270,
+          sentence: 'It is winter. It is cold.'
+        }
+      ];
+
+      function getSeason(id) {
+        return SEASONS.find(function (s) { return s.id === id; }) || SEASONS[0];
+      }
+
+      /* ==================== State ==================== */
+      let playSeqToken = 0;
+      let currentScene = 1;
+      let startTime = Date.now();
+      let wheelDeg = 180;
+      let isSpinning = false;
+      let currentDetailId = 'spring';
+
+      const state = {
+        visited: { spring: false, summer: false, autumn: false, winter: false },
+        // Act 2: EN-LIS-1 (4 items, deliberate contrast cold vs cool, warm vs hot)
+        act2Order: ['winter', 'autumn', 'spring', 'summer'],
+        act2Idx: 0,
+        act2Solved: false,
+        act2HadWrong: false,
+        act2StartTs: Date.now(),
+        lisRecords: [],
+        // Act 3 Part A: EN-VOC-2 (4 temp word matches)
+        selectedTempWord: null,
+        vocMatched: { spring: false, summer: false, autumn: false, winter: false },
+        vocHadWrong: { spring: false, summer: false, autumn: false, winter: false },
+        vocStartTs: Date.now(),
+        voc2Records: [],
+        // Act 3 Part B: EN-VOC-1 (mittens bonus)
+        bonusSolved: false,
+        bonusHadWrong: false,
+        bonusStartTs: Date.now(),
+        voc1Record: null,
+        // Act 4: EN-SPK-2 (4 speaking rounds)
+        spkOrder: ['spring', 'summer', 'autumn', 'winter'],
+        spkIdx: 0,
+        spkLocked: false,
+        spkStartTs: Date.now(),
+        spkRecords: [],
+        errorWords: [],
+        reportSent: false
+      };
+
+      /* ==================== Audio Interlock ==================== */
+      function stopAllAudio() {
+        playSeqToken += 1;
+        if (window.LinglingVoice) {
+          window.LinglingVoice.stop();
+        }
+      }
+
+      function playWord(key, onDone) {
+        stopAllAudio();
+        const myToken = playSeqToken;
+        const file = audioMap[key];
+        if (!file || !window.LinglingVoice) {
+          if (onDone) onDone();
+          return;
+        }
+        let called = false;
+        function safeDone() {
+          if (called || myToken !== playSeqToken) return;
+          called = true;
+          if (onDone) onDone();
+        }
+        window.LinglingVoice.playMp3(file, safeDone);
+      }
+      window.playWord = playWord;
+
+      function playPair(key1, key2, onDone) {
+        stopAllAudio();
+        const myToken = playSeqToken;
+        if (!window.LinglingVoice) {
+          if (onDone) onDone();
+          return;
+        }
+        let called = false;
+        function safeDone() {
+          if (called || myToken !== playSeqToken) return;
+          called = true;
+          if (onDone) onDone();
+        }
+        window.LinglingVoice.playQueue([
+          { type: 'mp3', file: audioMap[key1] },
+          { type: 'mp3', file: audioMap[key2] }
+        ], safeDone);
+      }
+
+      function burstFireworks(cx, cy) {
+        const layer = document.getElementById('fxLayer');
+        const icons = ['✨', '⭐', '🌸', '☀️', '🍁', '❄️', '🎉'];
+        const x = typeof cx === 'number' ? cx : window.innerWidth / 2;
+        const y = typeof cy === 'number' ? cy : window.innerHeight / 2;
+        for (let i = 0; i < 14; i++) {
+          const sp = document.createElement('span');
+          sp.className = 'spark';
+          sp.textContent = icons[i % icons.length];
+          const ang = (Math.PI * 2 * i) / 14;
+          const dist = 65 + Math.random() * 80;
+          sp.style.left = x + 'px';
+          sp.style.top = y + 'px';
+          sp.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+          sp.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+          layer.appendChild(sp);
+          setTimeout(function () { sp.remove(); }, 950);
+        }
+      }
+
+      /* ==================== Navigation ==================== */
+      function updateDots() {
+        document.querySelectorAll('.step-dot').forEach(function (dot) {
+          const n = Number(dot.getAttribute('data-step'));
+          dot.classList.remove('active', 'done');
+          if (n === currentScene) dot.classList.add('active');
+          else if (n < currentScene) dot.classList.add('done');
+        });
+      }
+
+      function goScene(n) {
+        stopAllAudio();
+        currentScene = n;
+        document.querySelectorAll('.scene').forEach(function (sec) {
+          sec.classList.remove('active');
+        });
+        const target = document.getElementById('scene-' + n);
+        if (target) target.classList.add('active');
+        updateDots();
+
+        if (n === 2) {
+          renderAct2Question();
+        } else if (n === 3) {
+          renderAct3PartA();
+        } else if (n === 4) {
+          renderAct4Round();
+        }
+      }
+      window.goScene = goScene;
+
+      window.goUnitHub = function () {
+        stopAllAudio();
+        window.location.href = 'en-unit6.html?v=2';
+      };
+
+      window.replayCurrentHint = function () {
+        if (currentScene === 1) {
+          playCurrentDetailPair();
+        } else if (currentScene === 2) {
+          playAct2Prompt();
+        } else if (currentScene === 3) {
+          if (!document.getElementById('act3PartB').classList.contains('hidden')) {
+            playWord('mittens');
+          } else if (state.selectedTempWord) {
+            playWord(state.selectedTempWord);
+          } else {
+            playWord('letsFun');
+          }
+        } else if (currentScene === 4) {
+          playAct4Model();
+        }
+      };
+
+      /* ==================== ACT 1: Wheel ==================== */
+      function renderDetail(seasonId) {
+        currentDetailId = seasonId;
+        const s = getSeason(seasonId);
+        const panel = document.getElementById('detailPanel');
+        panel.className = 'detail-panel ' + s.themeClass;
+        document.getElementById('detailArt').src = s.img;
+        document.getElementById('chipSeason').textContent = '🔊 ' + s.id;
+        document.getElementById('chipTemp').textContent = '🔊 ' + s.temp;
+        document.getElementById('detailSentenceBtn').textContent = '🔊 ' + s.sentence;
+      }
+
+      function markVisited(seasonId) {
+        if (!state.visited[seasonId]) {
+          state.visited[seasonId] = true;
+          const st = document.getElementById('st-' + seasonId);
+          if (st) {
+            st.classList.add('earned');
+            st.textContent = '😊';
+          }
+          const count = Object.keys(state.visited).filter(function (k) { return state.visited[k]; }).length;
+          document.getElementById('act1CountPill').textContent = '笑臉貼紙 ' + count + ' / 4';
+          if (count === 4) {
+            document.getElementById('act1NextBtn').style.display = 'inline-flex';
+            document.getElementById('act1GuideText').textContent = '🎉 集齊 4 粒微笑貼紙喇！可以繼續轉轉盤，或者去第 2 幕玩遊戲！';
+            burstFireworks(window.innerWidth * 0.35, window.innerHeight * 0.45);
+          }
+        }
+      }
+
+      function spinToSeason(seasonId) {
+        if (isSpinning) return;
+        isSpinning = true;
+        stopAllAudio();
+        const s = getSeason(seasonId);
+        const currentMod = ((wheelDeg % 360) + 360) % 360;
+        let delta = (s.wheelTargetDeg - currentMod + 360) % 360;
+        if (delta < 90) delta += 360;
+        wheelDeg += 360 + delta;
+
+        const rotor = document.getElementById('wheelRotor');
+        rotor.style.transform = 'rotate(' + wheelDeg + 'deg)';
+
+        setTimeout(function () {
+          isSpinning = false;
+          renderDetail(seasonId);
+          markVisited(seasonId);
+          playPair('it_' + s.id, 'it_' + s.temp);
+        }, 1280);
+      }
+
+      window.spinWheel = function () {
+        if (isSpinning) return;
+        const unvisited = SEASONS.filter(function (s) { return !state.visited[s.id]; });
+        let pick;
+        if (unvisited.length > 0) {
+          pick = unvisited[0].id;
+        } else {
+          const others = SEASONS.filter(function (s) { return s.id !== currentDetailId; });
+          pick = others[Math.floor(Math.random() * others.length)].id;
+        }
+        spinToSeason(pick);
+      };
+
+      window.selectSeasonOnWheel = function (seasonId) {
+        spinToSeason(seasonId);
+      };
+
+      window.playChip = function (kind) {
+        const s = getSeason(currentDetailId);
+        playWord(kind === 'season' ? s.id : s.temp);
+      };
+
+      window.playCurrentDetailPair = function () {
+        const s = getSeason(currentDetailId);
+        playPair('it_' + s.id, 'it_' + s.temp);
+      };
+
+      /* ==================== ACT 2: Listen & Pick (EN-LIS-1) ==================== */
+      window.playAct2Prompt = function () {
+        const targetId = state.act2Order[state.act2Idx];
+        const s = getSeason(targetId);
+        playWord('it_' + s.temp);
+      };
+
+      function renderAct2Question() {
+        const targetId = state.act2Order[state.act2Idx];
+        state.act2Solved = false;
+        state.act2HadWrong = false;
+        state.act2StartTs = Date.now();
+
+        document.getElementById('act2ProgressPill').textContent = '第 ' + (state.act2Idx + 1) + ' / ' + state.act2Order.length + ' 題';
+        document.getElementById('act2Feedback').textContent = '留心聽一聽，揀出啱嘅四季活動圖！';
+        document.getElementById('act2NextBtn').style.display = 'none';
+
+        const grid = document.getElementById('act2Grid');
+        grid.innerHTML = '';
+        SEASONS.forEach(function (s) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'art-opt-card ' + s.bgClass;
+          btn.innerHTML =
+            '<img src="' + s.img + '" alt="Season option" />' +
+            '<span class="art-reveal-tag">It is ' + s.temp + '.</span>';
+          btn.onclick = function (ev) {
+            if (state.act2Solved) {
+              playPair('it_' + s.id, 'it_' + s.temp);
+              return;
+            }
+            if (s.id === targetId) {
+              state.act2Solved = true;
+              const sec = Math.max(1, Math.round((Date.now() - state.act2StartTs) / 1000));
+              if (state.lisRecords.length <= state.act2Idx) {
+                state.lisRecords.push({ ok: !state.act2HadWrong, sec: sec });
+              }
+              btn.classList.add('solved');
+              burstFireworks(ev.clientX || window.innerWidth / 2, ev.clientY || window.innerHeight / 2);
+              document.getElementById('act2Feedback').textContent = '🌟 答啱咗！' + s.sentence;
+              const nextBtn = document.getElementById('act2NextBtn');
+              nextBtn.textContent = state.act2Idx >= state.act2Order.length - 1 ? '去第 3 幕：貼笑臉 ➡️' : '下一題 ➡️';
+              nextBtn.style.display = 'inline-flex';
+              playPair('it_' + s.id, 'it_' + s.temp);
+            } else {
+              state.act2HadWrong = true;
+              const targetSeason = getSeason(targetId);
+              if (state.errorWords.indexOf(targetSeason.temp) === -1) {
+                state.errorWords.push(targetSeason.temp);
+              }
+              btn.classList.remove('wiggle');
+              void btn.offsetWidth;
+              btn.classList.add('wiggle');
+              document.getElementById('act2Feedback').textContent = '💡 唔緊要，再留心聽一次呢句天氣感覺！';
+              playWord('it_' + targetSeason.temp);
+            }
+          };
+          grid.appendChild(btn);
+        });
+
+        playAct2Prompt();
+      }
+
+      window.advanceAct2 = function () {
+        stopAllAudio();
+        if (state.act2Idx >= state.act2Order.length - 1) {
+          goScene(3);
+        } else {
+          state.act2Idx += 1;
+          renderAct2Question();
+        }
+      };
+
+      /* ==================== ACT 3: Word Matching + Mittens Bonus ==================== */
+      function renderAct3PartA() {
+        document.getElementById('act3PartA').classList.remove('hidden');
+        document.getElementById('act3PartB').classList.add('hidden');
+        document.getElementById('act3GuideText').textContent = '第 3 幕：先點下面一個英文溫度字牌，再點上面對應嘅活動圖貼上笑臉！';
+        state.selectedTempWord = null;
+        state.vocStartTs = Date.now();
+
+        const slotsGrid = document.getElementById('matchSlotsGrid');
+        slotsGrid.innerHTML = '';
+
+        SEASONS.forEach(function (s) {
+          const slot = document.createElement('div');
+          slot.className = 'match-slot ' + s.bgClass + (state.vocMatched[s.id] ? ' matched' : '');
+          slot.id = 'slot-' + s.id;
+          slot.innerHTML =
+            '<img src="' + s.img + '" alt="Season slot" />' +
+            '<div class="slot-badge">' + (state.vocMatched[s.id] ? '😊 ' + s.temp : '貼上笑臉') + '</div>';
+          slot.onclick = function (ev) {
+            if (state.vocMatched[s.id]) {
+              playWord(s.temp);
+              return;
+            }
+            if (!state.selectedTempWord) {
+              document.getElementById('act3Feedback').textContent = '👇 先點下面一個英文溫度字牌，再點上面圖卡！';
+              return;
+            }
+            if (state.selectedTempWord === s.temp) {
+              state.vocMatched[s.id] = true;
+              const sec = Math.max(1, Math.round((Date.now() - state.vocStartTs) / 1000));
+              state.vocStartTs = Date.now();
+              state.voc2Records.push({ ok: !state.vocHadWrong[s.id], sec: sec });
+              slot.classList.remove('ready-target');
+              slot.classList.add('matched');
+              slot.querySelector('.slot-badge').textContent = '😊 ' + s.temp;
+
+              const usedBtn = document.getElementById('tray-' + s.temp);
+              if (usedBtn) {
+                usedBtn.classList.remove('selected');
+                usedBtn.classList.add('used');
+              }
+              state.selectedTempWord = null;
+              updateSlotTargets(false);
+              burstFireworks(ev.clientX || window.innerWidth / 2, ev.clientY || window.innerHeight / 2);
+              playPair('it_' + s.id, 'it_' + s.temp);
+
+              const doneCount = Object.keys(state.vocMatched).filter(function (k) { return state.vocMatched[k]; }).length;
+              document.getElementById('act3Pill').textContent = '已貼笑臉 ' + doneCount + ' / 4';
+              if (doneCount === 4) {
+                document.getElementById('act3Feedback').textContent = '🎉 4 張笑臉全部貼啱晒！仲有個冬日小彩蛋等你！';
+                document.getElementById('goBonusBtn').style.display = 'inline-flex';
+              } else {
+                document.getElementById('act3Feedback').textContent = '🌟 貼啱咗！It is ' + s.temp + '. 再揀下一個字牌！';
+              }
+            } else {
+              state.vocHadWrong[s.id] = true;
+              if (state.errorWords.indexOf(state.selectedTempWord) === -1) {
+                state.errorWords.push(state.selectedTempWord);
+              }
+              slot.classList.remove('wiggle');
+              void slot.offsetWidth;
+              slot.classList.add('wiggle');
+              document.getElementById('act3Feedback').textContent = '💡 望真啲幅圖同聽一次字牌，再搵佢嘅好朋友！';
+              playWord(state.selectedTempWord);
+            }
+          };
+          slotsGrid.appendChild(slot);
+        });
+
+        const tray = document.getElementById('wordTray');
+        tray.innerHTML = '';
+        ['cool', 'warm', 'cold', 'hot'].forEach(function (w) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = 'tray-' + w;
+          btn.className = 'tray-word';
+          const alreadyUsed = SEASONS.some(function (s) { return s.temp === w && state.vocMatched[s.id]; });
+          if (alreadyUsed) btn.classList.add('used');
+          btn.textContent = '🔊 ' + w;
+          btn.onclick = function () {
+            if (btn.classList.contains('used')) return;
+            document.querySelectorAll('.tray-word').forEach(function (el) { el.classList.remove('selected'); });
+            btn.classList.add('selected');
+            state.selectedTempWord = w;
+            updateSlotTargets(true);
+            playWord(w);
+            document.getElementById('act3Feedback').textContent = '👆 而家點上面啱嘅活動圖，幫「' + w + '」貼笑臉！';
+          };
+          tray.appendChild(btn);
+        });
+
+        const doneCount = Object.keys(state.vocMatched).filter(function (k) { return state.vocMatched[k]; }).length;
+        document.getElementById('act3Pill').textContent = '已貼笑臉 ' + doneCount + ' / 4';
+        document.getElementById('goBonusBtn').style.display = doneCount === 4 ? 'inline-flex' : 'none';
+      }
+
+      function updateSlotTargets(active) {
+        document.querySelectorAll('.match-slot').forEach(function (el) {
+          if (active && !el.classList.contains('matched')) el.classList.add('ready-target');
+          else el.classList.remove('ready-target');
+        });
+      }
+
+      window.openMittensBonus = function () {
+        stopAllAudio();
+        document.getElementById('act3PartA').classList.add('hidden');
+        document.getElementById('act3PartB').classList.remove('hidden');
+        document.getElementById('act3GuideText').textContent = '❄️ 冬日小彩蛋：It is winter. It is cold. 幫小朋友搵返暖笠笠嘅裝備！';
+        document.getElementById('act3Pill').textContent = '冬日彩蛋 1 / 1';
+        state.bonusStartTs = Date.now();
+
+        const bonusGrid = document.getElementById('bonusGrid');
+        bonusGrid.innerHTML = '';
+        const opts = [
+          { id: 'sunglasses', img: 'image/u5t1-sunglasses.png' },
+          { id: 'mittens', img: 'image/u5t1-mittens.png' },
+          { id: 'sandals', img: 'image/u5t1-sandals.png' }
+        ];
+        opts.forEach(function (o) {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'bonus-card' + (state.bonusSolved && o.id === 'mittens' ? ' solved' : '');
+          card.innerHTML = '<img src="' + o.img + '" alt="Winter item option" />';
+          card.onclick = function (ev) {
+            if (state.bonusSolved) {
+              playWord('mittens');
+              return;
+            }
+            if (o.id === 'mittens') {
+              state.bonusSolved = true;
+              const sec = Math.max(1, Math.round((Date.now() - state.bonusStartTs) / 1000));
+              state.voc1Record = { ok: !state.bonusHadWrong, sec: sec };
+              card.classList.add('solved');
+              burstFireworks(ev.clientX || window.innerWidth / 2, ev.clientY || window.innerHeight / 2);
+              document.getElementById('bonusFeedback').textContent = '🧤 搵到 mittens 喇！暖笠笠好舒服呀！';
+              document.getElementById('act3To4Btn').style.display = 'inline-flex';
+              playWord('mittens');
+            } else {
+              state.bonusHadWrong = true;
+              if (state.errorWords.indexOf('mittens') === -1) state.errorWords.push('mittens');
+              card.classList.remove('wiggle');
+              void card.offsetWidth;
+              card.classList.add('wiggle');
+              document.getElementById('bonusFeedback').textContent = '💡 冬天好凍呀，再聽一次搵手襪！';
+              playWord('mittens');
+            }
+          };
+          bonusGrid.appendChild(card);
+        });
+
+        document.getElementById('act3To4Btn').style.display = state.bonusSolved ? 'inline-flex' : 'none';
+        playWord('mittens');
+      };
+
+      /* ==================== ACT 4: Speaking Check-in (EN-SPK-2) ==================== */
+      window.playAct4Model = function () {
+        const s = getSeason(state.spkOrder[state.spkIdx]);
+        playPair('it_' + s.id, 'it_' + s.temp);
+      };
+
+      function renderAct4Round() {
+        const s = getSeason(state.spkOrder[state.spkIdx]);
+        state.spkLocked = false;
+        state.spkStartTs = Date.now();
+
+        document.getElementById('act4ProgressPill').textContent = '第 ' + (state.spkIdx + 1) + ' / ' + state.spkOrder.length + ' 輪';
+        const img = document.getElementById('spkMainImg');
+        img.src = s.img;
+        img.className = 'spk-main-img ' + s.bgClass;
+        document.getElementById('spkSentenceBig').textContent = s.sentence;
+        document.getElementById('act4Feedback').textContent = '😊 對住媽媽笑住大聲講一次，講完撳下面打卡掣！';
+      }
+
+      window.recordSpeakRound = function (isSelf, ev) {
+        if (state.spkLocked) return;
+        state.spkLocked = true;
+        const s = getSeason(state.spkOrder[state.spkIdx]);
+        const sec = Math.max(1, Math.round((Date.now() - state.spkStartTs) / 1000));
+        state.spkRecords.push({ id: s.id, self: isSelf, sec: sec });
+
+        burstFireworks(ev && ev.clientX ? ev.clientX : window.innerWidth / 2, ev && ev.clientY ? ev.clientY : window.innerHeight / 2);
+        document.getElementById('act4Feedback').textContent = isSelf ? '🌟 自己笑住講得好響亮呀！' : '🌱 跟住媽媽笑住講得好清楚呀！';
+
+        const isLast = state.spkIdx >= state.spkOrder.length - 1;
+        playWord(isLast ? 'enjoySeasons' : 'smile', function () {
+          setTimeout(function () {
+            if (isLast) {
+              completeLesson();
+            } else {
+              state.spkIdx += 1;
+              renderAct4Round();
+            }
+          }, 550);
+        });
+      };
+
+      /* ==================== Report & Completion ==================== */
+      function avgSec(list, fallback) {
+        if (!list || list.length === 0) return fallback;
+        const sum = list.reduce(function (acc, item) { return acc + (item.sec || fallback); }, 0);
+        return Math.round((sum / list.length) * 10) / 10;
+      }
+
+      function completeLesson() {
+        stopAllAudio();
+        const elapsedSec = Math.max(10, Math.round((Date.now() - startTime) / 1000));
+
+        const lisTotal = state.lisRecords.length || 4;
+        const lisCorrect = state.lisRecords.filter(function (r) { return r.ok; }).length;
+        const voc2Total = state.voc2Records.length || 4;
+        const voc2Correct = state.voc2Records.filter(function (r) { return r.ok; }).length;
+        const voc1Total = 1;
+        const voc1Correct = state.voc1Record ? (state.voc1Record.ok ? 1 : 0) : 1;
+        const spkTotal = state.spkRecords.length || 4;
+        const spkSelf = state.spkRecords.filter(function (r) { return r.self; }).length;
+
+        const totalAll = lisTotal + voc2Total + voc1Total + spkTotal;
+        const correctAll = lisCorrect + voc2Correct + voc1Correct + spkSelf;
+        const pct = Math.round((correctAll / totalAll) * 100);
+
+        const skillStats = [
+          { dim: 'LIS', skill_id: 'EN-LIS-1', level: 'L1', total: lisTotal, correct: lisCorrect, avg_sec: avgSec(state.lisRecords, 8) },
+          { dim: 'VOC', skill_id: 'EN-VOC-2', level: 'L2', total: voc2Total, correct: voc2Correct, avg_sec: avgSec(state.voc2Records, 10) },
+          { dim: 'VOC', skill_id: 'EN-VOC-1', level: 'L1', total: voc1Total, correct: voc1Correct, avg_sec: state.voc1Record ? state.voc1Record.sec : 6 },
+          { dim: 'SPK', skill_id: 'EN-SPK-2', level: 'L2', total: spkTotal, correct: spkSelf, avg_sec: avgSec(state.spkRecords, 7) }
+        ];
+
+        const errNote = state.errorWords.length > 0 ? '｜待重溫字詞：' + state.errorWords.join(', ') : '｜零錯題全通關';
+        const finalReportText =
+          '【英文AI課堂｜Unit 6 Day 2 完成戰報】P.25 四季活動轉盤（聽聲搵活動 ' + lisCorrect + '/' + lisTotal +
+          '、溫度字牌貼笑臉 ' + voc2Correct + '/' + voc2Total + '、冬日 mittens 彩蛋 ' + voc1Correct + '/1' +
+          '、微笑開口打卡：自己笑住講到 ' + spkSelf + '/' + spkTotal + '）' + errNote + '｜總用時：' + elapsedSec + '秒。';
+
+        if (!state.reportSent && window.LinglingReport && typeof window.LinglingReport.save === 'function') {
+          state.reportSent = true;
+          try {
+            window.LinglingReport.save(
+              '英文AI課堂',
+              'Unit 6 Day 2: Four Seasons Activity Wheel',
+              finalReportText,
+              {
+                term: 'K2-T1',
+                total_score: pct,
+                skill_stats: skillStats
+              }
+            );
+          } catch (e) {}
+        }
+
+        document.getElementById('finishSummary').textContent =
+          '總正確率 ' + pct + '%（' + correctAll + '/' + totalAll + '）｜微笑開口：自己笑住講到 ' + spkSelf + '/' + spkTotal +
+          '｜總用時 ' + elapsedSec + ' 秒，戰報已自動上報！';
+        document.getElementById('finishOverlay').classList.remove('hidden');
+        burstFireworks(window.innerWidth * 0.3, window.innerHeight * 0.35);
+        burstFireworks(window.innerWidth * 0.7, window.innerHeight * 0.35);
+      }
+
+      window.restartLesson = function () {
+        stopAllAudio();
+        document.getElementById('finishOverlay').classList.add('hidden');
+        startTime = Date.now();
+        wheelDeg = 180;
+        isSpinning = false;
+        currentDetailId = 'spring';
+        document.getElementById('wheelRotor').style.transform = 'rotate(180deg)';
+
+        state.visited = { spring: false, summer: false, autumn: false, winter: false };
+        ['spring', 'summer', 'autumn', 'winter'].forEach(function (id) {
+          const el = document.getElementById('st-' + id);
+          if (el) {
+            el.classList.remove('earned');
+            el.textContent = '○';
+          }
+        });
+        document.getElementById('act1CountPill').textContent = '笑臉貼紙 0 / 4';
+        document.getElementById('act1NextBtn').style.display = 'none';
+        document.getElementById('act1GuideText').textContent = '第 1 幕 Turn.：撳「轉動轉盤」或者點轉盤手柄，睇下四季可以玩啲咩！';
+
+        state.act2Idx = 0;
+        state.lisRecords = [];
+        state.selectedTempWord = null;
+        state.vocMatched = { spring: false, summer: false, autumn: false, winter: false };
+        state.vocHadWrong = { spring: false, summer: false, autumn: false, winter: false };
+        state.voc2Records = [];
+        state.bonusSolved = false;
+        state.bonusHadWrong = false;
+        state.voc1Record = null;
+        state.spkIdx = 0;
+        state.spkRecords = [];
+        state.errorWords = [];
+        state.reportSent = false;
+
+        renderDetail('spring');
+        goScene(1);
+      };
+
+      /* ==================== Init ==================== */
+      document.getElementById('wheelRotor').style.transform = 'rotate(' + wheelDeg + 'deg)';
+      renderDetail('spring');
+
+      document.getElementById('startLessonBtn').addEventListener('click', function () {
+        if (window.LinglingVoice) window.LinglingVoice.unlock();
+        startTime = Date.now();
+        document.getElementById('startOverlay').classList.add('hidden');
+        playWord('letsFun');
+      });
+    })();
+  </script>
+</body>
+</html>
