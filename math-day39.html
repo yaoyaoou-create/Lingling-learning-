@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Maths Day 39 · 🎡 繽紛摩天輪嘉年華 | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="math-engine.js?v=2"></script>
+  <style>
+    /* 🎡 繽紛摩天輪嘉年華主題變數（夢幻粉紫／晴空嘉年華風格） */
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #FDF2F8 0%, #F5F3FF 52%, #EFF6FF 100%);
+      --ll-card-border: #EC4899;
+      --ll-card-shadow: #BE185D;
+      --ll-accent: #DB2777;
+      --ll-accent-soft: #FCE7F3;
+      --ll-accent-dark: #831843;
+    }
+
+    .start-inner,
+    .quiz-inner,
+    .result-inner {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 算式標題徽章 */
+    .eq-badge {
+      display: inline-block;
+      background: #FDF2F8;
+      border: 3px solid #EC4899;
+      color: #831843;
+      font-size: 1.75rem;
+      font-weight: 900;
+      padding: 6px 24px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    /* 靜音點數物件 */
+    .tap-item {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      font-size: 1.8rem;
+      background: #FFFFFF;
+      border: 3px solid #F472B6;
+      border-radius: 14px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      box-sizing: border-box;
+    }
+
+    .tap-item.lit {
+      background: #FEF08A;
+      border-color: #D97706;
+      transform: scale(1.06);
+    }
+
+    .tap-item.gone {
+      background: #F8FAFC;
+      border: 2px dashed #CBD5E1;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .tap-item.gone::after {
+      content: '';
+      position: absolute;
+      width: 76%;
+      height: 4px;
+      background: #EF4444;
+      border-radius: 4px;
+      transform: rotate(-35deg);
+    }
+
+    /* 純算式與純聽題情境圖卡（Q4 ADD-2、Q6 SUB-1、Q10 APP-4） */
+    .scene-card {
+      width: 100%;
+      max-width: 320px;
+      background: #FFFFFF;
+      border: 3px solid #F472B6;
+      border-radius: 22px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .scene-icons {
+      font-size: 3.2rem;
+      line-height: 1.1;
+      letter-spacing: 6px;
+    }
+
+    /* 純淨無分組框、無虛線橫排規律（Q5 LOG-3 ABCD） */
+    .plain-pattern-row {
+      width: 100%;
+      box-sizing: border-box;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 4px;
+    }
+
+    .plain-pattern-item {
+      font-size: 2.15rem;
+      line-height: 1.1;
+    }
+
+    .plain-pattern-q {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: #831843;
+      background: #FCE7F3;
+      border-radius: 12px;
+    }
+
+    /* 序數排隊列（Q2 SPA-2 · 不標 1–5 數字，高反差不同色系小動物） */
+    .queue-wrap {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .queue-dir-pill {
+      display: inline-block;
+      background: #7C3AED;
+      color: #FFFFFF;
+      font-size: 0.98rem;
+      font-weight: 900;
+      padding: 5px 16px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+
+    .queue-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      box-sizing: border-box;
+    }
+
+    .queue-card {
+      background: #FFFFFF;
+      border: 3px solid #F9A8D4;
+      border-radius: 16px;
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-sizing: border-box;
+    }
+
+    .queue-icon {
+      font-size: 2.35rem;
+      line-height: 1.1;
+    }
+
+    .queue-name {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #831843;
+    }
+
+    /* 1–10 數軸變化起點首格跳格（Q3 NUM-3 · 零提示字句） */
+    .axis-wrap {
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-sizing: border-box;
+    }
+
+    .axis-track {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      background: #FFFFFF;
+      border: 3px solid #F9A8D4;
+      border-radius: 18px;
+      padding: 10px 8px;
+      box-sizing: border-box;
+    }
+
+    .axis-cell {
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #94A3B8;
+      background: #FDF2F8;
+      border: 2px solid #FBCFE8;
+      box-sizing: border-box;
+    }
+
+    .axis-cell.hit {
+      background: #FBCFE8;
+      border-color: #DB2777;
+      color: #831843;
+      font-size: 1.3rem;
+      font-weight: 900;
+      box-shadow: 0 3px 0 #EC4899;
+    }
+
+    .axis-cell.target {
+      background: #FEF3C7;
+      border: 3px dashed #D97706;
+      color: #92400E;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .pair-cards-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .pair-card {
+      flex: 1 1 110px;
+      max-width: 165px;
+      background: #FFFFFF;
+      border: 2.5px solid #F9A8D4;
+      border-radius: 14px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      box-sizing: border-box;
+    }
+
+    .pair-num {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #831843;
+      background: #FCE7F3;
+      padding: 1px 12px;
+      border-radius: 999px;
+    }
+
+    .pair-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .pair-unit {
+      display: inline-flex;
+      align-items: center;
+      gap: 1px;
+      background: #FDF2F8;
+      border-radius: 8px;
+      padding: 2px 4px;
+      font-size: 0.92rem;
+      line-height: 1;
+    }
+
+    /* 十位封裝盒＋個位實物點數（Q7 NUM-4） */
+    .ten-boxes-row {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: 14px;
+      box-sizing: border-box;
+    }
+
+    .carnival-box {
+      flex: 1 1 200px;
+      background: #FFFFFF;
+      border: 3px solid #F472B6;
+      border-radius: 20px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .carnival-box-label {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: #831843;
+      background: #FCE7F3;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .sealed-ten-pack {
+      width: 100%;
+      min-height: 106px;
+      background: linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%);
+      border: 3px solid #DB2777;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .sealed-ten-icon {
+      font-size: 2.3rem;
+      line-height: 1.1;
+    }
+
+    .sealed-ten-num {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #831843;
+    }
+
+    .token-grid-ones {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 106px;
+    }
+
+    /* 20 以內進位加法分組與退位減法（Q8 ADD-3、Q9 SUB-2 · 零提示條） */
+    .calc-stage {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .add-groups-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      box-sizing: border-box;
+    }
+
+    .add-group-box {
+      flex: 1 1 180px;
+      background: #FFFFFF;
+      border: 3px solid #F9A8D4;
+      border-radius: 18px;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      box-sizing: border-box;
+    }
+
+    .plus-sign {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: #DB2777;
+      padding: 0 2px;
+    }
+
+    .sub-grid-box {
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      border: 3px solid #F9A8D4;
+      border-radius: 18px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body class="ll-math">
+  <nav class="top-nav">
+    <div class="top-row">
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回樂園</a>
+      <h1 class="page-title">🎡 Maths Day 39 · 繽紛摩天輪嘉年華</h1>
+    </div>
+    <div id="stepDots" class="step-dots"></div>
+  </nav>
+
+  <section id="startScreen" class="stage-card">
+    <div class="start-inner">
+      <div class="hero-badge">🎡🎪</div>
+      <h2 class="hero-title">Maths Day 39 · 繽紛摩天輪嘉年華</h2>
+      <p class="hero-sub">歡迎嚟到繽紛摩天輪嘉年華！一齊挑戰整點時鐘、小動物排隊序數、數軸跳格、純算式加減、四拍規律、十位代幣盒、進位加法、退位減法同生活純聽題 10 關大冒險！</p>
+      <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始嘉年華大挑戰！</button>
+    </div>
+  </section>
+
+  <section id="quizSection" class="stage-card" style="display:none;">
+    <div class="quiz-inner">
+      <div id="feedbackSlot"></div>
+      <div class="q-header">
+        <h2 id="qText" class="q-text"></h2>
+        <button type="button" class="replay-btn" onclick="replayCurrentQuestion()">🔊 重聽</button>
+      </div>
+      <div id="visualBox" class="visual-box"></div>
+      <div id="optionsGrid" class="options-grid"></div>
+    </div>
+  </section>
+
+  <section id="resultCard" class="stage-card" style="display:none;">
+    <div class="result-inner">
+      <div class="hero-badge">🎉🎡</div>
+      <h2 class="hero-title">太犀利喇！繽紛摩天輪嘉年華 10 關大滿貫！</h2>
+      <p class="sync-note">☁️ 戰報已自動同步至家長戰報箱與成長儀表板</p>
+      <table class="result-table">
+        <thead>
+          <tr>
+            <th>題號</th>
+            <th>能力項目</th>
+            <th>表現</th>
+            <th>耗時</th>
+          </tr>
+        </thead>
+        <tbody id="reportTbody"></tbody>
+      </table>
+      <button type="button" id="copyBtn" class="copy-btn" onclick="copyReportCode()">📋 一鍵複製進度暗號俾 Anna 老師</button>
+      <a href="index.html" class="home-btn" onclick="stopAllAudioAndTimers()">🏠 返回學習樂園</a>
+    </div>
+  </section>
+
+  <script>
+    const quizData = [
+      {
+        dim: 'APP',
+        skill_id: 'APP-2',
+        level: 'L1',
+        reportLabel: '整點鐘面(4點)',
+        text: '嘉年華摩天輪開門喇！睇下呢個時鐘，依家係幾點呀？',
+        speech: '第一題！嘉年華摩天輪開門喇！睇下呢個時鐘，依家係幾點呀？',
+        hint: '藍色長針垂直指住最上面 12 字代表整點，紅色短針正正指住 4 字，係幾點呀？',
+        praise: '時間小管家！紅針指住 4 字、藍針指住 12 字，依家係 4 點！',
+        options: ['3 點', '4 點', '5 點'],
+        answer: '4 點',
+        render: function () {
+          return `
+            <svg viewBox="0 0 200 200" width="184" height="184" style="display:block;margin:0 auto;" aria-label="時鐘">
+              <circle cx="100" cy="100" r="90" fill="#FCE7F3" stroke="#DB2777" stroke-width="8"/>
+              <circle cx="100" cy="100" r="80" fill="#FFFFFF" stroke="#F472B6" stroke-width="2"/>
+              <text x="100" y="34" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">12</text>
+              <text x="135" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">1</text>
+              <text x="160" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">2</text>
+              <text x="170" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">3</text>
+              <text x="160" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">4</text>
+              <text x="135" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">5</text>
+              <text x="100" y="176" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">6</text>
+              <text x="65" y="167" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">7</text>
+              <text x="40" y="142" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">8</text>
+              <text x="30" y="106" text-anchor="middle" font-size="18" font-weight="900" fill="#1E293B">9</text>
+              <text x="42" y="69" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">10</text>
+              <text x="65" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#1E293B">11</text>
+              <line x1="100" y1="100" x2="100" y2="44" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="100" y1="100" x2="138.1" y2="122" stroke="#DC2626" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="6" fill="#0F172A"/>
+            </svg>
+          `;
+        }
+      },
+      {
+        dim: 'SPA',
+        skill_id: 'SPA-2',
+        level: 'L1',
+        reportLabel: '序數第幾個(左起第4個)',
+        text: '由左邊數起，第 4 個排隊坐摩天輪嘅係邊個呀？',
+        speech: '第二題！由左邊數起，第四個排隊坐摩天輪嘅係邊個呀？',
+        hint: '由左邊箭頭開始順住數：第 1 獅子、第 2 企鵝、第 3 大象，咁第 4 個係邊個呀？',
+        praise: '數得又快又準！由左邊數起第 4 個就係狐狸！',
+        options: ['🐘 大象', '🦊 狐狸', '🐰 白兔'],
+        answer: '🦊 狐狸',
+        render: function () {
+          return `
+            <div class="queue-wrap">
+              <span class="queue-dir-pill">👉 由左邊箭頭開始數起！</span>
+              <div class="queue-row">
+                <div class="queue-card" data-speak="獅子"><span class="queue-icon">🦁</span><span class="queue-name">獅子</span></div>
+                <div class="queue-card" data-speak="企鵝"><span class="queue-icon">🐧</span><span class="queue-name">企鵝</span></div>
+                <div class="queue-card" data-speak="大象"><span class="queue-icon">🐘</span><span class="queue-name">大象</span></div>
+                <div class="queue-card" data-speak="狐狸"><span class="queue-icon">🦊</span><span class="queue-name">狐狸</span></div>
+                <div class="queue-card" data-speak="白兔"><span class="queue-icon">🐰</span><span class="queue-name">白兔</span></div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-3',
+        level: 'L2',
+        reportLabel: '1-10數軸雙數跳格(?,4,6,8)',
+        text: '睇下呢條數軸，問號應該係邊個數呀？',
+        speech: '第三題！睇下呢條數軸，問號應該係邊個數呀？',
+        hint: '呢條數軸係兩個兩個咁跳雙數：4 之前跳兩格、4、6、8，咁 4 前面嘅雙數係幾多呀？',
+        praise: '跳格超人！2 跳兩格就係 4，之後係 6 同 8！',
+        options: ['1', '2', '3'],
+        answer: '2',
+        render: function () {
+          const hits = [4, 6, 8];
+          const cells = Array.from({ length: 10 }, (_, idx) => {
+            const n = idx + 1;
+            if (n === 2) return '<div class="axis-cell target">?</div>';
+            if (hits.includes(n)) return `<div class="axis-cell hit">${n}</div>`;
+            return `<div class="axis-cell">${n}</div>`;
+          }).join('');
+          const makePairs = (count) => Array.from({ length: count }, () => '<span class="pair-unit">🎈🎈</span>').join('');
+          return `
+            <div class="axis-wrap">
+              <div class="axis-track">${cells}</div>
+              <div class="pair-cards-row">
+                <div class="pair-card">
+                  <span class="pair-num">4</span>
+                  <div class="pair-dots">${makePairs(2)}</div>
+                </div>
+                <div class="pair-card">
+                  <span class="pair-num">6</span>
+                  <div class="pair-dots">${makePairs(3)}</div>
+                </div>
+                <div class="pair-card">
+                  <span class="pair-num">8</span>
+                  <div class="pair-dots">${makePairs(4)}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-2',
+        level: 'L1',
+        reportLabel: '10以內基礎加法(4+4純算式)',
+        text: '4 加 4 等於幾多呀？',
+        speech: '第四題！四加四等於幾多呀？',
+        hint: '心入面記住 4，再伸出 4 隻手指接著數上去：5、6、7、8，係幾多呀？',
+        praise: '計得又快又準！4 加 4 等於 8！',
+        options: ['7', '8', '9'],
+        answer: '8',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🎡🎠</div>
+              <div class="eq-badge" style="margin-bottom:0;">4 + 4 = ?</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'LOG',
+        skill_id: 'LOG-3',
+        level: 'L2',
+        reportLabel: '進階序列(ABCD四拍規律)',
+        text: '睇下呢排圖案，問號應該係咩呀？',
+        speech: '第五題！睇下呢排圖案，問號應該係咩呀？',
+        hint: '四個一組跟住排：摩天輪、星星、氣球、提子！星星後面應該係邊個呀？',
+        praise: '火眼金睛！四拍規律星星後面就係氣球！',
+        options: ['🎡', '🎈', '🍇'],
+        answer: '🎈',
+        render: function () {
+          return `
+            <div class="plain-pattern-row">
+              <span class="plain-pattern-item" data-speak="摩天輪">🎡</span>
+              <span class="plain-pattern-item" data-speak="星星">🌟</span>
+              <span class="plain-pattern-item" data-speak="氣球">🎈</span>
+              <span class="plain-pattern-item" data-speak="提子">🍇</span>
+              <span class="plain-pattern-item" data-speak="摩天輪">🎡</span>
+              <span class="plain-pattern-item" data-speak="星星">🌟</span>
+              <span class="plain-pattern-item" data-speak="氣球">🎈</span>
+              <span class="plain-pattern-item" data-speak="提子">🍇</span>
+              <span class="plain-pattern-item" data-speak="摩天輪">🎡</span>
+              <span class="plain-pattern-item" data-speak="星星">🌟</span>
+              <span class="plain-pattern-q">?</span>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-1',
+        level: 'L1',
+        reportLabel: '10以內基礎減法(6-3純算式)',
+        text: '6 減 3 等於幾多呀？',
+        speech: '第六題！六減三等於幾多呀？',
+        hint: '伸出 6 隻手指，收埋其中 3 隻，或者由 6 倒數三下：5、4、3，係幾多呀？',
+        praise: '好叻女呀！6 減 3 等於 3，純算式減法越嚟越快！',
+        options: ['2', '3', '4'],
+        answer: '3',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🎪🎟️</div>
+              <div class="eq-badge" style="margin-bottom:0;">6 - 3 = ?</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'NUM',
+        skill_id: 'NUM-4',
+        level: 'L2',
+        reportLabel: '十位與個位(10與3合13)',
+        text: '第一盒有 10 個代幣，第二盒有 3 個，咁一共有幾多個代幣呀？',
+        speech: '第七題！第一盒有十個代幣，第二盒有三個，咁一共有幾多個代幣呀？',
+        hint: '第一盒已經有 10 個，再逐個點第二盒嗰 3 個代幣接著數：11、12、13！',
+        praise: '答得超準！10 個加埋 3 個一共有 13 個代幣！',
+        options: ['12', '13', '14'],
+        answer: '13',
+        render: function () {
+          const threeTokens = Array.from({ length: 3 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">🪙</span>').join('');
+          return `
+            <div class="ten-boxes-row">
+              <div class="carnival-box">
+                <span class="carnival-box-label">第一盒</span>
+                <div class="sealed-ten-pack">
+                  <span class="sealed-ten-icon">📦🪙</span>
+                  <span class="sealed-ten-num">10 個</span>
+                </div>
+              </div>
+              <div class="carnival-box">
+                <span class="carnival-box-label">第二盒</span>
+                <div class="token-grid-ones">${threeTokens}</div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'ADD',
+        skill_id: 'ADD-3',
+        level: 'L2',
+        reportLabel: '20以內進位加法(9+3)',
+        text: '9 加 3 等於幾多呀？',
+        speech: '第八題！九加三等於幾多呀？',
+        hint: '左邊已經有 9 個爆谷，由 9 接著數埋右邊 3 個棉花糖：10、11、12，係幾多呀？',
+        praise: '進位火箭小隊長！9 加 3 等於 12！',
+        options: ['11', '12', '13'],
+        answer: '12',
+        render: function () {
+          const ninePopcorns = Array.from({ length: 9 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">🍿</span>').join('');
+          const threeSweets = Array.from({ length: 3 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">🍡</span>').join('');
+          return `
+            <div class="calc-stage">
+              <div class="eq-badge" style="margin-bottom:0;">9 + 3 = ?</div>
+              <div class="add-groups-row">
+                <div class="add-group-box">${ninePopcorns}</div>
+                <span class="plus-sign">＋</span>
+                <div class="add-group-box">${threeSweets}</div>
+              </div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'SUB',
+        skill_id: 'SUB-2',
+        level: 'L2',
+        reportLabel: '20以內退位減法(11-4)',
+        text: '水池本來有 11 隻小鴨，釣走咗 4 隻，仲剩幾多隻小鴨呀？',
+        speech: '第九題！水池本來有十一隻小鴨，釣走咗四隻，仲剩幾多隻小鴨呀？',
+        hint: '可以逐隻點下無劃走嘅小鴨，數下仲剩幾多隻呀？',
+        praise: '星空減法探險家！11 減 4 等於 7，仲剩 7 隻小鴨！',
+        options: ['6', '7', '8'],
+        answer: '7',
+        render: function () {
+          const leftDucks = Array.from({ length: 7 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">🦆</span>').join('');
+          const goneDucks = Array.from({ length: 4 }, () => '<span class="tap-item gone">🦆</span>').join('');
+          return `
+            <div class="calc-stage">
+              <div class="eq-badge" style="margin-bottom:0;">11 - 4 = ?</div>
+              <div class="sub-grid-box">${leftDucks}${goneDucks}</div>
+            </div>
+          `;
+        }
+      },
+      {
+        dim: 'APP',
+        skill_id: 'APP-4',
+        level: 'L2',
+        reportLabel: '一步加減生活純聽題(5+4)',
+        text: '攤位架上本來有 5 隻小熊公仔，老闆又擺多 4 隻上去，一共有幾多隻小熊公仔呀？',
+        speech: '最後一題喇！攤位架上本來有五隻小熊公仔，老闆又擺多四隻上去，一共有幾多隻小熊公仔呀？',
+        hint: '心入面記住本來嘅 5 隻小熊，再加多 4 隻接著數上去：6、7、8、9，一共有幾多隻呀？',
+        praise: '超級叻女！5 隻加多 4 隻一共有 9 隻小熊公仔，繽紛摩天輪嘉年華十關大滿貫完成喇！',
+        options: ['8', '9', '10'],
+        answer: '9',
+        render: function () {
+          return `
+            <div class="scene-card">
+              <div class="scene-icons">🎡🍿</div>
+            </div>
+          `;
+        }
+      }
+    ];
+
+    window.LinglingMathEngine.init({
+      day: 39,
+      theme: '繽紛摩天輪嘉年華',
+      term: 'K2-T1',
+      finishSpeech: '嘩！恭喜玲玲完成晒十題繽紛摩天輪嘉年華大挑戰，四點整點鐘、排隊序數、數軸跳格、純算式加減、四拍規律、十位代幣盒、進位加法、退位減法同生活純聽題都難唔到你，太犀利喇！',
+      quizData: quizData
+    });
+  </script>
+</body>
+</html>
