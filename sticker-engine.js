@@ -79,8 +79,7 @@
       themes: {
         cn: { name: "中文", themeName: "Hello Kitty", icon: "🎀", color: "#E11D48", bg: "#FFE4E6", border: "#FDA4AF" },
         en: { name: "英文", themeName: "美樂蒂", icon: "🌸", color: "#DB2777", bg: "#FCE7F3", border: "#F9A8D4" },
-        math: { name: "數學", themeName: "夢幻獨角獸", icon: "🦄", color: "#7C3AED", bg: "#F3E8FF", border: "#C4B5FD" },
-        mystery: { name: "神秘盲盒", themeName: "夢幻公主", icon: "👑", color: "#9333EA", bg: "#FAF5FF", border: "#D8B4FE" }
+        math: { name: "數學", themeName: "夢幻獨角獸", icon: "🦄", color: "#7C3AED", bg: "#F3E8FF", border: "#C4B5FD" }
       },
       stickers: [
         // 中文：Hello Kitty (10)
@@ -115,8 +114,55 @@
         { id: "math-s2-7", subject: "math", label: "月亮獨角獸", img: "stickers/s2/math-7.png" },
         { id: "math-s2-8", subject: "math", label: "氣球獨角獸", img: "stickers/s2/math-8.png" },
         { id: "math-s2-9", subject: "math", label: "蛋糕獨角獸", img: "stickers/s2/math-9.png" },
-        { id: "math-s2-10", subject: "math", label: "皇冠公主獨角獸", img: "stickers/s2/math-10.png" },
-        // 神秘盲盒：夢幻公主 (10)
+        { id: "math-s2-10", subject: "math", label: "皇冠公主獨角獸", img: "stickers/s2/math-10.png" }
+      ]
+    },
+    {
+      id: "s3",
+      title: "第 3 季",
+      subtitle: "可愛好朋友季",
+      folder: "stickers/s3",
+      themes: {
+        cn: { name: "中文", themeName: "布丁狗", icon: "🍮", color: "#B45309", bg: "#FEF3C7", border: "#FCD34D" },
+        en: { name: "英文", themeName: "Chiikawa", icon: "🐹", color: "#DB2777", bg: "#FCE7F3", border: "#F9A8D4" },
+        math: { name: "數學", themeName: "冰雪奇緣 Frozen", icon: "❄️", color: "#0284C7", bg: "#E0F2FE", border: "#7DD3FC" },
+        mystery: { name: "神秘盲盒", themeName: "夢幻公主", icon: "👑", color: "#9333EA", bg: "#FAF5FF", border: "#D8B4FE" }
+      },
+      stickers: [
+        // 中文：布丁狗 (10)
+        { id: "cn-s3-1", subject: "cn", label: "睇書布丁狗", img: "stickers/s3/cn-1.png" },
+        { id: "cn-s3-2", subject: "cn", label: "焦糖布丁狗", img: "stickers/s3/cn-2.png" },
+        { id: "cn-s3-3", subject: "cn", label: "寫字布丁狗", img: "stickers/s3/cn-3.png" },
+        { id: "cn-s3-4", subject: "cn", label: "雪糕布丁狗", img: "stickers/s3/cn-4.png" },
+        { id: "cn-s3-5", subject: "cn", label: "氣球布丁狗", img: "stickers/s3/cn-5.png" },
+        { id: "cn-s3-6", subject: "cn", label: "唱歌布丁狗", img: "stickers/s3/cn-6.png" },
+        { id: "cn-s3-7", subject: "cn", label: "士多啤梨布丁狗", img: "stickers/s3/cn-7.png" },
+        { id: "cn-s3-8", subject: "cn", label: "畫畫布丁狗", img: "stickers/s3/cn-8.png" },
+        { id: "cn-s3-9", subject: "cn", label: "星星布丁狗", img: "stickers/s3/cn-9.png" },
+        { id: "cn-s3-10", subject: "cn", label: "皇冠布丁狗", img: "stickers/s3/cn-10.png" },
+        // 英文：Chiikawa 全員大集合 (10)
+        { id: "en-s3-1", subject: "en", label: "開心吉伊", img: "stickers/s3/en-1.png" },
+        { id: "en-s3-2", subject: "en", label: "唱歌小八貓", img: "stickers/s3/en-2.png" },
+        { id: "en-s3-3", subject: "en", label: "精靈兔兔", img: "stickers/s3/en-3.png" },
+        { id: "en-s3-4", subject: "en", label: "撒嬌飛鼠", img: "stickers/s3/en-4.png" },
+        { id: "en-s3-5", subject: "en", label: "暖茶栗子饅頭", img: "stickers/s3/en-5.png" },
+        { id: "en-s3-6", subject: "en", label: "勇敢海獺師傅", img: "stickers/s3/en-6.png" },
+        { id: "en-s3-7", subject: "en", label: "勤力獅薩", img: "stickers/s3/en-7.png" },
+        { id: "en-s3-8", subject: "en", label: "睇書古本屋", img: "stickers/s3/en-8.png" },
+        { id: "en-s3-9", subject: "en", label: "溫柔盔甲先生", img: "stickers/s3/en-9.png" },
+        { id: "en-s3-10", subject: "en", label: "皇冠好朋友", img: "stickers/s3/en-10.png" },
+        // 數學：冰雪奇緣 Frozen (10)
+        { id: "math-s3-1", subject: "math", label: "魔法愛莎", img: "stickers/s3/math-1.png" },
+        { id: "math-s3-2", subject: "math", label: "雪花愛莎", img: "stickers/s3/math-2.png" },
+        { id: "math-s3-3", subject: "math", label: "開朗安娜", img: "stickers/s3/math-3.png" },
+        { id: "math-s3-4", subject: "math", label: "暖茶安娜", img: "stickers/s3/math-4.png" },
+        { id: "math-s3-5", subject: "math", label: "開心雪寶", img: "stickers/s3/math-5.png" },
+        { id: "math-s3-6", subject: "math", label: "雪糕雪寶", img: "stickers/s3/math-6.png" },
+        { id: "math-s3-7", subject: "math", label: "紅蘿蔔斯特", img: "stickers/s3/math-7.png" },
+        { id: "math-s3-8", subject: "math", label: "彈琴基斯托夫", img: "stickers/s3/math-8.png" },
+        { id: "math-s3-9", subject: "math", label: "火精靈布魯尼", img: "stickers/s3/math-9.png" },
+        { id: "math-s3-10", subject: "math", label: "冰雪好朋友", img: "stickers/s3/math-10.png" },
+        // 神秘盲盒：夢幻公主 (10，由第 2 季無損搬入，沿用原 ID 與路徑確保雲端 100% 相容)
         { id: "mystery-s2-1", subject: "mystery", label: "玫瑰公主", img: "stickers/s2/mystery-1.png" },
         { id: "mystery-s2-2", subject: "mystery", label: "冰雪公主", img: "stickers/s2/mystery-2.png" },
         { id: "mystery-s2-3", subject: "mystery", label: "人魚公主", img: "stickers/s2/mystery-3.png" },
@@ -128,39 +174,17 @@
         { id: "mystery-s2-9", subject: "mystery", label: "彩虹公主", img: "stickers/s2/mystery-9.png" },
         { id: "mystery-s2-10", subject: "mystery", label: "水晶女王公主", img: "stickers/s2/mystery-10.png" }
       ]
-    },
-    {
-      id: "s3",
-      title: "第 3 季",
-      subtitle: "可愛好朋友季",
-      folder: "stickers/s3",
-      themes: {
-        en: { name: "英文", themeName: "Chiikawa", icon: "🐹", color: "#DB2777", bg: "#FCE7F3", border: "#F9A8D4" }
-      },
-      stickers: [
-        // 英文：Chiikawa 全員大集合 (10)
-        { id: "en-s3-1", subject: "en", label: "開心吉伊", img: "stickers/s3/en-1.png" },
-        { id: "en-s3-2", subject: "en", label: "唱歌小八貓", img: "stickers/s3/en-2.png" },
-        { id: "en-s3-3", subject: "en", label: "精靈兔兔", img: "stickers/s3/en-3.png" },
-        { id: "en-s3-4", subject: "en", label: "撒嬌飛鼠", img: "stickers/s3/en-4.png" },
-        { id: "en-s3-5", subject: "en", label: "暖茶栗子饅頭", img: "stickers/s3/en-5.png" },
-        { id: "en-s3-6", subject: "en", label: "勇敢海獺師傅", img: "stickers/s3/en-6.png" },
-        { id: "en-s3-7", subject: "en", label: "勤力獅薩", img: "stickers/s3/en-7.png" },
-        { id: "en-s3-8", subject: "en", label: "睇書古本屋", img: "stickers/s3/en-8.png" },
-        { id: "en-s3-9", subject: "en", label: "溫柔盔甲先生", img: "stickers/s3/en-9.png" },
-        { id: "en-s3-10", subject: "en", label: "皇冠好朋友", img: "stickers/s3/en-10.png" }
-      ]
     }
   ];
 
-  // 魔法許願券預設熱門公仔靈感
+  // 魔法許願券預設熱門公仔靈感（全新 6 款未畫過主題）
   var WISH_PRESETS = [
-    { emoji: "🎀", name: "Hello Kitty", bg: "#FFE4E6", border: "#FB7185", color: "#BE123C" },
-    { emoji: "❄️", name: "冰雪奇緣 Frozen", bg: "#E0F2FE", border: "#38BDF8", color: "#0369A1" },
-    { emoji: "🍮", name: "布丁狗", bg: "#FEF3C7", border: "#FBBF24", color: "#B45309" },
-    { emoji: "🐰", name: "Chiikawa", bg: "#FCE7F3", border: "#F472B6", color: "#BE185D" },
-    { emoji: "🦄", name: "夢幻獨角獸", bg: "#F3E8FF", border: "#C084FC", color: "#7E22CE" },
-    { emoji: "🌸", name: "美樂蒂 Melody", bg: "#FDF2F8", border: "#F9A8D4", color: "#9D174D" }
+    { emoji: "🦊", name: "Duffy 與好友", bg: "#FCE7F3", border: "#F472B6", color: "#BE185D" },
+    { emoji: "🐻", name: "角落生物", bg: "#FEF3C7", border: "#FBBF24", color: "#B45309" },
+    { emoji: "🎀", name: "雙子星 Little Twin Stars", bg: "#F3E8FF", border: "#C084FC", color: "#7E22CE" },
+    { emoji: "🐾", name: "帕恰狗", bg: "#E0F2FE", border: "#38BDF8", color: "#0369A1" },
+    { emoji: "🐶", name: "汪汪隊", bg: "#FFE4E6", border: "#FB7185", color: "#BE123C" },
+    { emoji: "⚡", name: "比卡超精靈", bg: "#FEF9C3", border: "#EAB308", color: "#854D0E" }
   ];
 
   var SUBJECT_LABELS = {
@@ -560,7 +584,7 @@
       triggerWish ? '<div class="ll-st-bonus" style="background:#FCE7F3;color:#BE185D;border-color:#F9A8D4;">🎟️ 嘩！' + subjTheme.name + ' 儲滿 10 張啦！仲有一張「魔法許願券」等緊你！</div>' : '',
       '  <div class="ll-st-btns">',
       '    <button type="button" id="ll-st-ok-btn" class="ll-st-btn ll-st-btn-primary">' + (triggerWish ? '🎟️ 即刻拆開魔法許願券！' : '✨ 貼落貼紙簿！') + '</button>',
-      '    <a href="stickers.html?v=6" class="ll-st-btn ll-st-btn-secondary">📖 去睇我的魔法貼紙圖鑑</a>',
+      '    <a href="stickers.html?v=7" class="ll-st-btn ll-st-btn-secondary">📖 去睇我的魔法貼紙圖鑑</a>',
       '  </div>',
       '</div>'
     ].join("");
@@ -834,7 +858,7 @@
   }
 
   window.StickerEngine = {
-    version: "3.4",
+    version: "3.5",
     SEASONS: SEASONS,
     WISH_PRESETS: WISH_PRESETS,
     SUBJECT_LABELS: SUBJECT_LABELS,
