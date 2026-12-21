@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文立體電子工作紙 · 單元 1 喜氣洋洋過新年 WS1｜玲玲學習樂園</title>
+  <!-- 引入全站共用樣式、戰報系統與中文互動引擎 -->
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(155deg, #FFF7ED 0%, #FEF3C7 50%, #FFE4E6 100%);
+      --ll-primary: #DC2626;
+      --ll-primary-dark: #991B1B;
+      --ll-primary-light: #FEE2E2;
+      --ll-accent: #D97706;
+      --ll-card-border: #F59E0B;
+      --ll-shadow-color: rgba(220, 38, 38, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    .ws-guest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #EEF2FF;
+      border: 2px solid #818CF8;
+      color: #3730A3;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* 第 1 頁：睇圖點讀認新詞 */
+    .ws-learn-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ws-learn-card {
+      width: 100%;
+      background: #FFFDF7;
+      border: 4px solid #FCD34D;
+      border-bottom-width: 8px;
+      border-bottom-color: #F59E0B;
+      border-radius: 24px;
+      padding: 16px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+      touch-action: manipulation;
+      position: relative;
+    }
+    .ws-learn-card:active { transform: translateY(3px); }
+    .ws-learn-card.heard {
+      border-color: #34D399;
+      border-bottom-color: #059669;
+      background: #F0FDF4;
+    }
+    .ws-learn-img-box {
+      width: 100%;
+      max-width: 170px;
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FEF3C7;
+    }
+    .ws-learn-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .ws-word-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 120px;
+      padding: 8px 18px;
+      border-radius: 16px;
+      background: #FEF3C7;
+      border: 3px solid #F59E0B;
+      color: #991B1B;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+    .ws-char-tip {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #78350F;
+      text-align: center;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .ws-status-chip {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #B45309;
+    }
+    .ws-learn-card.heard .ws-status-chip {
+      background: #D1FAE5;
+      color: #047857;
+    }
+
+    /* 第 2 頁：彩虹連線配對 */
+    .ws-match-wrap {
+      width: 100%;
+      max-width: 780px;
+      position: relative;
+      padding: 8px 6px;
+      touch-action: none;
+      user-select: none;
+    }
+    .ws-match-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: visible;
+    }
+    .ws-match-cols {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 24px;
+      position: relative;
+      z-index: 3;
+    }
+    .ws-match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 34%;
+    }
+    .ws-match-item {
+      width: 100%;
+      min-height: 112px;
+      background: #FFFFFF;
+      border: 4px solid #FCD34D;
+      border-bottom-width: 7px;
+      border-bottom-color: #F59E0B;
+      border-radius: 22px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+      touch-action: none;
+    }
+    .ws-match-item img {
+      width: 86px;
+      height: 86px;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .ws-match-word {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #991B1B;
+      letter-spacing: 6px;
+    }
+    .ws-match-item.selected {
+      border-color: #2563EB;
+      border-bottom-color: #1D4ED8;
+      background: #EFF6FF;
+      transform: scale(1.03);
+    }
+    .ws-match-item.matched {
+      border-color: #10B981;
+      border-bottom-color: #059669;
+      background: #ECFDF5;
+    }
+    .ws-anchor-dot {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #F59E0B;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .ws-match-col.left .ws-anchor-dot { right: -11px; }
+    .ws-match-col.right .ws-anchor-dot { left: -11px; }
+    .ws-match-item.matched .ws-anchor-dot { background: #10B981; }
+
+    /* 第 3 頁：新年客廳大佈置 */
+    .ws-room-toolbar {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ws-progress-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .ws-toggle-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 3px solid #F59E0B;
+      color: #9A3412;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ws-toggle-btn.blind {
+      background: #FEF2F2;
+      border-color: #DC2626;
+      color: #991B1B;
+    }
+    .ws-room-stage {
+      width: 100%;
+      max-width: 760px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid #F59E0B;
+      box-shadow: 0 10px 24px rgba(154, 52, 18, 0.16);
+      background: #FFF7ED;
+      touch-action: none;
+    }
+    .ws-room-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .ws-drop-zone {
+      position: absolute;
+      border-radius: 18px;
+      border: 4px dashed rgba(255, 255, 255, 0.55);
+      background: rgba(254, 243, 199, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+    .ws-drop-zone.active-target {
+      border-color: #F59E0B;
+      background: rgba(254, 243, 199, 0.62);
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.28);
+      animation: wsPulse 1.3s ease-in-out infinite;
+    }
+    .ws-drop-zone.placed {
+      border-color: transparent;
+      background: transparent;
+      box-shadow: none;
+      animation: none;
+      cursor: default;
+    }
+    .ws-drop-zone img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.22));
+      animation: wsPopIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .ws-zone-hint {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #B45309;
+      background: rgba(255, 255, 255, 0.9);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .ws-tray {
+      width: 100%;
+      max-width: 760px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ws-tray-card {
+      width: 100%;
+      background: #FFFFFF;
+      border: 4px solid #FCD34D;
+      border-bottom-width: 7px;
+      border-bottom-color: #F59E0B;
+      border-radius: 20px;
+      padding: 10px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      transition: transform 0.15s, border-color 0.2s, opacity 0.2s;
+    }
+    .ws-tray-card.selected {
+      border-color: #2563EB;
+      border-bottom-color: #1D4ED8;
+      background: #EFF6FF;
+      transform: translateY(-3px);
+    }
+    .ws-tray-card.used {
+      opacity: 0.35;
+      pointer-events: none;
+      filter: grayscale(60%);
+    }
+    .ws-tray-card img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .ws-tray-word {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #991B1B;
+      letter-spacing: 3px;
+    }
+    .ws-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      width: 104px;
+      height: 104px;
+      transform: translate(-50%, -50%) scale(1.1);
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.28));
+    }
+
+    /* 第 4 頁：魔法上色明信片 */
+    .ws-card-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ws-postcard {
+      width: 100%;
+      background: #FFFFFF;
+      border: 4px solid #CBD5E1;
+      border-bottom-width: 8px;
+      border-bottom-color: #94A3B8;
+      border-radius: 24px;
+      padding: 16px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.4s, background 0.4s, transform 0.3s;
+    }
+    .ws-postcard.colored {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF2F2 100%);
+      border-color: #F59E0B;
+      border-bottom-color: #DC2626;
+      box-shadow: 0 10px 22px rgba(220, 38, 38, 0.16);
+    }
+    .ws-postcard-img-box {
+      width: 100%;
+      max-width: 168px;
+      aspect-ratio: 1 / 1;
+      background: #F8FAFC;
+      border-radius: 18px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #E2E8F0;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .ws-postcard.colored .ws-postcard-img-box {
+      background: #FFFFFF;
+      border-color: #FCD34D;
+    }
+    .ws-postcard-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(1.05) opacity(0.72);
+      transition: filter 0.6s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      pointer-events: none;
+    }
+    .ws-postcard.colored .ws-postcard-img-box img {
+      filter: none;
+      transform: scale(1.06);
+    }
+    .ws-sentence {
+      font-size: 1.28rem;
+      font-weight: 900;
+      color: #334155;
+      text-align: center;
+      margin: 2px 0;
+      line-height: 1.35;
+    }
+    .ws-sentence em {
+      font-style: normal;
+      color: #DC2626;
+      background: #FEF3C7;
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+    .ws-btn-row {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ws-mini-speak-btn {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ws-colorize-btn {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: #DC2626;
+      border: 3px solid #991B1B;
+      border-bottom-width: 6px;
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s;
+    }
+    .ws-colorize-btn:active { transform: translateY(2px); }
+    .ws-postcard.colored .ws-colorize-btn {
+      background: #10B981;
+      border-color: #047857;
+    }
+
+    .ws-next-btn {
+      margin-top: 6px;
+      padding: 13px 30px;
+      border-radius: 999px;
+      background: #DC2626;
+      border: 3px solid #991B1B;
+      border-bottom-width: 6px;
+      color: #FFFFFF;
+      font-size: 1.18rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
+    }
+    .ws-next-btn:disabled {
+      background: #CBD5E1;
+      border-color: #94A3B8;
+      color: #64748B;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    @keyframes wsPulse {
+      0%, 100% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.55); }
+    }
+    @keyframes wsPopIn {
+      0% { transform: scale(0.45); opacity: 0.2; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 720px) {
+      .ws-learn-grid, .ws-card-grid, .ws-tray {
+        grid-template-columns: 1fr;
+      }
+      .ws-match-col { width: 42%; }
+      .ws-match-word { font-size: 1.55rem; letter-spacing: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cnApp"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 0. 訪客試玩模式（?guest=1）：分享給朋友在 iPad 玩，不寫入戰報與貼紙進度
+      // ==========================================
+      const urlParams = new URLSearchParams(window.location.search);
+      const isGuestMode = urlParams.get('guest') === '1';
+
+      if (isGuestMode) {
+        window.LinglingReport = window.LinglingReport || {};
+        window.LinglingReport.save = function () {
+          return Promise.resolve({ skipped: true, guest: true });
+        };
+      }
+
+      // ==========================================
+      // 1. 單元 1《喜氣洋洋過新年》核心 3 詞（共 6 個新字）
+      // ==========================================
+      const WORDS = [
+        {
+          id: 'redpacket',
+          word: '利是',
+          img: 'image/cn-t2-u1-redpacket.png',
+          tip: '「利」＋「是」：紅噹噹裝住祝福',
+          introSpeech: '利是！過年拜年收利是，紅噹噹裝住滿滿嘅祝福，好開心呀！',
+          placePrompt: '請你搵出「利是」，放喺客廳茶几嘅糖果盒隔離啦！',
+          placeHint: '望下客廳右邊嘅木茶几，搵出紅噹噹嘅「利是」放上去！',
+          placePraise: '放得好靚呀！「利是」放喺茶几上面，準備好拜年喇！',
+          sentenceHtml: '我收大<em>利是</em>！',
+          sentenceSpeech: '我收大利是！',
+          zone: { left: '54%', top: '61%', width: '12%', height: '23%' }
+        },
+        {
+          id: 'faichun',
+          word: '揮春',
+          img: 'image/cn-t2-u1-faichun.png',
+          tip: '「揮」提手旁＋「春」春天嘅春',
+          introSpeech: '揮春！新年貼上紅噹噹嘅揮春，屋企即刻喜氣洋洋！',
+          placePrompt: '請你搵出「揮春」，貼喺客廳中間嘅牆壁上面啦！',
+          placeHint: '望下梳化上面嘅淺色牆壁，搵出菱形嘅「揮春」貼上去！',
+          placePraise: '貼得正中又靚呀！屋企掛上「揮春」，好有新年氣氛！',
+          sentenceHtml: '我貼紅<em>揮春</em>！',
+          sentenceSpeech: '我貼紅揮春！',
+          zone: { left: '43%', top: '14%', width: '15%', height: '30%' }
+        },
+        {
+          id: 'lantern',
+          word: '燈籠',
+          img: 'image/cn-t2-u1-lantern.png',
+          tip: '「燈」火字旁會發光＋「籠」竹字頭',
+          introSpeech: '燈籠！大紅燈籠高高掛，圓碌碌仲會發光，好靚呀！',
+          placePrompt: '請你搵出「燈籠」，掛喺大門上面啦！',
+          placeHint: '望下左邊木大門嘅正上方，搵出圓碌碌嘅「燈籠」掛上去！',
+          placePraise: '掛得高高又閃亮呀！大門上面有「燈籠」照住，真係好熱鬧！',
+          sentenceHtml: '我掛紅<em>燈籠</em>！',
+          sentenceSpeech: '我掛紅燈籠！',
+          zone: { left: '16%', top: '2%', width: '15%', height: '28%' }
+        }
+      ];
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      // ==========================================
+      // 2. 第 1 頁：睇圖點讀認新詞（親子手教大圖卡）
+      // ==========================================
+      function renderPage1Learn(container, api) {
+        const intro = '歡迎嚟到新年電子工作紙！爸爸媽媽可以陪你逐張點一下，一齊認識三個新年新詞語：利是、揮春、燈籠！';
+        api.setAnna('第 1 頁｜點一下圖畫或中文字，一齊認識 3 個新年新詞語！', intro);
+        api.speak(intro);
+
+        const heardMap = {};
+        const startMs = Date.now();
+
+        const grid = document.createElement('div');
+        grid.className = 'ws-learn-grid';
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'ws-next-btn';
+        nextBtn.textContent = '➡️ 下一頁：彩虹連線';
+        nextBtn.disabled = true;
+
+        WORDS.forEach(function (item) {
+          const card = document.createElement('div');
+          card.className = 'ws-learn-card';
+          card.setAttribute('data-word-id', item.id);
+          card.innerHTML =
+            '<div class="ws-learn-img-box"><img src="' + item.img + '" alt="' + item.word + '"></div>' +
+            '<div class="ws-word-pill">🔊 ' + item.word + '</div>' +
+            '<p class="ws-char-tip">' + item.tip + '</p>' +
+            '<span class="ws-status-chip">👆 點一下聽讀音</span>';
+
+          card.addEventListener('click', function () {
+            api.playTapPop();
+            api.speak(item.introSpeech);
+            if (!heardMap[item.id]) {
+              heardMap[item.id] = true;
+              card.classList.add('heard');
+              card.querySelector('.ws-status-chip').textContent = '🌟 已聽讀';
+              api.setFeedback('🔊 呢個係「' + item.word + '」！一齊跟住讀一次啦！', 'ok');
+            } else {
+              api.setFeedback('🔊 再聽一次：「' + item.word + '」！', 'ok');
+            }
+            if (Object.keys(heardMap).length === WORDS.length) {
+              nextBtn.disabled = false;
+            }
+          });
+          grid.appendChild(card);
+        });
+
+        nextBtn.addEventListener('click', function () {
+          const sec = (Date.now() - startMs) / 1000;
+          api.recordSkill({ dim: 'MOR', skill_id: 'CN-MOR-1', level: 'L1' }, true, sec);
+          api.fireworks();
+          api.next(false);
+        });
+
+        container.appendChild(grid);
+        container.appendChild(nextBtn);
+      }
+
+      // ==========================================
+      // 3. 第 2 頁：彩虹連線配對（支援 iPad 拖線＋點選雙模式）
+      // ==========================================
+      function renderPage2Match(container, api) {
+        const intro = '第 2 頁彩虹連線！左邊係新年圖畫，右邊係中文字牌。點一下字牌可以聽讀音，試吓用手拖條線或者先點圖再點字，連啱三個新詞語啦！';
+        api.setAnna('第 2 頁｜點圖再點字（或直接拖線），連出彩色彩虹線！（點字牌會發聲）', intro);
+        api.speak(intro);
+
+        const leftOrder = shuffle(WORDS);
+        let rightOrder = shuffle(WORDS);
+        if (rightOrder.every(function (w, i) { return w.id === leftOrder[i].id; })) {
+          rightOrder = [rightOrder[1], rightOrder[2], rightOrder[0]];
+        }
+
+        const colors = ['#EF4444', '#F59E0B', '#10B981'];
+        const wrap = document.createElement('div');
+        wrap.className = 'ws-match-wrap';
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'ws-match-svg');
+
+        const cols = document.createElement('div');
+        cols.className = 'ws-match-cols';
+        const leftCol = document.createElement('div');
+        leftCol.className = 'ws-match-col left';
+        const rightCol = document.createElement('div');
+        rightCol.className = 'ws-match-col right';
+
+        const leftEls = {};
+        const rightEls = {};
+        const matchedIds = {};
+        const wrongFlags = {};
+        const itemStartMs = Date.now();
+        let selectedLeft = null;
+        let selectedRight = null;
+        let dragging = null;
+        let tempPath = null;
+        let hadAnyWrong = false;
+
+        function getAnchorCenter(el, side) {
+          const wrapRect = wrap.getBoundingClientRect();
+          const dot = el.querySelector('.ws-anchor-dot');
+          const r = (dot || el).getBoundingClientRect();
+          return {
+            x: (r.left + r.width / 2) - wrapRect.left,
+            y: (r.top + r.height / 2) - wrapRect.top
+          };
+        }
+
+        function makeCurvePath(p1, p2) {
+          const dx = Math.abs(p2.x - p1.x) * 0.45;
+          return 'M ' + p1.x + ' ' + p1.y + ' C ' + (p1.x + dx) + ' ' + p1.y + ', ' + (p2.x - dx) + ' ' + p2.y + ', ' + p2.x + ' ' + p2.y;
+        }
+
+        function redrawMatchedLines() {
+          svg.innerHTML = '';
+          Object.keys(matchedIds).forEach(function (id, idx) {
+            const p1 = getAnchorCenter(leftEls[id], 'left');
+            const p2 = getAnchorCenter(rightEls[id], 'right');
+            const path = document.createElementNS(svgNS, 'path');
+            path.setAttribute('d', makeCurvePath(p1, p2));
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke', colors[idx % colors.length]);
+            path.setAttribute('stroke-width', '8');
+            path.setAttribute('stroke-linecap', 'round');
+            svg.appendChild(path);
+          });
+        }
+
+        function clearSelections() {
+          Object.values(leftEls).forEach(function (e) { e.classList.remove('selected'); });
+          Object.values(rightEls).forEach(function (e) { e.classList.remove('selected'); });
+          selectedLeft = null;
+          selectedRight = null;
+        }
+
+        function tryPair(leftId, rightId) {
+          if (matchedIds[leftId] || matchedIds[rightId]) return;
+          const targetObj = WORDS.find(function (w) { return w.id === leftId; });
+          if (leftId === rightId) {
+            matchedIds[leftId] = true;
+            leftEls[leftId].classList.add('matched');
+            rightEls[rightId].classList.add('matched');
+            clearSelections();
+            redrawMatchedLines();
+            api.fireworks();
+            const sec = (Date.now() - itemStartMs) / 1000;
+            api.recordSkill({ dim: 'CTX', skill_id: 'CN-CTX-2', level: 'L1' }, !wrongFlags[leftId], sec);
+            api.setFeedback('🌈 連啱咗「' + targetObj.word + '」！好眼力呀！', 'ok');
+            if (Object.keys(matchedIds).length === WORDS.length) {
+              api.speak('嘩！三條彩虹線全部連啱晒，你認得利是、揮春同燈籠喇！', function () {
+                api.next(hadAnyWrong);
+              });
+            } else {
+              api.speak('答啱咗！係「' + targetObj.word + '」！');
+            }
+          } else {
+            hadAnyWrong = true;
+            wrongFlags[leftId] = true;
+            api.recordError('連線', targetObj ? targetObj.word : leftId);
+            leftEls[leftId].classList.add('wrong-shake');
+            rightEls[rightId].classList.add('wrong-shake');
+            setTimeout(function () {
+              leftEls[leftId].classList.remove('wrong-shake');
+              rightEls[rightId].classList.remove('wrong-shake');
+            }, 400);
+            clearSelections();
+            api.setFeedback('💡 呢張圖同呢個字唔一樣喎，再點字牌聽下讀音試多次！', 'hint');
+          }
+        }
+
+        leftOrder.forEach(function (item) {
+          const el = document.createElement('div');
+          el.className = 'ws-match-item';
+          el.setAttribute('data-left-id', item.id);
+          el.innerHTML = '<img src="' + item.img + '" alt="' + item.word + '"><span class="ws-anchor-dot"></span>';
+
+          el.addEventListener('pointerdown', function (ev) {
+            if (matchedIds[item.id]) return;
+            ev.preventDefault();
+            api.playTapPop();
+            dragging = { side: 'left', id: item.id, startX: ev.clientX, startY: ev.clientY, moved: false };
+            try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+          });
+
+          el.addEventListener('pointermove', function (ev) {
+            if (!dragging || dragging.side !== 'left' || dragging.id !== item.id) return;
+            if (Math.hypot(ev.clientX - dragging.startX, ev.clientY - dragging.startY) > 10) {
+              dragging.moved = true;
+              const wrapRect = wrap.getBoundingClientRect();
+              const p1 = getAnchorCenter(el, 'left');
+              const p2 = { x: ev.clientX - wrapRect.left, y: ev.clientY - wrapRect.top };
+              if (!tempPath) {
+                tempPath = document.createElementNS(svgNS, 'path');
+                tempPath.setAttribute('fill', 'none');
+                tempPath.setAttribute('stroke', '#3B82F6');
+                tempPath.setAttribute('stroke-width', '7');
+                tempPath.setAttribute('stroke-dasharray', '10 8');
+                tempPath.setAttribute('stroke-linecap', 'round');
+                svg.appendChild(tempPath);
+              }
+              tempPath.setAttribute('d', makeCurvePath(p1, p2));
+            }
+          });
+
+          el.addEventListener('pointerup', function (ev) {
+            if (!dragging || dragging.side !== 'left' || dragging.id !== item.id) return;
+            const wasMoved = dragging.moved;
+            dragging = null;
+            if (tempPath) { tempPath.remove(); tempPath = null; }
+            if (wasMoved) {
+              const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+              const rItem = hit && hit.closest ? hit.closest('[data-right-id]') : null;
+              if (rItem) {
+                tryPair(item.id, rItem.getAttribute('data-right-id'));
+              }
+            } else {
+              if (selectedRight) {
+                tryPair(item.id, selectedRight);
+              } else {
+                clearSelections();
+                selectedLeft = item.id;
+                el.classList.add('selected');
+                api.setFeedback('👆 揀咗左邊張圖，再點右邊對應嘅中文字牌啦！', 'ok');
+              }
+            }
+          });
+
+          leftEls[item.id] = el;
+          leftCol.appendChild(el);
+        });
+
+        rightOrder.forEach(function (item) {
+          const el = document.createElement('div');
+          el.className = 'ws-match-item';
+          el.setAttribute('data-right-id', item.id);
+          el.innerHTML = '<span class="ws-anchor-dot"></span><span class="ws-match-word">' + item.word + '</span>';
+
+          el.addEventListener('click', function () {
+            // 硬規矩：中文字牌點擊必播廣東話發音
+            api.speak(item.word);
+            if (matchedIds[item.id]) return;
+            if (selectedLeft) {
+              tryPair(selectedLeft, item.id);
+            } else {
+              clearSelections();
+              selectedRight = item.id;
+              el.classList.add('selected');
+              api.setFeedback('🔊 呢個係「' + item.word + '」，快啲點左邊對應嘅圖畫啦！', 'ok');
+            }
+          });
+
+          rightEls[item.id] = el;
+          rightCol.appendChild(el);
+        });
+
+        cols.appendChild(leftCol);
+        cols.appendChild(rightCol);
+        wrap.appendChild(svg);
+        wrap.appendChild(cols);
+        container.appendChild(wrap);
+
+        window.addEventListener('resize', redrawMatchedLines);
+      }
+
+      // ==========================================
+      // 4. 第 3 頁：新年客廳大佈置（情境貼紙屋＋純圖切換掣）
+      // ==========================================
+      function renderPage3Room(container, api) {
+        const order = [WORDS[2], WORDS[1], WORDS[0]]; // 燈籠 -> 揮春 -> 利是
+        let curIdx = 0;
+        let blindMode = false;
+        let selectedTrayId = null;
+        let hadWrongCurrent = false;
+        let hadWrongAny = false;
+        let stepStartMs = Date.now();
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'ws-room-toolbar';
+
+        const progBadge = document.createElement('span');
+        progBadge.className = 'ws-progress-badge';
+        progBadge.textContent = '🏡 佈置進度：0 / 3';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'ws-toggle-btn';
+        toggleBtn.textContent = '🔤 顯示中文字（點此切純圖）';
+
+        toolbar.appendChild(progBadge);
+        toolbar.appendChild(toggleBtn);
+
+        const roomStage = document.createElement('div');
+        roomStage.className = 'ws-room-stage';
+        roomStage.innerHTML = '<img class="ws-room-bg" src="image/cn-t2-u1-room-bg.jpg" alt="新年客廳">';
+
+        const zoneEls = {};
+        WORDS.forEach(function (item) {
+          const z = document.createElement('div');
+          z.className = 'ws-drop-zone';
+          z.setAttribute('data-zone-id', item.id);
+          z.style.left = item.zone.left;
+          z.style.top = item.zone.top;
+          z.style.width = item.zone.width;
+          z.style.height = item.zone.height;
+          z.innerHTML = '<span class="ws-zone-hint">✨</span>';
+          z.addEventListener('click', function () {
+            const target = order[curIdx];
+            if (!target || z.classList.contains('placed')) return;
+            if (item.id !== target.id) {
+              api.setFeedback('💡 望下發緊黃光嘅閃閃位置喺邊度呀？', 'hint');
+              return;
+            }
+            if (selectedTrayId) {
+              attemptPlace(selectedTrayId);
+            } else {
+              api.setFeedback('👆 先喺下面揀選對應嘅新年物品，再點發光位貼上去！', 'hint');
+            }
+          });
+          zoneEls[item.id] = z;
+          roomStage.appendChild(z);
+        });
+
+        const tray = document.createElement('div');
+        tray.className = 'ws-tray';
+        const trayEls = {};
+
+        function updateActiveStep() {
+          if (curIdx >= order.length) return;
+          const target = order[curIdx];
+          hadWrongCurrent = false;
+          stepStartMs = Date.now();
+          selectedTrayId = null;
+          Object.values(trayEls).forEach(function (e) { e.classList.remove('selected'); });
+          Object.keys(zoneEls).forEach(function (id) {
+            zoneEls[id].classList.toggle('active-target', id === target.id && !zoneEls[id].classList.contains('placed'));
+          });
+          const banner = '第 3 頁（' + (curIdx + 1) + '/3）｜聽語音搵出對應物品，拖上去或點選貼入閃閃位置！';
+          api.setAnna(banner, target.placePrompt);
+          api.speak(target.placePrompt);
+        }
+
+        function attemptPlace(chosenId) {
+          const target = order[curIdx];
+          if (!target) return;
+          if (chosenId === target.id) {
+            const z = zoneEls[target.id];
+            z.classList.remove('active-target');
+            z.classList.add('placed');
+            z.innerHTML = '<img src="' + target.img + '" alt="' + target.word + '">';
+            trayEls[target.id].classList.remove('selected');
+            trayEls[target.id].classList.add('used');
+            selectedTrayId = null;
+            api.fireworks();
+            const sec = (Date.now() - stepStartMs) / 1000;
+            api.recordSkill({ dim: 'LIS', skill_id: 'CN-LIS-2', level: 'L1' }, !hadWrongCurrent, sec);
+            progBadge.textContent = '🏡 佈置進度：' + (curIdx + 1) + ' / 3';
+            api.setFeedback('🎉 貼啱咗「' + target.word + '」！屋企越嚟越靚！', 'ok');
+            curIdx++;
+            if (curIdx < order.length) {
+              api.speak(target.placePraise, updateActiveStep);
+            } else {
+              api.speak('嘩！屋企掛晒燈籠、貼晒揮春同放好利是，好有新年氣氛呀！', function () {
+                api.next(hadWrongAny);
+              });
+            }
+          } else {
+            hadWrongCurrent = true;
+            hadWrongAny = true;
+            api.recordError('佈置', target.word);
+            trayEls[chosenId].classList.add('wrong-shake');
+            setTimeout(function () { trayEls[chosenId].classList.remove('wrong-shake'); }, 400);
+            api.setFeedback('💡 ' + target.placeHint, 'hint');
+          }
+        }
+
+        shuffle(WORDS).forEach(function (item) {
+          const card = document.createElement('div');
+          card.className = 'ws-tray-card';
+          card.setAttribute('data-tray-id', item.id);
+          card.innerHTML = '<img src="' + item.img + '" alt="' + item.word + '"><span class="ws-tray-word">' + item.word + '</span>';
+
+          let ghost = null;
+          let startX = 0, startY = 0, moved = false;
+
+          card.addEventListener('pointerdown', function (ev) {
+            if (card.classList.contains('used')) return;
+            ev.preventDefault();
+            startX = ev.clientX;
+            startY = ev.clientY;
+            moved = false;
+            try { card.setPointerCapture(ev.pointerId); } catch (e) {}
+          });
+
+          card.addEventListener('pointermove', function (ev) {
+            if (card.classList.contains('used') || !startX) return;
+            if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 10) {
+              moved = true;
+              ghost = document.createElement('img');
+              ghost.src = item.img;
+              ghost.className = 'ws-drag-ghost';
+              document.body.appendChild(ghost);
+            }
+            if (ghost) {
+              ghost.style.left = ev.clientX + 'px';
+              ghost.style.top = ev.clientY + 'px';
+            }
+          });
+
+          card.addEventListener('pointerup', function (ev) {
+            if (card.classList.contains('used')) return;
+            const wasMoved = moved;
+            startX = 0; startY = 0; moved = false;
+            if (ghost) { ghost.remove(); ghost = null; }
+            if (wasMoved) {
+              const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+              const zEl = hit && hit.closest ? hit.closest('[data-zone-id]') : null;
+              if (zEl && zEl.classList.contains('active-target')) {
+                attemptPlace(item.id);
+              }
+            } else {
+              // 點選模式：文字顯示時點擊必配廣東話發音；若已顯示純圖則播輕快音效
+              if (!blindMode) api.speak(item.word);
+              else api.playTapPop();
+              Object.values(trayEls).forEach(function (e) { e.classList.remove('selected'); });
+              selectedTrayId = item.id;
+              card.classList.add('selected');
+              api.setFeedback('👆 揀咗張卡，快啲點客廳入面閃閃發光嘅位置貼上去！', 'ok');
+            }
+          });
+
+          trayEls[item.id] = card;
+          tray.appendChild(card);
+        });
+
+        toggleBtn.addEventListener('click', function () {
+          blindMode = !blindMode;
+          toggleBtn.classList.toggle('blind', blindMode);
+          toggleBtn.textContent = blindMode ? '🙈 純圖模式（點此顯示中文字）' : '🔤 顯示中文字（點此切純圖）';
+          Object.values(trayEls).forEach(function (card) {
+            const wEl = card.querySelector('.ws-tray-word');
+            if (wEl) wEl.style.display = blindMode ? 'none' : '';
+          });
+        });
+
+        container.appendChild(toolbar);
+        container.appendChild(roomStage);
+        container.appendChild(tray);
+        updateActiveStep();
+      }
+
+      // ==========================================
+      // 5. 第 4 頁：魔法上色明信片（開口講吉祥話打卡）
+      // ==========================================
+      function renderPage4Postcards(container, api) {
+        const intro = '最後一頁魔法明信片！黑白卡片等住你嘅聲音施魔法！點喇叭聽示範，開口讀完句新年說話，按「我講到啦」，卡片就會變彩色仲會放煙花！';
+        api.setAnna('第 4 頁｜聽示範開口讀新年句子，按「🌟 我講到啦！」幫明信片變彩色！', intro);
+        api.speak(intro);
+
+        const coloredMap = {};
+        const startMs = Date.now();
+
+        const grid = document.createElement('div');
+        grid.className = 'ws-card-grid';
+
+        const finishBtn = document.createElement('button');
+        finishBtn.type = 'button';
+        finishBtn.className = 'ws-next-btn';
+        finishBtn.textContent = '🏆 完成新年電子工作紙！';
+        finishBtn.disabled = true;
+
+        WORDS.forEach(function (item) {
+          const card = document.createElement('div');
+          card.className = 'ws-postcard';
+          card.setAttribute('data-card-id', item.id);
+          card.innerHTML =
+            '<div class="ws-postcard-img-box"><img src="' + item.img + '" alt="' + item.word + '"></div>' +
+            '<p class="ws-sentence">' + item.sentenceHtml + '</p>' +
+            '<div class="ws-btn-row">' +
+              '<button type="button" class="ws-mini-speak-btn">🔊 聽示範讀一次</button>' +
+              '<button type="button" class="ws-colorize-btn">🌟 我講到啦！</button>' +
+            '</div>';
+
+          const speakBtn = card.querySelector('.ws-mini-speak-btn');
+          const colorBtn = card.querySelector('.ws-colorize-btn');
+
+          speakBtn.addEventListener('click', function () {
+            api.speak(item.sentenceSpeech);
+          });
+
+          colorBtn.addEventListener('click', function () {
+            if (!coloredMap[item.id]) {
+              coloredMap[item.id] = true;
+              card.classList.add('colored');
+              colorBtn.textContent = '✨ 上色成功！';
+              api.fireworks();
+              const sec = (Date.now() - startMs) / 1000;
+              api.recordSkill({ dim: 'SEN', skill_id: 'CN-SEN-1', level: 'L1' }, true, sec);
+              api.setFeedback('🎨 魔法成功！「' + item.sentenceSpeech + '」變咗彩色明信片！', 'ok');
+              api.speak('好叻呀！' + item.sentenceSpeech);
+              if (Object.keys(coloredMap).length === WORDS.length) {
+                finishBtn.disabled = false;
+              }
+            } else {
+              api.speak(item.sentenceSpeech);
+            }
+          });
+
+          grid.appendChild(card);
+        });
+
+        finishBtn.addEventListener('click', function () {
+          api.next(false);
+        });
+
+        container.appendChild(grid);
+        container.appendChild(finishBtn);
+      }
+
+      // ==========================================
+      // 6. 初始化中文互動引擎 (cn-engine.js?v=2)
+      // ==========================================
+      window.LinglingCnEngine.init({
+        subject: '中文AI課堂',
+        lesson: '[工作紙] 下學期單元 1 WS1：喜氣洋洋過新年（利是・揮春・燈籠）',
+        title: '🎨 喜氣洋洋過新年 · 電子工作紙 1',
+        subtitle: isGuestMode
+          ? '👥 朋友試玩模式｜同爸爸媽媽一齊睇圖點讀、彩虹連線、佈置新年屋企，輕鬆學 3 個新年詞語：利是、揮春、燈籠！'
+          : '同爸爸媽媽一齊睇圖點讀、彩虹連線、佈置新年屋企，輕鬆學 3 個新年詞語：利是、揮春、燈籠！',
+        heroEmoji: '🏮',
+        startBtnText: '🎨 打開新年電子工作紙！',
+        backUrl: 'index.html',
+        term: 'K2-T2',
+        rate: 0.76,
+        enableShuffle: false,
+        finishSpeech: '嘩！三張魔法新年明信片全部變晒彩色喇！你已經認得利是、揮春同燈籠，真係好叻呀！新年快樂！',
+        stages: [
+          { type: 'custom', dotLabel: '🏮 認新詞', render: renderPage1Learn },
+          { type: 'custom', dotLabel: '🖍️ 連彩虹', render: renderPage2Match },
+          { type: 'custom', dotLabel: '🏡 佈置屋企', render: renderPage3Room },
+          { type: 'custom', dotLabel: '🎨 魔法上色', render: renderPage4Postcards }
+        ]
+      });
+
+      // 將舊課堂老師頭像換成溫馨新年燈籠圖示，並為訪客模式加上清晰標記
+      function customizeWorksheetChrome() {
+        const avatar = document.querySelector('.ll-anna-avatar');
+        if (avatar) avatar.textContent = '🏮';
+        const resTitle = document.querySelector('#llResultCard h2');
+        if (resTitle) resTitle.textContent = '🎉 太棒啦！新年電子工作紙大完成！';
+        const resBack = document.getElementById('llResultBackBtn');
+        if (resBack) resBack.textContent = '🏠 返回學習樂園';
+        if (isGuestMode) {
+          const topRow = document.querySelector('.ll-top-row');
+          if (topRow) {
+            const pill = document.createElement('span');
+            pill.className = 'ws-guest-pill';
+            pill.textContent = '👥 朋友試玩模式';
+            topRow.appendChild(pill);
+          }
+          const badge = document.querySelector('.ll-cloud-badge');
+          if (badge) badge.textContent = '👥 朋友試玩模式（今次唔會記錄落戰報表）';
+          const copyBtn = document.getElementById('llCopyBtn');
+          if (copyBtn) copyBtn.style.display = 'none';
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', customizeWorksheetChrome);
+      } else {
+        customizeWorksheetChrome();
+      }
+    })();
+  </script>
+</body>
+</html>
