@@ -461,7 +461,7 @@
     <div class="start-inner">
       <div class="hero-badge">🏆🎓</div>
       <h2 class="hero-title">Maths Day 40 · 第五期數學小博士畢業總考</h2>
-      <p class="hero-sub">歡迎嚟到第五期壓軸畢業總考！一齊挑戰幾何圖形、排隊序數、過十數軸跳格、純算式加減、三拍規律、十位星星盒、進位加法、退位減法同生活純聽題 10 關大冒險，拎走數學小博士獎盃！</p>
+      <p class="hero-sub">歡迎嚟到第五期壓軸畢業總考！一齊挑戰幾何圖形、排隊序數、單數數軸跳格、純算式加減、三拍規律、十位星星盒、進位加法、退位減法同生活純聽題 10 關大冒險，拎走數學小博士獎盃！</p>
       <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始第五期畢業總考！</button>
     </div>
   </section>
@@ -564,37 +564,39 @@
         dim: 'NUM',
         skill_id: 'NUM-3',
         level: 'L2',
-        reportLabel: '過十數軸雙數跳格(8,10,12,?)',
+        reportLabel: '1-10數軸單數跳格(3,5,7,?)',
         text: '睇下呢條數軸，問號應該係邊個數呀？',
         speech: '第三題！睇下呢條數軸，問號應該係邊個數呀？',
-        hint: '呢條數軸係兩個兩個咁跳雙數：8、10、12，再向前跳兩格係幾多呀？',
-        praise: '跳格超人！8、10、12 再跳兩格就係 14！',
-        options: ['13', '14', '15'],
-        answer: '14',
+        hint: '呢條數軸係兩個兩個咁跳單數：3、5、7，再向前跳兩格係幾多呀？',
+        praise: '跳格超人！3、5、7 再跳兩格就係單數 9！',
+        options: ['8', '9', '10'],
+        answer: '9',
         render: function () {
-          const hits = [8, 10, 12];
+          const hits = [3, 5, 7];
           const cells = Array.from({ length: 10 }, (_, idx) => {
-            const n = idx + 6;
-            if (n === 14) return '<div class="axis-cell target">?</div>';
+            const n = idx + 1;
+            if (n === 9) return '<div class="axis-cell target">?</div>';
             if (hits.includes(n)) return `<div class="axis-cell hit">${n}</div>`;
             return `<div class="axis-cell">${n}</div>`;
           }).join('');
-          const makePairs = (count) => Array.from({ length: count }, () => '<span class="pair-unit">🏅🏅</span>').join('');
+          const makeOddPairs = (pairCount) =>
+            Array.from({ length: pairCount }, () => '<span class="pair-unit">🏅🏅</span>').join('') +
+            '<span class="pair-unit" style="background:#FCE7F3;">🏅</span>';
           return `
             <div class="axis-wrap">
               <div class="axis-track">${cells}</div>
               <div class="pair-cards-row">
                 <div class="pair-card">
-                  <span class="pair-num">8</span>
-                  <div class="pair-dots">${makePairs(4)}</div>
+                  <span class="pair-num">3</span>
+                  <div class="pair-dots">${makeOddPairs(1)}</div>
                 </div>
                 <div class="pair-card">
-                  <span class="pair-num">10</span>
-                  <div class="pair-dots">${makePairs(5)}</div>
+                  <span class="pair-num">5</span>
+                  <div class="pair-dots">${makeOddPairs(2)}</div>
                 </div>
                 <div class="pair-card">
-                  <span class="pair-num">12</span>
-                  <div class="pair-dots">${makePairs(6)}</div>
+                  <span class="pair-num">7</span>
+                  <div class="pair-dots">${makeOddPairs(3)}</div>
                 </div>
               </div>
             </div>
@@ -771,7 +773,7 @@
       day: 40,
       theme: '第五期數學小博士畢業總考',
       term: 'K2-T1',
-      finishSpeech: '嘩！恭喜玲玲圓滿完成第五期數學小博士畢業總考！幾何圖形、排隊序數、過十數軸跳格、純算式加減、三拍規律、十位星星盒、進位加法、退位減法同生活純聽題全部過關，你真係最叻嘅數學小博士！',
+      finishSpeech: '嘩！恭喜玲玲圓滿完成第五期數學小博士畢業總考！幾何圖形、排隊序數、單數數軸跳格、純算式加減、三拍規律、十位星星盒、進位加法、退位減法同生活純聽題全部過關，你真係最叻嘅數學小博士！',
       quizData: quizData
     });
   </script>
