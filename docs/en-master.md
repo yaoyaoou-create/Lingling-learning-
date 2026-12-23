@@ -1,6 +1,6 @@
 # **🇬🇧 玲玲K2\_英文學習總庫 (英文老師 & 英文測試題專屬雲端記憶庫)**
 
-> 📅 最後更新：2026-12-19｜📌 定位：英文三駕馬車（`lingling-en-class` 課堂 ＋ `lingling-en-worksheet` 工作紙 ＋ `lingling-en-quiz` 測驗）共用**單一真相來源（Single Source of Truth）**。
+> 📅 最後更新：2026-12-23｜📌 定位：英文三駕馬車（`lingling-en-class` 課堂 ＋ `lingling-en-worksheet` 工作紙 ＋ `lingling-en-quiz` 測驗）共用**單一真相來源（Single Source of Truth）**。
 > 📦 搬遷註記：本檔案於 2026-12-15 由原 Google Doc《玲玲K2_英文學習總庫》**100% 無損搬遷**（保留全部 328 行歷史進度、課本目錄、語音總表與 11 項微技能標準），並追加 Unit 5 Day 8 最新紀錄；嚴禁刪減或覆蓋任何歷史紀錄。
 
 
@@ -15,6 +15,7 @@
     * **Unit 10《Healthy food》(P.41–44)**：3 日微課堂 Day 1–3 均已圓滿畢業，並已於 2026-12-03 通過 `en-unit10-test1.html` 闖關（核心五維正確率 89%，聽辨認字問答與 Phonics 零失誤），待媽媽決定開啟 Unit 10 Test 2 或進入新單元（Unit 5/6）。  
     * **新開啟單元 — Unit 5《The four seasons》(P.21–24)**：已完成 Day 1（2026-12-04 首通、12-06 重溫滿分）、Day 2（2026-12-05 滿分）、Day 3 四季溫度大配對（`en-unit5-day3.html`，12-18 晚完成 75%，12/16）；並已完成 Day 4 夏天實景課（`en-unit5-day4.html`，12-08 首通、12-09 重溫）、Day 5 冬天實景課（`en-unit5-day5.html`，12-09 100 分）、Unit 5 Test 1 冬夏衣物大分類（`en-unit5-test1.html`，12-10 核心 12/12 全對 100% 通關）、Day 6 春季實景課（`en-unit5-day6.html`，12-11 100 分）及 Day 7 秋季實景課（`en-unit5-day7.html`，12-12 100 分，夏／冬／春／秋四季實景微課堂全套完成）；已通過 Unit 5 Test 2 春秋四頁立體電子互動工作紙（`en-unit5-test2.html`，12-12 & 12-13 均 100% 滿分）、工作紙 2（`en-unit5-ws2.html`，12-13 實玩 94%）、工作紙 3（`en-unit5-ws3.html`，12-14 實玩 93%）、工作紙 4（`en-unit5-ws4.html`，12-15 實玩 82%，聽力與口語全滿分、純字形認讀小卡關）、Day 8《Four Seasons in the Park》故事劇場課（`en-unit5-day8.html`，12-15 晚 100% 滿分通關）及無圖標準盲測 Unit 5 Test 3（`en-unit5-test3.html`，12-16 晚間實戰核心 12/15 80%、總正確率 82%）。（Phonics c 已於 Unit 6 Day 1 銜接，續重點鞏固 `cold / cool / warm` 季節溫度配對及 `mittens`。）  
     * **新開啟單元 — Unit 6《Let's have fun》(P.25–28)**：已完成 Day 1《Tickles 嘅冬日 C 派對》（`en-unit6-day1.html`，2026-12-17 晚間 100% 滿分通關，核心五維 7/7 全對、均時 6.9s，Phonics `c` 與微笑口語打卡全「自己讀到」）及 Day 2《Four Seasons Activity Wheel 四季活動轉盤》（`en-unit6-day2.html`，PR #62，2026-12-19 晚間 100% 滿分通關，核心五維 13/13 全對、均時 13.7s，聽聲搵活動 4/4、溫度字牌貼笑臉 4/4、冬日 mittens 彩蛋 1/1、微笑開口打卡 4/4「自己笑住講到」）；待接續 Unit 6 後續課節（P.26 故事／價值觀）或安排跨季節溫度詞工作紙／測驗鞏固。  
+    * **新開啟課堂單元 — Unit 7《Happy family》(P.29–32)**：已上線導覽頁 `en-unit7.html` 及 Day 1《Meeting Jill's Family》4 幕故事劇場課（`en-unit7-day1.html`，PR #79 已合併，融入 P.30–31 故事原聲＋P.32 家庭樹 `f-/m-/br-/s-` 字首音辨析），待玲玲實玩並回傳戰報。  
 * **動態調適紀錄（弱點單字與重點加強名單）**：  
     * **Unit 4 動作單字弱點**：`draw` (畫畫) — 容易忘記，必須在 Unit 4 Day 4 開頭熱身及 Unit 4 Test 1 中重點抽查。  
     * **Unit 8 寵物拼寫特訓**：`rabbit`, `hamster`（已通過 Unit 8 Test 2，拼寫期間在字母 t 的順序位置曾誤按，日後可持續鞏固長單字拼寫順序；同單元複習字 `cat`, `dog` 已完全掌握）。  
@@ -69,6 +70,7 @@
     * `[2026-12-18 戰報更新]` 【英文AI課堂｜Unit 5 Day 3 完成戰報】四季溫度大配對（`en-unit5-day3.html`，19:21 實戰）完成！核心表現 **12/16（總正確率 75%，單題均時 14.4s）** — Tickles 搞鬼亂講 `EN-QNA-1` 4/4（10.5s）滿分、微笑開口連講兩句 `EN-SPK-2` 4/4 全部「🌟 自己讀到」（9.0s）滿分；純文字無圖大連線 `EN-VOC-2` 3/4（75%，11.8s，僅 `winter-cool` 誤連 1 次）；雙向聽音配對 `EN-LIS-1` 1/4（25%，26.1s，待重溫概念配對：`cold`、`autumn`、`spring`）。
     * `[2026-12-19 上線同步]` 【英文AI課堂上線同步｜Unit 6 Day 2】`en-unit6-day2.html`（PR #62 已合併；`en-unit6.html` 已解鎖 Day 2，`index.html` `#sec-en-class` 同步更新 D1–D2）— 《Four Seasons Activity Wheel 四季活動轉盤》（P.25 四季活動轉盤 4 幕閉環：1. 互動轉盤探索四季生活活動；2. 聽聲搵活動 `EN-LIS-1` 4/4；3. 溫度字牌貼笑臉 `EN-VOC-2` 4/4 ＋ 冬日 `mittens` 彩蛋 `EN-VOC-1` 1/1；4. 轉盤主持微笑開口打卡 `EN-SPK-2` 4/4）。新增 4 張插畫（`image/u6d2-*.png`）與 2 個音檔（`audio/en-enjoy-the-seasons.mp3`、`audio/en-lets-have-fun.mp3`）。
     * `[2026-12-19 戰報更新]` 【英文AI課堂｜Unit 6 Day 2 完成戰報】P.25 四季活動轉盤（`en-unit6-day2.html`，19:27 實戰）**100% 滿分通關**（核心五維 **13/13**，單題均時 **13.7s**，總用時 398s）！聽聲搵活動 `EN-LIS-1` 4/4（4.8s）、溫度字牌貼笑臉 `EN-VOC-2` 4/4（10.5s）、冬日 `mittens` 彩蛋 `EN-VOC-1` 1/1（5.0s）、微笑開口打卡 `EN-SPK-2` 4/4 全部「🌟 自己笑住講到」（28.0s），零錯題！
+    * `[2026-12-23 上線同步]` 【英文AI課堂上線同步｜Unit 7 Day 1】`en-unit7-day1.html`（PR #79 已合併；新建 `en-unit7.html` 並於 `index.html` `#sec-en-class` 解鎖 Unit 7 入口）— 《Meeting Jill's Family》4 幕故事劇場微課堂（1. 4 格水彩有聲繪本＋一按暫停／續播；2. 屋企聲音小偵探去頭線索盲聽 `EN-LIS-1`；3. 幫 Jill 貼家庭樹相簿融合 P.32 詞彙與 `f-/m-/br-/s-` 字首音辨析 `EN-VOC-1`，支援 iPad 點選＋拖曳雙模式；4. Jill 小導遊留白配音演出＋手動「講完啦 ▶」控速＋雙事實煙花打卡 `EN-SPK-2`）。新增 12 段課本原聲剪輯 MP3（`en-u7-story-p1~p4-*.mp3`）、4 段 Sonia `-10%` 補錄 MP3（`en-father/mother/brother.mp3`、`en-this-is-my-sister.mp3`）與 8 張繪本圖檔（`image/u7d1-s1~s4.jpg`、`image/u7d1-p-*.jpg`）。
 
 ## **二、 K2 英文課本全書總目錄 (Contents: Modules & Units 1–10)**
 
@@ -96,7 +98,7 @@ Phonics: **c** | 🔥 進行中（D1–D8 課堂、Test 1–3 及 WS2–4 已全
 Phonics: **c** | 🔥 進行中（Day 1 Phonics c & Talk with Tickles 12-17 滿分、Day 2 P.25 四季活動轉盤 12-19 滿分全通關；待接續 P.26 故事／生活課堂或工作紙／測驗鞏固） | `en-unit6-test1.html` |
 | **Family / Animals** | **Unit 7: Happy family** (p.29–32) | `father`, `mother`, `brother`, `sister`
 句型：`This is my mother.` | Oracy: Nod or shake your head to say YES or NO.
-Phonics: **s** | ✅ 已授 | `en-unit7-test1.html` (及 `en-unit8-test1.html`) |
+Phonics: **s** | 🔥 進行中（已上線 `en-unit7.html` 及 Day 1《Meeting Jill's Family》故事劇場課 `en-unit7-day1.html`，PR #79，待實玩戰報） | `en-unit7-test1.html` (及 `en-unit8-test1.html`) |
 | **Family / Animals** | **Unit 8: Love at home** (p.33–36) | `cat`, `dog`, `hamster`, `rabbit`
 句型：`I love my cat.` | Oracy: Nod or shake your head to say YES or NO. (`Is this your ...?`)
 Phonics: **s** (`sister, sun, sea`) | 🔥 進行中 | `en-animals.html` / `en-unit8-test1~3.html` |
@@ -361,6 +363,10 @@ Phonics: **p** | ✅ 已授（D1–D3 微課堂圓滿畢業） | `en-unit10-test
 | **單字 (U6 Day 1)** | `coat` (大褸) / `cake` (蛋糕) / `moon` (月亮) (✅ 已就緒) | `en-coat.mp3` / `en-cake.mp3` / `en-moon.mp3` |
 | **日常句式 (U6 Day 1)** | `Do you like winter?` / `Do you like cake?` / `Do you like this coat?` / `No, I don't.` / `Speak with a smile.` (✅ 已就緒) | `en-do-you-like-winter.mp3` / `en-do-you-like-cake.mp3` / `en-do-you-like-this-coat.mp3` / `en-no-i-dont.mp3` / `en-speak-with-a-smile.mp3` |
 | **課堂句式 (U6 Day 2)** | `Let's have fun!` (一齊玩啦！) / `Enjoy the seasons!` (享受四季啦！) (✅ 已就緒) | `en-lets-have-fun.mp3` / `en-enjoy-the-seasons.mp3` |
+| **家庭故事完整版 (U7 Day 1)** | 《Meeting Jill's Family》P.30–31 第 1–4 格課本原裝完整配音 4 段 (✅ 已就緒) | `en-u7-story-p1-full.mp3` / `en-u7-story-p2-full.mp3` / `en-u7-story-p3-full.mp3` / `en-u7-story-p4-full.mp3` |
+| **家庭故事去頭線索 (U7 Day 1)** | 爸爸洗碗哼歌 / 媽媽拖地哼歌 / 倒飼料＋貓叫 3 段無劇透環境音 (✅ 已就緒) | `en-u7-story-p2-clue.mp3` / `en-u7-story-p3-clue.mp3` / `en-u7-story-p4-clue.mp3` |
+| **家庭故事 Jill 核心句 (U7 Day 1)** | `Come and meet my family.` / `This is my father/mother/brother.` / `Oops! This is my brother, and that is my cat.` 5 段原聲 (✅ 已就緒) | `en-u7-story-p1-line.mp3` / `en-u7-story-p2-line.mp3` / `en-u7-story-p3-line.mp3` / `en-u7-story-p4-line.mp3` / `en-u7-story-p4-oops.mp3` |
+| **家庭成員單字與句式 (U7 Day 1)** | `father` / `mother` / `brother` / `This is my sister.` (Sonia `-10%` 補錄 4 段，✅ 已就緒) | `en-father.mp3` / `en-mother.mp3` / `en-brother.mp3` / `en-this-is-my-sister.mp3` |
 
 ## **五、 成長評估儀表板：香港 K2 英文客觀評估標準、五大核心維度（11 項）與超前拼寫加分區（2 項）**
 
