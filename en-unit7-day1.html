@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Unit 7 Day 1: Meeting Jill's Family | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3" />
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      overflow: hidden !important;
+      background: #1E293B !important;
+      font-family: "PingFang HK", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      display: block !important;
+    }
+
+    #appStage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: #FFFBEB;
+    }
+
+    /* 頂部天空膠囊導航欄（底部零遮擋） */
+    .sky-topbar {
+      position: absolute;
+      top: max(10px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .sky-topbar > * {
+      pointer-events: auto;
+    }
+
+    .sky-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 3px solid #FDBA74;
+      border-bottom-width: 5px;
+      border-bottom-color: #EA580C;
+      color: #9A3412;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+
+    .sky-pill-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .sky-nav-capsule {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 3px solid #FDE68A;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .tab-step {
+      border: none;
+      background: transparent;
+      color: #78350F;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-step.active {
+      background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.35);
+    }
+
+    .tab-step.ready-pulse {
+      animation: readyGlow 1.35s infinite ease-in-out;
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    @keyframes readyGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    }
+
+    .act-panel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      overflow: hidden;
+    }
+
+    .act-panel.active {
+      display: flex;
+    }
+
+    /* 通用 3D 按鈕 */
+    .big-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 3px solid #FFFFFF;
+      border-bottom-width: 6px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+      transition: transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .big-cta-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+      border-bottom-color: #B45309;
+      color: #FFFFFF;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+      border-bottom-color: #047857;
+      color: #FFFFFF;
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      border-bottom-color: #0369A1;
+      color: #FFFFFF;
+    }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+      border-bottom-color: #9A3412;
+      color: #FFFFFF;
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: #FDE68A;
+      border-bottom-color: #D97706;
+      color: #92400E;
+    }
+
+    /* ==================== 第 1 幕：有聲繪本 ==================== */
+    .storybook-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #FEF3C7;
+    }
+
+    .scene-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: opacity 0.3s ease, transform 0.45s ease;
+      display: block;
+    }
+
+    .scene-img.speaking {
+      animation: gentleBreathe 1.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+    }
+
+    .decor-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 6;
+    }
+
+    .float-spark {
+      position: absolute;
+      bottom: -8%;
+      font-size: 20px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.72; }
+      85% { opacity: 0.6; }
+      100% { transform: translateY(-95vh) scale(1.1); opacity: 0; }
+    }
+
+    /* Jill 發光英文對白氣泡（點擊即讀核心句） */
+    .story-bubble {
+      position: absolute;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: min(560px, 88vw);
+      padding: 12px 22px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid #FB923C;
+      box-shadow: 0 10px 24px rgba(154, 52, 18, 0.22);
+      text-align: center;
+      cursor: pointer;
+      z-index: 18;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
+    }
+
+    .story-bubble:active {
+      transform: translateX(-50%) scale(0.97);
+    }
+
+    .story-bubble.glow {
+      transform: translateX(-50%) scale(1.04);
+      border-color: #EA580C;
+      box-shadow: 0 0 0 8px rgba(251, 146, 60, 0.34), 0 12px 28px rgba(234, 88, 12, 0.28);
+    }
+
+    .story-bubble-main {
+      font-size: 24px;
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.25;
+    }
+
+    .story-bubble-sub {
+      margin-top: 3px;
+      font-size: 14px;
+      font-weight: 800;
+      color: #EA580C;
+    }
+
+    /* 底部浮動控制列（第 1 幕） */
+    .story-bottom-dock {
+      position: absolute;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 25;
+      flex-wrap: wrap;
+    }
+
+    .page-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 3px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+    }
+
+    .page-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background: #F1F5F9;
+      color: #334155;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .page-pill.active {
+      background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .page-pill.heard::after {
+      content: '⭐';
+      font-size: 13px;
+      margin-left: 2px;
+    }
+
+    .story-action-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==================== 第 2 幕：屋企聲音小偵探 ==================== */
+    #act2 {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #FEF3C7 0%, #FFFBEB 55%, #ECFDF5 100%);
+      padding: 72px 20px 20px;
+    }
+
+    .quiz-shell {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .quiz-header-card {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid #FDBA74;
+      border-radius: 28px;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.12);
+    }
+
+    .quiz-progress-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: #64748B;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .q-dot.current {
+      background: #F59E0B;
+      color: #FFFFFF;
+      transform: scale(1.12);
+    }
+
+    .q-dot.done {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    .quiz-hint-text {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0F172A;
+      flex: 1;
+      text-align: center;
+    }
+
+    .clue-grid-3 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .quiz-card {
+      background: #FFFFFF;
+      border: 4px solid #E2E8F0;
+      border-bottom-width: 8px;
+      border-radius: 26px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1);
+      transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quiz-card:active {
+      transform: translateY(3px);
+    }
+
+    .quiz-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .quiz-card-foot {
+      padding: 12px 10px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #475569;
+      background: #FFFFFF;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quiz-card.correct {
+      border-color: #10B981;
+      box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.28);
+      transform: scale(1.03);
+    }
+
+    .quiz-card.correct .quiz-card-foot {
+      color: #047857;
+      background: #ECFDF5;
+    }
+
+    .quiz-card.gentle-wobble {
+      animation: gentleWobble 0.45s ease;
+      border-color: #FBBF24;
+    }
+
+    @keyframes gentleWobble {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    /* ==================== 第 3 幕：幫 Jill 貼家庭樹相簿 ==================== */
+    #act3 {
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #ECFDF5 0%, #FEFCE8 55%, #FFF7ED 100%);
+      padding: 68px 18px 16px;
+    }
+
+    .album-shell {
+      width: 100%;
+      max-width: 980px;
+      height: calc(100dvh - 86px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .album-banner {
+      background: rgba(255, 255, 255, 0.96);
+      border: 4px solid #86EFAC;
+      border-radius: 24px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.12);
+    }
+
+    .album-banner-text {
+      font-size: 16px;
+      font-weight: 900;
+      color: #065F46;
+      flex: 1;
+    }
+
+    .album-progress {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .family-grid-4 {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      flex: 1;
+      align-items: center;
+    }
+
+    .photo-slot {
+      background: #FFFFFF;
+      border: 4px solid #FDBA74;
+      border-radius: 24px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 20px rgba(154, 52, 18, 0.12);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-slot.drop-target {
+      border-color: #38BDF8;
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.3);
+      transform: scale(1.03);
+    }
+
+    .photo-slot.matched {
+      border-color: #10B981;
+      background: #F0FDF4;
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.24);
+    }
+
+    .photo-slot.gentle-wobble {
+      animation: gentleWobble 0.45s ease;
+      border-color: #FBBF24;
+    }
+
+    .photo-frame-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 3px solid #FEF3C7;
+      display: block;
+    }
+
+    .slot-drop-box {
+      width: 100%;
+      min-height: 48px;
+      border-radius: 14px;
+      border: 3px dashed #CBD5E1;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      color: #94A3B8;
+      padding: 6px 8px;
+    }
+
+    .photo-slot.matched .slot-drop-box {
+      border-style: solid;
+      border-color: #34D399;
+      background: #FFFFFF;
+      color: #0F172A;
+    }
+
+    /* 底部英文字牌托盤（放大彩色字首音 f- / m- / br- / s- 破解 -ther 混淆） */
+    .word-tray {
+      background: rgba(255, 255, 255, 0.95);
+      border: 4px solid #FDE68A;
+      border-radius: 26px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.14);
+    }
+
+    .word-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      min-width: 150px;
+      padding: 12px 20px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 4px solid #CBD5E1;
+      border-bottom-width: 7px;
+      font-size: 26px;
+      font-weight: 900;
+      color: #1E293B;
+      cursor: pointer;
+      touch-action: none;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1);
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .word-tile.selected {
+      border-color: #0284C7;
+      background: #E0F2FE;
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.35);
+    }
+
+    .word-tile.used {
+      opacity: 0.32;
+      pointer-events: none;
+      transform: scale(0.94);
+    }
+
+    .word-tile.dragging-ghost {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .init-f { color: #2563EB; }
+    .init-m { color: #DB2777; }
+    .init-br { color: #EA580C; }
+    .init-s { color: #059669; }
+    .word-tail { color: #334155; }
+
+    /* ==================== 第 4 幕：Jill 小導遊配音演出 ==================== */
+    #act4 {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #0F172A;
+    }
+
+    .dub-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 70px 18px 16px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .dub-overlay > * {
+      pointer-events: auto;
+    }
+
+    .dub-top-status {
+      align-self: center;
+      max-width: 780px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #FDBA74;
+      color: #9A3412;
+      font-size: 16px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+    }
+
+    .dub-center-card {
+      align-self: center;
+      margin-top: auto;
+      margin-bottom: 12px;
+      width: min(560px, 90vw);
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid #F59E0B;
+      border-radius: 26px;
+      padding: 12px 20px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .dub-center-card.your-turn {
+      border-color: #10B981;
+      transform: scale(1.04);
+      box-shadow: 0 0 0 10px rgba(52, 211, 153, 0.35), 0 14px 30px rgba(0, 0, 0, 0.24);
+    }
+
+    .dub-turn-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #B45309;
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .dub-en-line {
+      font-size: 30px;
+      font-weight: 900;
+      color: #0F172A;
+      line-height: 1.25;
+      margin: 4px 0 6px;
+    }
+
+    .dub-tpr-cue {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0369A1;
+    }
+
+    .dub-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 彈窗（雙事實口語打卡 & 結算） */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+
+    .modal-mask.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(560px, 94vw);
+      background: #FFFBEB;
+      border: 5px solid #FDBA74;
+      border-radius: 32px;
+      padding: 24px 22px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #9A3412;
+    }
+
+    .modal-desc {
+      margin: 0 0 18px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .checkin-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .checkin-btn {
+      padding: 16px 12px;
+      border-radius: 22px;
+      border: 4px solid #FFFFFF;
+      border-bottom-width: 7px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .checkin-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 4px;
+    }
+
+    .checkin-self {
+      background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+      border-bottom-color: #065F46;
+    }
+
+    .checkin-mom {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      border-bottom-color: #075985;
+    }
+
+    .finish-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    /* 慶祝煙花粒子 */
+    .confetti-piece {
+      position: fixed;
+      top: -10%;
+      font-size: 26px;
+      pointer-events: none;
+      z-index: 120;
+      animation: confettiDrop 1.85s ease-in forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 1; }
+      100% { transform: translateY(108vh) rotate(320deg) scale(1.1); opacity: 0; }
+    }
+
+    @media (max-width: 820px) {
+      .clue-grid-3 { gap: 12px; }
+      .family-grid-4 { gap: 10px; }
+      .word-tile { min-width: 120px; font-size: 22px; padding: 10px 14px; }
+      .dub-en-line { font-size: 24px; }
+      .story-bubble-main { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="appStage">
+    <!-- 頂部天空膠囊導航欄 -->
+    <header class="sky-topbar">
+      <button type="button" class="sky-pill-btn" onclick="goBackUnit()">🏠 Unit 7</button>
+      <nav class="sky-nav-capsule" aria-label="四幕進度導航">
+        <button type="button" id="tab1" class="tab-step active" onclick="switchAct(1)">1. 聽故事</button>
+        <button type="button" id="tab2" class="tab-step" onclick="switchAct(2)">2. 聲音偵探</button>
+        <button type="button" id="tab3" class="tab-step" onclick="switchAct(3)">3. 家庭相簿</button>
+        <button type="button" id="tab4" class="tab-step" onclick="switchAct(4)">4. 配音演出</button>
+      </nav>
+      <button type="button" class="sky-pill-btn" onclick="replayCurrent()">🔄 重播</button>
+    </header>
+
+    <!-- ==================== 第 1 幕：有聲繪本 ==================== -->
+    <section id="act1" class="act-panel active" aria-label="第 1 幕：有聲繪本">
+      <div class="storybook-wrap">
+        <img id="act1Img" class="scene-img" src="image/u7d1-s1.jpg" alt="Meeting Jill's Family storybook scene" />
+        <div id="act1Decor" class="decor-layer"></div>
+
+        <button type="button" id="act1Bubble" class="story-bubble" onclick="playAct1LineOnly()">
+          <div id="act1BubbleMain" class="story-bubble-main">Come and meet my family.</div>
+          <div class="story-bubble-sub">🔊 輕觸氣泡重聽 Jill 核心句</div>
+        </button>
+
+        <div class="story-bottom-dock">
+          <div class="page-switcher" role="tablist" aria-label="故事頁切換">
+            <button type="button" id="p1-s1" class="page-pill active" onclick="selectAct1Scene(0)">🚪 1. 走廊</button>
+            <button type="button" id="p1-s2" class="page-pill" onclick="selectAct1Scene(1)">🫧 2. 廚房</button>
+            <button type="button" id="p1-s3" class="page-pill" onclick="selectAct1Scene(2)">🧹 3. 走廊拖地</button>
+            <button type="button" id="p1-s4" class="page-pill" onclick="selectAct1Scene(3)">🐱 4. 睡房</button>
+          </div>
+          <div class="story-action-group">
+            <button type="button" id="act1StoryBtn" class="big-cta-btn btn-orange" onclick="playAct1Full(false)">🔊 聽故事</button>
+            <button type="button" class="big-cta-btn btn-soft" onclick="playAct1LineOnly()">💬 核心句</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 2 幕：屋企聲音小偵探 ==================== -->
+    <section id="act2" class="act-panel" aria-label="第 2 幕：屋企聲音小偵探">
+      <div class="quiz-shell">
+        <div class="quiz-header-card">
+          <div class="quiz-progress-dots" aria-label="題目進度">
+            <div id="qDot0" class="q-dot current">1</div>
+            <div id="qDot1" class="q-dot">2</div>
+            <div id="qDot2" class="q-dot">3</div>
+          </div>
+          <div id="quizPromptText" class="quiz-hint-text">🎧 撳「🔊 聽線索」估下屋企入面邊個做緊家務！</div>
+          <button type="button" id="playClueBtn" class="big-cta-btn btn-sky" onclick="playCurrentClue()">🔊 聽線索</button>
+        </div>
+
+        <div id="quizGrid" class="clue-grid-3">
+          <button type="button" class="quiz-card" data-key="father" onclick="answerQuiz('father', this)">
+            <img src="image/u7d1-s2.jpg" alt="Kitchen scene" />
+            <div class="quiz-card-foot">🫧 廚房</div>
+          </button>
+          <button type="button" class="quiz-card" data-key="mother" onclick="answerQuiz('mother', this)">
+            <img src="image/u7d1-s3.jpg" alt="Hallway scene" />
+            <div class="quiz-card-foot">🧹 拖地</div>
+          </button>
+          <button type="button" class="quiz-card" data-key="brother" onclick="answerQuiz('brother', this)">
+            <img src="image/u7d1-s4.jpg" alt="Bedroom scene" />
+            <div class="quiz-card-foot">🐱 睡房</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 3 幕：幫 Jill 貼家庭樹相簿 ==================== -->
+    <section id="act3" class="act-panel" aria-label="第 3 幕：幫 Jill 貼家庭樹相簿">
+      <div class="album-shell">
+        <div class="album-banner">
+          <div id="albumBannerText" class="album-banner-text">🖼️ 點一下下面英文字牌（或拖上去），聽清字首音幫 Jill 貼啱家庭相簿！</div>
+          <div id="albumProgress" class="album-progress">已貼好：0 / 4 張</div>
+          <button type="button" id="toAct4Btn" class="big-cta-btn btn-emerald" style="display:none; padding:9px 16px; font-size:15px;" onclick="switchAct(4)">🎤 去配音演出 ▶</button>
+        </div>
+
+        <div id="familyGrid" class="family-grid-4">
+          <div class="photo-slot" data-member="father" onclick="handleSlotTap('father', this)">
+            <img class="photo-frame-img" src="image/u7d1-p-father.jpg" alt="Father portrait" />
+            <div class="slot-drop-box" id="slotLabel-father">點這裡貼名牌</div>
+          </div>
+          <div class="photo-slot" data-member="mother" onclick="handleSlotTap('mother', this)">
+            <img class="photo-frame-img" src="image/u7d1-p-mother.jpg" alt="Mother portrait" />
+            <div class="slot-drop-box" id="slotLabel-mother">點這裡貼名牌</div>
+          </div>
+          <div class="photo-slot" data-member="brother" onclick="handleSlotTap('brother', this)">
+            <img class="photo-frame-img" src="image/u7d1-p-brother.jpg" alt="Brother portrait" />
+            <div class="slot-drop-box" id="slotLabel-brother">點這裡貼名牌</div>
+          </div>
+          <div class="photo-slot" data-member="sister" onclick="handleSlotTap('sister', this)">
+            <img class="photo-frame-img" src="image/u7d1-p-sister.jpg" alt="Sister portrait" />
+            <div class="slot-drop-box" id="slotLabel-sister">點這裡貼名牌</div>
+          </div>
+        </div>
+
+        <div id="wordTray" class="word-tray" aria-label="家庭成員英文字牌">
+          <button type="button" class="word-tile" data-member="brother"><span class="init-br">br</span><span class="word-tail">other</span></button>
+          <button type="button" class="word-tile" data-member="sister"><span class="init-s">s</span><span class="word-tail">ister</span></button>
+          <button type="button" class="word-tile" data-member="father"><span class="init-f">f</span><span class="word-tail">ather</span></button>
+          <button type="button" class="word-tile" data-member="mother"><span class="init-m">m</span><span class="word-tail">other</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 第 4 幕：Jill 小導遊配音演出 ==================== -->
+    <section id="act4" class="act-panel" aria-label="第 4 幕：Jill 小導遊配音演出">
+      <img id="act4Img" class="scene-img" src="image/u7d1-s1.jpg" alt="Dubbing scene" />
+      <div class="dub-overlay">
+        <div id="dubStatusMsg" class="dub-top-status">🎬 撳「開始呢幕」準備好，就由玲玲做 Jill 介紹屋企人啦！</div>
+
+        <div id="dubCard" class="dub-center-card">
+          <div id="dubTurnTag" class="dub-turn-tag">🎭 第 1 / 4 幕：🚪 歡迎朋友</div>
+          <div id="dubEnLine" class="dub-en-line">Come and meet my family.</div>
+          <div id="dubTprCue" class="dub-tpr-cue">👋 動作提示：笑住揮手請 Tom 入屋</div>
+        </div>
+
+        <div class="dub-bottom-bar">
+          <div class="page-switcher" role="tablist" aria-label="配音場次">
+            <button type="button" id="d4-0" class="page-pill active" onclick="selectAct4Turn(0)">🚪 1</button>
+            <button type="button" id="d4-1" class="page-pill" onclick="selectAct4Turn(1)">🫧 2</button>
+            <button type="button" id="d4-2" class="page-pill" onclick="selectAct4Turn(2)">🧹 3</button>
+            <button type="button" id="d4-3" class="page-pill" onclick="selectAct4Turn(3)">🐱 4</button>
+          </div>
+          <div class="story-action-group">
+            <button type="button" id="dubStartBtn" class="big-cta-btn btn-sky" onclick="startDubTurn()">🎬 開始呢幕</button>
+            <button type="button" class="big-cta-btn btn-soft" onclick="peekDubLine()">🔊 偷聽 Jill</button>
+            <button type="button" id="dubDoneBtn" class="big-cta-btn btn-emerald" style="display:none;" onclick="handleDubFinished()">講完啦 ▶</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 雙事實口語打卡彈窗 -->
+  <div id="checkinModal" class="modal-mask" role="dialog" aria-modal="true" aria-labelledby="checkinTitle">
+    <div class="modal-box">
+      <h2 id="checkinTitle" class="modal-title">🎤 Jill 小導遊演出完成！</h2>
+      <p class="modal-desc">玲玲今日介紹屋企人表現好棒！請媽媽按真實情況撳一粒打卡掣，兩粒都有滿滿煙花同星星：</p>
+      <div class="checkin-btn-grid">
+        <button type="button" class="checkin-btn checkin-self" onclick="submitCheckin('自己介紹到家人', 4)">
+          <span style="font-size:32px;">🌟</span>
+          <span>自己介紹到家人</span>
+        </button>
+        <button type="button" class="checkin-btn checkin-mom" onclick="submitCheckin('跟住媽媽一齊講', 2)">
+          <span style="font-size:32px;">🌱</span>
+          <span>跟住媽媽一齊講</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 完課結算彈窗 -->
+  <div id="finishModal" class="modal-mask" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+    <div class="modal-box">
+      <h2 id="finishTitle" class="modal-title">🎉 Unit 7 Day 1 圓滿通關！</h2>
+      <p id="finishSummaryText" class="modal-desc"></p>
+      <div class="finish-actions">
+        <button type="button" id="copyCodeBtn" class="big-cta-btn btn-amber" onclick="copyReportCode()">📋 一鍵複製進度暗號</button>
+        <button type="button" class="big-cta-btn btn-soft" onclick="goBackUnit()">🏠 返回 Unit 7 總頁</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var startTimeMs = Date.now();
+      var currentAct = 1;
+      var audioSeqId = 0;
+
+      var SCENES = [
+        {
+          id: 's1',
+          tag: '🚪 歡迎朋友',
+          img: 'image/u7d1-s1.jpg',
+          line: 'Come and meet my family.',
+          tpr: '👋 動作提示：笑住伸手請 Tom 入屋',
+          fullMp3: 'en-u7-story-p1-full.mp3',
+          lineMp3: 'en-u7-story-p1-line.mp3',
+          clueMp3: null
+        },
+        {
+          id: 's2',
+          tag: '🫧 廚房洗碗',
+          img: 'image/u7d1-s2.jpg',
+          line: 'This is my father.',
+          tpr: '🫧 動作提示：指住洗碗嘅爸爸笑住介紹',
+          fullMp3: 'en-u7-story-p2-full.mp3',
+          lineMp3: 'en-u7-story-p2-line.mp3',
+          clueMp3: 'en-u7-story-p2-clue.mp3'
+        },
+        {
+          id: 's3',
+          tag: '🧹 拖地唱歌',
+          img: 'image/u7d1-s3.jpg',
+          line: 'This is my mother.',
+          tpr: '🧹 動作提示：指住拖地嘅媽媽笑住介紹',
+          fullMp3: 'en-u7-story-p3-full.mp3',
+          lineMp3: 'en-u7-story-p3-line.mp3',
+          clueMp3: 'en-u7-story-p3-clue.mp3'
+        },
+        {
+          id: 's4',
+          tag: '🐱 貓衫細佬',
+          img: 'image/u7d1-s4.jpg',
+          line: 'Oops! This is my brother, and that is my cat.',
+          dubLine: 'This is my brother.',
+          tpr: '😆 動作提示：扮驚訝笑住指住著貓衫嘅細佬',
+          fullMp3: 'en-u7-story-p4-full.mp3',
+          lineMp3: 'en-u7-story-p4-oops.mp3',
+          dubMp3: 'en-u7-story-p4-line.mp3',
+          clueMp3: 'en-u7-story-p4-clue.mp3'
+        }
+      ];
+
+      var MEMBERS = {
+        father: {
+          word: 'father',
+          html: '<span class="init-f">f</span><span class="word-tail">ather</span>',
+          wordMp3: 'en-father.mp3',
+          sentMp3: 'en-u7-story-p2-line.mp3',
+          clueMp3: 'en-u7-story-p2-clue.mp3',
+          line: 'This is my father.'
+        },
+        mother: {
+          word: 'mother',
+          html: '<span class="init-m">m</span><span class="word-tail">other</span>',
+          wordMp3: 'en-mother.mp3',
+          sentMp3: 'en-u7-story-p3-line.mp3',
+          clueMp3: 'en-u7-story-p3-clue.mp3',
+          line: 'This is my mother.'
+        },
+        brother: {
+          word: 'brother',
+          html: '<span class="init-br">br</span><span class="word-tail">other</span>',
+          wordMp3: 'en-brother.mp3',
+          sentMp3: 'en-u7-story-p4-line.mp3',
+          oopsMp3: 'en-u7-story-p4-oops.mp3',
+          clueMp3: 'en-u7-story-p4-clue.mp3',
+          line: 'This is my brother.'
+        },
+        sister: {
+          word: 'sister',
+          html: '<span class="init-s">s</span><span class="word-tail">ister</span>',
+          wordMp3: 'en-sister.mp3',
+          sentMp3: 'en-this-is-my-sister.mp3',
+          line: 'This is my sister.'
+        }
+      };
+
+      /* ===== 單通道音頻互鎖 ===== */
+      function stopAllAudio() {
+        audioSeqId += 1;
+        if (window.LinglingVoice && typeof window.LinglingVoice.stop === 'function') {
+          window.LinglingVoice.stop();
+        }
+        setAct1Speaking(false);
+        resetAct1StoryBtn();
+      }
+
+      function playMp3Safe(filename, onEnd) {
+        stopAllAudio();
+        var myId = audioSeqId;
+        var finished = false;
+        function safeDone() {
+          if (finished || myId !== audioSeqId) return;
+          finished = true;
+          if (onEnd) onEnd();
+        }
+        if (window.LinglingVoice && typeof window.LinglingVoice.playMp3 === 'function') {
+          window.LinglingVoice.playMp3(filename, safeDone);
+        } else {
+          safeDone();
+        }
+        return myId;
+      }
+
+      function renderAct1Decor() {
+        var box = document.getElementById('act1Decor');
+        if (!box) return;
+        box.innerHTML = '';
+        var icons = ['✨', '💛', '🏡', '⭐'];
+        for (var i = 0; i < 8; i++) {
+          var sp = document.createElement('span');
+          sp.className = 'float-spark';
+          sp.textContent = icons[i % icons.length];
+          sp.style.left = (8 + i * 12) + '%';
+          sp.style.animationDuration = (6.5 + (i % 3) * 1.8) + 's';
+          sp.style.animationDelay = (-i * 1.1) + 's';
+          box.appendChild(sp);
+        }
+      }
+
+      /* ==================== 切換四幕 ==================== */
+      window.switchAct = function (actNum) {
+        stopAllAudio();
+        currentAct = actNum;
+        for (var i = 1; i <= 4; i++) {
+          var panel = document.getElementById('act' + i);
+          var tab = document.getElementById('tab' + i);
+          if (panel) panel.classList.toggle('active', i === actNum);
+          if (tab) {
+            tab.classList.toggle('active', i === actNum);
+            if (i === actNum) tab.classList.remove('ready-pulse');
+          }
+        }
+        if (actNum === 4) {
+          renderAct4Turn();
+        }
+      };
+
+      /* ==================== 第 1 幕邏輯 ==================== */
+      var act1Idx = 0;
+      var act1Heard = {};
+      var act1StoryState = 'idle'; // idle | playing | paused
+
+      function updateAct1StoryBtn() {
+        var btn = document.getElementById('act1StoryBtn');
+        if (!btn) return;
+        if (act1StoryState === 'playing') {
+          btn.textContent = '⏸ 暫停故事';
+        } else if (act1StoryState === 'paused') {
+          btn.textContent = '▶ 繼續聽故事';
+        } else {
+          btn.textContent = '🔊 聽故事';
+        }
+      }
+
+      function resetAct1StoryBtn() {
+        act1StoryState = 'idle';
+        updateAct1StoryBtn();
+      }
+
+      function setAct1Speaking(isOn) {
+        var img = document.getElementById('act1Img');
+        var bb = document.getElementById('act1Bubble');
+        if (img) img.classList.toggle('speaking', isOn);
+        if (bb) bb.classList.toggle('glow', isOn);
+      }
+
+      window.selectAct1Scene = function (idx) {
+        stopAllAudio();
+        act1Idx = idx;
+        var s = SCENES[idx];
+        document.getElementById('act1Img').src = s.img;
+        document.getElementById('act1BubbleMain').textContent = s.line;
+        SCENES.forEach(function (item, i) {
+          var btn = document.getElementById('p1-' + item.id);
+          if (btn) btn.classList.toggle('active', i === idx);
+        });
+      };
+
+      window.playAct1Full = function (forceRestart) {
+        var player = document.getElementById('lingling-en-player');
+
+        if (!forceRestart && act1StoryState === 'playing') {
+          try { if (player) player.pause(); } catch (e) {}
+          act1StoryState = 'paused';
+          setAct1Speaking(false);
+          updateAct1StoryBtn();
+          return;
+        }
+
+        if (!forceRestart && act1StoryState === 'paused') {
+          if (player && player.src && !player.ended) {
+            act1StoryState = 'playing';
+            setAct1Speaking(true);
+            updateAct1StoryBtn();
+            try {
+              var p = player.play();
+              if (p && typeof p.catch === 'function') {
+                p.catch(function () {
+                  resetAct1StoryBtn();
+                  setAct1Speaking(false);
+                });
+              }
+            } catch (e) {
+              resetAct1StoryBtn();
+              setAct1Speaking(false);
+            }
+            return;
+          }
+        }
+
+        var s = SCENES[act1Idx];
+        act1Heard[s.id] = true;
+        var pill = document.getElementById('p1-' + s.id);
+        if (pill) pill.classList.add('heard');
+
+        playMp3Safe(s.fullMp3, function () {
+          setAct1Speaking(false);
+          resetAct1StoryBtn();
+          if (Object.keys(act1Heard).length >= 4) {
+            var tab2 = document.getElementById('tab2');
+            if (tab2) tab2.classList.add('ready-pulse');
+          }
+        });
+        act1StoryState = 'playing';
+        setAct1Speaking(true);
+        updateAct1StoryBtn();
+      };
+
+      window.playAct1LineOnly = function () {
+        var s = SCENES[act1Idx];
+        setAct1Speaking(true);
+        playMp3Safe(s.lineMp3, function () {
+          setAct1Speaking(false);
+        });
+      };
+
+      /* ==================== 第 2 幕邏輯：屋企聲音小偵探 (EN-LIS-1) ==================== */
+      var quizOrder = ['father', 'mother', 'brother'];
+      var quizIndex = 0;
+      var quizLocked = false;
+      var quizFirstTryCorrect = 0;
+      var quizHadWrongOnCurrent = false;
+      var quizCompleted = false;
+      var quizStartTs = 0;
+      var quizSecList = [];
+
+      function updateQuizUI() {
+        for (var i = 0; i < 3; i++) {
+          var dot = document.getElementById('qDot' + i);
+          if (!dot) continue;
+          dot.classList.remove('current', 'done');
+          if (i < quizIndex || quizCompleted) {
+            dot.classList.add('done');
+            dot.textContent = '✓';
+          } else if (i === quizIndex) {
+            dot.classList.add('current');
+            dot.textContent = String(i + 1);
+          } else {
+            dot.textContent = String(i + 1);
+          }
+        }
+        document.querySelectorAll('#quizGrid .quiz-card').forEach(function (c) {
+          c.classList.remove('correct', 'gentle-wobble');
+        });
+      }
+
+      window.playCurrentClue = function () {
+        if (quizCompleted) {
+          switchAct(3);
+          return;
+        }
+        quizStartTs = Date.now();
+        var key = quizOrder[quizIndex];
+        document.getElementById('quizPromptText').textContent = '🎧 留心聽聽聲音線索，點出係邊個屋企人！';
+        playMp3Safe(MEMBERS[key].clueMp3);
+      };
+
+      window.answerQuiz = function (pickedKey, cardEl) {
+        if (quizLocked || quizCompleted) return;
+        var targetKey = quizOrder[quizIndex];
+        var target = MEMBERS[targetKey];
+
+        if (pickedKey === targetKey) {
+          quizLocked = true;
+          if (!quizHadWrongOnCurrent) quizFirstTryCorrect += 1;
+          if (quizStartTs) {
+            quizSecList.push(Math.max(1, Math.round((Date.now() - quizStartTs) / 1000)));
+            quizStartTs = 0;
+          }
+          cardEl.classList.add('correct');
+          var foot = cardEl.querySelector('.quiz-card-foot');
+          if (foot) foot.textContent = '🌟 ' + target.word;
+          document.getElementById('quizPromptText').textContent = '🌟 答啱啦！' + target.line;
+          launchConfetti(10);
+
+          var praiseMp3 = targetKey === 'brother' ? target.oopsMp3 : target.sentMp3;
+          playMp3Safe(praiseMp3, function () {
+            quizIndex += 1;
+            quizHadWrongOnCurrent = false;
+            if (quizIndex >= 3) {
+              quizCompleted = true;
+              quizLocked = false;
+              updateQuizUI();
+              document.getElementById('quizPromptText').textContent = '🎉 3 題聲音線索全中！快啲去幫 Jill 貼家庭相簿啦！';
+              document.getElementById('playClueBtn').textContent = '🖼️ 去貼家庭相簿 ▶';
+              var tab3 = document.getElementById('tab3');
+              if (tab3) tab3.classList.add('ready-pulse');
+            } else {
+              quizLocked = false;
+              updateQuizUI();
+              document.getElementById('quizPromptText').textContent = '下一題準備好啦！撳「🔊 聽線索」繼續估！';
+            }
+          });
+        } else {
+          /* 點錯絕不出紅交叉：溫柔晃動＋播目標句提示 */
+          quizHadWrongOnCurrent = true;
+          cardEl.classList.remove('gentle-wobble');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('gentle-wobble');
+          document.getElementById('quizPromptText').textContent = '💡 聽聽 Jill 提示你，再試一次啦！';
+          playMp3Safe(target.sentMp3);
+        }
+      };
+
+      /* ==================== 第 3 幕邏輯：幫 Jill 貼家庭樹相簿 (EN-VOC-1 + EN-LIS-2) ==================== */
+      var selectedMember = null;
+      var matchedMembers = {};
+      var memberTriedWrong = {};
+      var albumFirstTryCorrect = 0;
+
+      function selectWordTile(member) {
+        if (matchedMembers[member]) return;
+        selectedMember = member;
+        document.querySelectorAll('.word-tile').forEach(function (t) {
+          t.classList.toggle('selected', t.getAttribute('data-member') === member);
+        });
+        playMp3Safe(MEMBERS[member].wordMp3);
+        document.getElementById('albumBannerText').textContent =
+          '👆 已揀好「' + MEMBERS[member].word + '」，而家點啱對應嘅家人相框貼上去！';
+      }
+
+      function attemptMatch(member, slotKey, slotEl) {
+        if (!member || matchedMembers[slotKey]) return;
+        if (member === slotKey) {
+          matchedMembers[slotKey] = true;
+          if (!memberTriedWrong[slotKey]) albumFirstTryCorrect += 1;
+          selectedMember = null;
+          slotEl.classList.add('matched');
+          var lbl = document.getElementById('slotLabel-' + slotKey);
+          if (lbl) lbl.innerHTML = '⭐ ' + MEMBERS[slotKey].html;
+
+          document.querySelectorAll('.word-tile').forEach(function (t) {
+            t.classList.remove('selected');
+            if (t.getAttribute('data-member') === member) {
+              t.classList.add('used');
+            }
+          });
+
+          var count = Object.keys(matchedMembers).length;
+          document.getElementById('albumProgress').textContent = '已貼好：' + count + ' / 4 張';
+          document.getElementById('albumBannerText').textContent = '🌟 貼啱啦！' + MEMBERS[slotKey].line;
+          launchConfetti(10);
+          playMp3Safe(MEMBERS[slotKey].sentMp3);
+
+          if (count >= 4) {
+            document.getElementById('albumBannerText').textContent = '🎉 4 張家庭相全部貼齊！f- / m- / br- / s- 分得好清楚！';
+            document.getElementById('toAct4Btn').style.display = 'inline-flex';
+            var tab4 = document.getElementById('tab4');
+            if (tab4) tab4.classList.add('ready-pulse');
+          }
+        } else {
+          memberTriedWrong[slotKey] = true;
+          slotEl.classList.remove('gentle-wobble');
+          void slotEl.offsetWidth;
+          slotEl.classList.add('gentle-wobble');
+          document.getElementById('albumBannerText').textContent =
+            '👂 再聽一次字首音，睇下「' + MEMBERS[member].word + '」應該貼邊位家人！';
+          playMp3Safe(MEMBERS[member].wordMp3);
+        }
+      }
+
+      window.handleSlotTap = function (slotKey, slotEl) {
+        if (matchedMembers[slotKey]) {
+          playMp3Safe(MEMBERS[slotKey].sentMp3);
+          return;
+        }
+        if (selectedMember) {
+          attemptMatch(selectedMember, slotKey, slotEl);
+        } else {
+          playMp3Safe(MEMBERS[slotKey].wordMp3);
+          document.getElementById('albumBannerText').textContent = '🔊 聽下呢位家人嘅英文，再喺下面揀啱張字牌！';
+        }
+      };
+
+      /* iPad 觸控雙模式：同時支援「點選字牌 ➔ 點相框」及「Pointer 拖曳放入相框」 */
+      function initWordTileInteractions() {
+        var tiles = document.querySelectorAll('.word-tile');
+        tiles.forEach(function (tile) {
+          var member = tile.getAttribute('data-member');
+          var dragging = false;
+          var moved = false;
+          var startX = 0;
+          var startY = 0;
+          var ghost = null;
+
+          tile.addEventListener('pointerdown', function (e) {
+            if (matchedMembers[member]) return;
+            dragging = true;
+            moved = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            if (tile.setPointerCapture) {
+              try { tile.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+          });
+
+          tile.addEventListener('pointermove', function (e) {
+            if (!dragging) return;
+            var dx = e.clientX - startX;
+            var dy = e.clientY - startY;
+            if (!moved && Math.hypot(dx, dy) > 12) {
+              moved = true;
+              selectWordTile(member);
+              ghost = tile.cloneNode(true);
+              ghost.classList.add('dragging-ghost');
+              ghost.style.left = e.clientX + 'px';
+              ghost.style.top = e.clientY + 'px';
+              document.body.appendChild(ghost);
+            }
+            if (moved && ghost) {
+              ghost.style.left = e.clientX + 'px';
+              ghost.style.top = e.clientY + 'px';
+              document.querySelectorAll('.photo-slot').forEach(function (slot) {
+                var r = slot.getBoundingClientRect();
+                var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+                slot.classList.toggle('drop-target', inside && !slot.classList.contains('matched'));
+              });
+            }
+          });
+
+          function finishPointer(e) {
+            if (!dragging) return;
+            dragging = false;
+            if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+            ghost = null;
+            document.querySelectorAll('.photo-slot').forEach(function (s) {
+              s.classList.remove('drop-target');
+            });
+
+            if (moved) {
+              var slots = document.querySelectorAll('.photo-slot');
+              for (var i = 0; i < slots.length; i++) {
+                var r = slots[i].getBoundingClientRect();
+                if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+                  attemptMatch(member, slots[i].getAttribute('data-member'), slots[i]);
+                  break;
+                }
+              }
+            } else {
+              selectWordTile(member);
+            }
+          }
+
+          tile.addEventListener('pointerup', finishPointer);
+          tile.addEventListener('pointercancel', finishPointer);
+        });
+      }
+
+      /* ==================== 第 4 幕邏輯：Jill 小導遊配音演出 (EN-SPK-2) ==================== */
+      var act4Idx = 0;
+      var act4DoneMap = {};
+      var act4State = 'idle'; // idle | playing_clue | waiting_voice
+
+      function renderAct4Turn() {
+        var s = SCENES[act4Idx];
+        act4State = 'idle';
+        document.getElementById('act4Img').src = s.img;
+        document.getElementById('dubTurnTag').textContent = '🎭 第 ' + (act4Idx + 1) + ' / 4 幕：' + s.tag;
+        document.getElementById('dubEnLine').textContent = s.dubLine || s.line;
+        document.getElementById('dubTprCue').textContent = s.tpr;
+        document.getElementById('dubCard').classList.remove('your-turn');
+        document.getElementById('dubDoneBtn').style.display = 'none';
+
+        document.getElementById('dubStatusMsg').textContent = s.clueMp3
+          ? '🎬 撳「開始呢幕」先聽屋企聲音線索，停低後由玲玲幫 Jill 介紹家人！'
+          : '🎬 撳「開始呢幕」準備好，就由玲玲做 Jill 歡迎 Tom 入屋啦！';
+
+        for (var i = 0; i < 4; i++) {
+          var pill = document.getElementById('d4-' + i);
+          if (pill) {
+            pill.classList.toggle('active', i === act4Idx);
+            pill.classList.toggle('heard', !!act4DoneMap[i]);
+          }
+        }
+      }
+
+      window.selectAct4Turn = function (idx) {
+        stopAllAudio();
+        act4Idx = idx;
+        renderAct4Turn();
+      };
+
+      window.startDubTurn = function () {
+        var s = SCENES[act4Idx];
+        document.getElementById('dubCard').classList.remove('your-turn');
+        document.getElementById('dubDoneBtn').style.display = 'none';
+
+        if (s.clueMp3) {
+          act4State = 'playing_clue';
+          document.getElementById('dubStatusMsg').textContent = '🎧 留心聽屋企聲音……停低嗰刻輪到玲玲幫 Jill 配音！';
+          playMp3Safe(s.clueMp3, function () {
+            enterWaitingVoice();
+          });
+        } else {
+          enterWaitingVoice();
+        }
+      };
+
+      function enterWaitingVoice() {
+        act4State = 'waiting_voice';
+        document.getElementById('dubCard').classList.add('your-turn');
+        document.getElementById('dubStatusMsg').textContent = '🎤 輪到玲玲做 Jill 大聲講啦！慢慢講完先撳「講完啦 ▶」！';
+        var doneBtn = document.getElementById('dubDoneBtn');
+        doneBtn.style.display = 'inline-flex';
+        doneBtn.textContent = act4Idx === 3 ? '講完啦 ▶（去打卡領星星）' : '講完啦 ▶';
+      }
+
+      window.peekDubLine = function () {
+        var s = SCENES[act4Idx];
+        playMp3Safe(s.dubMp3 || s.lineMp3);
+      };
+
+      window.handleDubFinished = function () {
+        act4DoneMap[act4Idx] = true;
+        var pill = document.getElementById('d4-' + act4Idx);
+        if (pill) pill.classList.add('heard');
+        launchConfetti(10);
+
+        if (act4Idx < 3) {
+          selectAct4Turn(act4Idx + 1);
+        } else if (Object.keys(act4DoneMap).length >= 4) {
+          openCheckinModal();
+        } else {
+          for (var i = 0; i < 4; i++) {
+            if (!act4DoneMap[i]) {
+              selectAct4Turn(i);
+              return;
+            }
+          }
+          openCheckinModal();
+        }
+      };
+
+      function openCheckinModal() {
+        stopAllAudio();
+        document.getElementById('checkinModal').classList.add('show');
+      }
+
+      /* ==================== 重播按鈕 ==================== */
+      window.replayCurrent = function () {
+        if (currentAct === 1) {
+          playAct1Full(true);
+        } else if (currentAct === 2) {
+          playCurrentClue();
+        } else if (currentAct === 3) {
+          if (selectedMember) {
+            playMp3Safe(MEMBERS[selectedMember].wordMp3);
+          } else {
+            playMp3Safe('en-u7-story-p1-line.mp3');
+          }
+        } else if (currentAct === 4) {
+          startDubTurn();
+        }
+      };
+
+      /* ==================== 煙花與戰報上報 ==================== */
+      var finalReportText = '';
+      var reportSent = false;
+
+      function launchConfetti(count) {
+        var icons = ['🏡', '💛', '🌟', '🎉', '✨', '🐱'];
+        var total = count || 22;
+        for (var i = 0; i < total; i++) {
+          var sp = document.createElement('span');
+          sp.className = 'confetti-piece';
+          sp.textContent = icons[i % icons.length];
+          sp.style.left = (4 + Math.random() * 92) + '%';
+          sp.style.animationDelay = (Math.random() * 0.25) + 's';
+          document.body.appendChild(sp);
+          setTimeout(function (node) {
+            return function () { if (node.parentNode) node.parentNode.removeChild(node); };
+          }(sp), 1950);
+        }
+      }
+
+      window.submitCheckin = function (modeLabel, spkScore) {
+        stopAllAudio();
+        document.getElementById('checkinModal').classList.remove('show');
+        launchConfetti(28);
+
+        var elapsedSec = Math.max(15, Math.round((Date.now() - startTimeMs) / 1000));
+        var lisCorrect = Math.min(3, Math.max(quizFirstTryCorrect, 0));
+        var vocCorrect = Math.min(4, Math.max(albumFirstTryCorrect, 0));
+        var spkCorrect = Math.min(4, spkScore || 4);
+        var totalAll = 3 + 4 + 4;
+        var correctAll = lisCorrect + vocCorrect + spkCorrect;
+        var pct = Math.round((correctAll / totalAll) * 100);
+        var lisAvg = quizSecList.length
+          ? Math.round((quizSecList.reduce(function (a, b) { return a + b; }, 0) / quizSecList.length) * 10) / 10
+          : 6.0;
+
+        finalReportText =
+          '【英文AI課堂｜Unit 7 Day 1 完成戰報】Meeting Jill\'s Family 故事微課堂' +
+          '（1. 有聲繪本、2. 屋企聲音小偵探首次答對 ' + lisCorrect + '/3 題、' +
+          '3. 家庭樹相簿 f-/m-/br-/s- 貼名牌首次答對 ' + vocCorrect + '/4 題、' +
+          '4. Jill 小導遊配音演出：' + modeLabel + ' ' + spkCorrect + '/4）｜總用時：' + elapsedSec + '秒。';
+
+        if (!reportSent && window.LinglingReport && typeof window.LinglingReport.save === 'function') {
+          reportSent = true;
+          try {
+            window.LinglingReport.save('英文AI課堂', 'Unit 7 Day 1: Meeting Jill\'s Family', finalReportText, {
+              term: 'K2-T1',
+              total_score: pct,
+              skill_stats: [
+                { dim: 'LIS', skill_id: 'EN-LIS-1', level: 'L1', total: 3, correct: lisCorrect, avg_sec: lisAvg },
+                { dim: 'VOC', skill_id: 'EN-VOC-1', level: 'L1', total: 4, correct: vocCorrect, avg_sec: 8.0 },
+                { dim: 'SPK', skill_id: 'EN-SPK-2', level: 'L2', total: 4, correct: spkCorrect, avg_sec: 7.0 }
+              ]
+            });
+          } catch (e) {}
+        }
+
+        document.getElementById('finishSummaryText').textContent =
+          '打卡方式：「' + modeLabel + '」｜聲音偵探首試 ' + lisCorrect + '/3 題｜家庭相簿首試 ' + vocCorrect + '/4 題｜總正確率 ' + pct + '%｜戰報已自動上報！';
+        document.getElementById('finishModal').classList.add('show');
+      };
+
+      window.copyReportCode = function () {
+        if (!finalReportText) return;
+        var btn = document.getElementById('copyCodeBtn');
+        function done() {
+          if (btn) {
+            btn.textContent = '✅ 已複製戰報暗號！';
+            setTimeout(function () {
+              btn.textContent = '📋 一鍵複製進度暗號';
+            }, 2200);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(finalReportText).then(done).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = finalReportText;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      };
+
+      window.goBackUnit = function () {
+        stopAllAudio();
+        setTimeout(function () {
+          window.location.href = 'en-unit7.html?v=1';
+        }, 60);
+      };
+
+      window.addEventListener('pagehide', stopAllAudio);
+
+      renderAct1Decor();
+      updateQuizUI();
+      initWordTileInteractions();
+    })();
+  </script>
+</body>
+</html>
