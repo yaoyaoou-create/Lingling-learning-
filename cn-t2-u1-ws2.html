@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文立體電子工作紙 · 單元 1 喜氣洋洋過新年 WS2（認字小挑戰）｜玲玲學習樂園</title>
+  <!-- 引入全站共用樣式、戰報系統與中文互動引擎 -->
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(155deg, #FFF7ED 0%, #FEF3C7 50%, #FFE4E6 100%);
+      --ll-primary: #DC2626;
+      --ll-primary-dark: #991B1B;
+      --ll-primary-light: #FEE2E2;
+      --ll-accent: #D97706;
+      --ll-card-border: #F59E0B;
+      --ll-shadow-color: rgba(220, 38, 38, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    .ws-guest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #EEF2FF;
+      border: 2px solid #818CF8;
+      color: #3730A3;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* 關卡進度與聽題按鈕列 */
+    .ws2-top-row {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ws2-step-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+    .ws2-replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FEE2E2, #FECACA);
+      border: 3px solid #EF4444;
+      border-bottom-width: 6px;
+      border-bottom-color: #B91C1C;
+      color: #991B1B;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+    .ws2-replay-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+    }
+
+    /* 第 1 關：神秘紅盒無圖盲聽 */
+    .ws2-box-grid {
+      width: 100%;
+      max-width: 720px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ws2-redbox {
+      width: 100%;
+      min-height: 132px;
+      background: linear-gradient(180deg, #FEF2F2 0%, #FEE2E2 100%);
+      border: 4px solid #F87171;
+      border-bottom-width: 8px;
+      border-bottom-color: #DC2626;
+      border-radius: 26px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      position: relative;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+      touch-action: manipulation;
+    }
+    .ws2-redbox:active { transform: translateY(3px); }
+    .ws2-redbox-ribbon {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #B45309;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      border-radius: 999px;
+      padding: 2px 12px;
+    }
+    .ws2-redbox-word {
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: #991B1B;
+      letter-spacing: 6px;
+      line-height: 1.2;
+    }
+    .ws2-redbox.opened {
+      background: linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%);
+      border-color: #10B981;
+      border-bottom-color: #059669;
+      animation: ws2PopIn 0.35s ease;
+    }
+    .ws2-redbox-reward {
+      width: 112px;
+      height: 112px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 8px;
+      border: 3px solid #34D399;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ws2-redbox-reward img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
+    }
+    .ws2-redbox-reward-word {
+      font-size: 1.75rem;
+      font-weight: 900;
+      color: #047857;
+      letter-spacing: 4px;
+    }
+
+    /* 第 3 關：新年短句純字填空（支援拖拉＋點選雙模式） */
+    .ws2-fill-stage {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .ws2-fill-hero {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .ws2-postcard-mystery {
+      width: 154px;
+      height: 154px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border: 4px dashed #F59E0B;
+      border-radius: 24px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #B45309;
+      font-weight: 900;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .ws2-postcard-mystery.revealed {
+      background: #FFFFFF;
+      border: 4px solid #10B981;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.22);
+      animation: ws2PopIn 0.38s ease;
+    }
+    .ws2-postcard-mystery img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
+    }
+    .ws2-mystery-icon {
+      font-size: 2.8rem;
+      line-height: 1;
+    }
+    .ws2-mystery-text {
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+    .ws2-sentence-bar {
+      flex: 1;
+      min-width: 260px;
+      background: #FFFDF7;
+      border: 4px solid #FCD34D;
+      border-radius: 24px;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #78350F;
+    }
+    .ws2-blank-slot {
+      min-width: 146px;
+      min-height: 68px;
+      padding: 6px 18px;
+      border-radius: 18px;
+      background: #FEF2F2;
+      border: 4px dashed #EF4444;
+      color: #DC2626;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 4px;
+      transition: all 0.2s ease;
+    }
+    .ws2-blank-slot.highlight {
+      background: #EFF6FF;
+      border-color: #2563EB;
+      transform: scale(1.04);
+    }
+    .ws2-blank-slot.filled {
+      background: #ECFDF5;
+      border-style: solid;
+      border-color: #10B981;
+      color: #047857;
+    }
+    .ws2-word-tray {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ws2-word-brick {
+      width: 100%;
+      min-height: 82px;
+      background: #FFFFFF;
+      border: 4px solid #F59E0B;
+      border-bottom-width: 8px;
+      border-bottom-color: #D97706;
+      border-radius: 22px;
+      font-size: 2.15rem;
+      font-weight: 900;
+      color: #991B1B;
+      letter-spacing: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .ws2-word-brick:active { transform: translateY(3px); }
+    .ws2-word-brick.used {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .ws2-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(1.08);
+      padding: 12px 26px;
+      border-radius: 20px;
+      background: #FEF3C7;
+      border: 4px solid #DC2626;
+      color: #991B1B;
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 5px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+    }
+
+    /* 第 4 關：9 格靜音紅圈牆 3×3 整齊排列 */
+    .ll-char-wall {
+      width: 100%;
+      max-width: 480px;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+    }
+    .ll-char-cell {
+      min-height: 88px;
+      font-size: 2.4rem !important;
+    }
+
+    @keyframes ws2PopIn {
+      0% { transform: scale(0.72); opacity: 0.3; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @media (max-width: 640px) {
+      .ws2-box-grid { gap: 12px; }
+      .ws2-redbox-word { font-size: 2rem; letter-spacing: 3px; }
+      .ws2-sentence-bar { font-size: 1.75rem; }
+      .ws2-blank-slot { min-width: 118px; min-height: 58px; }
+      .ws2-word-brick { font-size: 1.75rem; letter-spacing: 2px; min-height: 70px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cnApp"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 0. 訪客試玩模式（?guest=1）：分享給朋友在 iPad 玩，不寫入戰報與貼紙進度
+      // ==========================================
+      const urlParams = new URLSearchParams(window.location.search);
+      const isGuestMode = urlParams.get('guest') === '1';
+
+      if (isGuestMode) {
+        window.LinglingReport = window.LinglingReport || {};
+        window.LinglingReport.save = function () {
+          return Promise.resolve({ skipped: true, guest: true });
+        };
+      }
+
+      const WORD_IMG = {
+        '利是': 'image/cn-t2-u1-redpacket.png',
+        '揮春': 'image/cn-t2-u1-faichun.png',
+        '燈籠': 'image/cn-t2-u1-lantern.png'
+      };
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      // ==========================================
+      // 1. 第 1 關：神秘紅盒無圖盲聽（CN-LIS-2，嚴格零劇透，答啱開盒見圖）
+      // ==========================================
+      function renderStage1BlindBox(container, api) {
+        const questions = [
+          {
+            answer: '揮春',
+            options: ['揮春', '利是', '燈籠', '禮物'],
+            speech: '神秘紅盒入面藏住一樣新年物品！請聽清楚：邊一個紅盒寫住「揮春」呀？',
+            hint: '留心搵下有提手旁嘅「揮」，同埋春天嘅「春」字呀！',
+            praise: '開盒成功！呢個就係「揮春」，紅噹噹貼喺牆壁上面好靚呀！'
+          },
+          {
+            answer: '燈籠',
+            options: ['利是', '揮春', '燈籠', '花燈'],
+            speech: '第二個神秘紅盒！邊一個紅盒寫住「燈籠」呀？',
+            hint: '搵下有火字旁會發光嘅「燈」，同埋竹字頭嘅「籠」字！',
+            praise: '答啱咗！打開見到圓碌碌嘅大紅「燈籠」！'
+          },
+          {
+            answer: '利是',
+            options: ['利是', '揮春', '燈籠', '糖果'],
+            speech: '第三個神秘紅盒！過年拜年最開心，邊一個紅盒寫住「利是」呀？',
+            hint: '試吓望清楚啲字，邊一盒寫住「利」同「是」呢？',
+            praise: '好眼力呀！打開見到裝滿祝福嘅「利是」！'
+          },
+          {
+            answer: '揮春',
+            options: ['揮春', '利是', '燈籠', '蜜糖'],
+            speech: '最後一個神秘紅盒大考驗！請搵出寫住「揮春」嘅紅盒啦！',
+            hint: '再仔細望下，邊一盒寫住「揮春」呀？',
+            praise: '超級叻女！你已經穩穩陣陣認得「揮春」喇！'
+          }
+        ];
+
+        let qIdx = 0;
+        let locked = false;
+        let hadWrongCurrent = false;
+        let hadWrongAny = false;
+        let qStartMs = Date.now();
+
+        function renderQ() {
+          container.innerHTML = '';
+          locked = false;
+          hadWrongCurrent = false;
+          qStartMs = Date.now();
+
+          const q = questions[qIdx];
+          const banner = '第 1 關（' + (qIdx + 1) + '/' + questions.length + '）｜細心聽語音，點開對應嘅神秘紅盒！';
+          api.setAnna(banner, q.speech);
+          api.setFeedback('');
+          api.speak(q.speech);
+
+          const topRow = document.createElement('div');
+          topRow.className = 'ws2-top-row';
+          topRow.innerHTML = '<span class="ws2-step-badge">🧧 神秘紅盒：第 ' + (qIdx + 1) + ' / ' + questions.length + ' 題</span>';
+          const replayBtn = document.createElement('button');
+          replayBtn.type = 'button';
+          replayBtn.className = 'ws2-replay-btn';
+          replayBtn.textContent = '🔊 再聽一次題目';
+          replayBtn.addEventListener('click', function () {
+            api.speak(q.speech);
+          });
+          topRow.appendChild(replayBtn);
+          container.appendChild(topRow);
+
+          const grid = document.createElement('div');
+          grid.className = 'ws2-box-grid';
+
+          shuffle(q.options).forEach(function (opt) {
+            const box = document.createElement('button');
+            box.type = 'button';
+            box.className = 'ws2-redbox';
+            box.setAttribute('data-word', opt);
+            box.innerHTML =
+              '<span class="ws2-redbox-ribbon">🧧 神秘紅盒</span>' +
+              '<span class="ws2-redbox-word">' + opt + '</span>';
+
+            box.addEventListener('click', function () {
+              if (locked) return;
+              if (opt === q.answer) {
+                locked = true;
+                api.playTapPop();
+                box.classList.add('opened');
+                const imgSrc = WORD_IMG[q.answer];
+                box.innerHTML =
+                  '<div class="ws2-redbox-reward"><img src="' + imgSrc + '" alt="' + q.answer + '"></div>' +
+                  '<span class="ws2-redbox-reward-word">✨ ' + q.answer + '</span>';
+                api.fireworks();
+                const sec = (Date.now() - qStartMs) / 1000;
+                api.recordSkill({ dim: 'LIS', skill_id: 'CN-LIS-2', level: 'L1' }, !hadWrongCurrent, sec);
+                api.setFeedback('🎉 開盒成功！係「' + q.answer + '」！', 'ok');
+                api.speak(q.praise, function () {
+                  if (qIdx + 1 < questions.length) {
+                    qIdx++;
+                    renderQ();
+                  } else {
+                    api.next(hadWrongAny);
+                  }
+                });
+              } else {
+                hadWrongCurrent = true;
+                hadWrongAny = true;
+                api.recordError('盲聽', q.answer);
+                box.classList.add('wrong-shake');
+                setTimeout(function () { box.classList.remove('wrong-shake'); }, 420);
+                api.setFeedback('💡 ' + q.hint, 'hint');
+                api.speak(q.hint);
+              }
+            });
+
+            grid.appendChild(box);
+          });
+
+          container.appendChild(grid);
+        }
+
+        renderQ();
+      }
+
+      // ==========================================
+      // 2. 第 3 關：新年短句純字填空（CN-SEN-1，零劇透＋拖拉／點選雙模式）
+      // ==========================================
+      function renderStage3SentenceFill(container, api) {
+        const items = [
+          {
+            prefix: '我貼紅',
+            suffix: '！',
+            answer: '揮春',
+            fullSentence: '我貼紅揮春！',
+            speech: '請聽呢句新年說話：我貼紅揮春！邊一張字磚應該放入空格入面呀？可以拖上去，或者直接點一下字磚！',
+            hint: '再聽一次：我貼紅揮春！搵出「揮春」嗰張字磚啦！',
+            praise: '排得啱晒！我貼紅揮春！新年明信片即刻亮起嚟喇！'
+          },
+          {
+            prefix: '我掛紅',
+            suffix: '！',
+            answer: '燈籠',
+            fullSentence: '我掛紅燈籠！',
+            speech: '第二句新年說話：我掛紅燈籠！邊一張字磚應該放入空格入面呀？',
+            hint: '再聽一次：我掛紅燈籠！搵出「燈籠」嗰張字磚啦！',
+            praise: '好犀利呀！我掛紅燈籠！大紅燈籠高高掛！'
+          },
+          {
+            prefix: '我收大',
+            suffix: '！',
+            answer: '利是',
+            fullSentence: '我收大利是！',
+            speech: '最後一句新年說話：我收大利是！邊一張字磚應該放入空格入面呀？',
+            hint: '再聽一次：我收大利是！搵出「利是」嗰張字磚啦！',
+            praise: '全數過關！我收大利是！恭喜發財！'
+          }
+        ];
+
+        const allChoices = ['利是', '揮春', '燈籠'];
+        let curIdx = 0;
+        let locked = false;
+        let hadWrongCurrent = false;
+        let hadWrongAny = false;
+        let itemStartMs = Date.now();
+
+        function renderItem() {
+          container.innerHTML = '';
+          locked = false;
+          hadWrongCurrent = false;
+          itemStartMs = Date.now();
+
+          const item = items[curIdx];
+          const banner = '第 3 關（' + (curIdx + 1) + '/' + items.length + '）｜聽句子，拖或者點選正確嘅純字磚放入空格！';
+          api.setAnna(banner, item.speech);
+          api.setFeedback('');
+          api.speak(item.speech);
+
+          const topRow = document.createElement('div');
+          topRow.className = 'ws2-top-row';
+          topRow.innerHTML = '<span class="ws2-step-badge">🧩 短句填空：第 ' + (curIdx + 1) + ' / ' + items.length + ' 題</span>';
+          const replayBtn = document.createElement('button');
+          replayBtn.type = 'button';
+          replayBtn.className = 'ws2-replay-btn';
+          replayBtn.textContent = '🔊 再聽一次句子';
+          replayBtn.addEventListener('click', function () {
+            api.speak(item.speech);
+          });
+          topRow.appendChild(replayBtn);
+          container.appendChild(topRow);
+
+          const stage = document.createElement('div');
+          stage.className = 'ws2-fill-stage';
+
+          const heroRow = document.createElement('div');
+          heroRow.className = 'ws2-fill-hero';
+
+          const mysteryBox = document.createElement('div');
+          mysteryBox.className = 'ws2-postcard-mystery';
+          mysteryBox.innerHTML =
+            '<span class="ws2-mystery-icon">🎁</span>' +
+            '<span class="ws2-mystery-text">答啱先會揭曉<br>新年明信片！</span>';
+          heroRow.appendChild(mysteryBox);
+
+          const sentenceBar = document.createElement('div');
+          sentenceBar.className = 'ws2-sentence-bar';
+          const preSpan = document.createElement('span');
+          preSpan.textContent = item.prefix;
+          const blankSlot = document.createElement('span');
+          blankSlot.className = 'ws2-blank-slot';
+          blankSlot.setAttribute('data-drop-slot', '1');
+          blankSlot.textContent = '？';
+          const sufSpan = document.createElement('span');
+          sufSpan.textContent = item.suffix;
+          sentenceBar.appendChild(preSpan);
+          sentenceBar.appendChild(blankSlot);
+          sentenceBar.appendChild(sufSpan);
+          heroRow.appendChild(sentenceBar);
+          stage.appendChild(heroRow);
+
+          const tray = document.createElement('div');
+          tray.className = 'ws2-word-tray';
+
+          function tryFill(chosenWord, brickEl) {
+            if (locked) return;
+            if (chosenWord === item.answer) {
+              locked = true;
+              api.playTapPop();
+              brickEl.classList.add('used');
+              blankSlot.classList.remove('highlight');
+              blankSlot.classList.add('filled');
+              blankSlot.textContent = item.answer;
+              mysteryBox.classList.add('revealed');
+              mysteryBox.innerHTML = '<img src="' + WORD_IMG[item.answer] + '" alt="' + item.answer + '">';
+              api.fireworks();
+              const sec = (Date.now() - itemStartMs) / 1000;
+              api.recordSkill({ dim: 'SEN', skill_id: 'CN-SEN-1', level: 'L1' }, !hadWrongCurrent, sec);
+              api.setFeedback('🎉 填啱咗！「' + item.fullSentence + '」', 'ok');
+              api.speak(item.praise, function () {
+                if (curIdx + 1 < items.length) {
+                  curIdx++;
+                  renderItem();
+                } else {
+                  api.next(hadWrongAny);
+                }
+              });
+            } else {
+              hadWrongCurrent = true;
+              hadWrongAny = true;
+              api.recordError('填空', item.answer);
+              brickEl.classList.add('wrong-shake');
+              setTimeout(function () { brickEl.classList.remove('wrong-shake'); }, 420);
+              api.setFeedback('💡 ' + item.hint, 'hint');
+              api.speak(item.hint);
+            }
+          }
+
+          shuffle(allChoices).forEach(function (word) {
+            const brick = document.createElement('div');
+            brick.className = 'ws2-word-brick';
+            brick.setAttribute('role', 'button');
+            brick.setAttribute('tabindex', '0');
+            brick.setAttribute('data-brick-word', word);
+            brick.textContent = word;
+
+            let ghost = null;
+            let startX = 0, startY = 0, moved = false;
+
+            brick.addEventListener('pointerdown', function (ev) {
+              if (locked || brick.classList.contains('used')) return;
+              ev.preventDefault();
+              startX = ev.clientX;
+              startY = ev.clientY;
+              moved = false;
+              try { brick.setPointerCapture(ev.pointerId); } catch (e) {}
+            });
+
+            brick.addEventListener('pointermove', function (ev) {
+              if (locked || brick.classList.contains('used') || !startX) return;
+              if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 10) {
+                moved = true;
+                ghost = document.createElement('div');
+                ghost.className = 'ws2-drag-ghost';
+                ghost.textContent = word;
+                document.body.appendChild(ghost);
+              }
+              if (ghost) {
+                ghost.style.left = ev.clientX + 'px';
+                ghost.style.top = ev.clientY + 'px';
+                const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+                const onSlot = !!(hit && hit.closest && hit.closest('[data-drop-slot]'));
+                blankSlot.classList.toggle('highlight', onSlot);
+              }
+            });
+
+            brick.addEventListener('pointerup', function (ev) {
+              if (locked || brick.classList.contains('used')) return;
+              const wasMoved = moved;
+              startX = 0; startY = 0; moved = false;
+              blankSlot.classList.remove('highlight');
+              if (ghost) { ghost.remove(); ghost = null; }
+              if (wasMoved) {
+                const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+                const slotHit = hit && hit.closest ? hit.closest('[data-drop-slot]') : null;
+                if (slotHit) {
+                  tryFill(word, brick);
+                }
+              } else {
+                // 點選模式：直接填入空格（避免點擊讀字劇透，專注純字辨識）
+                tryFill(word, brick);
+              }
+            });
+
+            brick.addEventListener('pointercancel', function () {
+              startX = 0; startY = 0; moved = false;
+              blankSlot.classList.remove('highlight');
+              if (ghost) { ghost.remove(); ghost = null; }
+            });
+
+            brick.addEventListener('keydown', function (ev) {
+              if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                tryFill(word, brick);
+              }
+            });
+
+            tray.appendChild(brick);
+          });
+
+          stage.appendChild(tray);
+          container.appendChild(stage);
+        }
+
+        renderItem();
+      }
+
+      // ==========================================
+      // 3. 初始化中文互動引擎 (cn-engine.js?v=2)
+      // ==========================================
+      window.LinglingCnEngine.init({
+        subject: '中文AI課堂',
+        lesson: '[工作紙] 下學期單元 1 WS2：喜氣洋洋過新年（無圖認字小挑戰）',
+        title: '🧧 喜氣洋洋過新年 · 電子工作紙 2',
+        subtitle: isGuestMode
+          ? '👥 朋友試玩模式｜今次唔睇圖畫，一齊挑戰神秘紅盒盲聽、雙字小火車、短句填空同靜音紅圈認字牆！'
+          : '今次唔靠圖畫，挑戰神秘紅盒盲聽、雙字小火車、短句純字填空同 9 格靜音紅圈認字牆！',
+        heroEmoji: '🧧',
+        startBtnText: '🧧 開始認字小挑戰！',
+        backUrl: 'cn-t2-u1.html?v=1',
+        term: 'K2-T2',
+        rate: 0.76,
+        enableShuffle: false,
+        allLearnedWords: ['我', '大', '紅', '花', '月', '手', '多', '糖', '禮', '物'],
+        finishSpeech: '嘩！玲玲今次唔睇圖畫都完成晒四關認字小挑戰，真係超級叻女！新年大成功！',
+        stages: [
+          {
+            type: 'custom',
+            dotLabel: '🧧 盲聽紅盒',
+            render: renderStage1BlindBox
+          },
+          {
+            type: 'word_train',
+            dotLabel: '🚂 雙字火車',
+            dim: 'MOR',
+            skill_id: 'CN-MOR-2',
+            level: 'L1',
+            questions: [
+              {
+                fixed: '揮',
+                blankPos: 'second',
+                answer: '春',
+                fullWord: '揮春',
+                options: ['春', '是', '籠', '花'],
+                bannerText: '幫小火車搵返啱嘅車廂，拼成一個新年詞語！',
+                speech: '第一架新年小火車！車頭係「揮」字，請搵佢嘅好朋友，拼成「揮春」！',
+                praise: '嘟嘟！拼成「揮春」喇，春天嘅春！'
+              },
+              {
+                fixed: '利',
+                blankPos: 'second',
+                answer: '是',
+                fullWord: '利是',
+                options: ['是', '春', '紅', '多'],
+                bannerText: '幫小火車搵返啱嘅車廂，拼成一個新年詞語！',
+                speech: '第二架小火車！車頭係「利」字，請搵佢嘅好朋友，拼成「利是」！',
+                praise: '好眼力呀！拼成紅噹噹嘅「利是」喇！'
+              },
+              {
+                fixed: '春',
+                blankPos: 'first',
+                answer: '揮',
+                fullWord: '揮春',
+                options: ['揮', '燈', '利', '手'],
+                bannerText: '今次車尾係「春」字，幫佢搵返車頭啦！',
+                speech: '第三架倒轉考驗小火車！後面係「春」字，邊隻字放喺前面先可以拼成「揮春」呀？',
+                praise: '超級犀利！有提手旁嘅「揮」加「春」，拼成「揮春」！'
+              },
+              {
+                fixed: '燈',
+                blankPos: 'second',
+                answer: '籠',
+                fullWord: '燈籠',
+                options: ['籠', '春', '是', '月'],
+                bannerText: '最後一架新年小火車，搵出正確車廂！',
+                speech: '最後一架小火車！車頭係「燈」字，請搵佢嘅好朋友，拼成「燈籠」！',
+                praise: '嘟嘟！大紅「燈籠」拼好晒，四架小火車全部出發！'
+              }
+            ]
+          },
+          {
+            type: 'custom',
+            dotLabel: '🧩 短句填空',
+            render: renderStage3SentenceFill
+          },
+          {
+            type: 'red_circle',
+            dotLabel: '⭕ 靜音紅圈',
+            dim: 'REC',
+            skill_id: 'CN-REC-2',
+            level: 'L1',
+            introZh: '最後一關靜音紅圈大驗收！今次無圖亦唔會讀字，睇下呢 9 隻字你認得邊幾隻，自己大聲讀出嚟再點佢畫個紅圈！',
+            nextLabel: '圈好晒，完成挑戰！🏆',
+            chars: ['揮', '春', '紅', '利', '是', '大', '燈', '籠', '我']
+          }
+        ]
+      });
+
+      // 自訂新年外觀與訪客模式標記
+      function customizeWorksheetChrome() {
+        const avatar = document.querySelector('.ll-anna-avatar');
+        if (avatar) avatar.textContent = '🧧';
+        const resTitle = document.querySelector('#llResultCard h2');
+        if (resTitle) resTitle.textContent = '🎉 恭喜玲玲！WS2 無圖認字小挑戰大成功！';
+        const resBack = document.getElementById('llResultBackBtn');
+        if (resBack) resBack.textContent = '🏮 返回新年單元頁';
+        if (isGuestMode) {
+          const topRow = document.querySelector('.ll-top-row');
+          if (topRow) {
+            const pill = document.createElement('span');
+            pill.className = 'ws-guest-pill';
+            pill.textContent = '👥 朋友試玩模式';
+            topRow.appendChild(pill);
+          }
+          const badge = document.querySelector('.ll-cloud-badge');
+          if (badge) badge.textContent = '👥 朋友試玩模式（今次唔會記錄落戰報表）';
+          const copyBtn = document.getElementById('llCopyBtn');
+          if (copyBtn) copyBtn.style.display = 'none';
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', customizeWorksheetChrome);
+      } else {
+        customizeWorksheetChrome();
+      }
+    })();
+  </script>
+</body>
+</html>
