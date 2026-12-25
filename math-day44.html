@@ -334,7 +334,7 @@
     <div class="start-inner">
       <div class="hero-badge">🦄🎠</div>
       <h2 class="hero-title">Maths Day 44 · 獨角獸雲端遊樂園</h2>
-      <p class="hero-sub">歡迎嚟到「獨角獸雲端遊樂園」！一齊坐上彩虹旋轉木馬，挑戰兩拍規律、排隊序數、純數字跳格、波板糖分合、三拍規律、純算式加減、半點時鐘、白雲減法同魔法氣球純聽題 10 關夢幻冒險！</p>
+      <p class="hero-sub">歡迎嚟到「獨角獸雲端遊樂園」！一齊坐上彩虹旋轉木馬，挑戰兩拍規律、排隊序數、純數字跳格、波板糖分合、四拍規律、純算式加減、半點時鐘、白雲減法同魔法氣球純聽題 10 關夢幻冒險！</p>
       <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始雲端樂園冒險！</button>
     </div>
   </section>
@@ -428,19 +428,19 @@
         dim: 'NUM',
         skill_id: 'NUM-3',
         level: 'L2',
-        reportLabel: '雙數跳數(4,6,8,?)',
+        reportLabel: '單數跳數(3,5,7,?)',
         text: '睇下呢排數字，問號應該係邊個數呀？',
         speech: '第三題！睇下呢排數字，問號應該係邊個數呀？',
-        hint: '呢排係兩個兩個咁跳嘅雙數：4、6、8，再跳多兩個會係幾多呀？',
-        praise: '跳數超人！4、6、8、10，問號就係 10！',
-        options: ['9', '10', '11'],
-        answer: '10',
+        hint: '呢排係兩個兩個咁跳嘅單數：3、5、7，再跳多兩個會係幾多呀？',
+        praise: '跳數超人！3、5、7、9，問號就係 9！',
+        options: ['8', '9', '10'],
+        answer: '9',
         render: function () {
           return `
             <div class="pure-seq-row">
-              <div class="seq-card">4</div>
-              <div class="seq-card">6</div>
-              <div class="seq-card">8</div>
+              <div class="seq-card">3</div>
+              <div class="seq-card">5</div>
+              <div class="seq-card">7</div>
               <div class="seq-card target">?</div>
             </div>
           `;
@@ -480,23 +480,25 @@
         dim: 'LOG',
         skill_id: 'LOG-3',
         level: 'L2',
-        reportLabel: '進階序列(ABC三拍規律)',
+        reportLabel: '進階序列(ABCD四拍規律)',
         text: '睇下呢排圖案，問號應該係咩呀？',
         speech: '第五題！睇下呢排圖案，問號應該係咩呀？',
-        hint: '三個一組跟住排：彩虹、星星、波板糖！星星後面應該係邊個呀？',
-        praise: '超級智多星！三個一組規律，星星後面就係波板糖！',
-        options: ['🌈', '⭐', '🍭'],
-        answer: '🍭',
+        hint: '四個一組跟住排：氣球、星星、四葉草、提子！星星後面應該係邊個呀？',
+        praise: '超級智多星！四個一組規律，星星後面就係四葉草！',
+        options: ['🎈', '🍀', '🍇'],
+        answer: '🍀',
         render: function () {
           return `
             <div class="plain-pattern-row">
-              <span class="plain-pattern-item" data-speak="彩虹">🌈</span>
+              <span class="plain-pattern-item" data-speak="氣球">🎈</span>
               <span class="plain-pattern-item" data-speak="星星">⭐</span>
-              <span class="plain-pattern-item" data-speak="波板糖">🍭</span>
-              <span class="plain-pattern-item" data-speak="彩虹">🌈</span>
+              <span class="plain-pattern-item" data-speak="四葉草">🍀</span>
+              <span class="plain-pattern-item" data-speak="提子">🍇</span>
+              <span class="plain-pattern-item" data-speak="氣球">🎈</span>
               <span class="plain-pattern-item" data-speak="星星">⭐</span>
-              <span class="plain-pattern-item" data-speak="波板糖">🍭</span>
-              <span class="plain-pattern-item" data-speak="彩虹">🌈</span>
+              <span class="plain-pattern-item" data-speak="四葉草">🍀</span>
+              <span class="plain-pattern-item" data-speak="提子">🍇</span>
+              <span class="plain-pattern-item" data-speak="氣球">🎈</span>
               <span class="plain-pattern-item" data-speak="星星">⭐</span>
               <span class="plain-pattern-q">?</span>
             </div>
@@ -582,22 +584,22 @@
         dim: 'SUB',
         skill_id: 'SUB-2',
         level: 'L2',
-        reportLabel: '20以內不退位減法(14-10)',
-        text: '天空本來有 14 朵雲，吹走咗 10 朵，仲剩幾多朵雲呀？',
-        speech: '第九題！天空本來有十四朵雲，吹走咗十朵，仲剩幾多朵雲呀？',
-        hint: '上面畫咗紅線嗰 10 朵雲已經吹走咗，點數下下面仲未畫線嘅白雲有幾多朵呀？',
-        praise: '雲端減法小專家！14 減 10 等於 4，仲剩 4 朵白雲！',
-        options: ['3', '4', '5'],
-        answer: '4',
+        reportLabel: '20以內不退位減法(13-3)',
+        text: '天空本來有 13 朵雲，吹走咗 3 朵，仲剩幾多朵雲呀？',
+        speech: '第九題！天空本來有十三朵雲，吹走咗三朵，仲剩幾多朵雲呀？',
+        hint: '下面畫咗紅線嗰 3 朵雲已經吹走咗，點數下上面仲未畫線嘅白雲有幾多朵呀？',
+        praise: '雲端減法小專家！13 減 3 等於 10，仲剩 10 朵白雲！',
+        options: ['9', '10', '11'],
+        answer: '10',
         render: function () {
-          const topGoneTen = Array.from({ length: 10 }, () => '<span class="tap-item gone">☁️</span>').join('');
-          const bottomFour = Array.from({ length: 4 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">☁️</span>').join('');
+          const topTen = Array.from({ length: 10 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">☁️</span>').join('');
+          const bottomGoneThree = Array.from({ length: 3 }, () => '<span class="tap-item gone">☁️</span>').join('');
           return `
             <div class="calc-stage">
-              <div class="eq-badge" style="margin-bottom:0;">14 - 10 = ?</div>
+              <div class="eq-badge" style="margin-bottom:0;">13 - 3 = ?</div>
               <div class="sub-rows-box">
-                <div class="sub-item-row">${topGoneTen}</div>
-                <div class="sub-item-row">${bottomFour}</div>
+                <div class="sub-item-row">${topTen}</div>
+                <div class="sub-item-row">${bottomGoneThree}</div>
               </div>
             </div>
           `;
@@ -628,7 +630,7 @@
       day: 44,
       theme: '獨角獸雲端遊樂園',
       term: 'K2-T1',
-      finishSpeech: '嘩！恭喜玲玲圓滿完成獨角獸雲端遊樂園 10 關夢幻大挑戰！兩拍規律、排隊序數、純數字跳格、波板糖分合、三拍規律、純算式加減、八點半時鐘、白雲減法同魔法氣球純聽題全部過關，你真係最叻嘅雲端數學小明星！',
+      finishSpeech: '嘩！恭喜玲玲圓滿完成獨角獸雲端遊樂園 10 關夢幻大挑戰！兩拍規律、排隊序數、純數字跳格、波板糖分合、四拍規律、純算式加減、八點半時鐘、白雲減法同魔法氣球純聽題全部過關，你真係最叻嘅雲端數學小明星！',
       quizData: quizData
     });
   </script>
