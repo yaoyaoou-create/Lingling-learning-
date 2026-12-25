@@ -381,6 +381,36 @@
       transform: scale(0.96);
     }
 
+    .wall-action-btn {
+      width: 100%;
+      border: 2px solid #FDBA74;
+      background: #FFF7ED;
+      color: #9A3412;
+      border-radius: 12px;
+      padding: 7px 6px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wall-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .speak-action-badge {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 15.5px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
     /* ==================== 第 2 幕：Tickles 點頭搖頭翻翻卡 ==================== */
     .act2-stage {
       flex: 1 1 auto;
@@ -1264,7 +1294,7 @@
       <!-- ==================== 第 1 幕：家庭樹字首點讀牆 ==================== -->
       <section class="act-panel active" id="act1">
         <div class="prompt-banner">
-          <div class="prompt-text" id="act1Prompt">🏡 第 1 幕：撳一撳每位屋企人相片同彩色字首，聽清楚 <b>f- / m- / br- / s-</b> 發音！</div>
+          <div class="prompt-text" id="act1Prompt">🏡 第 1 幕：撳相片聽 <b>f- / m- / br- / s-</b> 字首，再撳下面<b>故事動作短句</b>預熱！</div>
           <div class="progress-pill" id="act1Progress">已聽：0 / 4 位</div>
         </div>
 
@@ -1278,6 +1308,7 @@
               <span class="init-f">f</span><span class="word-tail">ather</span>
             </button>
             <button type="button" class="wall-sent-btn" onclick="playWallSent('father')">🔊 This is my father.</button>
+            <button type="button" class="wall-action-btn" onclick="playWallAction('father')">🫧 He is washing the dishes.</button>
           </div>
 
           <div class="family-wall-card" id="wall-mother">
@@ -1289,6 +1320,7 @@
               <span class="init-m">m</span><span class="word-tail">other</span>
             </button>
             <button type="button" class="wall-sent-btn" onclick="playWallSent('mother')">🔊 This is my mother.</button>
+            <button type="button" class="wall-action-btn" onclick="playWallAction('mother')">🧹 She is cleaning the floor.</button>
           </div>
 
           <div class="family-wall-card" id="wall-brother">
@@ -1300,6 +1332,7 @@
               <span class="init-br">br</span><span class="word-tail">other</span>
             </button>
             <button type="button" class="wall-sent-btn" onclick="playWallSent('brother')">🔊 This is my brother.</button>
+            <button type="button" class="wall-action-btn" onclick="playWallAction('brother')">🐱 He is feeding the cat.</button>
           </div>
 
           <div class="family-wall-card" id="wall-sister">
@@ -1311,6 +1344,7 @@
               <span class="init-s">s</span><span class="word-tail">ister</span>
             </button>
             <button type="button" class="wall-sent-btn" onclick="playWallSent('sister')">🔊 This is my sister.</button>
+            <button type="button" class="wall-action-btn" onclick="playWallAction('sister')">👋 Come and meet my family.</button>
           </div>
         </div>
 
@@ -1322,7 +1356,7 @@
       <!-- ==================== 第 2 幕：Tickles 點頭搖頭翻翻卡 (EN-QNA-1) ==================== -->
       <section class="act-panel" id="act2">
         <div class="prompt-banner">
-          <div class="prompt-text" id="act2Prompt">🦉 第 2 幕：聽下 Tickles 有冇指錯屋企人！邊點頭／搖頭邊答 Yes 定 No！</div>
+          <div class="prompt-text" id="act2Prompt">🦉 第 2 幕：聽下 Tickles 有冇指錯屋企人或者講錯動作！邊點頭／搖頭邊答 Yes 定 No！</div>
           <div class="progress-pill" id="act2Progress">第 1 / 4 題</div>
         </div>
 
@@ -1346,16 +1380,16 @@
           </div>
 
           <div class="tickles-controls-box">
-            <div class="tickles-speech" id="qnaSpeechBox">🎧 撳左邊藍色喇叭，留心聽 Tickles 問邊位屋企人！</div>
+            <div class="tickles-speech" id="qnaSpeechBox">🎧 撳左邊藍色喇叭，留心聽 Tickles 問邊位屋企人定係問佢做緊咩！</div>
             <div class="yesno-grid">
               <button type="button" class="yesno-btn yes-btn" id="btnYes" onclick="answerQna(true, this)">
                 <span class="yesno-emoji">🙂</span>
-                <span class="yesno-en">Yes, it is.</span>
+                <span class="yesno-en" id="yesEnLabel">Yes, it is.</span>
                 <span class="yesno-cue">點點頭 · 係呀！</span>
               </button>
               <button type="button" class="yesno-btn no-btn" id="btnNo" onclick="answerQna(false, this)">
                 <span class="yesno-emoji">🙅‍♀️</span>
-                <span class="yesno-en">No, it is not.</span>
+                <span class="yesno-en" id="noEnLabel">No, it is not.</span>
                 <span class="yesno-cue">搖搖頭 · 唔係呀！</span>
               </button>
             </div>
@@ -1367,14 +1401,14 @@
       <!-- ==================== 第 3 幕：家庭樹雙重工作紙 (EN-LIS-2 + EN-VOC-2) ==================== -->
       <section class="act-panel" id="act3">
         <div class="ws-subbar">
-          <button type="button" class="ws-tab-pill active" id="wsTabA" onclick="switchWsSub('A')">🎧 工作紙 A：無字牌聽音尋人</button>
+          <button type="button" class="ws-tab-pill active" id="wsTabA" onclick="switchWsSub('A')">🎧 工作紙 A：聽故事短句尋人</button>
           <button type="button" class="ws-tab-pill" id="wsTabB" onclick="switchWsSub('B')">🌈 工作紙 B：家庭樹彩虹連線</button>
         </div>
 
-        <!-- 3A：無字牌盲聽尋人 (EN-LIS-2) -->
+        <!-- 3A：無字牌聽故事短句尋人 (EN-LIS-2) -->
         <div class="ws-subpanel active" id="wsSubA">
           <div class="prompt-banner">
-            <div class="prompt-text" id="lisPrompt">🎧 留心聽字首音（f- / m- / br- / s-），喺下面搵出啱嘅屋企人！</div>
+            <div class="prompt-text" id="lisPrompt">🎧 留心聽故事動作短句，喺下面搵出做緊嗰件事嘅屋企人！</div>
             <div style="display:flex; align-items:center; gap:8px;">
               <div class="q-dots-row" style="gap:6px;">
                 <span class="q-dot current" id="lisDot0" style="width:34px;height:34px;font-size:14px;">1</span>
@@ -1382,7 +1416,7 @@
                 <span class="q-dot" id="lisDot2" style="width:34px;height:34px;font-size:14px;">3</span>
                 <span class="q-dot" id="lisDot3" style="width:34px;height:34px;font-size:14px;">4</span>
               </div>
-              <button type="button" class="btn-action btn-sky" style="padding:8px 14px;font-size:14.5px;" id="lisPlayBtn" onclick="playLisWord()">🔊 聽發音</button>
+              <button type="button" class="btn-action btn-sky" style="padding:8px 14px;font-size:14.5px;" id="lisPlayBtn" onclick="playLisWord()">🔊 聽短句</button>
             </div>
           </div>
 
@@ -1522,6 +1556,7 @@
 
               <div class="speak-prompt-box" id="speakPromptBox">
                 <div class="speak-en-line" id="speakEnLine">🚪 Knock, knock!</div>
+                <div class="speak-action-badge" id="speakActionLine" style="display:none;"></div>
                 <div class="speak-hint-line" id="speakHintLine">先撳左邊「🔔 叮噹！敲門」，睇下門後邊係邊位屋企人！</div>
                 <div class="speak-btn-row">
                   <button type="button" class="btn-action btn-cream" id="peekSentBtn" style="display:none;padding:8px 14px;font-size:14px;" onclick="peekPolaroidLine()">🔊 偷聽示範</button>
@@ -1587,6 +1622,9 @@
           wordMp3: 'en-father.mp3',
           sentMp3: 'en-u7-story-p2-line.mp3',
           qnaMp3: 'en-is-this-your-father.mp3',
+          actionMp3: 'en-he-is-washing-the-dishes.mp3',
+          actionLine: 'He is washing the dishes.',
+          actionLabel: '🫧 He is washing the dishes.',
           line: 'This is my father.',
           stamp: '⭐',
           wreath: '🏡'
@@ -1597,6 +1635,9 @@
           wordMp3: 'en-mother.mp3',
           sentMp3: 'en-u7-story-p3-line.mp3',
           qnaMp3: 'en-is-this-your-mother.mp3',
+          actionMp3: 'en-she-is-cleaning-the-floor.mp3',
+          actionLine: 'She is cleaning the floor.',
+          actionLabel: '🧹 She is cleaning the floor.',
           line: 'This is my mother.',
           stamp: '🌸',
           wreath: '💐'
@@ -1607,6 +1648,9 @@
           wordMp3: 'en-brother.mp3',
           sentMp3: 'en-u7-story-p4-line.mp3',
           qnaMp3: 'en-is-this-your-brother.mp3',
+          actionMp3: 'en-he-is-feeding-the-cat.mp3',
+          actionLine: 'He is feeding the cat.',
+          actionLabel: '🐱 He is feeding the cat.',
           line: 'This is my brother.',
           stamp: '🐱',
           wreath: '🎈'
@@ -1617,6 +1661,9 @@
           wordMp3: 'en-sister.mp3',
           sentMp3: 'en-this-is-my-sister.mp3',
           qnaMp3: 'en-is-this-your-sister.mp3',
+          actionMp3: 'en-u7-story-p1-line.mp3',
+          actionLine: 'Come and meet my family.',
+          actionLabel: '👋 Come and meet my family.',
           line: 'This is my sister.',
           stamp: '🎀',
           wreath: '🌈'
@@ -1735,7 +1782,7 @@
         var cnt = Object.keys(wallHeard).length;
         document.getElementById('act1Progress').textContent = '已聽：' + cnt + ' / 4 位';
         if (cnt >= 4) {
-          document.getElementById('act1Prompt').innerHTML = '🌟 4 位屋企人全部聽晒啦！快啲去第 2 幕搵 Tickles 玩點頭搖頭啦！';
+          document.getElementById('act1Prompt').innerHTML = '🌟 4 位屋企人同故事短句都聽晒啦！快啲去第 2 幕搵 Tickles 玩點頭搖頭啦！';
           var tab2 = document.getElementById('tab2');
           if (tab2) tab2.classList.add('ready-pulse');
         }
@@ -1751,12 +1798,53 @@
         playMp3Safe(MEMBERS[key].sentMp3);
       };
 
-      /* ==================== 第 2 幕：Tickles 點頭搖頭翻翻卡 (EN-QNA-1) ==================== */
+      window.playWallAction = function (key) {
+        markWallCard(key);
+        playMp3Safe(MEMBERS[key].actionMp3);
+      };
+
+      /* ==================== 第 2 幕：Tickles 點頭搖頭翻翻卡 (EN-QNA-1：2 題稱謂＋2 題動作短句) ==================== */
       var QNA_ROUNDS = [
-        { shown: 'father', asked: 'father', isYes: true },
-        { shown: 'mother', asked: 'brother', isYes: false },
-        { shown: 'sister', asked: 'sister', isYes: true },
-        { shown: 'brother', asked: 'father', isYes: false }
+        {
+          shown: 'father',
+          askMp3: 'en-is-this-your-father.mp3',
+          isYes: true,
+          yesText: 'Yes, it is.',
+          noText: 'No, it is not.',
+          yesMp3: 'en-yes-it-is.mp3',
+          noMp3: 'en-no-it-is-not.mp3',
+          praise: '🌟 答啱啦！Yes, it is! This is my father.'
+        },
+        {
+          shown: 'father',
+          askMp3: 'en-is-he-cleaning-the-floor.mp3',
+          isYes: false,
+          yesText: 'Yes, he is.',
+          noText: 'No, he is not.',
+          yesMp3: 'en-yes-he-is.mp3',
+          noMp3: 'en-no-he-is-not.mp3',
+          praise: '🌟 冇被 Tickles 呃到！No, he is not! He is washing the dishes.'
+        },
+        {
+          shown: 'sister',
+          askMp3: 'en-is-this-your-sister.mp3',
+          isYes: true,
+          yesText: 'Yes, it is.',
+          noText: 'No, it is not.',
+          yesMp3: 'en-yes-it-is.mp3',
+          noMp3: 'en-no-it-is-not.mp3',
+          praise: '🌟 答啱啦！Yes, it is! This is my sister.'
+        },
+        {
+          shown: 'brother',
+          askMp3: 'en-is-he-feeding-the-cat.mp3',
+          isYes: true,
+          yesText: 'Yes, he is.',
+          noText: 'No, he is not.',
+          yesMp3: 'en-yes-he-is.mp3',
+          noMp3: 'en-no-he-is-not.mp3',
+          praise: '🌟 答得好準！Yes, he is! He is feeding the cat.'
+        }
       ];
       var qnaIdx = 0;
       var qnaLocked = false;
@@ -1770,6 +1858,8 @@
         var r = QNA_ROUNDS[Math.min(qnaIdx, QNA_ROUNDS.length - 1)];
         document.getElementById('qnaPhotoImg').src = MEMBERS[r.shown].img;
         document.getElementById('ticklesImg').src = 'image/u6d1-tickles-confused.png';
+        document.getElementById('yesEnLabel').textContent = r.yesText;
+        document.getElementById('noEnLabel').textContent = r.noText;
         document.getElementById('act2Progress').textContent = qnaCompleted ? '4 / 4 全部完成！' : ('第 ' + (qnaIdx + 1) + ' / 4 題');
         for (var i = 0; i < 4; i++) {
           var dot = document.getElementById('qnaDot' + i);
@@ -1795,7 +1885,7 @@
         var r = QNA_ROUNDS[qnaIdx];
         qnaStartTs = Date.now();
         document.getElementById('qnaSpeechBox').textContent = '🦉 Tickles 問緊問題……睇實張相，邊點頭／搖頭邊答 Yes 定 No！';
-        playMp3Safe(MEMBERS[r.asked].qnaMp3);
+        playMp3Safe(r.askMp3);
       };
 
       window.answerQna = function (userSaidYes, btnEl) {
@@ -1809,11 +1899,9 @@
             qnaStartTs = 0;
           }
           document.getElementById('ticklesImg').src = 'image/u6d1-tickles-happy.png';
-          document.getElementById('qnaSpeechBox').textContent = r.isYes
-            ? '🌟 答啱啦！Yes, it is! ' + MEMBERS[r.shown].line
-            : '🌟 冇被 Tickles 呃到！No, it is not! ' + MEMBERS[r.shown].line;
+          document.getElementById('qnaSpeechBox').textContent = r.praise;
           launchConfetti(10);
-          var replyMp3 = r.isYes ? 'en-yes-it-is.mp3' : 'en-no-it-is-not.mp3';
+          var replyMp3 = r.isYes ? r.yesMp3 : r.noMp3;
           playMp3Safe(replyMp3, function () {
             qnaIdx += 1;
             qnaHadWrong = false;
@@ -1836,8 +1924,8 @@
           btnEl.classList.remove('gentle-wobble');
           void btnEl.offsetWidth;
           btnEl.classList.add('gentle-wobble');
-          document.getElementById('qnaSpeechBox').textContent = '💡 再睇清楚相入面係邊位屋企人，聽多次 Tickles 問咩！';
-          playMp3Safe(MEMBERS[r.asked].qnaMp3);
+          document.getElementById('qnaSpeechBox').textContent = '💡 再睇清楚相入面佢做緊咩，聽多次 Tickles 問咩！';
+          playMp3Safe(r.askMp3);
         }
       };
 
@@ -1855,7 +1943,7 @@
         }
       };
 
-      /* 3A：無字牌盲聽尋人 (EN-LIS-2) */
+      /* 3A：無字牌聽故事短句尋人 (EN-LIS-2) */
       var lisOrder = ['brother', 'father', 'sister', 'mother'];
       var lisIdx = 0;
       var lisLocked = false;
@@ -1889,8 +1977,8 @@
         }
         var target = lisOrder[lisIdx];
         lisStartTs = Date.now();
-        document.getElementById('lisPrompt').textContent = '👂 留心聽頭一個音，搵出啱嘅屋企人相片！';
-        playMp3Safe(MEMBERS[target].wordMp3);
+        document.getElementById('lisPrompt').textContent = '👂 留心聽故事短句，搵出做緊嗰件事嘅屋企人相片！';
+        playMp3Safe(MEMBERS[target].actionMp3);
       };
 
       window.answerLis = function (pickedKey, cardEl) {
@@ -1906,7 +1994,7 @@
           cardEl.classList.add('correct');
           var foot = cardEl.querySelector('.blind-card-foot');
           if (foot) foot.textContent = '🌟 ' + MEMBERS[target].word;
-          document.getElementById('lisPrompt').textContent = '🌟 聽得好準！' + MEMBERS[target].line;
+          document.getElementById('lisPrompt').textContent = '🌟 聽得好準！' + MEMBERS[target].actionLine;
           launchConfetti(8);
           playMp3Safe(MEMBERS[target].sentMp3, function () {
             lisIdx += 1;
@@ -1915,7 +2003,7 @@
               lisCompleted = true;
               lisLocked = false;
               updateLisDots();
-              document.getElementById('lisPrompt').textContent = '🎉 無字牌聽音尋人全中！自動進入「🌈 工作紙 B：家庭樹彩虹連線」啦！';
+              document.getElementById('lisPrompt').textContent = '🎉 聽故事短句尋人全中！自動進入「🌈 工作紙 B：家庭樹彩虹連線」啦！';
               document.getElementById('lisPlayBtn').textContent = '🌈 去彩虹連線 ▶';
               setTimeout(function () {
                 if (currentAct === 3 && currentWsSub === 'A') switchWsSub('B');
@@ -1923,7 +2011,7 @@
             } else {
               lisLocked = false;
               updateLisDots();
-              document.getElementById('lisPrompt').textContent = '下一題準備好！撳「🔊 聽發音」繼續搵！';
+              document.getElementById('lisPrompt').textContent = '下一題準備好！撳「🔊 聽短句」繼續搵！';
             }
           });
         } else {
@@ -1931,8 +2019,8 @@
           cardEl.classList.remove('gentle-wobble');
           void cardEl.offsetWidth;
           cardEl.classList.add('gentle-wobble');
-          document.getElementById('lisPrompt').textContent = '💡 再聽清楚開頭個音，試多次啦！';
-          playMp3Safe(MEMBERS[target].wordMp3);
+          document.getElementById('lisPrompt').textContent = '💡 再留心聽多次句故事短句，睇下邊位屋企人做緊呢件事！';
+          playMp3Safe(MEMBERS[target].actionMp3);
         }
       };
 
@@ -2186,6 +2274,7 @@
         var speakBox = document.getElementById('speakPromptBox');
         var peekBtn = document.getElementById('peekSentBtn');
         var pasteBtn = document.getElementById('pasteAlbumBtn');
+        var actionEl = document.getElementById('speakActionLine');
 
         if (isAlreadyDone) {
           knockBtn.textContent = '🚪 門已打開！';
@@ -2199,7 +2288,9 @@
           polaroid.classList.add('printed');
           speakBox.classList.add('ready');
           document.getElementById('speakEnLine').textContent = m.line;
-          document.getElementById('speakHintLine').textContent = '🌟 已貼入全家福相簿！可以再大聲讀一次或去下一扇門！';
+          actionEl.textContent = m.actionLabel;
+          actionEl.style.display = 'inline-block';
+          document.getElementById('speakHintLine').textContent = '🌟 已貼入全家福相簿！可以再連讀兩句或去下一扇門！';
           peekBtn.style.display = 'inline-flex';
           pasteBtn.style.display = Object.keys(albumCollected).length >= 4 ? 'inline-flex' : 'none';
           pasteBtn.textContent = '🎉 去打卡領星星 ▶';
@@ -2212,6 +2303,7 @@
           polaroid.classList.remove('printed');
           speakBox.classList.remove('ready');
           document.getElementById('speakEnLine').textContent = '🚪 Knock, knock!';
+          actionEl.style.display = 'none';
           document.getElementById('speakHintLine').textContent = '先撳左邊「🔔 叮噹！敲門」，睇下門後邊係邊位屋企人！';
           peekBtn.style.display = 'none';
           pasteBtn.style.display = 'none';
@@ -2238,6 +2330,7 @@
         shutterBtn.style.cursor = 'pointer';
         document.getElementById('cameraSub').textContent = '屋企人出現啦！撳「📸 咔嚓影相！」影拍立得！';
         document.getElementById('speakEnLine').textContent = '👀 嘩！睇下係邊個？';
+        document.getElementById('speakActionLine').style.display = 'none';
         document.getElementById('speakHintLine').textContent = '快啲撳上面藍色掣「📸 咔嚓影相！」幫佢影張拍立得！';
       };
 
@@ -2264,7 +2357,10 @@
         var speakBox = document.getElementById('speakPromptBox');
         speakBox.classList.add('ready');
         document.getElementById('speakEnLine').textContent = m.line;
-        document.getElementById('speakHintLine').textContent = '🎤 輪到玲玲舉住相片大聲介紹！慢慢講完先撳綠色掣貼入相簿！';
+        var actionEl = document.getElementById('speakActionLine');
+        actionEl.textContent = m.actionLabel;
+        actionEl.style.display = 'inline-block';
+        document.getElementById('speakHintLine').textContent = '🎤 舉住相片大聲介紹（可以試埋連講下面句故事短句！），講完先撳綠色掣！';
         document.getElementById('peekSentBtn').style.display = 'inline-flex';
         var pasteBtn = document.getElementById('pasteAlbumBtn');
         pasteBtn.style.display = 'inline-flex';
@@ -2275,7 +2371,10 @@
 
       window.peekPolaroidLine = function () {
         var memberKey = DOOR_ORDER[doorIdx];
-        playMp3Safe(MEMBERS[memberKey].sentMp3);
+        var m = MEMBERS[memberKey];
+        playMp3Safe(m.sentMp3, function () {
+          playMp3Safe(m.actionMp3);
+        });
       };
 
       window.pasteIntoAlbum = function () {
