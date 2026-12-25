@@ -1,6 +1,6 @@
 # 🇬🇧 玲玲英文科共用底層規範（`docs/en-shared-standards.md`）
 
-> 📅 最後更新：2026-12-15｜📌 定位：`lingling-en-class`（英文 AI 課堂）、`lingling-en-worksheet`（立體電子工作紙）與 `lingling-en-quiz`（標準測驗）三駕馬車共用單一真相來源（Single Source of Truth）
+> 📅 最後更新：2026-12-25｜📌 定位：`lingling-en-class`（英文 AI 課堂）、`lingling-en-worksheet`（立體電子工作紙）與 `lingling-en-quiz`（標準測驗）三駕馬車共用單一真相來源（Single Source of Truth）
 
 ---
 
@@ -78,6 +78,7 @@
    - **零劇透**：聽辨題題幹、提示與按鈕嚴禁洩漏答案文字或中文意思；純英文字形認讀（`EN-VOC-2`）同題選項避開相同首字母干擾字。
    - **口語打卡雙事實按鈕**：必配「🌟 自己讀到／自己演到大樹」與「🌱 跟住媽媽讀／跟住媽媽一齊演」兩粒**均即時放煙花**的純事實按鈕。
    - **iPad 觸控保底**：互動拖曳／連線嚴禁只寫電腦版 HTML5 原生 Drag & Drop；必用相容 iPad Safari 的 **Pointer / Touch 事件**，並強制保留 **「點選物件 ➔ 再點目標格」雙模式防誤觸**。
+   - **故事／場景延伸短句自然入課與入題（由單字擴展至短句）**：除課本核心單字與指定句型外，主動將課本故事及生活場景中反覆出現之高頻動作短句（例如 `He is washing the dishes.`、`She is cleaning the floor.`、`He is feeding the cat.`）融入熱身、點頭搖頭問答、無字牌聽辨及壓軸開口挑戰，並嚴守文法自然一致（如 `Is he...?` 配 `Yes, he is. / No, he is not.`），協助幼兒由單字自然過渡至生活短句。
 
 ---
 

@@ -1,0 +1,2540 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Unit 7 Day 2: Family Nod-Shake &amp; Polaroid Album | 玲玲學習樂園</title>
+  <link rel="stylesheet" href="theme.css?v=3" />
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      min-height: 100dvh !important;
+      overflow: hidden !important;
+      background: #1E293B !important;
+      font-family: "PingFang HK", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      display: block !important;
+    }
+
+    #appStage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 55%, #FFEDD5 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== 頂部天空膠囊導航欄 ===== */
+    .sky-topbar {
+      flex: 0 0 auto;
+      padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 6px max(12px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 40;
+    }
+
+    .sky-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #FDBA74;
+      border-bottom-width: 5px;
+      border-bottom-color: #EA580C;
+      color: #9A3412;
+      font-size: 14px;
+      font-weight: 900;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      white-space: nowrap;
+      transition: transform 0.1s ease;
+    }
+
+    .sky-pill-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .sky-nav-capsule {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 3px solid #FDE68A;
+      box-shadow: 0 6px 14px rgba(180, 83, 9, 0.14);
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .tab-step {
+      border: none;
+      background: transparent;
+      color: #78350F;
+      font-size: 13.5px;
+      font-weight: 900;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .tab-step.active {
+      background: linear-gradient(135deg, #FB923C 0%, #EA580C 100%);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(234, 88, 12, 0.32);
+    }
+
+    .tab-step.ready-pulse {
+      animation: tabPulse 1.25s ease-in-out infinite;
+    }
+
+    @keyframes tabPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 146, 60, 0.7); }
+      50% { box-shadow: 0 0 0 8px rgba(251, 146, 60, 0); }
+    }
+
+    /* ===== 主舞台容器 ===== */
+    .stage-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      padding: 4px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .act-panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .act-panel.active {
+      display: flex;
+    }
+
+    .prompt-banner {
+      width: 100%;
+      max-width: 960px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid #FDBA74;
+      border-radius: 20px;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 5px 12px rgba(180, 83, 9, 0.1);
+      flex: 0 0 auto;
+    }
+
+    .prompt-text {
+      font-size: 16px;
+      font-weight: 900;
+      color: #7C2D12;
+      line-height: 1.35;
+    }
+
+    .progress-pill {
+      flex: 0 0 auto;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-size: 13.5px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 3px solid #FFFFFF;
+      border-bottom-width: 6px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn-action:active {
+      transform: translateY(3px);
+      border-bottom-width: 3px;
+    }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
+      border-bottom-color: #9A3412;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(234, 88, 12, 0.28);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+      border-bottom-color: #166534;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-rose {
+      background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+      border-bottom-color: #9F1239;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(225, 29, 72, 0.25);
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+      border-bottom-color: #075985;
+      color: #FFFFFF;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-cream {
+      background: #FFFFFF;
+      border-color: #FDBA74;
+      border-bottom-color: #EA580C;
+      color: #9A3412;
+      box-shadow: 0 5px 10px rgba(180, 83, 9, 0.14);
+    }
+
+    /* 字首著色 */
+    .init-f { color: #E11D48; font-weight: 900; }
+    .init-m { color: #9333EA; font-weight: 900; }
+    .init-br { color: #0284C7; font-weight: 900; }
+    .init-s { color: #16A34A; font-weight: 900; }
+    .word-tail { color: #334155; font-weight: 800; }
+
+    @keyframes gentleWobble {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-1.5deg); }
+      40% { transform: translateX(7px) rotate(1.5deg); }
+      60% { transform: translateX(-5px) rotate(-1deg); }
+      80% { transform: translateX(5px) rotate(1deg); }
+    }
+
+    .gentle-wobble {
+      animation: gentleWobble 0.45s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.84); opacity: 0.3; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ==================== 第 1 幕：家庭樹字首點讀牆 ==================== */
+    .act1-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .family-wall-card {
+      background: #FFFFFF;
+      border: 4px solid #FDBA74;
+      border-bottom-width: 8px;
+      border-bottom-color: #EA580C;
+      border-radius: 24px;
+      padding: 12px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(180, 83, 9, 0.12);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+      position: relative;
+      min-height: 0;
+    }
+
+    .family-wall-card.heard {
+      border-color: #4ADE80;
+      border-bottom-color: #16A34A;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+    }
+
+    .family-wall-card.speaking {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(234, 88, 12, 0.26);
+    }
+
+    .wall-check {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #22C55E;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 15px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 6px rgba(22, 163, 74, 0.35);
+    }
+
+    .family-wall-card.heard .wall-check {
+      display: inline-flex;
+    }
+
+    .wall-photo-btn {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      border: none;
+      background: #FFF7ED;
+      border-radius: 18px;
+      padding: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .wall-photo-btn img {
+      width: 100%;
+      height: 100%;
+      max-height: 230px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .wall-word-btn {
+      width: 100%;
+      border: 2.5px solid #FDE68A;
+      background: #FFFBEB;
+      border-radius: 14px;
+      padding: 8px 6px;
+      font-size: 26px;
+      cursor: pointer;
+      line-height: 1.1;
+      transition: transform 0.1s ease;
+    }
+
+    .wall-word-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wall-sent-btn {
+      width: 100%;
+      border: 2px solid #BAE6FD;
+      background: #F0F9FF;
+      color: #0369A1;
+      border-radius: 12px;
+      padding: 8px 8px;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wall-sent-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wall-action-btn {
+      width: 100%;
+      border: 2px solid #FDBA74;
+      background: #FFF7ED;
+      color: #9A3412;
+      border-radius: 12px;
+      padding: 7px 6px;
+      font-size: 12.5px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wall-action-btn:active {
+      transform: scale(0.96);
+    }
+
+    .speak-action-badge {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      border-radius: 12px;
+      padding: 6px 12px;
+      font-size: 15.5px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    /* ==================== 第 2 幕：Tickles 點頭搖頭翻翻卡 ==================== */
+    .act2-stage {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .tickles-card-box {
+      background: #FFFFFF;
+      border: 4px solid #FDBA74;
+      border-radius: 28px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(180, 83, 9, 0.14);
+      position: relative;
+      min-height: 0;
+    }
+
+    .q-dots-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-dot {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 3px solid #FDBA74;
+      color: #9A3412;
+      font-weight: 900;
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-dot.current {
+      background: #EA580C;
+      border-color: #9A3412;
+      color: #FFFFFF;
+      transform: scale(1.1);
+    }
+
+    .q-dot.done {
+      background: #22C55E;
+      border-color: #15803D;
+      color: #FFFFFF;
+    }
+
+    .tickles-visual-row {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .tickles-avatar {
+      width: 140px;
+      max-width: 36%;
+      height: auto;
+      max-height: 220px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.14));
+      transition: transform 0.2s ease;
+    }
+
+    .tickles-photo-frame {
+      flex: 0 1 240px;
+      background: #FFF7ED;
+      border: 5px solid #F59E0B;
+      border-radius: 22px;
+      padding: 8px;
+      box-shadow: 0 8px 16px rgba(180, 83, 9, 0.18);
+      transform: rotate(2deg);
+    }
+
+    .tickles-photo-frame img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .tickles-controls-box {
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid #FDE68A;
+      border-radius: 28px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      box-shadow: 0 10px 24px rgba(180, 83, 9, 0.12);
+    }
+
+    .tickles-speech {
+      width: 100%;
+      background: #FFFBEB;
+      border: 3px dashed #F59E0B;
+      border-radius: 20px;
+      padding: 14px 16px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: #9A3412;
+      line-height: 1.45;
+    }
+
+    .yesno-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .yesno-btn {
+      padding: 18px 12px;
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      border-bottom-width: 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #FFFFFF;
+      font-weight: 900;
+      transition: transform 0.12s ease;
+    }
+
+    .yesno-btn:active {
+      transform: translateY(4px);
+      border-bottom-width: 4px;
+    }
+
+    .yesno-btn.yes-btn {
+      background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
+      border-bottom-color: #166534;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+    }
+
+    .yesno-btn.no-btn {
+      background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+      border-bottom-color: #9F1239;
+      box-shadow: 0 8px 18px rgba(225, 29, 72, 0.28);
+    }
+
+    .yesno-emoji { font-size: 40px; line-height: 1; }
+    .yesno-en { font-size: 20px; letter-spacing: 0.01em; }
+    .yesno-cue { font-size: 13px; opacity: 0.94; }
+
+    /* ==================== 第 3 幕：家庭樹雙重工作紙 ==================== */
+    .ws-subbar {
+      width: 100%;
+      max-width: 960px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex: 0 0 auto;
+    }
+
+    .ws-tab-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 3px solid #FDBA74;
+      background: #FFFFFF;
+      color: #9A3412;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .ws-tab-pill.active {
+      background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
+      border-color: #EA580C;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.28);
+    }
+
+    .ws-subpanel {
+      display: none;
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 960px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ws-subpanel.active {
+      display: flex;
+    }
+
+    /* 3A：無字牌盲聽尋人 */
+    .lis-blind-grid {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      align-items: center;
+    }
+
+    .blind-card {
+      background: #FFFFFF;
+      border: 4px solid #FDBA74;
+      border-bottom-width: 8px;
+      border-bottom-color: #EA580C;
+      border-radius: 24px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(180, 83, 9, 0.14);
+      transition: transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .blind-card:active {
+      transform: translateY(3px);
+    }
+
+    .blind-card.correct {
+      border-color: #4ADE80;
+      border-bottom-color: #16A34A;
+      background: #F0FDF4;
+    }
+
+    .blind-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .blind-card-foot {
+      font-size: 16px;
+      font-weight: 900;
+      color: #9A3412;
+      min-height: 24px;
+    }
+
+    /* 3B：家庭樹彩虹連線工作紙 */
+    .match-board {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid #FDBA74;
+      border-radius: 26px;
+      padding: 14px 28px;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 30px;
+      box-shadow: 0 10px 24px rgba(180, 83, 9, 0.12);
+    }
+
+    #matchSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .match-col {
+      width: 38%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    .match-photo-item,
+    .match-word-item {
+      background: #FFFBEB;
+      border: 3.5px solid #FDBA74;
+      border-bottom-width: 6px;
+      border-bottom-color: #EA580C;
+      border-radius: 18px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
+      position: relative;
+    }
+
+    .match-photo-item img {
+      width: 66px;
+      height: 66px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid #FDE68A;
+      flex-shrink: 0;
+    }
+
+    .match-photo-label {
+      font-size: 16px;
+      font-weight: 900;
+      color: #9A3412;
+      flex: 1;
+      text-align: center;
+    }
+
+    .match-word-item {
+      justify-content: center;
+      padding: 16px 14px;
+      font-size: 26px;
+      font-weight: 900;
+      color: #1E293B;
+      background: #FFFFFF;
+    }
+
+    .match-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #FB923C;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 0 0 2px #EA580C;
+      flex-shrink: 0;
+    }
+
+    .match-photo-item.selected,
+    .match-word-item.selected {
+      border-color: #0284C7;
+      border-bottom-color: #075985;
+      background: #E0F2FE;
+      transform: scale(1.03);
+    }
+
+    .match-photo-item.matched,
+    .match-word-item.matched {
+      border-color: #22C55E;
+      border-bottom-color: #15803D;
+      background: #F0FDF4;
+    }
+
+    /* ==================== 第 4 幕：敲門叮噹・魔法拍立得全家福 ==================== */
+    .act4-layout {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    /* 左邊：3D 敲門驚喜屋 */
+    .door-house-card {
+      background: linear-gradient(180deg, #FEF9C3 0%, #FDE68A 100%);
+      border: 4px solid #F59E0B;
+      border-radius: 26px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 10px 22px rgba(180, 83, 9, 0.14);
+      min-height: 0;
+    }
+
+    .door-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .door-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 2.5px solid #FDBA74;
+      background: #FFFFFF;
+      color: #9A3412;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .door-pill.active {
+      background: #EA580C;
+      border-color: #9A3412;
+      color: #FFFFFF;
+    }
+
+    .door-pill.done {
+      background: #DCFCE7;
+      border-color: #22C55E;
+      color: #166534;
+    }
+
+    .door-scene-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 900px;
+    }
+
+    .door-frame {
+      width: 210px;
+      height: 240px;
+      background: linear-gradient(180deg, #FFF7ED 0%, #FFEDD5 100%);
+      border: 8px solid #92400E;
+      border-bottom-width: 10px;
+      border-radius: 105px 105px 14px 14px;
+      position: relative;
+      box-shadow: inset 0 10px 24px rgba(120, 53, 15, 0.22), 0 8px 18px rgba(120, 53, 15, 0.2);
+      overflow: visible;
+    }
+
+    .door-behind {
+      position: absolute;
+      inset: 6px;
+      border-radius: 96px 96px 8px 8px;
+      background: radial-gradient(circle at 50% 40%, #FEF08A 0%, #FDBA74 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      overflow: hidden;
+    }
+
+    .door-behind img {
+      width: 152px;
+      height: 152px;
+      object-fit: cover;
+      border-radius: 999px;
+      border: 5px solid #FFFFFF;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      transform: scale(0.75);
+      opacity: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1.3, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .door-frame.open .door-behind img {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .door-leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: 96px 96px 6px 6px;
+      background: linear-gradient(160deg, #D97706 0%, #B45309 65%, #92400E 100%);
+      border: 4px solid #FDE68A;
+      transform-origin: left center;
+      transform: rotateY(0deg);
+      transition: transform 0.72s cubic-bezier(0.34, 1.15, 0.5, 1);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: inset -6px 0 14px rgba(0, 0, 0, 0.18);
+      z-index: 6;
+    }
+
+    .door-frame.door-c0 .door-leaf { background: linear-gradient(160deg, #F97316 0%, #C2410C 100%); }
+    .door-frame.door-c1 .door-leaf { background: linear-gradient(160deg, #EC4899 0%, #BE185D 100%); }
+    .door-frame.door-c2 .door-leaf { background: linear-gradient(160deg, #0EA5E9 0%, #0369A1 100%); }
+    .door-frame.door-c3 .door-leaf { background: linear-gradient(160deg, #10B981 0%, #047857 100%); }
+
+    .door-frame.open .door-leaf {
+      transform: rotateY(-112deg);
+    }
+
+    .door-wreath {
+      font-size: 46px;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+    }
+
+    .door-num-tag {
+      background: rgba(255, 255, 255, 0.92);
+      color: #7C2D12;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .door-knob {
+      position: absolute;
+      right: 16px;
+      top: 56%;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #FEF08A, #CA8A04);
+      border: 2px solid #713F12;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+    }
+
+    /* 右邊：魔法拍立得相機 ＋ 迷你相簿 */
+    .camera-album-card {
+      background: #FFFFFF;
+      border: 4px solid #FDBA74;
+      border-radius: 26px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 10px 22px rgba(180, 83, 9, 0.14);
+      position: relative;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .camera-flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .camera-flash-overlay.flash {
+      animation: cameraFlash 0.45s ease-out;
+    }
+
+    @keyframes cameraFlash {
+      0% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+
+    .camera-body {
+      width: 100%;
+      background: linear-gradient(180deg, #FFF7ED 0%, #FFEDD5 100%);
+      border: 3px solid #FDBA74;
+      border-radius: 20px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .camera-lens-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .camera-lens {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #60A5FA 0%, #1E3A8A 55%, #0F172A 100%);
+      border: 5px solid #F59E0B;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+    }
+
+    .camera-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #9A3412;
+      line-height: 1.25;
+    }
+
+    .camera-sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #B45309;
+    }
+
+    .polaroid-slot-area {
+      flex: 1 1 auto;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 2px 4px;
+    }
+
+    .polaroid-print {
+      width: 168px;
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 9px 9px 14px;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.18);
+      transform: rotate(-3deg);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .polaroid-print.printed {
+      display: flex;
+      animation: polaroidSlide 0.55s cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    @keyframes polaroidSlide {
+      0% { transform: translateY(-48px) scale(0.86) rotate(-6deg); opacity: 0; }
+      100% { transform: translateY(0) scale(1) rotate(-3deg); opacity: 1; }
+    }
+
+    .polaroid-print img {
+      width: 146px;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+
+    .polaroid-caption {
+      font-size: 16px;
+      font-weight: 900;
+      color: #9A3412;
+    }
+
+    .polaroid-stamp {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #FACC15;
+      border: 2px solid #FFFFFF;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+    }
+
+    .speak-prompt-box {
+      flex: 1 1 auto;
+      background: #FFFBEB;
+      border: 3px dashed #F59E0B;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .speak-prompt-box.ready {
+      border-style: solid;
+      border-color: #22C55E;
+      background: #F0FDF4;
+    }
+
+    .speak-en-line {
+      font-size: 21px;
+      font-weight: 900;
+      color: #0F172A;
+    }
+
+    .speak-hint-line {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #78350F;
+      line-height: 1.35;
+    }
+
+    .speak-btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* 底部迷你全家福相簿 */
+    .album-strip {
+      width: 100%;
+      background: #FEF3C7;
+      border: 2.5px solid #FDBA74;
+      border-radius: 16px;
+      padding: 7px 10px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .mini-slot {
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px dashed #F59E0B;
+      border-radius: 10px;
+      padding: 4px;
+      height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #B45309;
+    }
+
+    .mini-slot.filled {
+      background: #FFFFFF;
+      border-style: solid;
+      border-color: #22C55E;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      animation: popIn 0.35s ease;
+    }
+
+    .mini-slot img {
+      width: 46px;
+      height: 46px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    /* ==================== 彈窗：雙事實打卡與完課 ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background: #FFFFFF;
+      border: 5px solid #FDBA74;
+      border-radius: 30px;
+      padding: 22px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      animation: popIn 0.3s ease;
+    }
+
+    .modal-title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #9A3412;
+    }
+
+    .modal-desc {
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .checkin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .checkin-btn {
+      padding: 16px 12px;
+      border-radius: 22px;
+      border: 3px solid #FFFFFF;
+      border-bottom-width: 7px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #FFFFFF;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .checkin-btn:active {
+      transform: translateY(3px);
+      border-bottom-width: 4px;
+    }
+
+    .checkin-btn.self-btn {
+      background: linear-gradient(180deg, #FBBF24 0%, #EA580C 100%);
+      border-bottom-color: #9A3412;
+    }
+
+    .checkin-btn.mom-btn {
+      background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+      border-bottom-color: #065F46;
+    }
+
+    .finish-btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* 煙花粒子 */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      font-size: 26px;
+      pointer-events: none;
+      z-index: 120;
+      animation: confettiFall 1.85s ease-in forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="appStage">
+    <!-- 頂部天空膠囊導航欄 -->
+    <header class="sky-topbar">
+      <button type="button" class="sky-pill-btn" onclick="goBackUnit()">⬅️ Unit 7</button>
+      <nav class="sky-nav-capsule" aria-label="四幕切換">
+        <button type="button" class="tab-step active" id="tab1" onclick="switchAct(1)">1. 字首熱身</button>
+        <button type="button" class="tab-step" id="tab2" onclick="switchAct(2)">2. 點頭搖頭</button>
+        <button type="button" class="tab-step" id="tab3" onclick="switchAct(3)">3. 家庭工作紙</button>
+        <button type="button" class="tab-step" id="tab4" onclick="switchAct(4)">4. 敲門拍立得</button>
+      </nav>
+      <button type="button" class="sky-pill-btn" onclick="replayCurrent()">🔊 重播</button>
+    </header>
+
+    <main class="stage-body">
+      <!-- ==================== 第 1 幕：家庭樹字首點讀牆 ==================== -->
+      <section class="act-panel active" id="act1">
+        <div class="prompt-banner">
+          <div class="prompt-text" id="act1Prompt">🏡 第 1 幕：撳相片聽 <b>f- / m- / br- / s-</b> 字首，再撳下面<b>故事動作短句</b>預熱！</div>
+          <div class="progress-pill" id="act1Progress">已聽：0 / 4 位</div>
+        </div>
+
+        <div class="act1-grid" id="act1Grid">
+          <div class="family-wall-card" id="wall-father">
+            <span class="wall-check">✓</span>
+            <button type="button" class="wall-photo-btn" onclick="playWallWord('father')">
+              <img src="image/u7d1-p-father.jpg" alt="father" />
+            </button>
+            <button type="button" class="wall-word-btn" onclick="playWallWord('father')">
+              <span class="init-f">f</span><span class="word-tail">ather</span>
+            </button>
+            <button type="button" class="wall-sent-btn" onclick="playWallSent('father')">🔊 This is my father.</button>
+            <button type="button" class="wall-action-btn" onclick="playWallAction('father')">🫧 He is washing the dishes.</button>
+          </div>
+
+          <div class="family-wall-card" id="wall-mother">
+            <span class="wall-check">✓</span>
+            <button type="button" class="wall-photo-btn" onclick="playWallWord('mother')">
+              <img src="image/u7d1-p-mother.jpg" alt="mother" />
+            </button>
+            <button type="button" class="wall-word-btn" onclick="playWallWord('mother')">
+              <span class="init-m">m</span><span class="word-tail">other</span>
+            </button>
+            <button type="button" class="wall-sent-btn" onclick="playWallSent('mother')">🔊 This is my mother.</button>
+            <button type="button" class="wall-action-btn" onclick="playWallAction('mother')">🧹 She is cleaning the floor.</button>
+          </div>
+
+          <div class="family-wall-card" id="wall-brother">
+            <span class="wall-check">✓</span>
+            <button type="button" class="wall-photo-btn" onclick="playWallWord('brother')">
+              <img src="image/u7d1-p-brother.jpg" alt="brother" />
+            </button>
+            <button type="button" class="wall-word-btn" onclick="playWallWord('brother')">
+              <span class="init-br">br</span><span class="word-tail">other</span>
+            </button>
+            <button type="button" class="wall-sent-btn" onclick="playWallSent('brother')">🔊 This is my brother.</button>
+            <button type="button" class="wall-action-btn" onclick="playWallAction('brother')">🐱 He is feeding the cat.</button>
+          </div>
+
+          <div class="family-wall-card" id="wall-sister">
+            <span class="wall-check">✓</span>
+            <button type="button" class="wall-photo-btn" onclick="playWallWord('sister')">
+              <img src="image/u7d1-p-sister.jpg" alt="sister" />
+            </button>
+            <button type="button" class="wall-word-btn" onclick="playWallWord('sister')">
+              <span class="init-s">s</span><span class="word-tail">ister</span>
+            </button>
+            <button type="button" class="wall-sent-btn" onclick="playWallSent('sister')">🔊 This is my sister.</button>
+            <button type="button" class="wall-action-btn" onclick="playWallAction('sister')">👋 Come and meet my family.</button>
+          </div>
+        </div>
+
+        <div style="flex: 0 0 auto;">
+          <button type="button" class="btn-action btn-orange" id="toAct2Btn" onclick="switchAct(2)">去第 2 幕：Tickles 點頭搖頭大挑戰 ▶</button>
+        </div>
+      </section>
+
+      <!-- ==================== 第 2 幕：Tickles 點頭搖頭翻翻卡 (EN-QNA-1) ==================== -->
+      <section class="act-panel" id="act2">
+        <div class="prompt-banner">
+          <div class="prompt-text" id="act2Prompt">🦉 第 2 幕：聽下 Tickles 有冇指錯屋企人或者講錯動作！邊點頭／搖頭邊答 Yes 定 No！</div>
+          <div class="progress-pill" id="act2Progress">第 1 / 4 題</div>
+        </div>
+
+        <div class="act2-stage">
+          <div class="tickles-card-box">
+            <div class="q-dots-row">
+              <span class="q-dot current" id="qnaDot0">1</span>
+              <span class="q-dot" id="qnaDot1">2</span>
+              <span class="q-dot" id="qnaDot2">3</span>
+              <span class="q-dot" id="qnaDot3">4</span>
+            </div>
+
+            <div class="tickles-visual-row">
+              <img src="image/u6d1-tickles-confused.png" alt="Tickles" class="tickles-avatar" id="ticklesImg" />
+              <div class="tickles-photo-frame" id="qnaPhotoFrame">
+                <img src="image/u7d1-p-father.jpg" alt="family photo" id="qnaPhotoImg" />
+              </div>
+            </div>
+
+            <button type="button" class="btn-action btn-sky" id="qnaPlayBtn" onclick="playQnaQuestion()">🔊 聽 Tickles 問問題</button>
+          </div>
+
+          <div class="tickles-controls-box">
+            <div class="tickles-speech" id="qnaSpeechBox">🎧 撳左邊藍色喇叭，留心聽 Tickles 問邊位屋企人定係問佢做緊咩！</div>
+            <div class="yesno-grid">
+              <button type="button" class="yesno-btn yes-btn" id="btnYes" onclick="answerQna(true, this)">
+                <span class="yesno-emoji">🙂</span>
+                <span class="yesno-en" id="yesEnLabel">Yes, it is.</span>
+                <span class="yesno-cue">點點頭 · 係呀！</span>
+              </button>
+              <button type="button" class="yesno-btn no-btn" id="btnNo" onclick="answerQna(false, this)">
+                <span class="yesno-emoji">🙅‍♀️</span>
+                <span class="yesno-en" id="noEnLabel">No, it is not.</span>
+                <span class="yesno-cue">搖搖頭 · 唔係呀！</span>
+              </button>
+            </div>
+            <button type="button" class="btn-action btn-orange" id="toAct3Btn" style="display:none;" onclick="switchAct(3)">去第 3 幕：家庭樹工作紙 ▶</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 第 3 幕：家庭樹雙重工作紙 (EN-LIS-2 + EN-VOC-2) ==================== -->
+      <section class="act-panel" id="act3">
+        <div class="ws-subbar">
+          <button type="button" class="ws-tab-pill active" id="wsTabA" onclick="switchWsSub('A')">🎧 工作紙 A：聽故事短句尋人</button>
+          <button type="button" class="ws-tab-pill" id="wsTabB" onclick="switchWsSub('B')">🌈 工作紙 B：家庭樹彩虹連線</button>
+        </div>
+
+        <!-- 3A：無字牌聽故事短句尋人 (EN-LIS-2) -->
+        <div class="ws-subpanel active" id="wsSubA">
+          <div class="prompt-banner">
+            <div class="prompt-text" id="lisPrompt">🎧 留心聽故事動作短句，喺下面搵出做緊嗰件事嘅屋企人！</div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <div class="q-dots-row" style="gap:6px;">
+                <span class="q-dot current" id="lisDot0" style="width:34px;height:34px;font-size:14px;">1</span>
+                <span class="q-dot" id="lisDot1" style="width:34px;height:34px;font-size:14px;">2</span>
+                <span class="q-dot" id="lisDot2" style="width:34px;height:34px;font-size:14px;">3</span>
+                <span class="q-dot" id="lisDot3" style="width:34px;height:34px;font-size:14px;">4</span>
+              </div>
+              <button type="button" class="btn-action btn-sky" style="padding:8px 14px;font-size:14.5px;" id="lisPlayBtn" onclick="playLisWord()">🔊 聽短句</button>
+            </div>
+          </div>
+
+          <div class="lis-blind-grid" id="lisGrid">
+            <button type="button" class="blind-card" data-member="father" onclick="answerLis('father', this)">
+              <img src="image/u7d1-p-father.jpg" alt="family 1" />
+              <span class="blind-card-foot">❓</span>
+            </button>
+            <button type="button" class="blind-card" data-member="mother" onclick="answerLis('mother', this)">
+              <img src="image/u7d1-p-mother.jpg" alt="family 2" />
+              <span class="blind-card-foot">❓</span>
+            </button>
+            <button type="button" class="blind-card" data-member="brother" onclick="answerLis('brother', this)">
+              <img src="image/u7d1-p-brother.jpg" alt="family 3" />
+              <span class="blind-card-foot">❓</span>
+            </button>
+            <button type="button" class="blind-card" data-member="sister" onclick="answerLis('sister', this)">
+              <img src="image/u7d1-p-sister.jpg" alt="family 4" />
+              <span class="blind-card-foot">❓</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3B：家庭樹彩虹連線 (EN-VOC-2) -->
+        <div class="ws-subpanel" id="wsSubB">
+          <div class="prompt-banner">
+            <div class="prompt-text" id="matchPrompt">🌈 點左邊相片 ➔ 再點右邊英文字（或直接拖曳連線），幫屋企人連上彩虹線！</div>
+            <div class="progress-pill" id="matchProgress">已連線：0 / 4</div>
+          </div>
+
+          <div class="match-board" id="matchBoard">
+            <svg id="matchSvg"></svg>
+
+            <div class="match-col" id="matchLeftCol">
+              <div class="match-photo-item" data-side="photo" data-member="mother" id="mp-mother">
+                <img src="image/u7d1-p-mother.jpg" alt="mother" />
+                <span class="match-photo-label">相片 1</span>
+                <span class="match-dot"></span>
+              </div>
+              <div class="match-photo-item" data-side="photo" data-member="brother" id="mp-brother">
+                <img src="image/u7d1-p-brother.jpg" alt="brother" />
+                <span class="match-photo-label">相片 2</span>
+                <span class="match-dot"></span>
+              </div>
+              <div class="match-photo-item" data-side="photo" data-member="sister" id="mp-sister">
+                <img src="image/u7d1-p-sister.jpg" alt="sister" />
+                <span class="match-photo-label">相片 3</span>
+                <span class="match-dot"></span>
+              </div>
+              <div class="match-photo-item" data-side="photo" data-member="father" id="mp-father">
+                <img src="image/u7d1-p-father.jpg" alt="father" />
+                <span class="match-photo-label">相片 4</span>
+                <span class="match-dot"></span>
+              </div>
+            </div>
+
+            <div class="match-col" id="matchRightCol">
+              <div class="match-word-item" data-side="word" data-member="father" id="mw-father">
+                <span class="match-dot" style="margin-right:auto;"></span>
+                <span style="margin-right:auto;">father</span>
+              </div>
+              <div class="match-word-item" data-side="word" data-member="sister" id="mw-sister">
+                <span class="match-dot" style="margin-right:auto;"></span>
+                <span style="margin-right:auto;">sister</span>
+              </div>
+              <div class="match-word-item" data-side="word" data-member="mother" id="mw-mother">
+                <span class="match-dot" style="margin-right:auto;"></span>
+                <span style="margin-right:auto;">mother</span>
+              </div>
+              <div class="match-word-item" data-side="word" data-member="brother" id="mw-brother">
+                <span class="match-dot" style="margin-right:auto;"></span>
+                <span style="margin-right:auto;">brother</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="flex: 0 0 auto;">
+            <button type="button" class="btn-action btn-orange" id="toAct4Btn" style="display:none;" onclick="switchAct(4)">去第 4 幕：敲門叮噹・魔法拍立得 ▶</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 第 4 幕：敲門叮噹・魔法拍立得全家福 (EN-SPK-2) ==================== -->
+      <section class="act-panel" id="act4">
+        <div class="prompt-banner">
+          <div class="prompt-text" id="act4Prompt">🚪📸 第 4 幕：先撳門鈴開木門 ➔ 再撳相機影拍立得 ➔ 大聲介紹屋企人貼入全家福相簿！</div>
+          <div class="progress-pill" id="act4Progress">相簿收集：0 / 4 張</div>
+        </div>
+
+        <div class="act4-layout">
+          <!-- 左側：3D 敲門驚喜屋 -->
+          <div class="door-house-card">
+            <div class="door-pills">
+              <button type="button" class="door-pill active" id="dpill-0" onclick="selectDoor(0)">🚪 1 號門</button>
+              <button type="button" class="door-pill" id="dpill-1" onclick="selectDoor(1)">🚪 2 號門</button>
+              <button type="button" class="door-pill" id="dpill-2" onclick="selectDoor(2)">🚪 3 號門</button>
+              <button type="button" class="door-pill" id="dpill-3" onclick="selectDoor(3)">🚪 4 號門</button>
+            </div>
+
+            <div class="door-scene-wrap">
+              <div class="door-frame door-c0" id="doorFrame">
+                <div class="door-behind">
+                  <img src="image/u7d1-p-father.jpg" alt="family behind door" id="doorBehindImg" />
+                </div>
+                <div class="door-leaf" id="doorLeaf" onclick="knockAndOpenDoor()">
+                  <span class="door-wreath" id="doorWreath">🏡</span>
+                  <span class="door-num-tag" id="doorNumTag">1 號驚喜門</span>
+                  <span class="door-knob"></span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-action btn-orange" id="knockBtn" onclick="knockAndOpenDoor()">🔔 叮噹！敲門睇下係邊個</button>
+          </div>
+
+          <!-- 右側：魔法拍立得相機 ＋ 迷你相簿 -->
+          <div class="camera-album-card">
+            <div class="camera-flash-overlay" id="cameraFlash"></div>
+
+            <div class="camera-body">
+              <div class="camera-lens-wrap">
+                <div class="camera-lens"></div>
+                <div>
+                  <div class="camera-title">📸 魔法拍立得相機</div>
+                  <div class="camera-sub" id="cameraSub">先喺左邊開門，就可以影即影即有相片！</div>
+                </div>
+              </div>
+              <button type="button" class="btn-action btn-sky" id="shutterBtn" onclick="snapPolaroid()" disabled style="opacity:0.5;cursor:not-allowed;">📸 咔嚓影相！</button>
+            </div>
+
+            <div class="polaroid-slot-area">
+              <div class="polaroid-print" id="polaroidCard">
+                <span class="polaroid-stamp" id="polaroidStamp">🌟</span>
+                <img src="image/u7d1-p-father.jpg" alt="polaroid" id="polaroidImg" />
+                <div class="polaroid-caption" id="polaroidCaption">father</div>
+              </div>
+
+              <div class="speak-prompt-box" id="speakPromptBox">
+                <div class="speak-en-line" id="speakEnLine">🚪 Knock, knock!</div>
+                <div class="speak-action-badge" id="speakActionLine" style="display:none;"></div>
+                <div class="speak-hint-line" id="speakHintLine">先撳左邊「🔔 叮噹！敲門」，睇下門後邊係邊位屋企人！</div>
+                <div class="speak-btn-row">
+                  <button type="button" class="btn-action btn-cream" id="peekSentBtn" style="display:none;padding:8px 14px;font-size:14px;" onclick="peekPolaroidLine()">🔊 偷聽示範</button>
+                  <button type="button" class="btn-action btn-green" id="pasteAlbumBtn" style="display:none;padding:9px 16px;font-size:15px;" onclick="pasteIntoAlbum()">📌 講完啦！貼入相簿 ▶</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="album-strip" aria-label="迷你全家福相簿">
+              <div class="mini-slot" id="albumSlot-0"><span>📷</span><span>相片 1</span></div>
+              <div class="mini-slot" id="albumSlot-1"><span>📷</span><span>相片 2</span></div>
+              <div class="mini-slot" id="albumSlot-2"><span>📷</span><span>相片 3</span></div>
+              <div class="mini-slot" id="albumSlot-3"><span>📷</span><span>相片 4</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 雙事實口語打卡彈窗 -->
+  <div class="modal-backdrop" id="checkinModal">
+    <div class="modal-card">
+      <h2 class="modal-title">🎉 全家福拍立得相簿大成功！</h2>
+      <p class="modal-desc">4 扇驚喜門全部打開晒，4 張拍立得都貼滿相簿啦！<br />頭先幫家人影相介紹時，玲玲係點樣講英文嘅呢？</p>
+      <div class="checkin-grid">
+        <button type="button" class="checkin-btn self-btn" onclick="submitCheckin('自己讀到', 4)">
+          <span style="font-size:32px;">🌟</span>
+          <span>自己讀到！</span>
+          <span style="font-size:12.5px;opacity:0.92;">自己大聲介紹到屋企人</span>
+        </button>
+        <button type="button" class="checkin-btn mom-btn" onclick="submitCheckin('跟住媽媽讀', 2)">
+          <span style="font-size:32px;">🌱</span>
+          <span>跟住媽媽讀！</span>
+          <span style="font-size:12.5px;opacity:0.92;">同媽媽一齊開心講完</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 完課慶祝彈窗 -->
+  <div class="modal-backdrop" id="finishModal">
+    <div class="modal-card">
+      <h2 class="modal-title">🏆 Unit 7 Day 2 圓滿通關！</h2>
+      <p class="modal-desc" id="finishSummaryText">戰報已自動上報！</p>
+      <div class="finish-btn-row">
+        <button type="button" class="btn-action btn-sky" id="copyCodeBtn" onclick="copyReportCode()">📋 一鍵複製進度暗號</button>
+        <button type="button" class="btn-action btn-orange" onclick="goBackUnit()">🏡 返回 Unit 7 課堂</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var startTimeMs = Date.now();
+      var currentAct = 1;
+      var audioSeqId = 0;
+
+      var MEMBERS = {
+        father: {
+          word: 'father',
+          img: 'image/u7d1-p-father.jpg',
+          wordMp3: 'en-father.mp3',
+          sentMp3: 'en-u7-story-p2-line.mp3',
+          qnaMp3: 'en-is-this-your-father.mp3',
+          actionMp3: 'en-he-is-washing-the-dishes.mp3',
+          actionLine: 'He is washing the dishes.',
+          actionLabel: '🫧 He is washing the dishes.',
+          line: 'This is my father.',
+          stamp: '⭐',
+          wreath: '🏡'
+        },
+        mother: {
+          word: 'mother',
+          img: 'image/u7d1-p-mother.jpg',
+          wordMp3: 'en-mother.mp3',
+          sentMp3: 'en-u7-story-p3-line.mp3',
+          qnaMp3: 'en-is-this-your-mother.mp3',
+          actionMp3: 'en-she-is-cleaning-the-floor.mp3',
+          actionLine: 'She is cleaning the floor.',
+          actionLabel: '🧹 She is cleaning the floor.',
+          line: 'This is my mother.',
+          stamp: '🌸',
+          wreath: '💐'
+        },
+        brother: {
+          word: 'brother',
+          img: 'image/u7d1-p-brother.jpg',
+          wordMp3: 'en-brother.mp3',
+          sentMp3: 'en-u7-story-p4-line.mp3',
+          qnaMp3: 'en-is-this-your-brother.mp3',
+          actionMp3: 'en-he-is-feeding-the-cat.mp3',
+          actionLine: 'He is feeding the cat.',
+          actionLabel: '🐱 He is feeding the cat.',
+          line: 'This is my brother.',
+          stamp: '🐱',
+          wreath: '🎈'
+        },
+        sister: {
+          word: 'sister',
+          img: 'image/u7d1-p-sister.jpg',
+          wordMp3: 'en-sister.mp3',
+          sentMp3: 'en-this-is-my-sister.mp3',
+          qnaMp3: 'en-is-this-your-sister.mp3',
+          actionMp3: 'en-u7-story-p1-line.mp3',
+          actionLine: 'Come and meet my family.',
+          actionLabel: '👋 Come and meet my family.',
+          line: 'This is my sister.',
+          stamp: '🎀',
+          wreath: '🌈'
+        }
+      };
+
+      /* ===== 單通道音頻互鎖 ===== */
+      function stopAllAudio() {
+        audioSeqId += 1;
+        if (window.LinglingVoice && typeof window.LinglingVoice.stop === 'function') {
+          window.LinglingVoice.stop();
+        }
+      }
+
+      function playMp3Safe(filename, onEnd) {
+        stopAllAudio();
+        var myId = audioSeqId;
+        var finished = false;
+        function safeDone() {
+          if (finished || myId !== audioSeqId) return;
+          finished = true;
+          if (onEnd) onEnd();
+        }
+        if (window.LinglingVoice && typeof window.LinglingVoice.playMp3 === 'function') {
+          window.LinglingVoice.playMp3(filename, safeDone);
+        } else {
+          safeDone();
+        }
+        return myId;
+      }
+
+      /* 輕量音效（門鈴叮噹 / 相機咔嚓）— 安全 Web Audio 封裝 */
+      var sfxCtx = null;
+      function getSfxCtx() {
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!sfxCtx) sfxCtx = new Ctx();
+          if (sfxCtx.state === 'suspended') sfxCtx.resume();
+          return sfxCtx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playDoorbellSfx() {
+        var ctx = getSfxCtx();
+        if (!ctx) return;
+        try {
+          var now = ctx.currentTime;
+          [784, 659].forEach(function (freq, idx) {
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.16);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.16 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.32);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.16);
+            osc.stop(now + idx * 0.16 + 0.34);
+          });
+        } catch (e) {}
+      }
+
+      function playShutterSfx() {
+        var ctx = getSfxCtx();
+        if (!ctx) return;
+        try {
+          var now = ctx.currentTime;
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1200, now);
+          osc.frequency.exponentialRampToValueAtTime(260, now + 0.09);
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.11);
+        } catch (e) {}
+      }
+
+      /* ==================== 切換四幕 ==================== */
+      window.switchAct = function (actNum) {
+        stopAllAudio();
+        currentAct = actNum;
+        for (var i = 1; i <= 4; i++) {
+          var panel = document.getElementById('act' + i);
+          var tab = document.getElementById('tab' + i);
+          if (panel) panel.classList.toggle('active', i === actNum);
+          if (tab) {
+            tab.classList.toggle('active', i === actNum);
+            if (i === actNum) tab.classList.remove('ready-pulse');
+          }
+        }
+        if (actNum === 3) {
+          setTimeout(redrawMatchLines, 60);
+        } else if (actNum === 4) {
+          renderDoorTurn();
+        }
+      };
+
+      /* ==================== 第 1 幕：家庭樹點讀牆 ==================== */
+      var wallHeard = {};
+
+      function markWallCard(key) {
+        wallHeard[key] = true;
+        var card = document.getElementById('wall-' + key);
+        if (card) {
+          card.classList.add('heard', 'speaking');
+          setTimeout(function () { card.classList.remove('speaking'); }, 650);
+        }
+        var cnt = Object.keys(wallHeard).length;
+        document.getElementById('act1Progress').textContent = '已聽：' + cnt + ' / 4 位';
+        if (cnt >= 4) {
+          document.getElementById('act1Prompt').innerHTML = '🌟 4 位屋企人同故事短句都聽晒啦！快啲去第 2 幕搵 Tickles 玩點頭搖頭啦！';
+          var tab2 = document.getElementById('tab2');
+          if (tab2) tab2.classList.add('ready-pulse');
+        }
+      }
+
+      window.playWallWord = function (key) {
+        markWallCard(key);
+        playMp3Safe(MEMBERS[key].wordMp3);
+      };
+
+      window.playWallSent = function (key) {
+        markWallCard(key);
+        playMp3Safe(MEMBERS[key].sentMp3);
+      };
+
+      window.playWallAction = function (key) {
+        markWallCard(key);
+        playMp3Safe(MEMBERS[key].actionMp3);
+      };
+
+      /* ==================== 第 2 幕：Tickles 點頭搖頭翻翻卡 (EN-QNA-1：2 題稱謂＋2 題動作短句) ==================== */
+      var QNA_ROUNDS = [
+        {
+          shown: 'father',
+          askMp3: 'en-is-this-your-father.mp3',
+          isYes: true,
+          yesText: 'Yes, it is.',
+          noText: 'No, it is not.',
+          yesMp3: 'en-yes-it-is.mp3',
+          noMp3: 'en-no-it-is-not.mp3',
+          praise: '🌟 答啱啦！Yes, it is! This is my father.'
+        },
+        {
+          shown: 'father',
+          askMp3: 'en-is-he-cleaning-the-floor.mp3',
+          isYes: false,
+          yesText: 'Yes, he is.',
+          noText: 'No, he is not.',
+          yesMp3: 'en-yes-he-is.mp3',
+          noMp3: 'en-no-he-is-not.mp3',
+          praise: '🌟 冇被 Tickles 呃到！No, he is not! He is washing the dishes.'
+        },
+        {
+          shown: 'sister',
+          askMp3: 'en-is-this-your-sister.mp3',
+          isYes: true,
+          yesText: 'Yes, it is.',
+          noText: 'No, it is not.',
+          yesMp3: 'en-yes-it-is.mp3',
+          noMp3: 'en-no-it-is-not.mp3',
+          praise: '🌟 答啱啦！Yes, it is! This is my sister.'
+        },
+        {
+          shown: 'brother',
+          askMp3: 'en-is-he-feeding-the-cat.mp3',
+          isYes: true,
+          yesText: 'Yes, he is.',
+          noText: 'No, he is not.',
+          yesMp3: 'en-yes-he-is.mp3',
+          noMp3: 'en-no-he-is-not.mp3',
+          praise: '🌟 答得好準！Yes, he is! He is feeding the cat.'
+        }
+      ];
+      var qnaIdx = 0;
+      var qnaLocked = false;
+      var qnaCompleted = false;
+      var qnaHadWrong = false;
+      var qnaFirstTry = 0;
+      var qnaStartTs = 0;
+      var qnaSecList = [];
+
+      function renderQnaRound() {
+        var r = QNA_ROUNDS[Math.min(qnaIdx, QNA_ROUNDS.length - 1)];
+        document.getElementById('qnaPhotoImg').src = MEMBERS[r.shown].img;
+        document.getElementById('ticklesImg').src = 'image/u6d1-tickles-confused.png';
+        document.getElementById('yesEnLabel').textContent = r.yesText;
+        document.getElementById('noEnLabel').textContent = r.noText;
+        document.getElementById('act2Progress').textContent = qnaCompleted ? '4 / 4 全部完成！' : ('第 ' + (qnaIdx + 1) + ' / 4 題');
+        for (var i = 0; i < 4; i++) {
+          var dot = document.getElementById('qnaDot' + i);
+          if (!dot) continue;
+          dot.classList.remove('current', 'done');
+          if (i < qnaIdx || qnaCompleted) {
+            dot.classList.add('done');
+            dot.textContent = '✓';
+          } else if (i === qnaIdx) {
+            dot.classList.add('current');
+            dot.textContent = String(i + 1);
+          } else {
+            dot.textContent = String(i + 1);
+          }
+        }
+      }
+
+      window.playQnaQuestion = function () {
+        if (qnaCompleted) {
+          switchAct(3);
+          return;
+        }
+        var r = QNA_ROUNDS[qnaIdx];
+        qnaStartTs = Date.now();
+        document.getElementById('qnaSpeechBox').textContent = '🦉 Tickles 問緊問題……睇實張相，邊點頭／搖頭邊答 Yes 定 No！';
+        playMp3Safe(r.askMp3);
+      };
+
+      window.answerQna = function (userSaidYes, btnEl) {
+        if (qnaLocked || qnaCompleted) return;
+        var r = QNA_ROUNDS[qnaIdx];
+        if (userSaidYes === r.isYes) {
+          qnaLocked = true;
+          if (!qnaHadWrong) qnaFirstTry += 1;
+          if (qnaStartTs) {
+            qnaSecList.push(Math.max(1, Math.round((Date.now() - qnaStartTs) / 1000)));
+            qnaStartTs = 0;
+          }
+          document.getElementById('ticklesImg').src = 'image/u6d1-tickles-happy.png';
+          document.getElementById('qnaSpeechBox').textContent = r.praise;
+          launchConfetti(10);
+          var replyMp3 = r.isYes ? r.yesMp3 : r.noMp3;
+          playMp3Safe(replyMp3, function () {
+            qnaIdx += 1;
+            qnaHadWrong = false;
+            if (qnaIdx >= QNA_ROUNDS.length) {
+              qnaCompleted = true;
+              qnaLocked = false;
+              renderQnaRound();
+              document.getElementById('qnaSpeechBox').textContent = '🎉 4 題點頭搖頭大挑戰全通關！快啲去玩第 3 幕家庭樹工作紙！';
+              document.getElementById('toAct3Btn').style.display = 'inline-flex';
+              var tab3 = document.getElementById('tab3');
+              if (tab3) tab3.classList.add('ready-pulse');
+            } else {
+              qnaLocked = false;
+              renderQnaRound();
+              document.getElementById('qnaSpeechBox').textContent = '下一題準備好啦！撳「🔊 聽 Tickles 問問題」繼續！';
+            }
+          });
+        } else {
+          qnaHadWrong = true;
+          btnEl.classList.remove('gentle-wobble');
+          void btnEl.offsetWidth;
+          btnEl.classList.add('gentle-wobble');
+          document.getElementById('qnaSpeechBox').textContent = '💡 再睇清楚相入面佢做緊咩，聽多次 Tickles 問咩！';
+          playMp3Safe(r.askMp3);
+        }
+      };
+
+      /* ==================== 第 3 幕：家庭樹雙重工作紙 ==================== */
+      var currentWsSub = 'A';
+      window.switchWsSub = function (sub) {
+        stopAllAudio();
+        currentWsSub = sub;
+        document.getElementById('wsTabA').classList.toggle('active', sub === 'A');
+        document.getElementById('wsTabB').classList.toggle('active', sub === 'B');
+        document.getElementById('wsSubA').classList.toggle('active', sub === 'A');
+        document.getElementById('wsSubB').classList.toggle('active', sub === 'B');
+        if (sub === 'B') {
+          setTimeout(redrawMatchLines, 50);
+        }
+      };
+
+      /* 3A：無字牌聽故事短句尋人 (EN-LIS-2) */
+      var lisOrder = ['brother', 'father', 'sister', 'mother'];
+      var lisIdx = 0;
+      var lisLocked = false;
+      var lisCompleted = false;
+      var lisHadWrong = false;
+      var lisFirstTry = 0;
+      var lisStartTs = 0;
+      var lisSecList = [];
+
+      function updateLisDots() {
+        for (var i = 0; i < 4; i++) {
+          var d = document.getElementById('lisDot' + i);
+          if (!d) continue;
+          d.classList.remove('current', 'done');
+          if (i < lisIdx || lisCompleted) {
+            d.classList.add('done');
+            d.textContent = '✓';
+          } else if (i === lisIdx) {
+            d.classList.add('current');
+            d.textContent = String(i + 1);
+          } else {
+            d.textContent = String(i + 1);
+          }
+        }
+      }
+
+      window.playLisWord = function () {
+        if (lisCompleted) {
+          switchWsSub('B');
+          return;
+        }
+        var target = lisOrder[lisIdx];
+        lisStartTs = Date.now();
+        document.getElementById('lisPrompt').textContent = '👂 留心聽故事短句，搵出做緊嗰件事嘅屋企人相片！';
+        playMp3Safe(MEMBERS[target].actionMp3);
+      };
+
+      window.answerLis = function (pickedKey, cardEl) {
+        if (lisLocked || lisCompleted) return;
+        var target = lisOrder[lisIdx];
+        if (pickedKey === target) {
+          lisLocked = true;
+          if (!lisHadWrong) lisFirstTry += 1;
+          if (lisStartTs) {
+            lisSecList.push(Math.max(1, Math.round((Date.now() - lisStartTs) / 1000)));
+            lisStartTs = 0;
+          }
+          cardEl.classList.add('correct');
+          var foot = cardEl.querySelector('.blind-card-foot');
+          if (foot) foot.textContent = '🌟 ' + MEMBERS[target].word;
+          document.getElementById('lisPrompt').textContent = '🌟 聽得好準！' + MEMBERS[target].actionLine;
+          launchConfetti(8);
+          playMp3Safe(MEMBERS[target].sentMp3, function () {
+            lisIdx += 1;
+            lisHadWrong = false;
+            if (lisIdx >= lisOrder.length) {
+              lisCompleted = true;
+              lisLocked = false;
+              updateLisDots();
+              document.getElementById('lisPrompt').textContent = '🎉 聽故事短句尋人全中！自動進入「🌈 工作紙 B：家庭樹彩虹連線」啦！';
+              document.getElementById('lisPlayBtn').textContent = '🌈 去彩虹連線 ▶';
+              setTimeout(function () {
+                if (currentAct === 3 && currentWsSub === 'A') switchWsSub('B');
+              }, 900);
+            } else {
+              lisLocked = false;
+              updateLisDots();
+              document.getElementById('lisPrompt').textContent = '下一題準備好！撳「🔊 聽短句」繼續搵！';
+            }
+          });
+        } else {
+          lisHadWrong = true;
+          cardEl.classList.remove('gentle-wobble');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('gentle-wobble');
+          document.getElementById('lisPrompt').textContent = '💡 再留心聽多次句故事短句，睇下邊位屋企人做緊呢件事！';
+          playMp3Safe(MEMBERS[target].actionMp3);
+        }
+      };
+
+      /* 3B：家庭樹彩虹連線 (EN-VOC-2，支援點選＋Pointer 拖曳雙模式) */
+      var matchSelectedPhoto = null;
+      var matchSelectedWord = null;
+      var matchedPairs = {}; // member -> color
+      var matchWrongFlag = {};
+      var vocFirstTry = 0;
+      var matchStartTs = 0;
+      var matchSecList = [];
+      var RAINBOW_COLORS = {
+        father: '#EF4444',
+        mother: '#A855F7',
+        brother: '#0284C7',
+        sister: '#16A34A'
+      };
+      var dragPreviewLine = null;
+
+      function getAnchorPoint(el, side) {
+        var board = document.getElementById('matchBoard');
+        if (!board || !el) return { x: 0, y: 0 };
+        var br = board.getBoundingClientRect();
+        var er = el.getBoundingClientRect();
+        var x = side === 'photo' ? (er.right - br.left - 10) : (er.left - br.left + 10);
+        var y = er.top - br.top + er.height / 2;
+        return { x: x, y: y };
+      }
+
+      function redrawMatchLines() {
+        var svg = document.getElementById('matchSvg');
+        if (!svg) return;
+        svg.innerHTML = '';
+        Object.keys(matchedPairs).forEach(function (member) {
+          var pEl = document.getElementById('mp-' + member);
+          var wEl = document.getElementById('mw-' + member);
+          if (!pEl || !wEl) return;
+          var p1 = getAnchorPoint(pEl, 'photo');
+          var p2 = getAnchorPoint(wEl, 'word');
+          var cx1 = p1.x + (p2.x - p1.x) * 0.42;
+          var cx2 = p2.x - (p2.x - p1.x) * 0.42;
+          var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', 'M ' + p1.x + ' ' + p1.y + ' C ' + cx1 + ' ' + p1.y + ', ' + cx2 + ' ' + p2.y + ', ' + p2.x + ' ' + p2.y);
+          path.setAttribute('stroke', matchedPairs[member]);
+          path.setAttribute('stroke-width', '7');
+          path.setAttribute('stroke-linecap', 'round');
+          path.setAttribute('fill', 'none');
+          svg.appendChild(path);
+        });
+        if (dragPreviewLine) {
+          var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          line.setAttribute('x1', dragPreviewLine.x1);
+          line.setAttribute('y1', dragPreviewLine.y1);
+          line.setAttribute('x2', dragPreviewLine.x2);
+          line.setAttribute('y2', dragPreviewLine.y2);
+          line.setAttribute('stroke', '#38BDF8');
+          line.setAttribute('stroke-width', '6');
+          line.setAttribute('stroke-dasharray', '10 6');
+          line.setAttribute('stroke-linecap', 'round');
+          svg.appendChild(line);
+        }
+      }
+
+      function clearMatchSelection() {
+        matchSelectedPhoto = null;
+        matchSelectedWord = null;
+        document.querySelectorAll('.match-photo-item, .match-word-item').forEach(function (el) {
+          el.classList.remove('selected');
+        });
+      }
+
+      function tryConnectPair(photoKey, wordKey) {
+        if (!photoKey || !wordKey || matchedPairs[photoKey] || matchedPairs[wordKey]) return;
+        var pEl = document.getElementById('mp-' + photoKey);
+        var wEl = document.getElementById('mw-' + wordKey);
+        if (photoKey === wordKey) {
+          matchedPairs[photoKey] = RAINBOW_COLORS[photoKey];
+          if (!matchWrongFlag[photoKey]) vocFirstTry += 1;
+          if (matchStartTs) {
+            matchSecList.push(Math.max(1, Math.round((Date.now() - matchStartTs) / 1000)));
+            matchStartTs = 0;
+          }
+          clearMatchSelection();
+          if (pEl) {
+            pEl.classList.add('matched');
+            var lbl = pEl.querySelector('.match-photo-label');
+            if (lbl) lbl.textContent = '⭐ ' + MEMBERS[photoKey].word;
+          }
+          if (wEl) wEl.classList.add('matched');
+          redrawMatchLines();
+          launchConfetti(10);
+          playMp3Safe(MEMBERS[photoKey].sentMp3);
+
+          var cnt = Object.keys(matchedPairs).length;
+          document.getElementById('matchProgress').textContent = '已連線：' + cnt + ' / 4';
+          document.getElementById('matchPrompt').textContent = '🌈 連啱啦！' + MEMBERS[photoKey].line;
+          if (cnt >= 4) {
+            document.getElementById('matchPrompt').textContent = '🎉 4 條家庭樹彩虹線全部連晒！準備去第 4 幕玩敲門拍立得啦！';
+            document.getElementById('toAct4Btn').style.display = 'inline-flex';
+            requestAnimationFrame(redrawMatchLines);
+            setTimeout(redrawMatchLines, 60);
+            var tab4 = document.getElementById('tab4');
+            if (tab4) tab4.classList.add('ready-pulse');
+          }
+        } else {
+          matchWrongFlag[photoKey] = true;
+          clearMatchSelection();
+          [pEl, wEl].forEach(function (el) {
+            if (!el) return;
+            el.classList.remove('gentle-wobble');
+            void el.offsetWidth;
+            el.classList.add('gentle-wobble');
+          });
+          document.getElementById('matchPrompt').textContent = '👂 再聽多次個英文字，睇下同邊位屋企人先係一對！';
+          playMp3Safe(MEMBERS[wordKey].wordMp3);
+        }
+      }
+
+      function initMatchBoardInteractions() {
+        var items = document.querySelectorAll('.match-photo-item, .match-word-item');
+        items.forEach(function (item) {
+          var side = item.getAttribute('data-side');
+          var member = item.getAttribute('data-member');
+          var dragging = false;
+          var moved = false;
+          var startX = 0;
+          var startY = 0;
+
+          item.addEventListener('pointerdown', function (e) {
+            if (matchedPairs[member]) {
+              playMp3Safe(MEMBERS[member].wordMp3);
+              return;
+            }
+            if (!matchStartTs) matchStartTs = Date.now();
+            dragging = true;
+            moved = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            if (side === 'word') {
+              playMp3Safe(MEMBERS[member].wordMp3);
+            }
+            if (item.setPointerCapture) {
+              try { item.setPointerCapture(e.pointerId); } catch (err) {}
+            }
+          });
+
+          item.addEventListener('pointermove', function (e) {
+            if (!dragging) return;
+            if (!moved && Math.hypot(e.clientX - startX, e.clientY - startY) > 12) {
+              moved = true;
+              clearMatchSelection();
+              item.classList.add('selected');
+            }
+            if (moved) {
+              var board = document.getElementById('matchBoard');
+              var br = board.getBoundingClientRect();
+              var p1 = getAnchorPoint(item, side);
+              dragPreviewLine = {
+                x1: p1.x,
+                y1: p1.y,
+                x2: e.clientX - br.left,
+                y2: e.clientY - br.top
+              };
+              redrawMatchLines();
+            }
+          });
+
+          function endDrag(e) {
+            if (!dragging) return;
+            dragging = false;
+            dragPreviewLine = null;
+            redrawMatchLines();
+
+            if (moved) {
+              var targetSel = side === 'photo' ? '.match-word-item' : '.match-photo-item';
+              var targets = document.querySelectorAll(targetSel);
+              var dropped = false;
+              for (var i = 0; i < targets.length; i++) {
+                var r = targets[i].getBoundingClientRect();
+                if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+                  var tMember = targets[i].getAttribute('data-member');
+                  if (side === 'photo') tryConnectPair(member, tMember);
+                  else tryConnectPair(tMember, member);
+                  dropped = true;
+                  break;
+                }
+              }
+              if (!dropped) clearMatchSelection();
+            } else {
+              /* 點選模式 */
+              if (side === 'photo') {
+                if (matchSelectedWord) {
+                  tryConnectPair(member, matchSelectedWord);
+                } else {
+                  document.querySelectorAll('.match-photo-item').forEach(function (el) { el.classList.remove('selected'); });
+                  matchSelectedPhoto = member;
+                  item.classList.add('selected');
+                  document.getElementById('matchPrompt').textContent = '👆 已揀左邊相片，而家點右邊啱嘅英文字牌連線！';
+                }
+              } else {
+                if (matchSelectedPhoto) {
+                  tryConnectPair(matchSelectedPhoto, member);
+                } else {
+                  document.querySelectorAll('.match-word-item').forEach(function (el) { el.classList.remove('selected'); });
+                  matchSelectedWord = member;
+                  item.classList.add('selected');
+                  document.getElementById('matchPrompt').textContent = '👆 已揀「' + MEMBERS[member].word + '」，而家點左邊對應屋企人相片連線！';
+                }
+              }
+            }
+          }
+
+          item.addEventListener('pointerup', endDrag);
+          item.addEventListener('pointercancel', endDrag);
+        });
+      }
+
+      window.addEventListener('resize', redrawMatchLines);
+
+      /* ==================== 第 4 幕：敲門叮噹・魔法拍立得全家福 (EN-SPK-2) ==================== */
+      var DOOR_ORDER = ['father', 'mother', 'brother', 'sister'];
+      var doorIdx = 0;
+      var doorOpened = false;
+      var polaroidSnapped = false;
+      var albumCollected = {}; // idx -> member
+
+      function renderDoorTurn() {
+        var memberKey = DOOR_ORDER[doorIdx];
+        var m = MEMBERS[memberKey];
+        var isAlreadyDone = !!albumCollected[doorIdx];
+
+        doorOpened = isAlreadyDone;
+        polaroidSnapped = isAlreadyDone;
+
+        var frame = document.getElementById('doorFrame');
+        frame.className = 'door-frame door-c' + doorIdx + (doorOpened ? ' open' : '');
+        document.getElementById('doorBehindImg').src = m.img;
+        document.getElementById('doorWreath').textContent = m.wreath;
+        document.getElementById('doorNumTag').textContent = (doorIdx + 1) + ' 號驚喜門';
+
+        for (var i = 0; i < 4; i++) {
+          var pill = document.getElementById('dpill-' + i);
+          if (!pill) continue;
+          pill.classList.toggle('active', i === doorIdx);
+          pill.classList.toggle('done', !!albumCollected[i]);
+        }
+
+        var knockBtn = document.getElementById('knockBtn');
+        var shutterBtn = document.getElementById('shutterBtn');
+        var polaroid = document.getElementById('polaroidCard');
+        var speakBox = document.getElementById('speakPromptBox');
+        var peekBtn = document.getElementById('peekSentBtn');
+        var pasteBtn = document.getElementById('pasteAlbumBtn');
+        var actionEl = document.getElementById('speakActionLine');
+
+        if (isAlreadyDone) {
+          knockBtn.textContent = '🚪 門已打開！';
+          shutterBtn.disabled = false;
+          shutterBtn.style.opacity = '1';
+          shutterBtn.style.cursor = 'pointer';
+          document.getElementById('cameraSub').textContent = '已經影好呢位屋企人啦，可以再影多次或揀下一扇門！';
+          document.getElementById('polaroidImg').src = m.img;
+          document.getElementById('polaroidCaption').textContent = m.word;
+          document.getElementById('polaroidStamp').textContent = m.stamp;
+          polaroid.classList.add('printed');
+          speakBox.classList.add('ready');
+          document.getElementById('speakEnLine').textContent = m.line;
+          actionEl.textContent = m.actionLabel;
+          actionEl.style.display = 'inline-block';
+          document.getElementById('speakHintLine').textContent = '🌟 已貼入全家福相簿！可以再連讀兩句或去下一扇門！';
+          peekBtn.style.display = 'inline-flex';
+          pasteBtn.style.display = Object.keys(albumCollected).length >= 4 ? 'inline-flex' : 'none';
+          pasteBtn.textContent = '🎉 去打卡領星星 ▶';
+        } else {
+          knockBtn.textContent = '🔔 叮噹！敲門睇下係邊個';
+          shutterBtn.disabled = true;
+          shutterBtn.style.opacity = '0.5';
+          shutterBtn.style.cursor = 'not-allowed';
+          document.getElementById('cameraSub').textContent = '先喺左邊撳門鈴開門，就可以影即影即有相片！';
+          polaroid.classList.remove('printed');
+          speakBox.classList.remove('ready');
+          document.getElementById('speakEnLine').textContent = '🚪 Knock, knock!';
+          actionEl.style.display = 'none';
+          document.getElementById('speakHintLine').textContent = '先撳左邊「🔔 叮噹！敲門」，睇下門後邊係邊位屋企人！';
+          peekBtn.style.display = 'none';
+          pasteBtn.style.display = 'none';
+        }
+      }
+
+      window.selectDoor = function (idx) {
+        stopAllAudio();
+        doorIdx = idx;
+        renderDoorTurn();
+      };
+
+      window.knockAndOpenDoor = function () {
+        if (doorOpened) return;
+        doorOpened = true;
+        playDoorbellSfx();
+        var frame = document.getElementById('doorFrame');
+        frame.classList.add('open');
+        document.getElementById('knockBtn').textContent = '✨ 門打開啦！快啲去右邊影相！';
+
+        var shutterBtn = document.getElementById('shutterBtn');
+        shutterBtn.disabled = false;
+        shutterBtn.style.opacity = '1';
+        shutterBtn.style.cursor = 'pointer';
+        document.getElementById('cameraSub').textContent = '屋企人出現啦！撳「📸 咔嚓影相！」影拍立得！';
+        document.getElementById('speakEnLine').textContent = '👀 嘩！睇下係邊個？';
+        document.getElementById('speakActionLine').style.display = 'none';
+        document.getElementById('speakHintLine').textContent = '快啲撳上面藍色掣「📸 咔嚓影相！」幫佢影張拍立得！';
+      };
+
+      window.snapPolaroid = function () {
+        if (!doorOpened) return;
+        var memberKey = DOOR_ORDER[doorIdx];
+        var m = MEMBERS[memberKey];
+        polaroidSnapped = true;
+
+        playShutterSfx();
+        var flash = document.getElementById('cameraFlash');
+        flash.classList.remove('flash');
+        void flash.offsetWidth;
+        flash.classList.add('flash');
+
+        var polaroid = document.getElementById('polaroidCard');
+        document.getElementById('polaroidImg').src = m.img;
+        document.getElementById('polaroidCaption').textContent = m.word;
+        document.getElementById('polaroidStamp').textContent = m.stamp;
+        polaroid.classList.remove('printed');
+        void polaroid.offsetWidth;
+        polaroid.classList.add('printed');
+
+        var speakBox = document.getElementById('speakPromptBox');
+        speakBox.classList.add('ready');
+        document.getElementById('speakEnLine').textContent = m.line;
+        var actionEl = document.getElementById('speakActionLine');
+        actionEl.textContent = m.actionLabel;
+        actionEl.style.display = 'inline-block';
+        document.getElementById('speakHintLine').textContent = '🎤 舉住相片大聲介紹（可以試埋連講下面句故事短句！），講完先撳綠色掣！';
+        document.getElementById('peekSentBtn').style.display = 'inline-flex';
+        var pasteBtn = document.getElementById('pasteAlbumBtn');
+        pasteBtn.style.display = 'inline-flex';
+        var collectedAfter = Object.keys(albumCollected).length + (albumCollected[doorIdx] ? 0 : 1);
+        pasteBtn.textContent = collectedAfter >= 4 ? '📌 貼入相簿 ▶（去打卡領星星）' : '📌 講完啦！貼入相簿 ▶';
+        launchConfetti(10);
+      };
+
+      window.peekPolaroidLine = function () {
+        var memberKey = DOOR_ORDER[doorIdx];
+        var m = MEMBERS[memberKey];
+        playMp3Safe(m.sentMp3, function () {
+          playMp3Safe(m.actionMp3);
+        });
+      };
+
+      window.pasteIntoAlbum = function () {
+        var memberKey = DOOR_ORDER[doorIdx];
+        var m = MEMBERS[memberKey];
+        albumCollected[doorIdx] = memberKey;
+
+        var slot = document.getElementById('albumSlot-' + doorIdx);
+        if (slot) {
+          slot.classList.add('filled');
+          slot.innerHTML = '<img src="' + m.img + '" alt="' + m.word + '" /><span>' + m.word + '</span>';
+        }
+        var pill = document.getElementById('dpill-' + doorIdx);
+        if (pill) pill.classList.add('done');
+
+        var cnt = Object.keys(albumCollected).length;
+        document.getElementById('act4Progress').textContent = '相簿收集：' + cnt + ' / 4 張';
+        launchConfetti(14);
+
+        if (cnt >= 4) {
+          openCheckinModal();
+        } else {
+          for (var i = 0; i < 4; i++) {
+            if (!albumCollected[i]) {
+              selectDoor(i);
+              return;
+            }
+          }
+        }
+      };
+
+      function openCheckinModal() {
+        stopAllAudio();
+        document.getElementById('checkinModal').classList.add('show');
+      }
+
+      /* ==================== 重播按鈕 ==================== */
+      window.replayCurrent = function () {
+        if (currentAct === 1) {
+          playWallSent('father');
+        } else if (currentAct === 2) {
+          playQnaQuestion();
+        } else if (currentAct === 3) {
+          if (currentWsSub === 'A') playLisWord();
+          else if (matchSelectedWord) playMp3Safe(MEMBERS[matchSelectedWord].wordMp3);
+          else playMp3Safe('en-father.mp3');
+        } else if (currentAct === 4) {
+          if (polaroidSnapped) peekPolaroidLine();
+          else knockAndOpenDoor();
+        }
+      };
+
+      /* ==================== 煙花與戰報上報 ==================== */
+      var finalReportText = '';
+      var reportSent = false;
+
+      function launchConfetti(count) {
+        var icons = ['🏡', '📸', '🌟', '🎉', '✨', '🌈'];
+        var total = count || 22;
+        for (var i = 0; i < total; i++) {
+          var sp = document.createElement('span');
+          sp.className = 'confetti-piece';
+          sp.textContent = icons[i % icons.length];
+          sp.style.left = (4 + Math.random() * 92) + '%';
+          sp.style.animationDelay = (Math.random() * 0.25) + 's';
+          document.body.appendChild(sp);
+          setTimeout(function (node) {
+            return function () { if (node.parentNode) node.parentNode.removeChild(node); };
+          }(sp), 1950);
+        }
+      }
+
+      function avgSec(arr, fallback) {
+        if (!arr || !arr.length) return fallback;
+        var sum = arr.reduce(function (a, b) { return a + b; }, 0);
+        return Math.round((sum / arr.length) * 10) / 10;
+      }
+
+      window.submitCheckin = function (modeLabel, spkScore) {
+        stopAllAudio();
+        document.getElementById('checkinModal').classList.remove('show');
+        launchConfetti(30);
+
+        var elapsedSec = Math.max(15, Math.round((Date.now() - startTimeMs) / 1000));
+        var qnaC = Math.min(4, Math.max(qnaFirstTry, 0));
+        var lisC = Math.min(4, Math.max(lisFirstTry, 0));
+        var vocC = Math.min(4, Math.max(vocFirstTry, 0));
+        var spkC = Math.min(4, spkScore || 4);
+        var totalAll = 4 + 4 + 4 + 4;
+        var correctAll = qnaC + lisC + vocC + spkC;
+        var pct = Math.round((correctAll / totalAll) * 100);
+
+        finalReportText =
+          '【英文AI課堂｜Unit 7 Day 2 完成戰報】Family Nod-Shake & Polaroid Album（課堂＋工作紙合體版：' +
+          '1. 家庭字首熱身、2. Tickles 點頭搖頭 ' + qnaC + '/4、' +
+          '3. 無字牌聽音尋人 ' + lisC + '/4 ＋ 家庭樹彩虹連線 ' + vocC + '/4、' +
+          '4. 敲門叮噹拍立得全家福口語打卡：' + modeLabel + ' ' + spkC + '/4）｜總正確率：' + pct + '%｜總用時：' + elapsedSec + '秒。';
+
+        if (!reportSent && window.LinglingReport && typeof window.LinglingReport.save === 'function') {
+          reportSent = true;
+          try {
+            window.LinglingReport.save('英文AI課堂', 'Unit 7 Day 2: Family Nod-Shake & Polaroid Album', finalReportText, {
+              term: 'K2-T1',
+              total_score: pct,
+              skill_stats: [
+                { dim: 'QNA', skill_id: 'EN-QNA-1', level: 'L1', total: 4, correct: qnaC, avg_sec: avgSec(qnaSecList, 7.0) },
+                { dim: 'LIS', skill_id: 'EN-LIS-2', level: 'L2', total: 4, correct: lisC, avg_sec: avgSec(lisSecList, 7.0) },
+                { dim: 'VOC', skill_id: 'EN-VOC-2', level: 'L2', total: 4, correct: vocC, avg_sec: avgSec(matchSecList, 8.0) },
+                { dim: 'SPK', skill_id: 'EN-SPK-2', level: 'L2', total: 4, correct: spkC, avg_sec: 7.0 }
+              ]
+            });
+          } catch (e) {}
+        }
+
+        document.getElementById('finishSummaryText').textContent =
+          '打卡方式：「' + modeLabel + '」｜點頭搖頭 ' + qnaC + '/4｜聽音尋人 ' + lisC + '/4｜彩虹連線 ' + vocC + '/4｜總正確率 ' + pct + '%｜戰報已自動上報！';
+        document.getElementById('finishModal').classList.add('show');
+      };
+
+      window.copyReportCode = function () {
+        if (!finalReportText) return;
+        var btn = document.getElementById('copyCodeBtn');
+        function done() {
+          if (btn) {
+            btn.textContent = '✅ 已複製戰報暗號！';
+            setTimeout(function () {
+              btn.textContent = '📋 一鍵複製進度暗號';
+            }, 2200);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(finalReportText).then(done).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+        function fallbackCopy() {
+          var ta = document.createElement('textarea');
+          ta.value = finalReportText;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      };
+
+      window.goBackUnit = function () {
+        stopAllAudio();
+        setTimeout(function () {
+          window.location.href = 'en-unit7.html?v=2';
+        }, 60);
+      };
+
+      window.addEventListener('pagehide', stopAllAudio);
+
+      renderQnaRound();
+      updateLisDots();
+      initMatchBoardInteractions();
+      renderDoorTurn();
+    })();
+  </script>
+</body>
+</html>
