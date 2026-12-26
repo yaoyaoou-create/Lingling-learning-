@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Shapes Worksheet | Lingling Learning Park</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script src="en-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+      --ll-card-bg: linear-gradient(to bottom, #fffdf8, #fef3c7);
+      --ll-card-border: #ffffff;
+      --ll-card-shadow: #c4b5fd;
+      --ll-accent: #5b21b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      touch-action: manipulation;
+    }
+
+    .sh-wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sh-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 8px 14px;
+    }
+
+    .sh-pill {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      color: #5b21b6;
+      font-weight: 900;
+      font-size: 0.96rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .sh-pill-green {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .sh-pill-pink {
+      background: #fce7f3;
+      border-color: #f9a8d4;
+      color: #9d174d;
+    }
+
+    .sh-pill-sky {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+
+    .sh-audio-btn {
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      border: 2px solid #c4b5fd;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.24);
+      transition: transform 0.1s ease;
+    }
+
+    .sh-audio-btn:active {
+      transform: translateY(2px);
+    }
+
+    .sh-toggle-btn {
+      background: #ffffff;
+      color: #9d174d;
+      border: 2px solid #f472b6;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .sh-toggle-btn.blind-on {
+      background: #fdf2f8;
+      border-color: #db2777;
+    }
+
+    @keyframes shShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes shPop {
+      0% { transform: scale(0.8); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .sh-shake {
+      animation: shShake 0.4s ease-in-out;
+    }
+
+    /* ============================================================
+       PAGE 1: SHAPE HUNT (LOOK & TAP)
+       ============================================================ */
+    .sh-hunt-prompt {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+      border: 3px solid #c4b5fd;
+      border-radius: 18px;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sh-hunt-q {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #4c1d95;
+      margin: 0;
+    }
+
+    .sh-hunt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .sh-hunt-card {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      border-bottom-width: 5px;
+      border-radius: 20px;
+      padding: 8px;
+      min-height: 122px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .sh-hunt-card:active {
+      transform: scale(0.96);
+    }
+
+    .sh-hunt-card img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .sh-hunt-card.found-ok {
+      border-color: #22c55e;
+      background: #f0fdf4;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+      animation: shPop 0.3s ease;
+    }
+
+    .sh-stamp-badge {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 1.4rem;
+      background: #22c55e;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.3);
+    }
+
+    /* ============================================================
+       PAGE 2: SORT & STICK
+       ============================================================ */
+    .sh-sort-targets {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sh-drop-box {
+      background: #ffffff;
+      border: 3px dashed #f472b6;
+      border-radius: 18px;
+      padding: 6px 8px;
+      min-height: 104px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sh-drop-box.hover-lit {
+      background: #fdf2f8;
+      border-style: solid;
+      border-color: #db2777;
+      transform: scale(1.03);
+    }
+
+    .sh-drop-box.filled {
+      background: #f0fdf4;
+      border: 3px solid #22c55e;
+      animation: shPop 0.3s ease;
+    }
+
+    .sh-drop-imgs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 56px;
+    }
+
+    .sh-drop-imgs img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .sh-word-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fce7f3;
+      border: 2px solid #f9a8d4;
+      color: #9d174d;
+      font-size: 0.94rem;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .sh-sticker-tray {
+      background: #fffbeb;
+      border: 3px solid #fcd34d;
+      border-radius: 18px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-height: 88px;
+    }
+
+    .sh-sticker-card {
+      width: 84px;
+      height: 78px;
+      background: #ffffff;
+      border: 3px solid #fbbf24;
+      border-bottom-width: 5px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .sh-sticker-card img {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .sh-sticker-card.selected {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.25);
+    }
+
+    .sh-sticker-card.placed {
+      opacity: 0.25;
+      pointer-events: none;
+      transform: scale(0.88);
+    }
+
+    .sh-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      width: 88px;
+      height: 88px;
+      transform: translate(-50%, -50%) scale(1.1);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.22));
+    }
+
+    /* ============================================================
+       PAGE 3: RAINBOW MATCH
+       ============================================================ */
+    .sh-match-board {
+      position: relative;
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      border: 3px solid #7dd3fc;
+      border-radius: 20px;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 24px;
+      touch-action: none;
+    }
+
+    .sh-match-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .sh-match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 3;
+      width: 41%;
+    }
+
+    .sh-match-left,
+    .sh-match-right {
+      background: #ffffff;
+      border: 3px solid #bae6fd;
+      border-bottom-width: 4px;
+      border-radius: 14px;
+      min-height: 46px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      touch-action: none;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .sh-match-left img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .sh-match-right {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #0369a1;
+      justify-content: flex-start;
+      padding-left: 16px;
+    }
+
+    .sh-match-left.selected,
+    .sh-match-right.selected {
+      border-color: #f59e0b;
+      background: #fffbeb;
+      transform: scale(1.03);
+    }
+
+    .sh-match-left.matched,
+    .sh-match-right.matched {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    /* ============================================================
+       PAGE 4: SPEAK & SHINE (OPTION C)
+       ============================================================ */
+    .sh-speak-stage {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .sh-postcard {
+      background: #ffffff;
+      border: 4px solid #86efac;
+      border-radius: 26px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.12);
+    }
+
+    .sh-postcard-img {
+      width: 190px;
+      height: 190px;
+      object-fit: contain;
+      filter: grayscale(1) contrast(0.85) opacity(0.76);
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+
+    .sh-postcard-img.colored {
+      filter: grayscale(0) contrast(1) opacity(1);
+      transform: scale(1.08);
+    }
+
+    .sh-postcard-word {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #166534;
+      background: #dcfce7;
+      padding: 4px 18px;
+      border-radius: 999px;
+    }
+
+    .sh-speak-controls {
+      background: #ffffff;
+      border: 3px solid #bbf7d0;
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .sh-speak-cue {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #92400e;
+      text-align: center;
+    }
+
+    .sh-fact-btn {
+      border: 3px solid #ffffff;
+      border-bottom-width: 6px;
+      border-radius: 20px;
+      padding: 15px 16px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease;
+    }
+
+    .sh-fact-btn:active {
+      transform: translateY(3px);
+    }
+
+    .sh-fact-self {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      border-bottom-color: #92400e;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.25);
+    }
+
+    .sh-fact-mom {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      border-bottom-color: #065f46;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.24);
+    }
+
+    .sh-result-summary {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #166534;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 680px) {
+      .sh-hunt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sh-sort-targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sh-speak-stage { grid-template-columns: 1fr; }
+      .sh-match-col { width: 45%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="enApp"></div>
+
+  <script>
+    (function () {
+      const SHAPES = [
+        { id: 'circle', word: 'circle', shapeImg: 'image/shapes-circle.png', objImg: 'image/shapes-obj-clock.png', objAlt: 'round clock', color: '#EF4444' },
+        { id: 'heart', word: 'heart', shapeImg: 'image/shapes-heart.png', objImg: 'image/shapes-obj-balloon.png', objAlt: 'heart balloon', color: '#EC4899' },
+        { id: 'triangle', word: 'triangle', shapeImg: 'image/shapes-triangle.png', objImg: 'image/shapes-obj-pizza.png', objAlt: 'pizza slice', color: '#10B981' },
+        { id: 'rectangle', word: 'rectangle', shapeImg: 'image/shapes-rectangle.png', objImg: 'image/shapes-obj-door.png', objAlt: 'wooden door', color: '#0284C7' },
+        { id: 'square', word: 'square', shapeImg: 'image/shapes-square.png', objImg: 'image/shapes-obj-gift.png', objAlt: 'gift box', color: '#8B5CF6' },
+        { id: 'oval', word: 'oval', shapeImg: 'image/shapes-oval.png', objImg: 'image/shapes-obj-egg.png', objAlt: 'painted egg', color: '#F59E0B' }
+      ];
+
+      function shuffled(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      LinglingEnEngine.init({
+        subject: '英文闖關測驗',
+        lesson: '[工作紙] Everyday Fun WS1：Shapes',
+        term: 'K2-T1',
+        title: '🎨 Shapes Worksheet',
+        subtitle: 'Circle · Heart · Triangle · Rectangle · Square · Oval',
+        heroEmoji: '⭐',
+        startBtnText: '🔊 Start!',
+        backUrl: 'index.html?v=8',
+        finishSpeech: ' ',
+        audioMap: {
+          circle: 'en-circle.mp3',
+          heart: 'en-heart.mp3',
+          triangle: 'en-triangle.mp3',
+          rectangle: 'en-rectangle.mp3',
+          square: 'en-square.mp3',
+          oval: 'en-oval.mp3',
+          p1_intro: 'en-ws-shapes-p1.mp3',
+          tap_circle: 'en-tap-circle.mp3',
+          tap_heart: 'en-tap-heart.mp3',
+          tap_triangle: 'en-tap-triangle.mp3',
+          tap_rectangle: 'en-tap-rectangle.mp3',
+          tap_square: 'en-tap-square.mp3',
+          tap_oval: 'en-tap-oval.mp3',
+          p2_intro: 'en-ws-shapes-p2.mp3',
+          p3_intro: 'en-ws-shapes-p3.mp3',
+          p4_intro: 'en-ws-shapes-p4.mp3',
+          sent_circle: 'en-it-is-a-circle.mp3',
+          sent_heart: 'en-it-is-a-heart.mp3',
+          sent_triangle: 'en-it-is-a-triangle.mp3',
+          sent_rectangle: 'en-it-is-a-rectangle.mp3',
+          sent_square: 'en-it-is-a-square.mp3',
+          sent_oval: 'en-it-is-an-oval.mp3',
+          good_job: 'en-good-job-well-done.mp3',
+          try_again: 'en-try-again.mp3'
+        },
+        stages: [
+          /* ==================== PAGE 1: SHAPE HUNT (EN-LIS-1) ==================== */
+          {
+            type: 'custom',
+            dotLabel: '1',
+            render: function (body, api) {
+              const order = shuffled(SHAPES);
+              const cards = shuffled(SHAPES);
+              let qIdx = 0;
+              let hadWrongQ = false;
+              let anyWrong = false;
+              let locked = false;
+              let qStartMs = Date.now();
+
+              body.innerHTML =
+                '<div class="sh-wrap">' +
+                  '<div class="sh-topbar">' +
+                    '<span class="sh-pill" id="shP1Badge">🔍 1. Shape Hunt (1 / 6)</span>' +
+                    '<button type="button" class="sh-audio-btn" id="shP1Listen">🔊 Listen</button>' +
+                  '</div>' +
+                  '<div class="sh-hunt-prompt">' +
+                    '<p class="sh-hunt-q" id="shP1Q">Tap the circle!</p>' +
+                    '<button type="button" class="sh-audio-btn" id="shP1SayBtn">🔊 Tap to hear</button>' +
+                  '</div>' +
+                  '<div class="sh-hunt-grid" id="shP1Grid"></div>' +
+                '</div>';
+
+              const badgeEl = document.getElementById('shP1Badge');
+              const qEl = document.getElementById('shP1Q');
+              const gridEl = document.getElementById('shP1Grid');
+
+              function playCurrentPrompt(includeIntro) {
+                const target = order[qIdx];
+                api.stop();
+                if (includeIntro) {
+                  api.voice.playQueue([
+                    { type: 'mp3', file: api.audioFile('p1_intro') },
+                    { type: 'mp3', file: api.audioFile('tap_' + target.id) }
+                  ]);
+                } else {
+                  api.voice.playMp3(api.audioFile('tap_' + target.id));
+                }
+              }
+
+              document.getElementById('shP1Listen').addEventListener('click', function () { playCurrentPrompt(false); });
+              document.getElementById('shP1SayBtn').addEventListener('click', function () { playCurrentPrompt(false); });
+
+              cards.forEach(function (item) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'sh-hunt-card';
+                btn.dataset.shape = item.id;
+                btn.innerHTML = '<img src="' + item.objImg + '" alt="' + item.objAlt + '">';
+                btn.addEventListener('click', function () {
+                  if (locked || btn.classList.contains('found-ok')) return;
+                  const target = order[qIdx];
+                  if (item.id === target.id) {
+                    locked = true;
+                    const sec = Math.max(1, Math.round((Date.now() - qStartMs) / 1000));
+                    api.recordSkill({ dim: 'LIS', skill_id: 'EN-LIS-1', level: 'L1' }, !hadWrongQ, sec);
+                    btn.classList.add('found-ok');
+                    btn.innerHTML += '<span class="sh-stamp-badge">✓</span>';
+                    api.fireworks();
+                    api.setFeedback('🌟 Yes! ' + target.word + '!', 'ok');
+                    api.stop();
+                    api.voice.playMp3(api.audioFile(target.id), function () {
+                      api.advanceAfterAudio(function () {
+                        qIdx += 1;
+                        if (qIdx >= order.length) {
+                          api.next(anyWrong);
+                        } else {
+                          locked = false;
+                          updateTurn(false);
+                        }
+                      });
+                    });
+                  } else {
+                    hadWrongQ = true;
+                    anyWrong = true;
+                    api.addErrorWord(target.id);
+                    btn.classList.remove('sh-shake');
+                    void btn.offsetWidth;
+                    btn.classList.add('sh-shake');
+                    api.setFeedback('💡 Listen again! Tap the ' + target.word + '.', 'hint');
+                    api.stop();
+                    api.voice.playQueue([
+                      { type: 'mp3', file: api.audioFile('try_again') },
+                      { type: 'mp3', file: api.audioFile('tap_' + target.id) }
+                    ]);
+                  }
+                });
+                gridEl.appendChild(btn);
+              });
+
+              function updateTurn(withIntro) {
+                const target = order[qIdx];
+                hadWrongQ = false;
+                qStartMs = Date.now();
+                badgeEl.textContent = '🔍 1. Shape Hunt (' + (qIdx + 1) + ' / ' + order.length + ')';
+                qEl.textContent = 'Tap the ' + target.word + '!';
+                api.setFeedback('', '');
+                api.setAnna('Tap the ' + target.word + '!', function () { playCurrentPrompt(false); });
+                playCurrentPrompt(withIntro);
+              }
+
+              updateTurn(true);
+            }
+          },
+
+          /* ==================== PAGE 2: SORT & STICK (EN-VOC-1) ==================== */
+          {
+            type: 'custom',
+            dotLabel: '2',
+            render: function (body, api) {
+              let blindMode = false;
+              let selectedId = null;
+              let placedCount = 0;
+              let anyWrong = false;
+              const wrongMap = {};
+              const startMap = {};
+              const trayItems = shuffled(SHAPES);
+
+              body.innerHTML =
+                '<div class="sh-wrap">' +
+                  '<div class="sh-topbar">' +
+                    '<span class="sh-pill sh-pill-pink" id="shP2Badge">🎨 2. Sort &amp; Stick (0 / 6)</span>' +
+                    '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                      '<button type="button" class="sh-toggle-btn" id="shBlindBtn">🙈 Blind Mode</button>' +
+                      '<button type="button" class="sh-audio-btn" id="shP2Listen">🔊 Listen</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="sh-sort-targets" id="shSortTargets"></div>' +
+                  '<div class="sh-sticker-tray" id="shStickerTray"></div>' +
+                '</div>';
+
+              const badgeEl = document.getElementById('shP2Badge');
+              const blindBtn = document.getElementById('shBlindBtn');
+              const targetsEl = document.getElementById('shSortTargets');
+              const trayEl = document.getElementById('shStickerTray');
+
+              function playIntro() {
+                api.stop();
+                api.voice.playMp3(api.audioFile('p2_intro'));
+              }
+
+              document.getElementById('shP2Listen').addEventListener('click', playIntro);
+              api.setAnna('Sort the shapes! Put each picture in the right box.', playIntro);
+
+              blindBtn.addEventListener('click', function () {
+                blindMode = !blindMode;
+                blindBtn.classList.toggle('blind-on', blindMode);
+                blindBtn.textContent = blindMode ? '🔤 Show Words' : '🙈 Blind Mode';
+                document.querySelectorAll('.sh-word-txt').forEach(function (el) {
+                  el.textContent = blindMode ? '❓' : el.dataset.word;
+                });
+              });
+
+              SHAPES.forEach(function (s) {
+                const box = document.createElement('div');
+                box.className = 'sh-drop-box';
+                box.dataset.shape = s.id;
+                box.innerHTML =
+                  '<div class="sh-drop-imgs" id="shBoxImgs-' + s.id + '">' +
+                    '<img src="' + s.shapeImg + '" alt="' + s.word + '">' +
+                  '</div>' +
+                  '<button type="button" class="sh-word-chip" data-shape="' + s.id + '">' +
+                    '<span>🔊</span><span class="sh-word-txt" data-word="' + s.word + '">' + s.word + '</span>' +
+                  '</button>';
+
+                box.querySelector('.sh-word-chip').addEventListener('click', function (ev) {
+                  ev.stopPropagation();
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(s.id));
+                  if (selectedId) tryPlace(selectedId, s.id, box);
+                });
+
+                box.addEventListener('click', function () {
+                  if (selectedId) {
+                    tryPlace(selectedId, s.id, box);
+                  } else {
+                    api.stop();
+                    api.voice.playMp3(api.audioFile(s.id));
+                  }
+                });
+
+                targetsEl.appendChild(box);
+              });
+
+              function tryPlace(stickerId, boxId, boxEl) {
+                const stickerCard = trayEl.querySelector('[data-sticker="' + stickerId + '"]');
+                if (!stickerCard || stickerCard.classList.contains('placed')) return;
+
+                if (stickerId === boxId) {
+                  const sec = Math.max(1, Math.round((Date.now() - (startMap[stickerId] || Date.now())) / 1000));
+                  api.recordSkill({ dim: 'VOC', skill_id: 'EN-VOC-1', level: 'L1' }, !wrongMap[stickerId], sec);
+
+                  stickerCard.classList.remove('selected');
+                  stickerCard.classList.add('placed');
+                  selectedId = null;
+
+                  const item = SHAPES.find(function (x) { return x.id === boxId; });
+                  boxEl.classList.add('filled');
+                  const imgRow = document.getElementById('shBoxImgs-' + boxId);
+                  if (imgRow && item) {
+                    const objImg = document.createElement('img');
+                    objImg.src = item.objImg;
+                    objImg.alt = item.objAlt;
+                    imgRow.appendChild(objImg);
+                  }
+
+                  placedCount += 1;
+                  badgeEl.textContent = '🎨 2. Sort & Stick (' + placedCount + ' / 6)';
+                  api.fireworks();
+                  api.setFeedback('🌟 Nice! ' + item.word + '!', 'ok');
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(item.id), function () {
+                    if (placedCount >= SHAPES.length) {
+                      api.advanceAfterAudio(function () { api.next(anyWrong); });
+                    }
+                  });
+                } else {
+                  wrongMap[stickerId] = true;
+                  anyWrong = true;
+                  api.addErrorWord(stickerId);
+                  stickerCard.classList.remove('selected');
+                  selectedId = null;
+                  boxEl.classList.remove('sh-shake');
+                  void boxEl.offsetWidth;
+                  boxEl.classList.add('sh-shake');
+                  api.setFeedback('💡 Look closely at the shape! Try again.', 'hint');
+                  api.stop();
+                  api.voice.playMp3(api.audioFile('try_again'));
+                }
+              }
+
+              trayItems.forEach(function (item) {
+                const card = document.createElement('div');
+                card.className = 'sh-sticker-card';
+                card.dataset.sticker = item.id;
+                card.innerHTML = '<img src="' + item.objImg + '" alt="' + item.objAlt + '">';
+
+                let dragging = false;
+                let moved = false;
+                let sx = 0, sy = 0;
+                let ghost = null;
+
+                function cleanupGhost() {
+                  if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost);
+                  ghost = null;
+                  document.querySelectorAll('.sh-drop-box').forEach(function (b) { b.classList.remove('hover-lit'); });
+                }
+
+                card.addEventListener('pointerdown', function (e) {
+                  if (card.classList.contains('placed')) return;
+                  if (!startMap[item.id]) startMap[item.id] = Date.now();
+                  dragging = true;
+                  moved = false;
+                  sx = e.clientX;
+                  sy = e.clientY;
+                  if (card.setPointerCapture) {
+                    try { card.setPointerCapture(e.pointerId); } catch (err) {}
+                  }
+                });
+
+                card.addEventListener('pointermove', function (e) {
+                  if (!dragging) return;
+                  if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) {
+                    moved = true;
+                    trayEl.querySelectorAll('.sh-sticker-card').forEach(function (c) { c.classList.remove('selected'); });
+                    selectedId = null;
+                    ghost = document.createElement('img');
+                    ghost.src = item.objImg;
+                    ghost.className = 'sh-drag-ghost';
+                    document.body.appendChild(ghost);
+                  }
+                  if (moved && ghost) {
+                    ghost.style.left = e.clientX + 'px';
+                    ghost.style.top = e.clientY + 'px';
+                    document.querySelectorAll('.sh-drop-box').forEach(function (b) {
+                      const r = b.getBoundingClientRect();
+                      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+                      b.classList.toggle('hover-lit', inside && !b.classList.contains('filled'));
+                    });
+                  }
+                });
+
+                function endPointer(e) {
+                  if (!dragging) return;
+                  dragging = false;
+                  if (moved) {
+                    cleanupGhost();
+                    const boxes = document.querySelectorAll('.sh-drop-box');
+                    for (let i = 0; i < boxes.length; i++) {
+                      const r = boxes[i].getBoundingClientRect();
+                      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+                        if (!boxes[i].classList.contains('filled')) {
+                          tryPlace(item.id, boxes[i].dataset.shape, boxes[i]);
+                        }
+                        break;
+                      }
+                    }
+                  } else {
+                    trayEl.querySelectorAll('.sh-sticker-card').forEach(function (c) { c.classList.remove('selected'); });
+                    if (selectedId === item.id) {
+                      selectedId = null;
+                    } else {
+                      selectedId = item.id;
+                      card.classList.add('selected');
+                    }
+                  }
+                }
+
+                card.addEventListener('pointerup', endPointer);
+                card.addEventListener('pointercancel', function () {
+                  dragging = false;
+                  cleanupGhost();
+                });
+
+                trayEl.appendChild(card);
+              });
+
+              playIntro();
+            }
+          },
+
+          /* ==================== PAGE 3: RAINBOW MATCH (EN-VOC-2) ==================== */
+          {
+            type: 'custom',
+            dotLabel: '3',
+            render: function (body, api) {
+              const leftList = shuffled(SHAPES);
+              const rightList = shuffled(SHAPES);
+              let selLeft = null;
+              let selRight = null;
+              let matchedCount = 0;
+              let anyWrong = false;
+              const matchedMap = {};
+              const wrongMap = {};
+              let dragLine = null;
+              let stageStart = Date.now();
+
+              body.innerHTML =
+                '<div class="sh-wrap">' +
+                  '<div class="sh-topbar">' +
+                    '<span class="sh-pill sh-pill-sky" id="shP3Badge">🖍️ 3. Rainbow Match (0 / 6)</span>' +
+                    '<button type="button" class="sh-audio-btn" id="shP3Listen">🔊 Listen</button>' +
+                  '</div>' +
+                  '<div class="sh-match-board" id="shMatchBoard">' +
+                    '<svg class="sh-match-svg" id="shMatchSvg"></svg>' +
+                    '<div class="sh-match-col" id="shMatchLeftCol"></div>' +
+                    '<div class="sh-match-col" id="shMatchRightCol"></div>' +
+                  '</div>' +
+                '</div>';
+
+              const badgeEl = document.getElementById('shP3Badge');
+              const boardEl = document.getElementById('shMatchBoard');
+              const svgEl = document.getElementById('shMatchSvg');
+              const leftCol = document.getElementById('shMatchLeftCol');
+              const rightCol = document.getElementById('shMatchRightCol');
+
+              function playIntro() {
+                api.stop();
+                api.voice.playMp3(api.audioFile('p3_intro'));
+              }
+
+              document.getElementById('shP3Listen').addEventListener('click', playIntro);
+              api.setAnna('Match the shapes to the words!', playIntro);
+
+              function getAnchor(el, side) {
+                const br = boardEl.getBoundingClientRect();
+                const er = el.getBoundingClientRect();
+                return {
+                  x: side === 'left' ? (er.right - br.left - 4) : (er.left - br.left + 4),
+                  y: er.top - br.top + er.height / 2
+                };
+              }
+
+              function redraw() {
+                svgEl.innerHTML = '';
+                Object.keys(matchedMap).forEach(function (id) {
+                  const lEl = leftCol.querySelector('[data-id="' + id + '"]');
+                  const rEl = rightCol.querySelector('[data-id="' + id + '"]');
+                  if (!lEl || !rEl) return;
+                  const p1 = getAnchor(lEl, 'left');
+                  const p2 = getAnchor(rEl, 'right');
+                  const cx1 = p1.x + (p2.x - p1.x) * 0.42;
+                  const cx2 = p2.x - (p2.x - p1.x) * 0.42;
+                  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                  path.setAttribute('d', 'M ' + p1.x + ' ' + p1.y + ' C ' + cx1 + ' ' + p1.y + ', ' + cx2 + ' ' + p2.y + ', ' + p2.x + ' ' + p2.y);
+                  path.setAttribute('stroke', matchedMap[id]);
+                  path.setAttribute('stroke-width', '7');
+                  path.setAttribute('stroke-linecap', 'round');
+                  path.setAttribute('fill', 'none');
+                  svgEl.appendChild(path);
+                });
+                if (dragLine) {
+                  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                  line.setAttribute('x1', dragLine.x1);
+                  line.setAttribute('y1', dragLine.y1);
+                  line.setAttribute('x2', dragLine.x2);
+                  line.setAttribute('y2', dragLine.y2);
+                  line.setAttribute('stroke', '#38bdf8');
+                  line.setAttribute('stroke-width', '6');
+                  line.setAttribute('stroke-dasharray', '10 6');
+                  line.setAttribute('stroke-linecap', 'round');
+                  svgEl.appendChild(line);
+                }
+              }
+
+              function clearSel() {
+                selLeft = null;
+                selRight = null;
+                boardEl.querySelectorAll('.selected').forEach(function (el) { el.classList.remove('selected'); });
+              }
+
+              function tryMatch(leftId, rightId) {
+                if (!leftId || !rightId || matchedMap[leftId] || matchedMap[rightId]) return;
+                const lEl = leftCol.querySelector('[data-id="' + leftId + '"]');
+                const rEl = rightCol.querySelector('[data-id="' + rightId + '"]');
+                if (leftId === rightId) {
+                  const item = SHAPES.find(function (x) { return x.id === leftId; });
+                  matchedMap[leftId] = item.color;
+                  matchedCount += 1;
+                  const sec = Math.max(1, Math.round((Date.now() - stageStart) / 1000));
+                  stageStart = Date.now();
+                  api.recordSkill({ dim: 'VOC', skill_id: 'EN-VOC-2', level: 'L2' }, !wrongMap[leftId], sec);
+
+                  clearSel();
+                  if (lEl) lEl.classList.add('matched');
+                  if (rEl) rEl.classList.add('matched');
+                  redraw();
+                  badgeEl.textContent = '🖍️ 3. Rainbow Match (' + matchedCount + ' / 6)';
+                  api.fireworks();
+                  api.setFeedback('🌈 Great! ' + item.word + '!', 'ok');
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(item.id), function () {
+                    if (matchedCount >= SHAPES.length) {
+                      api.advanceAfterAudio(function () { api.next(anyWrong); });
+                    }
+                  });
+                } else {
+                  wrongMap[leftId] = true;
+                  anyWrong = true;
+                  api.addErrorWord(leftId);
+                  clearSel();
+                  [lEl, rEl].forEach(function (el) {
+                    if (!el) return;
+                    el.classList.remove('sh-shake');
+                    void el.offsetWidth;
+                    el.classList.add('sh-shake');
+                  });
+                  api.setFeedback('💡 Listen to the word and match again!', 'hint');
+                  api.stop();
+                  api.voice.playMp3(api.audioFile(rightId));
+                }
+              }
+
+              function bindMatchNode(el, side, item) {
+                let dragging = false;
+                let moved = false;
+                let sx = 0, sy = 0;
+
+                el.addEventListener('pointerdown', function (e) {
+                  if (matchedMap[item.id]) {
+                    api.stop();
+                    api.voice.playMp3(api.audioFile(item.id));
+                    return;
+                  }
+                  if (side === 'right') {
+                    api.stop();
+                    api.voice.playMp3(api.audioFile(item.id));
+                  }
+                  dragging = true;
+                  moved = false;
+                  sx = e.clientX;
+                  sy = e.clientY;
+                  if (el.setPointerCapture) {
+                    try { el.setPointerCapture(e.pointerId); } catch (err) {}
+                  }
+                });
+
+                el.addEventListener('pointermove', function (e) {
+                  if (!dragging) return;
+                  if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) {
+                    moved = true;
+                    clearSel();
+                    el.classList.add('selected');
+                  }
+                  if (moved) {
+                    const br = boardEl.getBoundingClientRect();
+                    const p1 = getAnchor(el, side);
+                    dragLine = { x1: p1.x, y1: p1.y, x2: e.clientX - br.left, y2: e.clientY - br.top };
+                    redraw();
+                  }
+                });
+
+                function endDrag(e) {
+                  if (!dragging) return;
+                  dragging = false;
+                  dragLine = null;
+                  redraw();
+
+                  if (moved) {
+                    const targets = boardEl.querySelectorAll(side === 'left' ? '.sh-match-right' : '.sh-match-left');
+                    let hit = false;
+                    for (let i = 0; i < targets.length; i++) {
+                      const r = targets[i].getBoundingClientRect();
+                      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+                        const tid = targets[i].dataset.id;
+                        if (side === 'left') tryMatch(item.id, tid);
+                        else tryMatch(tid, item.id);
+                        hit = true;
+                        break;
+                      }
+                    }
+                    if (!hit) clearSel();
+                  } else {
+                    if (side === 'left') {
+                      if (selRight) tryMatch(item.id, selRight);
+                      else {
+                        leftCol.querySelectorAll('.selected').forEach(function (n) { n.classList.remove('selected'); });
+                        selLeft = item.id;
+                        el.classList.add('selected');
+                      }
+                    } else {
+                      if (selLeft) tryMatch(selLeft, item.id);
+                      else {
+                        rightCol.querySelectorAll('.selected').forEach(function (n) { n.classList.remove('selected'); });
+                        selRight = item.id;
+                        el.classList.add('selected');
+                      }
+                    }
+                  }
+                }
+
+                el.addEventListener('pointerup', endDrag);
+                el.addEventListener('pointercancel', function () {
+                  dragging = false;
+                  dragLine = null;
+                  redraw();
+                });
+              }
+
+              leftList.forEach(function (item) {
+                const div = document.createElement('div');
+                div.className = 'sh-match-left';
+                div.dataset.id = item.id;
+                div.innerHTML = '<img src="' + item.shapeImg + '" alt="' + item.word + '">';
+                bindMatchNode(div, 'left', item);
+                leftCol.appendChild(div);
+              });
+
+              rightList.forEach(function (item) {
+                const div = document.createElement('div');
+                div.className = 'sh-match-right';
+                div.dataset.id = item.id;
+                div.innerHTML = '<span>🔊</span><span>' + item.word + '</span>';
+                bindMatchNode(div, 'right', item);
+                rightCol.appendChild(div);
+              });
+
+              window.addEventListener('resize', redraw);
+              setTimeout(redraw, 80);
+              playIntro();
+            }
+          },
+
+          /* ==================== PAGE 4: SPEAK & SHINE (EN-SPK-1, OPTION C) ==================== */
+          {
+            type: 'custom',
+            dotLabel: '4',
+            render: function (body, api) {
+              let idx = 0;
+              let locked = false;
+              let qStart = Date.now();
+
+              body.innerHTML =
+                '<div class="sh-wrap">' +
+                  '<div class="sh-topbar">' +
+                    '<span class="sh-pill sh-pill-green" id="shP4Badge">🎤 4. Speak &amp; Shine (1 / 6)</span>' +
+                    '<button type="button" class="sh-audio-btn" id="shP4Listen">🔊 Listen</button>' +
+                  '</div>' +
+                  '<div class="sh-speak-stage">' +
+                    '<div class="sh-postcard">' +
+                      '<img class="sh-postcard-img" id="shPostImg" src="image/shapes-circle.png" alt="shape">' +
+                      '<div class="sh-postcard-word" id="shPostWord">circle</div>' +
+                      '<button type="button" class="sh-audio-btn" id="shDemoBtn">🔊 Listen: It is a circle.</button>' +
+                    '</div>' +
+                    '<div class="sh-speak-controls">' +
+                      '<div class="sh-speak-cue">🎤 Look at the shape!<br>Please speak louder!</div>' +
+                      '<button type="button" class="sh-fact-btn sh-fact-self" id="shBtnSelf">🌟 I said it!</button>' +
+                      '<button type="button" class="sh-fact-btn sh-fact-mom" id="shBtnMom">🌱 Said with Mommy!</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>';
+
+              const badgeEl = document.getElementById('shP4Badge');
+              const imgEl = document.getElementById('shPostImg');
+              const wordEl = document.getElementById('shPostWord');
+              const demoBtn = document.getElementById('shDemoBtn');
+
+              function playPrompt() {
+                api.stop();
+                api.voice.playMp3(api.audioFile('p4_intro'));
+              }
+
+              function playDemo() {
+                const item = SHAPES[idx];
+                api.stop();
+                api.voice.playMp3(api.audioFile('sent_' + item.id));
+              }
+
+              document.getElementById('shP4Listen').addEventListener('click', playPrompt);
+              demoBtn.addEventListener('click', playDemo);
+              wordEl.addEventListener('click', function () {
+                const item = SHAPES[idx];
+                api.stop();
+                api.voice.playMp3(api.audioFile(item.id));
+              });
+
+              function finishCard(isSelf) {
+                if (locked) return;
+                locked = true;
+                const item = SHAPES[idx];
+                const sec = Math.max(1, Math.round((Date.now() - qStart) / 1000));
+                api.recordSkill({ dim: 'SPK', skill_id: 'EN-SPK-1', level: 'L1' }, isSelf, sec);
+
+                imgEl.classList.add('colored');
+                api.fireworks();
+                api.setFeedback('🌟 Good job! Well done!', 'ok');
+                api.stop();
+                api.voice.playMp3(api.audioFile('good_job'), function () {
+                  api.advanceAfterAudio(function () {
+                    idx += 1;
+                    if (idx >= SHAPES.length) {
+                      api.next(false);
+                    } else {
+                      locked = false;
+                      renderCard(false);
+                    }
+                  });
+                });
+              }
+
+              document.getElementById('shBtnSelf').addEventListener('click', function () { finishCard(true); });
+              document.getElementById('shBtnMom').addEventListener('click', function () { finishCard(false); });
+
+              function renderCard(withPrompt) {
+                const item = SHAPES[idx];
+                qStart = Date.now();
+                badgeEl.textContent = '🎤 4. Speak & Shine (' + (idx + 1) + ' / ' + SHAPES.length + ')';
+                imgEl.classList.remove('colored');
+                imgEl.src = item.shapeImg;
+                imgEl.alt = item.word;
+                wordEl.textContent = item.word;
+                const art = item.id === 'oval' ? 'an ' : 'a ';
+                demoBtn.textContent = '🔊 Listen: It is ' + art + item.word + '.';
+                api.setFeedback('', '');
+                api.setAnna('Look at the shape! Please speak louder!', playPrompt);
+                if (withPrompt) playPrompt();
+              }
+
+              renderCard(true);
+            }
+          }
+        ]
+      });
+
+      /* Localize outer en-engine.js shell chrome to 100% English (zero Chinese on screen) */
+      function localizeEnglishShell() {
+        const backBtn = document.getElementById('llBackBtn');
+        if (backBtn) backBtn.textContent = '🏠 Back';
+
+        const replayPill = document.querySelector('.ll-replay-pill');
+        if (replayPill) replayPill.textContent = '🔊 Listen';
+
+        const resCard = document.getElementById('llResultCard');
+        if (resCard) {
+          const h2 = resCard.querySelector('h2');
+          if (h2) h2.textContent = '🎉 Great job! Well done!';
+          const badge = resCard.querySelector('.ll-cloud-badge');
+          if (badge) badge.textContent = '☁️ Report saved to dashboard!';
+          const box = document.getElementById('llReportBox');
+          if (box && !document.getElementById('shResultSummary')) {
+            box.style.display = 'none';
+            const summary = document.createElement('div');
+            summary.id = 'shResultSummary';
+            summary.className = 'sh-result-summary';
+            summary.innerHTML = 'You finished all 4 Shapes pages! 🌟<br>Circle · Heart · Triangle · Rectangle · Square · Oval';
+            box.parentNode.insertBefore(summary, box);
+          }
+          const copyBtn = document.getElementById('llCopyBtn');
+          if (copyBtn) {
+            copyBtn.textContent = '📋 Copy Report';
+            copyBtn.addEventListener('click', function () {
+              setTimeout(function () { copyBtn.textContent = '✅ Copied!'; }, 20);
+              setTimeout(function () { copyBtn.textContent = '📋 Copy Report'; }, 2100);
+            });
+          }
+          const resBack = document.getElementById('llResultBackBtn');
+          if (resBack) resBack.textContent = '🏠 Back Home';
+
+          const obs = new MutationObserver(function () {
+            if (resCard.style.display === 'flex') {
+              setTimeout(function () {
+                if (window.LinglingVoice) {
+                  window.LinglingVoice.playMp3('en-good-job-well-done.mp3');
+                }
+              }, 150);
+            }
+          });
+          obs.observe(resCard, { attributes: true, attributeFilter: ['style'] });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', localizeEnglishShell);
+      } else {
+        setTimeout(localizeEnglishShell, 0);
+      }
+    })();
+  </script>
+</body>
+</html>
