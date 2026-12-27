@@ -564,8 +564,41 @@ async function fetchLiveData() {
   }
 }
 
+function parseRecordDateInfo(rec) {
+  const raw = String(rec && rec.date ? rec.date : '').trim();
+  const isoM = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s](\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+  if (isoM) {
+    const y = isoM[1], mo = isoM[2].padStart(2, '0'), da = isoM[3].padStart(2, '0');
+    const hh = (isoM[4] || '00').padStart(2, '0'), mm = (isoM[5] || '00').padStart(2, '0'), ss = (isoM[6] || '00').padStart(2, '0');
+    const ts = new Date(`${y}-${mo}-${da}T${hh}:${mm}:${ss}+08:00`).getTime();
+    return { ts: Number.isNaN(ts) ? 0 : ts, dateStr: `${y}-${mo}-${da} ${hh}:${mm}:${ss}`, dayStr: `${y}-${mo}-${da}` };
+  }
+  const dt = new Date(raw);
+  if (!Number.isNaN(dt.getTime())) {
+    const hk = new Date(dt.getTime() + 8 * 3600 * 1000);
+    const y = hk.getUTCFullYear();
+    const mo = String(hk.getUTCMonth() + 1).padStart(2, '0');
+    const da = String(hk.getUTCDate()).padStart(2, '0');
+    const hh = String(hk.getUTCHours()).padStart(2, '0');
+    const mm = String(hk.getUTCMinutes()).padStart(2, '0');
+    const ss = String(hk.getUTCSeconds()).padStart(2, '0');
+    return { ts: dt.getTime(), dateStr: `${y}-${mo}-${da} ${hh}:${mm}:${ss}`, dayStr: `${y}-${mo}-${da}` };
+  }
+  const fallbackDay = String(rec && rec.date_day ? rec.date_day : '').trim();
+  return { ts: 0, dateStr: raw, dayStr: fallbackDay };
+}
+
 function applyLiveJson(json, statusEl, viaJsonp) {
-  liveAllRecords = Array.isArray(json.records) ? json.records : [];
+  const rawRecords = Array.isArray(json.records) ? json.records : [];
+  liveAllRecords = rawRecords.map(r => {
+    const info = parseRecordDateInfo(r);
+    return {
+      ...r,
+      date: info.dateStr || r.date,
+      date_day: info.dayStr || r.date_day,
+      _ts: info.ts
+    };
+  });
   const mathN = liveAllRecords.filter(r => detectSubject(r) === 'math').length;
   const cnN = liveAllRecords.filter(r => detectSubject(r) === 'cn').length;
   const enN = liveAllRecords.filter(r => detectSubject(r) === 'en').length;
@@ -792,7 +825,12 @@ function parseLegacyEnSkillStats(rec, words, coreErrors, spellingNotes) {
 
 /* ==================== 5. 三科核心評估分析引擎 ==================== */
 function analyzeMathRecords(records) {
-  const sorted = [...records].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const sorted = [...records]
+    .filter(rec => {
+      const info = parseRecordDateInfo(rec);
+      return !(info.dateStr.startsWith('2026-12-24 07:34') && Number(rec.avg_sec) === 1 && String(rec.lesson || '').includes('Day 43'));
+    })
+    .sort((a, b) => (parseRecordDateInfo(a).ts - parseRecordDateInfo(b).ts) || ((Number(a.row_index) || 0) - (Number(b.row_index) || 0)));
   const skillMap = {};
   MATH_SKILLS.forEach(s => { skillMap[s.id] = { ...s, total: 0, correct: 0, sumSec: 0, daysSet: new Set(), attempts: [], earlyUnlocked: false }; });
 
@@ -800,7 +838,7 @@ function analyzeMathRecords(records) {
   const allDays = new Set();
 
   sorted.forEach(rec => {
-    const day = rec.date_day || String(rec.date || '').slice(0, 10);
+    const day = parseRecordDateInfo(rec).dayStr || rec.date_day || String(rec.date || '').slice(0, 10);
     if (day) allDays.add(day);
     (Array.isArray(rec.skill_stats) ? rec.skill_stats : []).forEach(st => {
       const sk = skillMap[st.skill_id]; if (!sk) return;
@@ -871,7 +909,7 @@ function analyzeMathRecords(records) {
 }
 
 function analyzeCnRecords(records) {
-  const sorted = [...records].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const sorted = [...records].sort((a, b) => (parseRecordDateInfo(a).ts - parseRecordDateInfo(b).ts) || ((Number(a.row_index) || 0) - (Number(b.row_index) || 0)));
   const skillMap = {};
   CN_SKILLS.forEach(s => { skillMap[s.id] = { ...s, total: 0, correct: 0, daysSet: new Set(), attempts: [], earlyUnlocked: false }; });
 
@@ -879,7 +917,7 @@ function analyzeCnRecords(records) {
   const allDays = new Set(), charTracker = {}, errorMap = {}, enriched = [];
 
   sorted.forEach(rec => {
-    const day = rec.date_day || String(rec.date || '').slice(0, 10);
+    const day = parseRecordDateInfo(rec).dayStr || rec.date_day || String(rec.date || '').slice(0, 10);
     if (day) allDays.add(day);
     const circledChars = extractCircledChars(rec), errorItems = extractCnErrors(rec);
     const stats = parseLegacyCnSkillStats(rec, circledChars, errorItems);
@@ -931,7 +969,7 @@ function analyzeCnRecords(records) {
 }
 
 function analyzeEnRecords(records) {
-  const sorted = [...records].sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const sorted = [...records].sort((a, b) => (parseRecordDateInfo(a).ts - parseRecordDateInfo(b).ts) || ((Number(a.row_index) || 0) - (Number(b.row_index) || 0)));
   const skillMap = {};
   EN_SKILLS.forEach(s => { skillMap[s.id] = { ...s, total: 0, correct: 0, daysSet: new Set(), attempts: [] }; });
 
@@ -939,7 +977,7 @@ function analyzeEnRecords(records) {
   const allDays = new Set(), wordTracker = {}, coreErrMap = {}, spellNoteMap = {}, phonicsHitsAll = new Set(), enriched = [];
 
   sorted.forEach(rec => {
-    const day = rec.date_day || String(rec.date || '').slice(0, 10);
+    const day = parseRecordDateInfo(rec).dayStr || rec.date_day || String(rec.date || '').slice(0, 10);
     if (day) allDays.add(day);
     const words = extractEnWords(rec), phonicsHits = extractEnPhonics(rec);
     const { coreErrors, spellingNotes } = extractEnErrorsSplit(rec);
