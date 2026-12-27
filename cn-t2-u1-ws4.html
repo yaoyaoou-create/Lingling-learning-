@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文立體電子工作紙 · 單元 1 喜氣洋洋過新年 WS4｜玲玲學習樂園</title>
+  <!-- 引入全站共用樣式、戰報系統與中文互動引擎 -->
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(155deg, #FFF7ED 0%, #FEF3C7 50%, #FFE4E6 100%);
+      --ll-primary: #DC2626;
+      --ll-primary-dark: #991B1B;
+      --ll-primary-light: #FEE2E2;
+      --ll-accent: #D97706;
+      --ll-card-border: #F59E0B;
+      --ll-shadow-color: rgba(220, 38, 38, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    .ws-guest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #EEF2FF;
+      border: 2px solid #818CF8;
+      color: #3730A3;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .ws-next-btn {
+      margin-top: 6px;
+      padding: 13px 30px;
+      border-radius: 999px;
+      background: #DC2626;
+      border: 3px solid #991B1B;
+      border-bottom-width: 6px;
+      color: #FFFFFF;
+      font-size: 1.18rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 6px 14px rgba(220, 38, 38, 0.25);
+      touch-action: manipulation;
+    }
+    .ws-next-btn:active { transform: translateY(2px); }
+    .ws-next-btn:disabled {
+      background: #CBD5E1;
+      border-color: #94A3B8;
+      color: #64748B;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================
+       第 1 頁：🧧 拆新年幸運封套點讀館
+    ========================================== */
+    .ws4-env-grid {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ws4-env-card {
+      width: 100%;
+      min-height: 256px;
+      border-radius: 26px;
+      padding: 16px 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.16s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      touch-action: manipulation;
+      user-select: none;
+      background: linear-gradient(155deg, #DC2626 0%, #B91C1C 100%);
+      border: 4px solid #FCD34D;
+      border-bottom-width: 9px;
+      border-bottom-color: #D97706;
+      box-shadow: 0 10px 20px rgba(185, 28, 28, 0.2);
+      color: #FEF3C7;
+    }
+    .ws4-env-card:active { transform: translateY(3px); }
+    .ws4-env-seal {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FDE68A, #F59E0B);
+      border: 4px solid #FFFBEB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      animation: ws4Float 2s ease-in-out infinite;
+    }
+    .ws4-env-cover-txt {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #FEF3C7;
+    }
+    .ws4-env-cover-sub {
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .ws4-env-card.opened {
+      background: #FFFDF7;
+      border-color: #34D399;
+      border-bottom-color: #059669;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.16);
+      color: #78350F;
+      animation: ws4Pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .ws4-learn-img-box {
+      width: 100%;
+      max-width: 152px;
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FEF3C7;
+    }
+    .ws4-learn-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .ws4-word-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 124px;
+      padding: 7px 18px;
+      border-radius: 16px;
+      background: #FEF3C7;
+      border: 3px solid #F59E0B;
+      color: #991B1B;
+      font-size: 1.9rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+    }
+    .ws4-char-tip {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #78350F;
+      text-align: center;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .ws4-status-chip {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #D1FAE5;
+      color: #047857;
+    }
+
+    /* ==========================================
+       第 2 頁：🏷️ 幫圖畫貼新年名牌貼紙
+    ========================================== */
+    .ws4-board-grid {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ws4-pic-frame {
+      width: 100%;
+      background: #FFFDF7;
+      border: 4px solid #FCD34D;
+      border-bottom-width: 7px;
+      border-bottom-color: #F59E0B;
+      border-radius: 22px;
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .ws4-pic-frame.matched {
+      background: #ECFDF5;
+      border-color: #10B981;
+      border-bottom-color: #059669;
+    }
+    .ws4-pic-img-wrap {
+      width: 112px;
+      height: 112px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FEF3C7;
+    }
+    .ws4-pic-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .ws4-name-slot {
+      width: 100%;
+      max-width: 210px;
+      min-height: 54px;
+      border-radius: 16px;
+      border: 3px dashed #F59E0B;
+      background: #FFFBEB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #B45309;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      touch-action: manipulation;
+    }
+    .ws4-name-slot.active-slot {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      transform: scale(1.03);
+    }
+    .ws4-name-slot.filled {
+      border-style: solid;
+      border-color: #10B981;
+      background: #D1FAE5;
+      color: #047857;
+      font-size: 1.7rem;
+      font-weight: 900;
+      letter-spacing: 5px;
+      cursor: default;
+      animation: ws4Pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .ws4-sticker-tray {
+      width: 100%;
+      max-width: 780px;
+      background: #FFF7ED;
+      border: 3px dashed #FDBA74;
+      border-radius: 22px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ws4-sticker-tag {
+      width: 100%;
+      min-height: 62px;
+      background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+      border: 3px solid #FDE68A;
+      border-bottom-width: 6px;
+      border-bottom-color: #991B1B;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #FFFFFF;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+    }
+    .ws4-sticker-tag.selected {
+      border-color: #60A5FA;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.35);
+      transform: translateY(-3px) scale(1.03);
+    }
+    .ws4-sticker-tag.used {
+      opacity: 0.28;
+      pointer-events: none;
+      filter: grayscale(60%);
+    }
+    .ws4-drag-pill {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      padding: 10px 20px;
+      border-radius: 16px;
+      background: #DC2626;
+      border: 3px solid #FDE68A;
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ==========================================
+       第 3 頁：🎡 新年幸運大轉盤・集章冊
+    ========================================== */
+    .ws4-wheel-toolbar {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ws4-progress-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .ws4-toggle-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 3px solid #F59E0B;
+      color: #9A3412;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+    .ws4-toggle-btn.blind {
+      background: #FEF2F2;
+      border-color: #DC2626;
+      color: #991B1B;
+    }
+
+    .ws4-wheel-stage {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .ws4-spinner-box {
+      width: 100%;
+      background: #FFFDF7;
+      border: 4px solid #F59E0B;
+      border-radius: 26px;
+      padding: 16px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+    .ws4-pointer {
+      width: 0;
+      height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 26px solid #DC2626;
+      filter: drop-shadow(0 3px 4px rgba(0,0,0,0.22));
+      margin-bottom: -12px;
+      z-index: 4;
+    }
+    .ws4-wheel-wrap {
+      width: 248px;
+      height: 248px;
+      position: relative;
+    }
+    .ws4-wheel-rotator {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 7px solid #B45309;
+      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.25);
+      background: conic-gradient(
+        #FEF3C7 0deg 90deg,
+        #FEE2E2 90deg 180deg,
+        #FFEDD5 180deg 270deg,
+        #FCE7F3 270deg 360deg
+      );
+      position: relative;
+      transition: transform 1.65s cubic-bezier(0.18, 0.85, 0.24, 1);
+      overflow: hidden;
+    }
+    .ws4-wheel-line-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(180, 83, 9, 0.35);
+      transform: translateX(-50%);
+    }
+    .ws4-wheel-line-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(180, 83, 9, 0.35);
+      transform: translateY(-50%);
+    }
+    .ws4-wheel-item {
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .ws4-wheel-item img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+    }
+    /* 四格分佈：0=右上(45deg), 1=右下(135deg), 2=左下(225deg), 3=左上(315deg) */
+    .ws4-wheel-item.q0 { right: 26px; top: 26px; }
+    .ws4-wheel-item.q1 { right: 26px; bottom: 26px; }
+    .ws4-wheel-item.q2 { left: 26px; bottom: 26px; }
+    .ws4-wheel-item.q3 { left: 26px; top: 26px; }
+
+    .ws4-spin-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #EF4444, #B91C1C);
+      border: 4px solid #FEF3C7;
+      box-shadow: 0 5px 12px rgba(185, 28, 28, 0.35);
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      z-index: 5;
+      touch-action: manipulation;
+    }
+    .ws4-spin-center:active { transform: translate(-50%, -50%) scale(0.95); }
+    .ws4-spin-center:disabled {
+      background: #94A3B8;
+      border-color: #E2E8F0;
+      cursor: not-allowed;
+    }
+
+    .ws4-album-box {
+      width: 100%;
+      background: #FFFDF7;
+      border: 4px solid #FCD34D;
+      border-radius: 26px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ws4-album-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #991B1B;
+      text-align: center;
+    }
+    .ws4-album-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ws4-album-slot {
+      min-height: 112px;
+      border-radius: 18px;
+      border: 3px dashed #F59E0B;
+      background: #FFFBEB;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px;
+      color: #B45309;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .ws4-album-slot.target-glow {
+      border-color: #DC2626;
+      background: #FEF2F2;
+      animation: ws4Pulse 1.2s ease-in-out infinite;
+    }
+    .ws4-album-slot.collected {
+      border-style: solid;
+      border-color: #10B981;
+      background: #ECFDF5;
+      animation: ws4Pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .ws4-album-slot img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+    }
+    .ws4-album-slot .ws4-album-word {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #047857;
+    }
+
+    .ws4-pick-tray {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ws4-pick-card {
+      width: 100%;
+      background: #FFFFFF;
+      border: 4px solid #FCD34D;
+      border-bottom-width: 7px;
+      border-bottom-color: #F59E0B;
+      border-radius: 20px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .ws4-pick-card:active { transform: translateY(2px); }
+    .ws4-pick-card img {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .ws4-pick-word {
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: #991B1B;
+      letter-spacing: 3px;
+    }
+    .ws4-pick-card.used {
+      opacity: 0.32;
+      pointer-events: none;
+      filter: grayscale(60%);
+    }
+
+    /* ==========================================
+       第 4 頁：🎆 點亮新年夜空大煙花
+    ========================================== */
+    .ws4-sky-canvas {
+      width: 100%;
+      max-width: 780px;
+      min-height: 200px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #1E1B4B 0%, #312E81 55%, #4C1D95 100%);
+      border: 4px solid #F59E0B;
+      box-shadow: 0 10px 24px rgba(30, 27, 75, 0.28);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .ws4-sky-slot {
+      min-height: 158px;
+      border-radius: 20px;
+      border: 2px dashed rgba(253, 230, 138, 0.4);
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      color: #FDE68A;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-align: center;
+      position: relative;
+    }
+    .ws4-sky-slot.lit {
+      border-style: solid;
+      border-color: #FDE68A;
+      background: radial-gradient(circle at center, rgba(253, 224, 71, 0.28), rgba(220, 38, 38, 0.16));
+      box-shadow: 0 0 24px rgba(253, 224, 71, 0.35);
+      animation: ws4Pop 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .ws4-sky-slot img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 10px rgba(253, 224, 71, 0.55));
+    }
+    .ws4-sky-word {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #FEF08A;
+      letter-spacing: 3px;
+    }
+
+    .ws4-wish-grid {
+      width: 100%;
+      max-width: 780px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ws4-wish-card {
+      width: 100%;
+      background: #FFFFFF;
+      border: 4px solid #CBD5E1;
+      border-bottom-width: 8px;
+      border-bottom-color: #94A3B8;
+      border-radius: 22px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .ws4-wish-card.lit {
+      background: linear-gradient(135deg, #FFFBEB, #FEF2F2);
+      border-color: #F59E0B;
+      border-bottom-color: #DC2626;
+    }
+    .ws4-wish-thumb {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      background: #FFFDF7;
+      border-radius: 16px;
+      padding: 6px;
+      border: 2px solid #FEF3C7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ws4-wish-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .ws4-wish-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ws4-sentence {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: #334155;
+      margin: 0;
+      line-height: 1.35;
+    }
+    .ws4-sentence em {
+      font-style: normal;
+      color: #DC2626;
+      background: #FEF3C7;
+      padding: 2px 6px;
+      border-radius: 8px;
+    }
+    .ws4-wish-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ws4-mini-speak-btn {
+      flex: 1;
+      min-width: 104px;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ws4-fire-btn {
+      flex: 1.15;
+      min-width: 120px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: #DC2626;
+      border: 3px solid #991B1B;
+      border-bottom-width: 5px;
+      color: #FFFFFF;
+      font-size: 0.98rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .ws4-wish-card.lit .ws4-fire-btn {
+      background: #10B981;
+      border-color: #047857;
+    }
+
+    @keyframes ws4Float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes ws4Pop {
+      0% { transform: scale(0.82); opacity: 0.45; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes ws4Pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18); }
+      50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.36); }
+    }
+
+    @media (max-width: 720px) {
+      .ws4-env-grid, .ws4-board-grid, .ws4-wheel-stage, .ws4-wish-grid {
+        grid-template-columns: 1fr;
+      }
+      .ws4-sticker-tray, .ws4-pick-tray, .ws4-sky-canvas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="cnApp"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 0. 訪客試玩模式（?guest=1）：分享給朋友在 iPad 玩，不寫入戰報與貼紙進度
+      // ==========================================
+      const urlParams = new URLSearchParams(window.location.search);
+      const isGuestMode = urlParams.get('guest') === '1';
+
+      if (isGuestMode) {
+        window.LinglingReport = window.LinglingReport || {};
+        window.LinglingReport.save = function () {
+          return Promise.resolve({ skipped: true, guest: true });
+        };
+      }
+
+      // ==========================================
+      // 1. 單元 1 下半部核心 4 詞（新字：年、糕、舞、獅；熟字：新、花）
+      // ==========================================
+      const WORDS = [
+        {
+          id: 'newyear',
+          word: '新年',
+          img: 'image/cn-t2-u1-newyear.png',
+          tip: '熟字「新」＋新字「年」：新年到，著新衫過新年！',
+          introSpeech: '新年！熟字「新」加埋「年」字，就係新年！大家一齊開開心心過新年！',
+          wheelPrompt: '轉盤指住「新年」呀！快啲搵出「新年」張貼紙，放入集章冊啦！',
+          wheelPraise: '好叻女呀！「新年」放入集章冊喇，喜氣洋洋！',
+          sentenceHtml: '大家開心過<em>新年</em>！',
+          sentenceSpeech: '大家開心過新年！',
+          quadrant: 0
+        },
+        {
+          id: 'flowers',
+          word: '年花',
+          img: 'image/cn-t2-u1-flowers.png',
+          tip: '「年」＋熟字「花」：粉紅桃花開滿屋！',
+          introSpeech: '年花！「年」字加埋你已經識嘅「花」字，就係粉紅靚靚嘅年花！',
+          wheelPrompt: '轉盤指住靚靚「年花」呀！快啲搵出「年花」張貼紙放入集章冊啦！',
+          wheelPraise: '答啱咗！「年花」開到成屋香噴噴又好睇！',
+          sentenceHtml: '屋企擺滿靚<em>年花</em>！',
+          sentenceSpeech: '屋企擺滿靚年花！',
+          quadrant: 1
+        },
+        {
+          id: 'niangao',
+          word: '年糕',
+          img: 'image/cn-t2-u1-niangao.png',
+          tip: '「年」＋「糕」（左邊米字旁，似蛋糕一樣甜）',
+          introSpeech: '年糕！「糕」字左邊有個米字旁，好似蛋糕咁香甜軟糯，過年最鐘意食年糕！',
+          wheelPrompt: '轉盤指住香甜嘅「年糕」呀！快啲搵出「年糕」貼紙放入集章冊啦！',
+          wheelPraise: '好眼力呀！「年糕」金黃甜美，收集成功！',
+          sentenceHtml: '我食香甜<em>年糕</em>！',
+          sentenceSpeech: '我食香甜年糕！',
+          quadrant: 2
+        },
+        {
+          id: 'liondance',
+          word: '舞獅',
+          img: 'image/cn-t2-u1-liondance.png',
+          tip: '「舞」跳舞＋「獅」（反犬旁似小動物，大頭醒獅）',
+          introSpeech: '舞獅！「獅」字左邊有隻反犬旁似小動物，過年敲鑼打鼓睇大頭醒獅，好熱鬧呀！',
+          wheelPrompt: '轉盤指住威風嘅「舞獅」呀！快啲搵出「舞獅」貼紙放入集章冊啦！',
+          wheelPraise: '太厲害喇！「舞獅」噹噹響跳起嚟，全部收齊晒！',
+          sentenceHtml: '你<em>和</em>我一齊睇<em>舞獅</em>！',
+          sentenceSpeech: '你和我一齊睇舞獅！',
+          quadrant: 3
+        }
+      ];
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      // ==========================================
+      // 2. 第 1 頁：🧧 拆新年幸運封套點讀館
+      // ==========================================
+      function renderPage1Envelopes(container, api) {
+        const intro = '歡迎嚟到新年電子工作紙 4！今次有四個金色新年封套，玲玲逐個點一下拆開佢，認識四個新詞語：新年、年花、年糕同舞獅！';
+        api.setAnna('第 1 頁｜點一下紅色封套「拆開睇下」，一齊睇圖聽讀 4 個新年新詞！', intro);
+        api.speak(intro);
+
+        const openedMap = {};
+        const startMs = Date.now();
+
+        const grid = document.createElement('div');
+        grid.className = 'ws4-env-grid';
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'ws-next-btn';
+        nextBtn.textContent = '➡️ 下一頁：幫圖畫貼名牌';
+        nextBtn.disabled = true;
+
+        WORDS.forEach(function (item, idx) {
+          const card = document.createElement('div');
+          card.className = 'ws4-env-card';
+          card.setAttribute('data-word-id', item.id);
+          card.innerHTML =
+            '<div class="ws4-env-seal">🧧</div>' +
+            '<div class="ws4-env-cover-txt">幸運封套 ' + (idx + 1) + '</div>' +
+            '<span class="ws4-env-cover-sub">✨ 點一下拆開睇下！</span>';
+
+          card.addEventListener('click', function () {
+            api.playTapPop();
+            if (!openedMap[item.id]) {
+              openedMap[item.id] = true;
+              card.classList.add('opened');
+              card.innerHTML =
+                '<div class="ws4-learn-img-box"><img src="' + item.img + '" alt="' + item.word + '"></div>' +
+                '<div class="ws4-word-pill">🔊 ' + item.word + '</div>' +
+                '<p class="ws4-char-tip">' + item.tip + '</p>' +
+                '<span class="ws4-status-chip">🌟 已拆封！再點聽多一次</span>';
+              api.fireworks();
+              api.speak(item.introSpeech);
+              api.setFeedback('🎉 拆開咗「' + item.word + '」！跟住讀一次啦！', 'ok');
+              if (Object.keys(openedMap).length === WORDS.length) {
+                nextBtn.disabled = false;
+              }
+            } else {
+              api.speak(item.introSpeech);
+              api.setFeedback('🔊 再聽一次：「' + item.word + '」！', 'ok');
+            }
+          });
+          grid.appendChild(card);
+        });
+
+        nextBtn.addEventListener('click', function () {
+          const sec = (Date.now() - startMs) / 1000;
+          api.recordSkill({ dim: 'MOR', skill_id: 'CN-MOR-1', level: 'L1' }, true, sec);
+          api.fireworks();
+          api.next(false);
+        });
+
+        container.appendChild(grid);
+        container.appendChild(nextBtn);
+      }
+
+      // ==========================================
+      // 3. 第 2 頁：🏷️ 幫圖畫貼新年名牌貼紙（拖拉＋點選雙模式，點名牌必發音）
+      // ==========================================
+      function renderPage2NameTags(container, api) {
+        const intro = '第 2 頁貼名牌工作紙！下面有四張紅色新年名牌，點一下名牌會讀出嚟㗎！拖張名牌上去對應圖畫嘅白色凹槽，或者先點名牌再點凹槽都得！';
+        api.setAnna('第 2 頁｜幫圖畫貼上對應新年名牌（點名牌會發聲，支援拖拉同點選）！', intro);
+        api.speak(intro);
+
+        const picOrder = shuffle(WORDS);
+        let tagOrder = shuffle(WORDS);
+        if (tagOrder.every(function (w, i) { return w.id === picOrder[i].id; })) {
+          tagOrder = [tagOrder[1], tagOrder[2], tagOrder[3], tagOrder[0]];
+        }
+
+        const matchedMap = {};
+        const wrongFlags = {};
+        const startMs = Date.now();
+        let selectedTagId = null;
+        let selectedSlotId = null;
+        let hadAnyWrong = false;
+
+        const boardGrid = document.createElement('div');
+        boardGrid.className = 'ws4-board-grid';
+        const frameEls = {};
+        const slotEls = {};
+
+        const tray = document.createElement('div');
+        tray.className = 'ws4-sticker-tray';
+        const tagEls = {};
+
+        function clearSelections() {
+          Object.values(slotEls).forEach(function (el) { el.classList.remove('active-slot'); });
+          Object.values(tagEls).forEach(function (el) { el.classList.remove('selected'); });
+          selectedTagId = null;
+          selectedSlotId = null;
+        }
+
+        function tryStick(slotId, tagId) {
+          if (matchedMap[slotId] || matchedMap[tagId]) return;
+          const targetObj = WORDS.find(function (w) { return w.id === slotId; });
+          if (slotId === tagId) {
+            matchedMap[slotId] = true;
+            clearSelections();
+            frameEls[slotId].classList.add('matched');
+            slotEls[slotId].classList.add('filled');
+            slotEls[slotId].textContent = targetObj.word;
+            tagEls[tagId].classList.add('used');
+            api.fireworks();
+            const sec = (Date.now() - startMs) / 1000;
+            api.recordSkill({ dim: 'CTX', skill_id: 'CN-CTX-2', level: 'L1' }, !wrongFlags[slotId], sec);
+            api.setFeedback('🏷️ 貼啱咗「' + targetObj.word + '」名牌！好眼力！', 'ok');
+            if (Object.keys(matchedMap).length === WORDS.length) {
+              api.speak('太棒喇！四張新年名牌全部貼啱晒，我哋去玩幸運大轉盤！', function () {
+                api.next(hadAnyWrong);
+              });
+            } else {
+              api.speak('貼啱咗！「' + targetObj.word + '」！');
+            }
+          } else {
+            hadAnyWrong = true;
+            wrongFlags[slotId] = true;
+            api.recordError('名牌', targetObj ? targetObj.word : slotId);
+            frameEls[slotId].classList.add('wrong-shake');
+            tagEls[tagId].classList.add('wrong-shake');
+            setTimeout(function () {
+              frameEls[slotId].classList.remove('wrong-shake');
+              tagEls[tagId].classList.remove('wrong-shake');
+            }, 400);
+            clearSelections();
+            api.setFeedback('💡 呢張名牌同張圖唔同喎，再點紅色名牌聽下讀音試多次！', 'hint');
+          }
+        }
+
+        picOrder.forEach(function (item) {
+          const frame = document.createElement('div');
+          frame.className = 'ws4-pic-frame';
+          frame.innerHTML =
+            '<div class="ws4-pic-img-wrap"><img src="' + item.img + '" alt="' + item.word + '"></div>';
+
+          const slot = document.createElement('div');
+          slot.className = 'ws4-name-slot';
+          slot.setAttribute('data-slot-id', item.id);
+          slot.textContent = '🏷️ 點呢度貼名牌';
+
+          slot.addEventListener('click', function () {
+            if (matchedMap[item.id]) return;
+            api.playTapPop();
+            if (selectedTagId) {
+              tryStick(item.id, selectedTagId);
+            } else {
+              clearSelections();
+              selectedSlotId = item.id;
+              slot.classList.add('active-slot');
+              api.setFeedback('👆 揀咗呢張圖畫！快啲點下面對應嘅紅色名牌！', 'ok');
+            }
+          });
+
+          frame.appendChild(slot);
+          frameEls[item.id] = frame;
+          slotEls[item.id] = slot;
+          boardGrid.appendChild(frame);
+        });
+
+        tagOrder.forEach(function (item) {
+          const tag = document.createElement('div');
+          tag.className = 'ws4-sticker-tag';
+          tag.setAttribute('data-tag-id', item.id);
+          tag.textContent = item.word;
+
+          let dragPill = null;
+          let startX = 0, startY = 0, moved = false;
+
+          tag.addEventListener('pointerdown', function (ev) {
+            if (matchedMap[item.id]) return;
+            ev.preventDefault();
+            startX = ev.clientX;
+            startY = ev.clientY;
+            moved = false;
+            try { tag.setPointerCapture(ev.pointerId); } catch (e) {}
+          });
+
+          tag.addEventListener('pointermove', function (ev) {
+            if (matchedMap[item.id] || !startX) return;
+            if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 10) {
+              moved = true;
+              dragPill = document.createElement('div');
+              dragPill.className = 'ws4-drag-pill';
+              dragPill.textContent = item.word;
+              document.body.appendChild(dragPill);
+            }
+            if (dragPill) {
+              dragPill.style.left = ev.clientX + 'px';
+              dragPill.style.top = ev.clientY + 'px';
+            }
+          });
+
+          tag.addEventListener('pointerup', function (ev) {
+            if (matchedMap[item.id]) return;
+            const wasMoved = moved;
+            startX = 0; startY = 0; moved = false;
+            if (dragPill) { dragPill.remove(); dragPill = null; }
+            if (wasMoved) {
+              const hit = document.elementFromPoint(ev.clientX, ev.clientY);
+              const sEl = hit && hit.closest ? hit.closest('[data-slot-id]') : null;
+              if (sEl) {
+                tryStick(sEl.getAttribute('data-slot-id'), item.id);
+              }
+            } else {
+              // 點選名牌必播廣東話讀音
+              api.speak(item.word);
+              if (selectedSlotId) {
+                tryStick(selectedSlotId, item.id);
+              } else {
+                clearSelections();
+                selectedTagId = item.id;
+                tag.classList.add('selected');
+                api.setFeedback('🔊 呢張係「' + item.word + '」！點上面對應圖畫嘅凹槽貼上去！', 'ok');
+              }
+            }
+          });
+
+          tagEls[item.id] = tag;
+          tray.appendChild(tag);
+        });
+
+        container.appendChild(boardGrid);
+        container.appendChild(tray);
+      }
+
+      // ==========================================
+      // 4. 第 3 頁：🎡 新年幸運大轉盤・集章冊（支援圖文／純字切換）
+      // ==========================================
+      function renderPage3Wheel(container, api) {
+        const intro = '第 3 頁幸運大轉盤！按中間嘅「轉」掣轉動轉盤，轉到邊樣新年寶物，就喺下面搵出佢放入集章冊！';
+        api.setAnna('第 3 頁｜按「🎡 轉」轉出新年寶物，搵出對應貼紙放入集章冊！', intro);
+        api.speak(intro);
+
+        let blindMode = false;
+        let spinning = false;
+        let currentTarget = null;
+        let currentAngle = 0;
+        let collectedCount = 0;
+        let hadWrongCurrent = false;
+        let hadWrongAny = false;
+        let stepStartMs = Date.now();
+        const collectedMap = {};
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'ws4-wheel-toolbar';
+
+        const progBadge = document.createElement('span');
+        progBadge.className = 'ws4-progress-badge';
+        progBadge.textContent = '📖 集章進度：0 / 4';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'ws4-toggle-btn';
+        toggleBtn.textContent = '🔤 顯示圖文（點此切純字）';
+
+        toolbar.appendChild(progBadge);
+        toolbar.appendChild(toggleBtn);
+
+        const stageGrid = document.createElement('div');
+        stageGrid.className = 'ws4-wheel-stage';
+
+        // 左邊：幸運大轉盤
+        const spinnerBox = document.createElement('div');
+        spinnerBox.className = 'ws4-spinner-box';
+
+        const pointer = document.createElement('div');
+        pointer.className = 'ws4-pointer';
+
+        const wheelWrap = document.createElement('div');
+        wheelWrap.className = 'ws4-wheel-wrap';
+
+        const rotator = document.createElement('div');
+        rotator.className = 'ws4-wheel-rotator';
+        rotator.innerHTML = '<div class="ws4-wheel-line-v"></div><div class="ws4-wheel-line-h"></div>';
+
+        WORDS.forEach(function (item) {
+          const q = document.createElement('div');
+          q.className = 'ws4-wheel-item q' + item.quadrant;
+          q.innerHTML = '<img src="' + item.img + '" alt="' + item.word + '">';
+          rotator.appendChild(q);
+        });
+
+        const spinBtn = document.createElement('button');
+        spinBtn.type = 'button';
+        spinBtn.className = 'ws4-spin-center';
+        spinBtn.textContent = '🎡 轉！';
+
+        wheelWrap.appendChild(rotator);
+        wheelWrap.appendChild(spinBtn);
+        spinnerBox.appendChild(pointer);
+        spinnerBox.appendChild(wheelWrap);
+
+        // 右邊：我的新年集章冊
+        const albumBox = document.createElement('div');
+        albumBox.className = 'ws4-album-box';
+        albumBox.innerHTML = '<h3 class="ws4-album-title">📖 我的新年集章冊</h3>';
+
+        const albumGrid = document.createElement('div');
+        albumGrid.className = 'ws4-album-grid';
+        const albumSlots = {};
+
+        WORDS.forEach(function (item, idx) {
+          const s = document.createElement('div');
+          s.className = 'ws4-album-slot';
+          s.setAttribute('data-album-id', item.id);
+          s.innerHTML = '<span style="font-size:1.4rem;">✨</span><span>新年印章 ' + (idx + 1) + '</span>';
+          albumSlots[item.id] = s;
+          albumGrid.appendChild(s);
+        });
+        albumBox.appendChild(albumGrid);
+
+        stageGrid.appendChild(spinnerBox);
+        stageGrid.appendChild(albumBox);
+
+        // 底下：4 張貼紙卡
+        const pickTray = document.createElement('div');
+        pickTray.className = 'ws4-pick-tray';
+        const pickEls = {};
+
+        function spinWheel() {
+          if (spinning || currentTarget) return;
+          const remaining = WORDS.filter(function (w) { return !collectedMap[w.id]; });
+          if (!remaining.length) return;
+          spinning = true;
+          spinBtn.disabled = true;
+          api.playTapPop();
+
+          const chosen = remaining[Math.floor(Math.random() * remaining.length)];
+          // 指針在正上方 (0deg)。扇區中心：q0=45, q1=135, q2=225, q3=315 -> 要轉到 360 - centerAngle
+          const targetMod = (360 - (chosen.quadrant * 90 + 45) + 360) % 360;
+          const jitter = Math.floor(Math.random() * 24) - 12;
+          const baseMod = ((currentAngle % 360) + 360) % 360;
+          const delta = 1080 + ((targetMod - baseMod + 360) % 360) + jitter;
+          currentAngle += delta;
+          rotator.style.transform = 'rotate(' + currentAngle + 'deg)';
+
+          setTimeout(function () {
+            spinning = false;
+            currentTarget = chosen;
+            hadWrongCurrent = false;
+            stepStartMs = Date.now();
+            Object.keys(albumSlots).forEach(function (id) {
+              albumSlots[id].classList.toggle('target-glow', id === chosen.id && !collectedMap[id]);
+            });
+            api.setAnna('第 3 頁（' + (collectedCount + 1) + '/4）｜轉到「' + chosen.word + '」喇！點下面對應貼紙放入集章冊！', chosen.wheelPrompt);
+            api.speak(chosen.wheelPrompt);
+            api.setFeedback('🎡 轉到「' + chosen.word + '」！快啲點下面對應貼紙！', 'ok');
+          }, 1720);
+        }
+
+        spinBtn.addEventListener('click', spinWheel);
+
+        shuffle(WORDS).forEach(function (item) {
+          const card = document.createElement('div');
+          card.className = 'ws4-pick-card';
+          card.setAttribute('data-pick-id', item.id);
+          card.innerHTML =
+            '<img src="' + item.img + '" alt="' + item.word + '">' +
+            '<span class="ws4-pick-word">' + item.word + '</span>';
+
+          card.addEventListener('click', function () {
+            if (collectedMap[item.id]) return;
+            if (!currentTarget) {
+              api.speak(item.word);
+              api.setFeedback('👆 先按中間紅色「🎡 轉！」掣轉動轉盤呀！', 'hint');
+              return;
+            }
+            if (item.id === currentTarget.id) {
+              const target = currentTarget;
+              currentTarget = null;
+              collectedMap[target.id] = true;
+              collectedCount++;
+              card.classList.add('used');
+              const slot = albumSlots[target.id];
+              slot.classList.remove('target-glow');
+              slot.classList.add('collected');
+              slot.innerHTML =
+                '<img src="' + target.img + '" alt="' + target.word + '">' +
+                '<span class="ws4-album-word">✅ ' + target.word + '</span>';
+
+              api.fireworks();
+              const sec = (Date.now() - stepStartMs) / 1000;
+              api.recordSkill({ dim: 'LIS', skill_id: 'CN-LIS-2', level: 'L1' }, !hadWrongCurrent, sec);
+              progBadge.textContent = '📖 集章進度：' + collectedCount + ' / 4';
+              api.setFeedback('🌟 收集到「' + target.word + '」印章！', 'ok');
+
+              if (collectedCount === WORDS.length) {
+                api.speak('好犀利呀！四個新年印章全部集齊晒，去最後一頁放煙花啦！', function () {
+                  api.next(hadWrongAny);
+                });
+              } else {
+                api.speak(target.wheelPraise, function () {
+                  spinBtn.disabled = false;
+                  api.setFeedback('🎡 繼續按中間紅色「🎡 轉！」掣轉下一個寶物！', 'ok');
+                });
+              }
+            } else {
+              hadWrongCurrent = true;
+              hadWrongAny = true;
+              api.recordError('轉盤', currentTarget.word);
+              card.classList.add('wrong-shake');
+              setTimeout(function () { card.classList.remove('wrong-shake'); }, 400);
+              if (!blindMode) api.speak(item.word);
+              else api.playTapPop();
+              api.setFeedback('💡 呢張係「' + item.word + '」，轉盤指住嘅係「' + currentTarget.word + '」喎！再試下！', 'hint');
+            }
+          });
+
+          pickEls[item.id] = card;
+          pickTray.appendChild(card);
+        });
+
+        toggleBtn.addEventListener('click', function () {
+          blindMode = !blindMode;
+          toggleBtn.classList.toggle('blind', blindMode);
+          toggleBtn.textContent = blindMode ? '🙈 純字模式（點此顯示圖畫）' : '🔤 顯示圖文（點此切純字）';
+          Object.values(pickEls).forEach(function (card) {
+            const imgEl = card.querySelector('img');
+            if (imgEl) imgEl.style.display = blindMode ? 'none' : '';
+          });
+        });
+
+        container.appendChild(toolbar);
+        container.appendChild(stageGrid);
+        container.appendChild(pickTray);
+      }
+
+      // ==========================================
+      // 5. 第 4 頁：🎆 點亮新年夜空大煙花（開口讀祝福放煙花）
+      // ==========================================
+      function renderPage4Fireworks(container, api) {
+        const intro = '最後一頁新年夜空大煙花！點喇叭聽示範讀一句新年祝福，自己開口跟住讀完，再按「放煙花祝賀」，夜空就會升起靚靚圖畫煙花！';
+        api.setAnna('第 4 頁｜聽示範開口讀新年祝福，按「🎆 放煙花祝賀！」點亮夜空！', intro);
+        api.speak(intro);
+
+        const litMap = {};
+        const startMs = Date.now();
+
+        const skyCanvas = document.createElement('div');
+        skyCanvas.className = 'ws4-sky-canvas';
+        const skySlots = {};
+
+        WORDS.forEach(function (item) {
+          const s = document.createElement('div');
+          s.className = 'ws4-sky-slot';
+          s.innerHTML = '<span style="font-size:1.7rem;">✨</span><span>等住放煙花</span>';
+          skySlots[item.id] = s;
+          skyCanvas.appendChild(s);
+        });
+
+        const wishGrid = document.createElement('div');
+        wishGrid.className = 'ws4-wish-grid';
+
+        const finishBtn = document.createElement('button');
+        finishBtn.type = 'button';
+        finishBtn.className = 'ws-next-btn';
+        finishBtn.textContent = '🏆 完成新年電子工作紙 4！';
+        finishBtn.disabled = true;
+
+        WORDS.forEach(function (item) {
+          const card = document.createElement('div');
+          card.className = 'ws4-wish-card';
+          card.innerHTML =
+            '<div class="ws4-wish-thumb"><img src="' + item.img + '" alt="' + item.word + '"></div>' +
+            '<div class="ws4-wish-body">' +
+              '<p class="ws4-sentence">' + item.sentenceHtml + '</p>' +
+              '<div class="ws4-wish-btns">' +
+                '<button type="button" class="ws4-mini-speak-btn">🔊 聽示範讀</button>' +
+                '<button type="button" class="ws4-fire-btn">🎆 放煙花祝賀！</button>' +
+              '</div>' +
+            '</div>';
+
+          const speakBtn = card.querySelector('.ws4-mini-speak-btn');
+          const fireBtn = card.querySelector('.ws4-fire-btn');
+
+          speakBtn.addEventListener('click', function () {
+            api.speak(item.sentenceSpeech);
+          });
+
+          fireBtn.addEventListener('click', function () {
+            if (!litMap[item.id]) {
+              litMap[item.id] = true;
+              card.classList.add('lit');
+              fireBtn.textContent = '✨ 煙花升空！';
+              const sEl = skySlots[item.id];
+              sEl.classList.add('lit');
+              sEl.innerHTML =
+                '<img src="' + item.img + '" alt="' + item.word + '">' +
+                '<span class="ws4-sky-word">' + item.word + '</span>';
+
+              api.fireworks();
+              const sec = (Date.now() - startMs) / 1000;
+              api.recordSkill({ dim: 'SEN', skill_id: 'CN-SEN-1', level: 'L1' }, true, sec);
+              api.setFeedback('🎆 煙花升空！「' + item.sentenceSpeech + '」好閃亮呀！', 'ok');
+              api.speak('好叻女呀！' + item.sentenceSpeech);
+              if (Object.keys(litMap).length === WORDS.length) {
+                finishBtn.disabled = false;
+              }
+            } else {
+              api.speak(item.sentenceSpeech);
+            }
+          });
+
+          wishGrid.appendChild(card);
+        });
+
+        finishBtn.addEventListener('click', function () {
+          api.next(false);
+        });
+
+        container.appendChild(skyCanvas);
+        container.appendChild(wishGrid);
+        container.appendChild(finishBtn);
+      }
+
+      // ==========================================
+      // 6. 初始化中文互動引擎 (cn-engine.js?v=2)
+      // ==========================================
+      window.LinglingCnEngine.init({
+        subject: '中文AI課堂',
+        lesson: '[工作紙] 下學期單元 1 WS4：喜氣洋洋過新年（新年・年花・年糕・舞獅）',
+        title: '🏮 喜氣洋洋過新年 · 電子工作紙 4',
+        subtitle: isGuestMode
+          ? '👥 朋友試玩模式｜一齊拆新年幸運封套、貼新年名牌、轉幸運大轉盤同放新年煙花，輕鬆學 4 個新詞：新年、年花、年糕、舞獅！'
+          : '同爸爸媽媽一齊拆新年幸運封套、貼新年名牌、轉幸運大轉盤同放新年煙花，輕鬆學 4 個新年詞語：新年、年花、年糕、舞獅！',
+        heroEmoji: '🦁',
+        startBtnText: '🏮 打開新年電子工作紙 4！',
+        backUrl: 'cn-t2-u1.html?v=3',
+        term: 'K2-T2',
+        rate: 0.76,
+        enableShuffle: false,
+        finishSpeech: '嘩！四朵新年煙花全部點亮晒夜空喇！你已經認得新年、年花、年糕同舞獅，真係好叻女呀！新年快樂！',
+        stages: [
+          { type: 'custom', dotLabel: '🧧 拆封認詞', render: renderPage1Envelopes },
+          { type: 'custom', dotLabel: '🏷️ 貼名牌', render: renderPage2NameTags },
+          { type: 'custom', dotLabel: '🎡 幸運轉盤', render: renderPage3Wheel },
+          { type: 'custom', dotLabel: '🎆 夜空煙花', render: renderPage4Fireworks }
+        ]
+      });
+
+      function customizeWorksheetChrome() {
+        const avatar = document.querySelector('.ll-anna-avatar');
+        if (avatar) avatar.textContent = '🦁';
+        const resTitle = document.querySelector('#llResultCard h2');
+        if (resTitle) resTitle.textContent = '🎉 太棒啦！新年電子工作紙 4 大完成！';
+        const resBack = document.getElementById('llResultBackBtn');
+        if (resBack) resBack.textContent = '🏮 返回新年單元頁';
+        if (isGuestMode) {
+          const topRow = document.querySelector('.ll-top-row');
+          if (topRow) {
+            const pill = document.createElement('span');
+            pill.className = 'ws-guest-pill';
+            pill.textContent = '👥 朋友試玩模式';
+            topRow.appendChild(pill);
+          }
+          const badge = document.querySelector('.ll-cloud-badge');
+          if (badge) badge.textContent = '👥 朋友試玩模式（今次唔會記錄落戰報表）';
+          const copyBtn = document.getElementById('llCopyBtn');
+          if (copyBtn) copyBtn.style.display = 'none';
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', customizeWorksheetChrome);
+      } else {
+        customizeWorksheetChrome();
+      }
+    })();
+  </script>
+</body>
+</html>
