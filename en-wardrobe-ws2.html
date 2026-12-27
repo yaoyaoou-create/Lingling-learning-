@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Wardrobe WS2: Clothes Teaching Slideshow | Lingling Learning Park</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script src="en-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+      --ll-card-bg: linear-gradient(to bottom, #fffdf8, #fef3c7);
+      --ll-card-border: #ffffff;
+      --ll-card-shadow: #c4b5fd;
+      --ll-accent: #5b21b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      touch-action: manipulation;
+    }
+
+    .ll-feedback-slot:empty {
+      display: none;
+    }
+
+    .sl-wrap {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sl-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 6px 12px;
+    }
+
+    .sl-left-group,
+    .sl-right-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sl-count-pill {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      color: #5b21b6;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .sl-season-btn {
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      color: #1e293b;
+      transition: transform 0.1s ease;
+    }
+
+    .sl-season-btn:active {
+      transform: translateY(2px);
+    }
+
+    .sl-season-btn[data-season="spring"] { background: #dcfce7; border-color: #4ade80; color: #166534; }
+    .sl-season-btn[data-season="summer"] { background: #fef9c3; border-color: #facc15; color: #854d0e; }
+    .sl-season-btn[data-season="autumn"] { background: #ffedd5; border-color: #fb923c; color: #9a3412; }
+    .sl-season-btn[data-season="winter"] { background: #dbeafe; border-color: #60a5fa; color: #1e40af; }
+
+    .sl-toggle-btn {
+      background: #ffffff;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .sl-toggle-btn.hidden-on {
+      background: #fffbeb;
+      border-color: #d97706;
+    }
+
+    .sl-audio-btn {
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      border: 2px solid #c4b5fd;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.22);
+    }
+
+    .sl-audio-btn:active {
+      transform: translateY(2px);
+    }
+
+    /* Quick jump slide pills */
+    .sl-dots-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sl-num-dot {
+      min-width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 2px solid #cbd5e1;
+      border-bottom-width: 4px;
+      background: #ffffff;
+      color: #475569;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+    }
+
+    .sl-num-dot:active {
+      transform: translateY(2px);
+    }
+
+    .sl-num-dot.seen {
+      background: #dcfce7;
+      border-color: #4ade80;
+      color: #166534;
+    }
+
+    .sl-num-dot.active {
+      background: #5b21b6;
+      border-color: #4c1d95;
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    /* Giant single-picture focus flashcard */
+    @keyframes slCardIn {
+      0% { opacity: 0.4; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .sl-slide-card {
+      background: #ffffff;
+      border: 4px solid #c4b5fd;
+      border-radius: 26px;
+      padding: 12px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.14);
+      transition: border-color 0.25s ease, background 0.25s ease;
+      touch-action: pan-y;
+    }
+
+    .sl-slide-card.anim-in {
+      animation: slCardIn 0.22s ease-out;
+    }
+
+    .sl-slide-card[data-season="spring"] { border-color: #86efac; background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%); }
+    .sl-slide-card[data-season="summer"] { border-color: #fde047; background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%); }
+    .sl-slide-card[data-season="autumn"] { border-color: #fdba74; background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%); }
+    .sl-slide-card[data-season="winter"] { border-color: #93c5fd; background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%); }
+
+    .sl-pic-btn {
+      background: transparent;
+      border: none;
+      padding: 2px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease;
+    }
+
+    .sl-pic-btn:active {
+      transform: scale(0.95);
+    }
+
+    .sl-pic-btn img {
+      width: 204px;
+      height: 204px;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(15, 23, 42, 0.1));
+    }
+
+    .sl-word-btn {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border: 4px solid #d97706;
+      border-bottom-width: 6px;
+      border-radius: 22px;
+      padding: 8px 28px;
+      font-size: 1.72rem;
+      font-weight: 900;
+      color: #78350f;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.18);
+      transition: transform 0.1s ease;
+    }
+
+    .sl-word-btn:active {
+      transform: translateY(2px);
+    }
+
+    .sl-word-btn.word-hidden {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      color: #475569;
+      font-size: 1.35rem;
+    }
+
+    /* Bottom Prev / Next bar */
+    .sl-nav-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .sl-nav-btn {
+      border: 3px solid #ffffff;
+      border-bottom-width: 6px;
+      border-radius: 20px;
+      padding: 11px 16px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .sl-nav-btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .sl-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .sl-btn-prev {
+      background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%);
+      border-bottom-color: #334155;
+      color: #ffffff;
+    }
+
+    .sl-btn-next {
+      background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+      border-bottom-color: #3730a3;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+
+    .sl-btn-next.finish-ready {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      border-bottom-color: #065f46;
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+    }
+
+    .sl-result-summary {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #166534;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 680px) {
+      .sl-pic-btn img { width: 200px; height: 200px; }
+      .sl-word-btn { font-size: 1.55rem; padding: 10px 24px; }
+      .sl-num-dot { min-width: 34px; height: 34px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="enApp"></div>
+
+  <script>
+    (function () {
+      const SLIDES = [
+        { id: 'spring_cap', word: 'spring cap', season: 'spring', seasonLabel: '🌸 Spring', img: 'image/u5t2-cap.png', audioKey: 'spring_cap' },
+        { id: 'light_jacket', word: 'light jacket', season: 'spring', seasonLabel: '🌸 Spring', img: 'image/u5t2-jacket.png', audioKey: 'light_jacket' },
+        { id: 'yellow_tshirt', word: 'yellow T-shirt', season: 'summer', seasonLabel: '☀️ Summer', img: 'image/u5ws5-tshirt.png', audioKey: 'yellow_tshirt' },
+        { id: 'shorts', word: 'shorts', season: 'summer', seasonLabel: '☀️ Summer', img: 'image/u5t1-shorts.png', audioKey: 'shorts' },
+        { id: 'sandals', word: 'sandals', season: 'summer', seasonLabel: '☀️ Summer', img: 'image/u5t1-sandals.png', audioKey: 'sandals' },
+        { id: 'sunglasses', word: 'sunglasses', season: 'summer', seasonLabel: '☀️ Summer', img: 'image/u5t1-sunglasses.png', audioKey: 'sunglasses' },
+        { id: 'orange_sweater', word: 'orange sweater', season: 'autumn', seasonLabel: '🍂 Autumn', img: 'image/u5t2-sweater.png', audioKey: 'orange_sweater' },
+        { id: 'long_pants', word: 'long pants', season: 'autumn', seasonLabel: '🍂 Autumn', img: 'image/u5ws5-pants.png', audioKey: 'long_pants' },
+        { id: 'sneakers', word: 'sneakers', season: 'autumn', seasonLabel: '🍂 Autumn', img: 'image/u5ws5-sneakers.png', audioKey: 'sneakers' },
+        { id: 'coat', word: 'coat', season: 'winter', seasonLabel: '❄️ Winter', img: 'image/u6d1-coat.png', audioKey: 'coat' },
+        { id: 'scarf', word: 'scarf', season: 'winter', seasonLabel: '❄️ Winter', img: 'image/u5t1-scarf.png', audioKey: 'scarf' },
+        { id: 'hat', word: 'hat', season: 'winter', seasonLabel: '❄️ Winter', img: 'image/u5t1-hat.png', audioKey: 'hat' },
+        { id: 'mittens', word: 'mittens', season: 'winter', seasonLabel: '❄️ Winter', img: 'image/u5t1-mittens.png', audioKey: 'mittens' }
+      ];
+
+      LinglingEnEngine.init({
+        subject: '英文闖關測驗',
+        lesson: '[工作紙] Wardrobe WS2：Clothes Teaching Slideshow',
+        term: 'K2-T1',
+        title: '🖼️ Wardrobe Worksheet 2',
+        subtitle: '13 Clothes Slides · Mommy & Lingling',
+        heroEmoji: '🖼️',
+        startBtnText: '🔊 Start Slides!',
+        backUrl: 'index.html?v=8',
+        finishSpeech: ' ',
+        audioMap: {
+          spring_cap: 'en-spring-cap.mp3',
+          light_jacket: 'en-light-jacket.mp3',
+          yellow_tshirt: 'en-yellow-t-shirt.mp3',
+          shorts: 'en-shorts.mp3',
+          sandals: 'en-sandals.mp3',
+          sunglasses: 'en-sunglasses.mp3',
+          orange_sweater: 'en-orange-sweater.mp3',
+          long_pants: 'en-long-pants.mp3',
+          sneakers: 'en-sneakers.mp3',
+          coat: 'en-coat.mp3',
+          scarf: 'en-scarf.mp3',
+          hat: 'en-hat.mp3',
+          mittens: 'en-mittens.mp3',
+          spring: 'en-spring.mp3',
+          summer: 'en-summer.mp3',
+          autumn: 'en-autumn.mp3',
+          winter: 'en-winter.mp3',
+          good_job: 'en-good-job-well-done.mp3'
+        },
+        stages: [
+          {
+            type: 'custom',
+            dotLabel: '🖼️ 1–13',
+            render: function (body, api) {
+              let idx = 0;
+              let hideWord = false;
+              let seen = { 0: true };
+              let finished = false;
+              const startMs = Date.now();
+
+              body.innerHTML =
+                '<div class="sl-wrap">' +
+                  '<div class="sl-topbar">' +
+                    '<div class="sl-left-group">' +
+                      '<span class="sl-count-pill" id="slCountPill">🖼️ 1 / 13</span>' +
+                      '<button type="button" class="sl-season-btn" id="slSeasonBtn" data-season="spring">🌸 Spring</button>' +
+                    '</div>' +
+                    '<div class="sl-right-group">' +
+                      '<button type="button" class="sl-toggle-btn" id="slHideBtn">👁️ Hide Word</button>' +
+                      '<button type="button" class="sl-audio-btn" id="slSayBtn">🔊 Listen</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="sl-dots-strip" id="slDots"></div>' +
+                  '<div class="sl-slide-card" id="slCard" data-season="spring">' +
+                    '<button type="button" class="sl-pic-btn" id="slPicBtn" aria-label="Tap to hear">' +
+                      '<img id="slImg" src="image/u5t2-cap.png" alt="spring cap">' +
+                    '</button>' +
+                    '<button type="button" class="sl-word-btn" id="slWordBtn">' +
+                      '<span>🔊</span>' +
+                      '<span id="slWordTxt">spring cap</span>' +
+                    '</button>' +
+                  '</div>' +
+                  '<div class="sl-nav-bar">' +
+                    '<button type="button" class="sl-nav-btn sl-btn-prev" id="slPrevBtn">⬅️ Prev</button>' +
+                    '<button type="button" class="sl-nav-btn sl-btn-next" id="slNextBtn">Next ➡️</button>' +
+                  '</div>' +
+                '</div>';
+
+              const countEl = document.getElementById('slCountPill');
+              const seasonBtn = document.getElementById('slSeasonBtn');
+              const hideBtn = document.getElementById('slHideBtn');
+              const sayBtn = document.getElementById('slSayBtn');
+              const dotsEl = document.getElementById('slDots');
+              const cardEl = document.getElementById('slCard');
+              const picBtn = document.getElementById('slPicBtn');
+              const imgEl = document.getElementById('slImg');
+              const wordBtn = document.getElementById('slWordBtn');
+              const wordTxt = document.getElementById('slWordTxt');
+              const prevBtn = document.getElementById('slPrevBtn');
+              const nextBtn = document.getElementById('slNextBtn');
+
+              function playCurrentWord() {
+                const s = SLIDES[idx];
+                api.stop();
+                api.voice.playMp3(api.audioFile(s.audioKey));
+              }
+
+              function playCurrentSeason() {
+                const s = SLIDES[idx];
+                api.stop();
+                api.voice.playMp3(api.audioFile(s.season));
+              }
+
+              function renderDots() {
+                dotsEl.innerHTML = '';
+                SLIDES.forEach(function (_, i) {
+                  const b = document.createElement('button');
+                  b.type = 'button';
+                  b.className = 'sl-num-dot' + (i === idx ? ' active' : (seen[i] ? ' seen' : ''));
+                  b.textContent = String(i + 1);
+                  b.addEventListener('click', function () {
+                    goSlide(i);
+                  });
+                  dotsEl.appendChild(b);
+                });
+              }
+
+              function updateWordUI() {
+                const s = SLIDES[idx];
+                if (hideWord) {
+                  wordBtn.classList.add('word-hidden');
+                  wordTxt.textContent = '??? (Tap to hear)';
+                } else {
+                  wordBtn.classList.remove('word-hidden');
+                  wordTxt.textContent = s.word;
+                }
+              }
+
+              function goSlide(targetIdx) {
+                if (targetIdx < 0 || targetIdx >= SLIDES.length) return;
+                api.stop();
+                idx = targetIdx;
+                seen[idx] = true;
+                const s = SLIDES[idx];
+
+                countEl.textContent = '🖼️ ' + (idx + 1) + ' / ' + SLIDES.length;
+                seasonBtn.dataset.season = s.season;
+                seasonBtn.textContent = s.seasonLabel;
+                cardEl.dataset.season = s.season;
+                cardEl.classList.remove('anim-in');
+                void cardEl.offsetWidth;
+                cardEl.classList.add('anim-in');
+
+                imgEl.src = s.img;
+                imgEl.alt = s.word;
+                updateWordUI();
+                renderDots();
+
+                prevBtn.disabled = (idx === 0);
+                if (idx === SLIDES.length - 1) {
+                  nextBtn.textContent = '🌟 Finish Learning!';
+                  nextBtn.classList.add('finish-ready');
+                } else {
+                  nextBtn.textContent = 'Next ➡️';
+                  nextBtn.classList.remove('finish-ready');
+                }
+
+                api.setAnna('Tap the picture or word anytime to hear!', playCurrentWord);
+              }
+
+              picBtn.addEventListener('click', playCurrentWord);
+              wordBtn.addEventListener('click', playCurrentWord);
+              sayBtn.addEventListener('click', playCurrentWord);
+              seasonBtn.addEventListener('click', playCurrentSeason);
+
+              hideBtn.addEventListener('click', function () {
+                hideWord = !hideWord;
+                hideBtn.classList.toggle('hidden-on', hideWord);
+                hideBtn.textContent = hideWord ? '👀 Show Word' : '👁️ Hide Word';
+                updateWordUI();
+              });
+
+              prevBtn.addEventListener('click', function () {
+                if (idx > 0) goSlide(idx - 1);
+              });
+
+              nextBtn.addEventListener('click', function () {
+                if (idx < SLIDES.length - 1) {
+                  goSlide(idx + 1);
+                } else if (!finished) {
+                  finished = true;
+                  const sec = Math.max(1, Math.round((Date.now() - startMs) / 1000));
+                  api.recordSkill({ dim: 'SPK', skill_id: 'EN-SPK-1', level: 'L1' }, true, sec);
+                  api.fireworks();
+                  api.next(false);
+                }
+              });
+
+              // Touch swipe support on slide card for iPad
+              let touchStartX = null;
+              cardEl.addEventListener('pointerdown', function (e) {
+                touchStartX = e.clientX;
+              });
+              cardEl.addEventListener('pointerup', function (e) {
+                if (touchStartX === null) return;
+                const dx = e.clientX - touchStartX;
+                touchStartX = null;
+                if (Math.abs(dx) > 65) {
+                  if (dx < 0 && idx < SLIDES.length - 1) goSlide(idx + 1);
+                  else if (dx > 0 && idx > 0) goSlide(idx - 1);
+                }
+              });
+
+              goSlide(0);
+            }
+          }
+        ]
+      });
+
+      function localizeEnglishShell() {
+        const backBtn = document.getElementById('llBackBtn');
+        if (backBtn) backBtn.textContent = '🏠 Back';
+
+        const replayPill = document.querySelector('.ll-replay-pill');
+        if (replayPill) replayPill.textContent = '🔊 Listen';
+
+        const resCard = document.getElementById('llResultCard');
+        if (resCard) {
+          const h2 = resCard.querySelector('h2');
+          if (h2) h2.textContent = '🎉 Great job! Well done!';
+          const badge = resCard.querySelector('.ll-cloud-badge');
+          if (badge) badge.textContent = '☁️ Report saved to dashboard!';
+          const box = document.getElementById('llReportBox');
+          if (box && !document.getElementById('slResultSummary')) {
+            box.style.display = 'none';
+            const summary = document.createElement('div');
+            summary.id = 'slResultSummary';
+            summary.className = 'sl-result-summary';
+            summary.innerHTML = 'You practiced all 13 Wardrobe words with Mommy! 🌟<br>Now try Wardrobe Worksheet 1!';
+            box.parentNode.insertBefore(summary, box);
+          }
+          const copyBtn = document.getElementById('llCopyBtn');
+          if (copyBtn) {
+            copyBtn.textContent = '📋 Copy Report';
+            copyBtn.addEventListener('click', function () {
+              setTimeout(function () { copyBtn.textContent = '✅ Copied!'; }, 20);
+              setTimeout(function () { copyBtn.textContent = '📋 Copy Report'; }, 2100);
+            });
+          }
+          const resBack = document.getElementById('llResultBackBtn');
+          if (resBack) resBack.textContent = '🏠 Back Home';
+
+          const obs = new MutationObserver(function () {
+            if (resCard.style.display === 'flex') {
+              setTimeout(function () {
+                if (window.LinglingVoice) {
+                  window.LinglingVoice.playMp3('en-good-job-well-done.mp3');
+                }
+              }, 150);
+            }
+          });
+          obs.observe(resCard, { attributes: true, attributeFilter: ['style'] });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', localizeEnglishShell);
+      } else {
+        setTimeout(localizeEnglishShell, 0);
+      }
+    })();
+  </script>
+</body>
+</html>
