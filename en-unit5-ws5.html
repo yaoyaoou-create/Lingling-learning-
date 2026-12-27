@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Unit 5 WS5: Four Seasons Wardrobe | Lingling Learning Park</title>
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="voice-engine.js?v=1"></script>
+  <script src="report-hub.js?v=4"></script>
+  <script src="en-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(135deg, #a8c0ff 0%, #3f2b96 100%);
+      --ll-card-bg: linear-gradient(to bottom, #fffdf8, #fef3c7);
+      --ll-card-border: #ffffff;
+      --ll-card-shadow: #c4b5fd;
+      --ll-accent: #5b21b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      touch-action: manipulation;
+    }
+
+    .ws-wrap {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ws-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 8px 14px;
+    }
+
+    .ws-pill {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      color: #5b21b6;
+      font-weight: 900;
+      font-size: 0.96rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .ws-pill-amber {
+      background: #fef3c7;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .ws-pill-sky {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+
+    .ws-pill-green {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .ws-audio-btn {
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      color: #ffffff;
+      border: 2px solid #c4b5fd;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(109, 40, 217, 0.22);
+      transition: transform 0.1s ease;
+    }
+
+    .ws-audio-btn:active {
+      transform: translateY(2px);
+    }
+
+    .ws-toggle-btn {
+      background: #ffffff;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+      border-bottom-width: 4px;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .ws-toggle-btn.blind-on {
+      background: #fffbeb;
+      border-color: #d97706;
+    }
+
+    @keyframes wsShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px) rotate(-2deg); }
+      40% { transform: translateX(7px) rotate(2deg); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes wsPop {
+      0% { transform: scale(0.84); }
+      60% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    .ws-shake {
+      animation: wsShake 0.4s ease-in-out;
+    }
+
+    /* ==================== PAGE 1: WARDROBE LISTENING ==================== */
+    .ws-listen-bar {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+      border: 3px solid #c4b5fd;
+      border-radius: 18px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ws-listen-q {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #4c1d95;
+      margin: 0;
+    }
+
+    .ws-clothes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .ws-clothes-card {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      border-bottom-width: 6px;
+      border-radius: 22px;
+      padding: 10px;
+      min-height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .ws-clothes-card:active {
+      transform: scale(0.96);
+    }
+
+    .ws-clothes-card img {
+      width: 104px;
+      height: 104px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .ws-clothes-card.found-ok {
+      border-color: #22c55e;
+      background: #f0fdf4;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.2);
+      animation: wsPop 0.3s ease;
+    }
+
+    .ws-stamp {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 1.25rem;
+      background: #22c55e;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.3);
+    }
+
+    /* ==================== PAGE 2: 4-SEASON SUITCASE PACKING ==================== */
+    .ws-suitcases {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ws-case {
+      border-radius: 20px;
+      padding: 8px;
+      min-height: 162px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border: 3px dashed #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .ws-case[data-season="spring"] { background: #f0fdf4; border-color: #4ade80; }
+    .ws-case[data-season="summer"] { background: #fefce8; border-color: #facc15; }
+    .ws-case[data-season="autumn"] { background: #fff7ed; border-color: #fb923c; }
+    .ws-case[data-season="winter"] { background: #eff6ff; border-color: #60a5fa; }
+
+    .ws-case.hover-lit {
+      border-style: solid;
+      transform: scale(1.03);
+      box-shadow: 0 8px 18px rgba(79, 70, 229, 0.22);
+    }
+
+    .ws-case.filled {
+      border-style: solid;
+      box-shadow: 0 6px 14px rgba(34, 197, 94, 0.2);
+      animation: wsPop 0.3s ease;
+    }
+
+    .ws-case-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid rgba(100, 116, 139, 0.25);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #1e293b;
+      cursor: pointer;
+    }
+
+    .ws-case-tree {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .ws-case-slots {
+      width: 100%;
+      min-height: 58px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .ws-case-slots img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .ws-tray {
+      background: #fffbeb;
+      border: 3px solid #fcd34d;
+      border-radius: 20px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      min-height: 104px;
+    }
+
+    .ws-sticker {
+      background: #ffffff;
+      border: 3px solid #fbbf24;
+      border-bottom-width: 5px;
+      border-radius: 16px;
+      padding: 6px 8px;
+      min-width: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: grab;
+      touch-action: none;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .ws-sticker img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .ws-sticker-lbl {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #78350f;
+      background: #fef3c7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .ws-sticker.selected {
+      border-color: #7c3aed;
+      background: #f5f3ff;
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 6px 14px rgba(124, 58, 237, 0.25);
+    }
+
+    .ws-sticker.placed {
+      opacity: 0.24;
+      pointer-events: none;
+      transform: scale(0.88);
+    }
+
+    .ws-drag-ghost {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      width: 84px;
+      height: 84px;
+      transform: translate(-50%, -50%) scale(1.1);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.24));
+    }
+
+    /* ==================== PAGE 3: WARDROBE WORD-TAG PIN ==================== */
+    .ws-tag-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 6px 0;
+    }
+
+    .ws-wood-tag {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border: 4px solid #b45309;
+      border-bottom-width: 7px;
+      border-radius: 22px;
+      padding: 14px 34px;
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #78350f;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(180, 83, 9, 0.18);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.1s ease;
+    }
+
+    .ws-wood-tag:active {
+      transform: scale(0.97);
+    }
+
+    .ws-tag-options {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .ws-hanger-card {
+      background: #ffffff;
+      border: 3px solid #c4b5fd;
+      border-bottom-width: 6px;
+      border-radius: 24px;
+      padding: 14px 10px;
+      min-height: 166px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .ws-hanger-card:active {
+      transform: scale(0.96);
+    }
+
+    .ws-hanger-card img {
+      width: 122px;
+      height: 122px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .ws-hanger-card.matched-ok {
+      border-color: #22c55e;
+      background: #f0fdf4;
+      animation: wsPop 0.3s ease;
+    }
+
+    /* ==================== PAGE 4: MAGIC STYLE MIRROR ==================== */
+    .ws-mirror-stage {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .ws-mirror-frame {
+      background: #ffffff;
+      border: 5px solid #f59e0b;
+      border-radius: 28px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.18);
+    }
+
+    .ws-mirror-visuals {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      filter: grayscale(1) contrast(0.85) opacity(0.74);
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+
+    .ws-mirror-visuals.colored {
+      filter: grayscale(0) contrast(1) opacity(1);
+      transform: scale(1.05);
+    }
+
+    .ws-mirror-tree {
+      width: 126px;
+      height: 136px;
+      object-fit: contain;
+    }
+
+    .ws-mirror-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .ws-mirror-item {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+    }
+
+    .ws-mirror-sentence {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #166534;
+      background: #dcfce7;
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 8px 14px;
+      text-align: center;
+      line-height: 1.38;
+      cursor: pointer;
+    }
+
+    .ws-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .ws-word-pill {
+      background: #ede9fe;
+      border: 2px solid #c4b5fd;
+      color: #5b21b6;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .ws-speak-panel {
+      background: #ffffff;
+      border: 3px solid #bbf7d0;
+      border-radius: 24px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .ws-speak-cue {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #92400e;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .ws-fact-btn {
+      border: 3px solid #ffffff;
+      border-bottom-width: 6px;
+      border-radius: 20px;
+      padding: 15px 16px;
+      font-size: 1.14rem;
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease;
+    }
+
+    .ws-fact-btn:active {
+      transform: translateY(3px);
+    }
+
+    .ws-fact-self {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      border-bottom-color: #92400e;
+      box-shadow: 0 6px 14px rgba(217, 119, 6, 0.25);
+    }
+
+    .ws-fact-mom {
+      background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+      border-bottom-color: #065f46;
+      box-shadow: 0 6px 14px rgba(5, 150, 105, 0.24);
+    }
+
+    .ws-result-summary {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: #166534;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 700px) {
+      .ws-clothes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ws-suitcases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ws-mirror-stage { grid-template-columns: 1fr; }
+      .ws-tag-options { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .ws-hanger-card img { width: 86px; height: 86px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="enApp"></div>
+
+  <script>
+    (function () {
+      const CLOTHES = {
+        spring_cap: { id: 'spring_cap', word: 'spring cap', season: 'spring', img: 'image/u5t2-cap.png', audioKey: 'spring_cap' },
+        light_jacket: { id: 'light_jacket', word: 'light jacket', season: 'spring', img: 'image/u5t2-jacket.png', audioKey: 'light_jacket' },
+        yellow_tshirt: { id: 'yellow_tshirt', word: 'yellow T-shirt', season: 'summer', img: 'image/u5ws5-tshirt.png', audioKey: 'yellow_tshirt' },
+        sandals: { id: 'sandals', word: 'sandals', season: 'summer', img: 'image/u5t1-sandals.png', audioKey: 'sandals' },
+        shorts: { id: 'shorts', word: 'shorts', season: 'summer', img: 'image/u5t1-shorts.png', audioKey: 'shorts' },
+        orange_sweater: { id: 'orange_sweater', word: 'orange sweater', season: 'autumn', img: 'image/u5t2-sweater.png', audioKey: 'orange_sweater' },
+        long_pants: { id: 'long_pants', word: 'long pants', season: 'autumn', img: 'image/u5ws5-pants.png', audioKey: 'long_pants' },
+        sneakers: { id: 'sneakers', word: 'sneakers', season: 'autumn', img: 'image/u5ws5-sneakers.png', audioKey: 'sneakers' },
+        mittens: { id: 'mittens', word: 'mittens', season: 'winter', img: 'image/u5t1-mittens.png', audioKey: 'mittens' },
+        scarf: { id: 'scarf', word: 'scarf', season: 'winter', img: 'image/u5t1-scarf.png', audioKey: 'scarf' },
+        coat: { id: 'coat', word: 'coat', season: 'winter', img: 'image/u6d1-coat.png', audioKey: 'coat' }
+      };
+
+      const SEASONS = [
+        { id: 'spring', name: 'Spring', icon: '🌸', feel: 'warm', tree: 'image/u5t2-tree-spring.png' },
+        { id: 'summer', name: 'Summer', icon: '☀️', feel: 'hot', tree: 'image/u5t2-tree-summer.png' },
+        { id: 'autumn', name: 'Autumn', icon: '🍂', feel: 'cool', tree: 'image/u5t2-tree-autumn.png' },
+        { id: 'winter', name: 'Winter', icon: '❄️', feel: 'cold', tree: 'image/u5t2-tree-winter.png' }
+      ];
+
+      function shuffled(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      LinglingEnEngine.init({
+        subject: '英文闖關測驗',
+        lesson: '[工作紙] Unit 5 WS5：四季衣櫥大挑戰',
+        term: 'K2-T1',
+        title: '🧥 Four Seasons Wardrobe',
+        subtitle: 'Spring · Summer · Autumn · Winter Clothes',
+        heroEmoji: '🧳',
+        startBtnText: '🔊 Start!',
+        backUrl: 'index.html?v=8',
+        finishSpeech: ' ',
+        audioMap: {
+          yellow_tshirt: 'en-yellow-t-shirt.mp3',
+          long_pants: 'en-long-pants.mp3',
+          sneakers: 'en-sneakers.mp3',
+          light_jacket: 'en-light-jacket.mp3',
+          spring_cap: 'en-spring-cap.mp3',
+          orange_sweater: 'en-orange-sweater.mp3',
+          mittens: 'en-mittens.mp3',
+          coat: 'en-coat.mp3',
+          scarf: 'en-scarf.mp3',
+          shorts: 'en-shorts.mp3',
+          sandals: 'en-sandals.mp3',
+          tap_mittens: 'en-tap-mittens.mp3',
+          tap_sneakers: 'en-tap-sneakers.mp3',
+          tap_long_pants: 'en-tap-long-pants.mp3',
+          tap_light_jacket: 'en-tap-light-jacket.mp3',
+          tap_yellow_tshirt: 'en-tap-yellow-t-shirt.mp3',
+          tap_orange_sweater: 'en-tap-orange-sweater.mp3',
+          tap_coat: 'en-tap-coat.mp3',
+          tap_sandals: 'en-tap-sandals.mp3',
+          spring: 'en-spring.mp3',
+          summer: 'en-summer.mp3',
+          autumn: 'en-autumn.mp3',
+          winter: 'en-winter.mp3',
+          warm: 'en-warm.mp3',
+          hot: 'en-hot.mp3',
+          cool: 'en-cool.mp3',
+          cold: 'en-cold.mp3',
+          mirror_spring: 'en-u5ws5-mirror-spring.mp3',
+          mirror_summer: 'en-u5ws5-mirror-summer.mp3',
+          mirror_autumn: 'en-u5ws5-mirror-autumn.mp3',
+          mirror_winter: 'en-u5ws5-mirror-winter.mp3',
+          p1_intro: 'en-ws-clothes-p1.mp3',
+          p2_intro: 'en-ws-clothes-p2.mp3',
+          p3_intro: 'en-ws-clothes-p3.mp3',
+          p4_intro: 'en-ws-clothes-p4.mp3',
+          good_job: 'en-good-job-well-done.mp3',
+          try_again: 'en-try-again.mp3'
+        },
+        stages: [
+          /* ==================== PAGE 1: WARDROBE LISTENING HUNT (EN-LIS-1) ==================== */
+          {
+            type: 'custom',
+            dotLabel: '1',
+            render: function (body, api) {
+              const p1Pool = [
+                { item: CLOTHES.mittens, tapKey: 'tap_mittens' },
+                { item: CLOTHES.sneakers, tapKey: 'tap_sneakers' },
+                { item: CLOTHES.long_pants, tapKey: 'tap_long_pants' },
+                { item: CLOTHES.light_jacket, tapKey: 'tap_light_jacket' },
+                { item: CLOTHES.orange_sweater, tapKey: 'tap_orange_sweater' },
+                { item: CLOTHES.coat, tapKey: 'tap_coat' }
+              ];
+              const order = shuffled(p1Pool);
+              const cards = shuffled(p1Pool);
+              let qIdx = 0;
+              let hadWrongQ = false;
+              let anyWrong = false;
+              let locked = false;
+              let qStartMs = Date.now();
+
+              body.innerHTML =
+                '<div class="ws-wrap">' +
+                  '<div class="ws-topbar">' +
+                    '<span class="ws-pill" id="wsP1Badge">👂 1. Wardrobe Listening (1 / 6)</span>' +
+                    '<button type="button" class="ws-audio-btn" id="wsP1Listen">🔊 Listen</button>' +
+                  '</div>' +
+                  '<div class="ws-listen-bar">' +
+                    '<p class="ws-listen-q">🎧 Listen and tap the right clothes!</p>' +
+                    '<button type="button" class="ws-audio-btn" id="wsP1Say">🔊 Tap to hear</button>' +
+                  '</div>' +
+                  '<div class="ws-clothes-grid" id="wsP1Grid"></div>' +
+                '</div>';
+
+              const badgeEl = document.getElementById('wsP1Badge');
+              const gridEl = document.getElementById('wsP1Grid');
+
+              function playPrompt(withIntro) {
+                const target = order[qIdx];
+                api.stop();
+                if (withIntro) {
+                  api.voice.playQueue([
+                    { type: 'mp3', file: api.audioFile('p1_intro') },
+                    { type: 'mp3', file: api.audioFile(target.tapKey) }
+                  ]);
+                } else {
+                  api.voice.playMp3(api.audioFile(target.tapKey));
+                }
+              }
+
+              document.getElementById('wsP1Listen').addEventListener('click', function () { playPrompt(false); });
+              document.getElementById('wsP1Say').addEventListener('click', function () { playPrompt(false); });
+
+              function renderCards() {
+                gridEl.innerHTML = '';
+                cards.forEach(function (entry) {
+                  const it = entry.item;
+                  const card = document.createElement('button');
+                  card.type = 'button';
+                  card.className = 'ws-clothes-card';
+                  card.dataset.id = it.id;
+                  card.innerHTML = '<img src="' + it.img + '" alt="' + it.word + '">';
+                  card.addEventListener('click', function () {
+                    if (locked || card.classList.contains('found-ok')) return;
+                    const target = order[qIdx];
+                    if (it.id === target.item.id) {
+                      locked = true;
+                      const sec = Math.max(1, Math.round((Date.now() - qStartMs) / 1000));
+                      api.recordSkill({ dim: 'LIS', skill_id: 'EN-LIS-1', level: 'L1' }, !hadWrongQ, sec);
+                      card.classList.add('found-ok');
+                      const stamp = document.createElement('span');
+                      stamp.className = 'ws-stamp';
+                      stamp.textContent = '✓';
+                      card.appendChild(stamp);
+                      api.fireworks();
+                      api.setFeedback('🌟 Good job! ' + target.item.word + '!', 'ok');
+                      api.stop();
+                      api.voice.playMp3(api.audioFile('good_job'), function () {
+                        api.advanceAfterAudio(function () {
+                          qIdx += 1;
+                          if (qIdx >= order.length) {
+                            api.next(anyWrong);
+                          } else {
+                            locked = false;
+                            startQuestion(false);
+                          }
+                        });
+                      });
+                    } else {
+                      hadWrongQ = true;
+                      anyWrong = true;
+                      api.addErrorWord(target.item.word);
+                      card.classList.add('ws-shake');
+                      setTimeout(function () { card.classList.remove('ws-shake'); }, 420);
+                      api.setFeedback('💡 Listen again!', 'hint');
+                      api.stop();
+                      api.voice.playQueue([
+                        { type: 'mp3', file: api.audioFile('try_again') },
+                        { type: 'mp3', file: api.audioFile(target.tapKey) }
+                      ]);
+                    }
+                  });
+                  gridEl.appendChild(card);
+                });
+              }
+
+              function startQuestion(withIntro) {
+                const target = order[qIdx];
+                hadWrongQ = false;
+                qStartMs = Date.now();
+                badgeEl.textContent = '👂 1. Wardrobe Listening (' + (qIdx + 1) + ' / ' + order.length + ')';
+                api.setFeedback('', '');
+                api.setAnna('Listen carefully and tap the right clothes!', function () { playPrompt(false); });
+                playPrompt(withIntro);
+              }
+
+              renderCards();
+              startQuestion(true);
+            }
+          },
+
+          /* ==================== PAGE 2: 4-SEASON SUITCASE PACKING (EN-VOC-1) ==================== */
+          {
+            type: 'custom',
+            dotLabel: '2',
+            render: function (body, api) {
+              const packItems = shuffled([
+                CLOTHES.spring_cap,
+                CLOTHES.light_jacket,
+                CLOTHES.yellow_tshirt,
+                CLOTHES.sandals,
+                CLOTHES.orange_sweater,
+                CLOTHES.long_pants,
+                CLOTHES.mittens,
+                CLOTHES.scarf
+              ]);
+
+              let placedCount = 0;
+              let blindMode = false;
+              let selectedId = null;
+              let wrongMap = {};
+              let itemStartMs = Date.now();
+              let anyWrong = false;
+              let dragState = null;
+
+              body.innerHTML =
+                '<div class="ws-wrap">' +
+                  '<div class="ws-topbar">' +
+                    '<span class="ws-pill ws-pill-amber" id="wsP2Badge">🧳 2. 4-Season Suitcase (0 / 8)</span>' +
+                    '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+                      '<button type="button" class="ws-toggle-btn" id="wsP2Blind">🔤 Show Words</button>' +
+                      '<button type="button" class="ws-audio-btn" id="wsP2Listen">🔊 Listen</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="ws-suitcases" id="wsP2Cases"></div>' +
+                  '<div class="ws-tray" id="wsP2Tray"></div>' +
+                '</div>';
+
+              const badgeEl = document.getElementById('wsP2Badge');
+              const blindBtn = document.getElementById('wsP2Blind');
+              const casesEl = document.getElementById('wsP2Cases');
+              const trayEl = document.getElementById('wsP2Tray');
+
+              function playPrompt() {
+                api.stop();
+                api.voice.playMp3(api.audioFile('p2_intro'));
+              }
+
+              document.getElementById('wsP2Listen').addEventListener('click', playPrompt);
+
+              function renderCases() {
+                casesEl.innerHTML = '';
+                SEASONS.forEach(function (s) {
+                  const box = document.createElement('div');
+                  box.className = 'ws-case';
+                  box.dataset.season = s.id;
+                  box.innerHTML =
+                    '<button type="button" class="ws-case-head">' +
+                      '<span>' + s.icon + '</span>' +
+                      '<span class="ws-case-text">' + s.name + ' · ' + s.feel + '</span>' +
+                    '</button>' +
+                    '<img class="ws-case-tree" src="' + s.tree + '" alt="' + s.name + '">' +
+                    '<div class="ws-case-slots" data-slots="' + s.id + '"></div>';
+
+                  box.querySelector('.ws-case-head').addEventListener('click', function (ev) {
+                    ev.stopPropagation();
+                    api.stop();
+                    api.voice.playQueue([
+                      { type: 'mp3', file: api.audioFile(s.id) },
+                      { type: 'mp3', file: api.audioFile(s.feel) }
+                    ]);
+                  });
+
+                  box.addEventListener('click', function () {
+                    if (!selectedId) return;
+                    tryPlace(selectedId, s.id);
+                  });
+
+                  casesEl.appendChild(box);
+                });
+              }
+
+              function renderTray() {
+                trayEl.innerHTML = '';
+                packItems.forEach(function (it) {
+                  const card = document.createElement('div');
+                  card.className = 'ws-sticker';
+                  card.dataset.id = it.id;
+                  card.innerHTML =
+                    '<img src="' + it.img + '" alt="' + it.word + '">' +
+                    '<span class="ws-sticker-lbl">' + it.word + '</span>';
+
+                  card.addEventListener('pointerdown', function (ev) {
+                    if (card.classList.contains('placed')) return;
+                    ev.preventDefault();
+                    api.stop();
+                    api.voice.playMp3(api.audioFile(it.audioKey));
+
+                    const startX = ev.clientX;
+                    const startY = ev.clientY;
+                    let moved = false;
+                    let ghost = null;
+
+                    dragState = {
+                      id: it.id,
+                      onMove: function (me) {
+                        if (Math.hypot(me.clientX - startX, me.clientY - startY) > 10) {
+                          moved = true;
+                          if (!ghost) {
+                            ghost = document.createElement('img');
+                            ghost.src = it.img;
+                            ghost.className = 'ws-drag-ghost';
+                            document.body.appendChild(ghost);
+                          }
+                        }
+                        if (ghost) {
+                          ghost.style.left = me.clientX + 'px';
+                          ghost.style.top = me.clientY + 'px';
+                          casesEl.querySelectorAll('.ws-case').forEach(function (b) {
+                            const r = b.getBoundingClientRect();
+                            const inside = me.clientX >= r.left && me.clientX <= r.right && me.clientY >= r.top && me.clientY <= r.bottom;
+                            b.classList.toggle('hover-lit', inside);
+                          });
+                        }
+                      },
+                      onUp: function (ue) {
+                        if (ghost) {
+                          ghost.remove();
+                          ghost = null;
+                        }
+                        casesEl.querySelectorAll('.ws-case').forEach(function (b) { b.classList.remove('hover-lit'); });
+                        if (moved) {
+                          let hitSeason = null;
+                          casesEl.querySelectorAll('.ws-case').forEach(function (b) {
+                            const r = b.getBoundingClientRect();
+                            if (ue.clientX >= r.left && ue.clientX <= r.right && ue.clientY >= r.top && ue.clientY <= r.bottom) {
+                              hitSeason = b.dataset.season;
+                            }
+                          });
+                          if (hitSeason) {
+                            tryPlace(it.id, hitSeason);
+                          }
+                        } else {
+                          selectSticker(it.id);
+                        }
+                      }
+                    };
+                  });
+
+                  trayEl.appendChild(card);
+                });
+                applyBlindMode();
+              }
+
+              function applyBlindMode() {
+                trayEl.querySelectorAll('.ws-sticker-lbl').forEach(function (lbl) {
+                  lbl.style.display = blindMode ? 'none' : 'inline-block';
+                });
+                casesEl.querySelectorAll('.ws-case-text').forEach(function (txt) {
+                  txt.style.display = blindMode ? 'none' : 'inline';
+                });
+              }
+
+              blindBtn.addEventListener('click', function () {
+                blindMode = !blindMode;
+                blindBtn.classList.toggle('blind-on', blindMode);
+                blindBtn.textContent = blindMode ? '🙈 Blind Mode' : '🔤 Show Words';
+                applyBlindMode();
+              });
+
+              function selectSticker(id) {
+                selectedId = (selectedId === id) ? null : id;
+                trayEl.querySelectorAll('.ws-sticker').forEach(function (el) {
+                  el.classList.toggle('selected', el.dataset.id === selectedId);
+                });
+                itemStartMs = Date.now();
+              }
+
+              function tryPlace(itemId, targetSeason) {
+                const item = CLOTHES[itemId];
+                const stickerEl = trayEl.querySelector('.ws-sticker[data-id="' + itemId + '"]');
+                const caseEl = casesEl.querySelector('.ws-case[data-season="' + targetSeason + '"]');
+                if (!item || !stickerEl || !caseEl || stickerEl.classList.contains('placed')) return;
+
+                if (item.season === targetSeason) {
+                  const sec = Math.max(1, Math.round((Date.now() - itemStartMs) / 1000));
+                  api.recordSkill({ dim: 'VOC', skill_id: 'EN-VOC-1', level: 'L1' }, !wrongMap[itemId], sec);
+                  stickerEl.classList.remove('selected');
+                  stickerEl.classList.add('placed');
+                  selectedId = null;
+
+                  const slotsEl = caseEl.querySelector('.ws-case-slots');
+                  const thumb = document.createElement('img');
+                  thumb.src = item.img;
+                  thumb.alt = item.word;
+                  slotsEl.appendChild(thumb);
+                  if (slotsEl.children.length >= 2) {
+                    caseEl.classList.add('filled');
+                  }
+
+                  placedCount += 1;
+                  badgeEl.textContent = '🧳 2. 4-Season Suitcase (' + placedCount + ' / ' + packItems.length + ')';
+                  api.fireworks();
+                  api.setFeedback('🌟 ' + item.word + ' ➔ ' + targetSeason + '!', 'ok');
+                  api.stop();
+
+                  if (placedCount >= packItems.length) {
+                    api.voice.playMp3(api.audioFile('good_job'), function () {
+                      api.advanceAfterAudio(function () { api.next(anyWrong); });
+                    });
+                  } else {
+                    api.voice.playMp3(api.audioFile(item.audioKey));
+                    itemStartMs = Date.now();
+                  }
+                } else {
+                  wrongMap[itemId] = true;
+                  anyWrong = true;
+                  api.addErrorWord(item.word);
+                  caseEl.classList.add('ws-shake');
+                  setTimeout(function () { caseEl.classList.remove('ws-shake'); }, 420);
+                  api.setFeedback('💡 Think about the weather!', 'hint');
+                  api.stop();
+                  api.voice.playQueue([
+                    { type: 'mp3', file: api.audioFile('try_again') },
+                    { type: 'mp3', file: api.audioFile(item.audioKey) }
+                  ]);
+                }
+              }
+
+              function onDocMove(e) { if (dragState) dragState.onMove(e); }
+              function onDocUp(e) {
+                if (dragState) {
+                  const ds = dragState;
+                  dragState = null;
+                  ds.onUp(e);
+                }
+              }
+              document.addEventListener('pointermove', onDocMove);
+              document.addEventListener('pointerup', onDocUp);
+              document.addEventListener('pointercancel', onDocUp);
+
+              renderCases();
+              renderTray();
+              api.setAnna('Pack the clothes into the right season suitcase!', playPrompt);
+              playPrompt();
+            }
+          },
+
+          /* ==================== PAGE 3: WARDROBE WORD-TAG PIN (EN-VOC-2) ==================== */
+          {
+            type: 'custom',
+            dotLabel: '3',
+            render: function (body, api) {
+              // Strictly distinct initial letters within every 3-card set
+              const questions = shuffled([
+                { target: CLOTHES.mittens, choices: [CLOTHES.mittens, CLOTHES.coat, CLOTHES.shorts] },
+                { target: CLOTHES.sneakers, choices: [CLOTHES.sneakers, CLOTHES.coat, CLOTHES.long_pants] },
+                { target: CLOTHES.long_pants, choices: [CLOTHES.long_pants, CLOTHES.yellow_tshirt, CLOTHES.mittens] },
+                { target: CLOTHES.light_jacket, choices: [CLOTHES.light_jacket, CLOTHES.orange_sweater, CLOTHES.sandals] },
+                { target: CLOTHES.yellow_tshirt, choices: [CLOTHES.yellow_tshirt, CLOTHES.coat, CLOTHES.sneakers] },
+                { target: CLOTHES.orange_sweater, choices: [CLOTHES.orange_sweater, CLOTHES.mittens, CLOTHES.light_jacket] }
+              ]);
+
+              let qIdx = 0;
+              let hadWrongQ = false;
+              let anyWrong = false;
+              let locked = false;
+              let qStartMs = Date.now();
+
+              body.innerHTML =
+                '<div class="ws-wrap">' +
+                  '<div class="ws-topbar">' +
+                    '<span class="ws-pill ws-pill-sky" id="wsP3Badge">🏷️ 3. Word-Tag Match (1 / 6)</span>' +
+                    '<button type="button" class="ws-audio-btn" id="wsP3Listen">🔊 Listen</button>' +
+                  '</div>' +
+                  '<div class="ws-tag-stage">' +
+                    '<button type="button" class="ws-wood-tag" id="wsP3Tag"><span>🏷️</span><span id="wsP3Word">mittens</span></button>' +
+                    '<div class="ws-tag-options" id="wsP3Opts"></div>' +
+                  '</div>' +
+                '</div>';
+
+              const badgeEl = document.getElementById('wsP3Badge');
+              const tagBtn = document.getElementById('wsP3Tag');
+              const wordEl = document.getElementById('wsP3Word');
+              const optsEl = document.getElementById('wsP3Opts');
+
+              function playIntro() {
+                api.stop();
+                api.voice.playMp3(api.audioFile('p3_intro'));
+              }
+
+              document.getElementById('wsP3Listen').addEventListener('click', playIntro);
+              tagBtn.addEventListener('click', function () {
+                const q = questions[qIdx];
+                api.stop();
+                api.voice.playMp3(api.audioFile(q.target.audioKey));
+              });
+
+              function renderQ(withIntro) {
+                const q = questions[qIdx];
+                hadWrongQ = false;
+                locked = false;
+                qStartMs = Date.now();
+                badgeEl.textContent = '🏷️ 3. Word-Tag Match (' + (qIdx + 1) + ' / ' + questions.length + ')';
+                wordEl.textContent = q.target.word;
+                api.setFeedback('', '');
+                api.setAnna('Read the word and match it to the clothes!', playIntro);
+
+                optsEl.innerHTML = '';
+                shuffled(q.choices).forEach(function (ch) {
+                  const card = document.createElement('button');
+                  card.type = 'button';
+                  card.className = 'ws-hanger-card';
+                  card.innerHTML = '<img src="' + ch.img + '" alt="' + ch.word + '">';
+                  card.addEventListener('click', function () {
+                    if (locked) return;
+                    if (ch.id === q.target.id) {
+                      locked = true;
+                      const sec = Math.max(1, Math.round((Date.now() - qStartMs) / 1000));
+                      api.recordSkill({ dim: 'VOC', skill_id: 'EN-VOC-2', level: 'L2' }, !hadWrongQ, sec);
+                      card.classList.add('matched-ok');
+                      api.fireworks();
+                      api.setFeedback('🌟 Great reading! ' + q.target.word + '!', 'ok');
+                      api.stop();
+                      api.voice.playQueue([
+                        { type: 'mp3', file: api.audioFile(q.target.audioKey) },
+                        { type: 'mp3', file: api.audioFile('good_job') }
+                      ], function () {
+                        api.advanceAfterAudio(function () {
+                          qIdx += 1;
+                          if (qIdx >= questions.length) {
+                            api.next(anyWrong);
+                          } else {
+                            renderQ(false);
+                          }
+                        });
+                      });
+                    } else {
+                      hadWrongQ = true;
+                      anyWrong = true;
+                      api.addErrorWord(q.target.word);
+                      card.classList.add('ws-shake');
+                      setTimeout(function () { card.classList.remove('ws-shake'); }, 420);
+                      api.setFeedback('💡 Tap the word tag to listen if needed!', 'hint');
+                      api.stop();
+                      api.voice.playMp3(api.audioFile('try_again'));
+                    }
+                  });
+                  optsEl.appendChild(card);
+                });
+
+                if (withIntro) playIntro();
+              }
+
+              renderQ(true);
+            }
+          },
+
+          /* ==================== PAGE 4: MAGIC STYLE MIRROR (EN-SPK-2) ==================== */
+          {
+            type: 'custom',
+            dotLabel: '4',
+            render: function (body, api) {
+              const mirrorCards = [
+                {
+                  season: SEASONS[0],
+                  items: [CLOTHES.light_jacket, CLOTHES.spring_cap],
+                  sentence: 'It is spring. It is warm. I wear a light jacket and a spring cap.',
+                  demoKey: 'mirror_spring'
+                },
+                {
+                  season: SEASONS[1],
+                  items: [CLOTHES.yellow_tshirt, CLOTHES.shorts],
+                  sentence: 'It is summer. It is hot. I wear a yellow T-shirt and shorts.',
+                  demoKey: 'mirror_summer'
+                },
+                {
+                  season: SEASONS[2],
+                  items: [CLOTHES.orange_sweater, CLOTHES.long_pants],
+                  sentence: 'It is autumn. It is cool. I wear an orange sweater and long pants.',
+                  demoKey: 'mirror_autumn'
+                },
+                {
+                  season: SEASONS[3],
+                  items: [CLOTHES.coat, CLOTHES.mittens],
+                  sentence: 'It is winter. It is cold. I wear a coat and mittens.',
+                  demoKey: 'mirror_winter'
+                }
+              ];
+
+              let idx = 0;
+              let locked = false;
+              let qStart = Date.now();
+
+              body.innerHTML =
+                '<div class="ws-wrap">' +
+                  '<div class="ws-topbar">' +
+                    '<span class="ws-pill ws-pill-green" id="wsP4Badge">📸 4. Magic Style Mirror (1 / 4)</span>' +
+                    '<button type="button" class="ws-audio-btn" id="wsP4Listen">🔊 Listen</button>' +
+                  '</div>' +
+                  '<div class="ws-mirror-stage">' +
+                    '<div class="ws-mirror-frame">' +
+                      '<div class="ws-mirror-visuals" id="wsMirrorVis">' +
+                        '<img class="ws-mirror-tree" id="wsMirrorTree" src="image/u5t2-tree-spring.png" alt="season">' +
+                        '<div class="ws-mirror-pair">' +
+                          '<img class="ws-mirror-item" id="wsMirrorItem1" src="image/u5t2-jacket.png" alt="clothes 1">' +
+                          '<img class="ws-mirror-item" id="wsMirrorItem2" src="image/u5t2-cap.png" alt="clothes 2">' +
+                        '</div>' +
+                      '</div>' +
+                      '<div class="ws-mirror-sentence" id="wsMirrorSent">It is spring. It is warm. I wear a light jacket and a spring cap.</div>' +
+                      '<div class="ws-chip-row" id="wsMirrorChips"></div>' +
+                      '<button type="button" class="ws-audio-btn" id="wsMirrorDemo">🔊 Listen Demo</button>' +
+                    '</div>' +
+                    '<div class="ws-speak-panel">' +
+                      '<div class="ws-speak-cue">🎤 Look at the magic mirror!<br>Say the clothes sentence out loud!</div>' +
+                      '<button type="button" class="ws-fact-btn ws-fact-self" id="wsBtnSelf">🌟 I said it!</button>' +
+                      '<button type="button" class="ws-fact-btn ws-fact-mom">🌱 Said with Mommy!</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>';
+
+              const badgeEl = document.getElementById('wsP4Badge');
+              const visEl = document.getElementById('wsMirrorVis');
+              const treeEl = document.getElementById('wsMirrorTree');
+              const item1El = document.getElementById('wsMirrorItem1');
+              const item2El = document.getElementById('wsMirrorItem2');
+              const sentEl = document.getElementById('wsMirrorSent');
+              const chipsEl = document.getElementById('wsMirrorChips');
+              const demoBtn = document.getElementById('wsMirrorDemo');
+              const selfBtn = document.getElementById('wsBtnSelf');
+              const momBtn = body.querySelector('.ws-fact-mom');
+
+              function playPrompt() {
+                api.stop();
+                api.voice.playMp3(api.audioFile('p4_intro'));
+              }
+
+              function playDemo() {
+                const c = mirrorCards[idx];
+                api.stop();
+                api.voice.playMp3(api.audioFile(c.demoKey));
+              }
+
+              document.getElementById('wsP4Listen').addEventListener('click', playPrompt);
+              demoBtn.addEventListener('click', playDemo);
+              sentEl.addEventListener('click', playDemo);
+
+              function finishCard(isSelf) {
+                if (locked) return;
+                locked = true;
+                const c = mirrorCards[idx];
+                const sec = Math.max(1, Math.round((Date.now() - qStart) / 1000));
+                api.recordSkill({ dim: 'SPK', skill_id: 'EN-SPK-2', level: 'L2' }, isSelf, sec);
+
+                visEl.classList.add('colored');
+                api.fireworks();
+                api.setFeedback('🌟 Awesome! Shining in full color!', 'ok');
+                api.stop();
+                api.voice.playMp3(api.audioFile('good_job'), function () {
+                  api.advanceAfterAudio(function () {
+                    idx += 1;
+                    if (idx >= mirrorCards.length) {
+                      api.next(false);
+                    } else {
+                      locked = false;
+                      renderMirror(false);
+                    }
+                  });
+                });
+              }
+
+              selfBtn.addEventListener('click', function () { finishCard(true); });
+              momBtn.addEventListener('click', function () { finishCard(false); });
+
+              function renderMirror(withPrompt) {
+                const c = mirrorCards[idx];
+                qStart = Date.now();
+                badgeEl.textContent = '📸 4. Magic Style Mirror (' + (idx + 1) + ' / ' + mirrorCards.length + ')';
+                visEl.classList.remove('colored');
+                treeEl.src = c.season.tree;
+                treeEl.alt = c.season.name;
+                item1El.src = c.items[0].img;
+                item1El.alt = c.items[0].word;
+                item2El.src = c.items[1].img;
+                item2El.alt = c.items[1].word;
+                sentEl.textContent = c.sentence;
+
+                chipsEl.innerHTML = '';
+                c.items.forEach(function (it) {
+                  const chip = document.createElement('button');
+                  chip.type = 'button';
+                  chip.className = 'ws-word-pill';
+                  chip.textContent = '🔊 ' + it.word;
+                  chip.addEventListener('click', function () {
+                    api.stop();
+                    api.voice.playMp3(api.audioFile(it.audioKey));
+                  });
+                  chipsEl.appendChild(chip);
+                });
+
+                api.setFeedback('', '');
+                api.setAnna('Look at the magic mirror and say it out loud!', playPrompt);
+                if (withPrompt) playPrompt();
+              }
+
+              renderMirror(true);
+            }
+          }
+        ]
+      });
+
+      function localizeEnglishShell() {
+        const backBtn = document.getElementById('llBackBtn');
+        if (backBtn) backBtn.textContent = '🏠 Back';
+
+        const replayPill = document.querySelector('.ll-replay-pill');
+        if (replayPill) replayPill.textContent = '🔊 Listen';
+
+        const resCard = document.getElementById('llResultCard');
+        if (resCard) {
+          const h2 = resCard.querySelector('h2');
+          if (h2) h2.textContent = '🎉 Great job! Well done!';
+          const badge = resCard.querySelector('.ll-cloud-badge');
+          if (badge) badge.textContent = '☁️ Report saved to dashboard!';
+          const box = document.getElementById('llReportBox');
+          if (box && !document.getElementById('wsResultSummary')) {
+            box.style.display = 'none';
+            const summary = document.createElement('div');
+            summary.id = 'wsResultSummary';
+            summary.className = 'ws-result-summary';
+            summary.innerHTML = 'You packed all 4 Seasons Clothes! 🌟<br>Spring · Summer · Autumn · Winter';
+            box.parentNode.insertBefore(summary, box);
+          }
+          const copyBtn = document.getElementById('llCopyBtn');
+          if (copyBtn) {
+            copyBtn.textContent = '📋 Copy Report';
+            copyBtn.addEventListener('click', function () {
+              setTimeout(function () { copyBtn.textContent = '✅ Copied!'; }, 20);
+              setTimeout(function () { copyBtn.textContent = '📋 Copy Report'; }, 2100);
+            });
+          }
+          const resBack = document.getElementById('llResultBackBtn');
+          if (resBack) resBack.textContent = '🏠 Back Home';
+
+          const obs = new MutationObserver(function () {
+            if (resCard.style.display === 'flex') {
+              setTimeout(function () {
+                if (window.LinglingVoice) {
+                  window.LinglingVoice.playMp3('en-good-job-well-done.mp3');
+                }
+              }, 150);
+            }
+          });
+          obs.observe(resCard, { attributes: true, attributeFilter: ['style'] });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', localizeEnglishShell);
+      } else {
+        setTimeout(localizeEnglishShell, 0);
+      }
+    })();
+  </script>
+</body>
+</html>
