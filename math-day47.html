@@ -386,7 +386,7 @@
     <div class="start-inner">
       <div class="hero-badge">🐱🚀</div>
       <h2 class="hero-title">Maths Day 47 · 小貓咪星際太空站</h2>
-      <p class="hero-sub">歡迎嚟到「小貓咪星際太空站」！同小貓太空人一齊挑戰倒數艙門、左右飛船、純數字雙數跳格、星星分合、太空分類、純算式減法、兩點半時鐘、隕石進位加、星月相差同太空帽純聽題 10 關大冒險！</p>
+      <p class="hero-sub">歡迎嚟到「小貓咪星際太空站」！同小貓太空人一齊挑戰倒數艙門、左右飛船、純數字單數跳格、星星湊十分合、太空星體分類、10 以內進階純算式加減、兩點半時鐘、星月相差同太空帽純聽題 10 關大冒險！</p>
       <button type="button" class="primary-btn" onclick="startQuiz()">🔊 開始太空探險！</button>
     </div>
   </section>
@@ -478,19 +478,19 @@
         dim: 'NUM',
         skill_id: 'NUM-3',
         level: 'L2',
-        reportLabel: '雙數跳數(2,4,6,?)',
+        reportLabel: '單數跳數(5,7,9,?)',
         text: '睇下呢排數字，問號應該係邊個數呀？',
         speech: '第三題！睇下呢排數字，問號應該係邊個數呀？',
-        hint: '呢排係兩個兩個咁跳嘅雙數：2、4、6，再跳多兩個會係幾多呀？',
-        praise: '跳數超人！2、4、6、8，問號就係 8！',
-        options: ['7', '8', '9'],
-        answer: '8',
+        hint: '呢排係兩個兩個咁跳嘅單數：5、7、9，再跳多兩個會係幾多呀？',
+        praise: '跳數超人！5、7、9、11，問號就係 11！',
+        options: ['10', '11', '12'],
+        answer: '11',
         render: function () {
           return `
             <div class="pure-seq-row">
-              <div class="seq-card">2</div>
-              <div class="seq-card">4</div>
-              <div class="seq-card">6</div>
+              <div class="seq-card">5</div>
+              <div class="seq-card">7</div>
+              <div class="seq-card">9</div>
               <div class="seq-card target">?</div>
             </div>
           `;
@@ -500,22 +500,22 @@
         dim: 'ADD',
         skill_id: 'ADD-1',
         level: 'L1',
-        reportLabel: '5至10分合(5的組成2+?=5)',
-        text: '一共有 5 粒星星，左邊槽擺咗 2 粒，咁右邊槽應該擺幾多粒先至啱呀？',
-        speech: '第四題！一共有五粒星星，左邊槽擺咗兩粒，咁右邊槽應該擺幾多粒先至啱呀？',
-        hint: '左邊已經有 2 粒星星，由 2 接著數到 5：3、4、5，仲差幾多粒先夠 5 粒呀？',
-        praise: '數字分合魔術師！2 粒加埋 3 粒剛剛好係 5 粒星星！',
-        options: ['2', '3', '4'],
-        answer: '3',
+        reportLabel: '5至10分合(10的組成3+?=10)',
+        text: '一共有 10 粒星星，左邊槽擺咗 3 粒，咁右邊槽應該擺幾多粒先至啱呀？',
+        speech: '第四題！一共有十粒星星，左邊槽擺咗三粒，咁右邊槽應該擺幾多粒先至啱呀？',
+        hint: '左邊已經有 3 粒星星，由 3 接著數到 10：4、5、6、7、8、9、10，仲差幾多粒先夠 10 粒呀？',
+        praise: '數字分合魔術師！3 粒加埋 7 粒剛剛好係 10 粒星星！',
+        options: ['6', '7', '8'],
+        answer: '7',
         render: function () {
-          const twoStars = Array.from({ length: 2 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>').join('');
+          const threeStars = Array.from({ length: 3 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">⭐</span>').join('');
           return `
             <div class="calc-stage">
-              <div class="eq-badge" style="margin-bottom:0;">總數：5 粒 ⭐</div>
+              <div class="eq-badge" style="margin-bottom:0;">總數：10 粒 ⭐</div>
               <div class="two-boxes-row">
                 <div class="basket-box">
                   <span class="basket-box-label">左邊能量槽</span>
-                  <div class="ones-grid">${twoStars}</div>
+                  <div class="ones-grid">${threeStars}</div>
                 </div>
                 <div class="basket-box">
                   <span class="basket-box-label">右邊能量槽</span>
@@ -533,16 +533,16 @@
         reportLabel: '分類與配對(唔同類)',
         text: '睇下呢四張圖卡，邊一樣同其他三個唔同類呀？',
         speech: '第五題！睇下呢四張圖卡，邊一樣同其他三個唔同類呀？',
-        hint: '蘋果、香蕉同提子都係可以食嘅生果，邊一樣係飛上太空嘅人造衛星呀？',
-        praise: '收納整理小精靈！人造衛星唔係生果，同其他三個唔同類！',
-        options: ['🍎 蘋果', '🍇 提子', '🛰️ 人造衛星'],
+        hint: '太陽、月亮同星星都係天上面自然嘅星體，邊一樣係人類造出嚟飛上太空嘅機器呀？',
+        praise: '收納整理小精靈！人造衛星係人造機器，同太陽月亮星星唔同類！',
+        options: ['☀️ 太陽', '⭐ 星星', '🛰️ 人造衛星'],
         answer: '🛰️ 人造衛星',
         render: function () {
           return `
             <div class="classify-row">
-              <div class="classify-card" data-speak="蘋果"><span class="classify-emoji">🍎</span><span class="classify-name">蘋果</span></div>
-              <div class="classify-card" data-speak="香蕉"><span class="classify-emoji">🍌</span><span class="classify-name">香蕉</span></div>
-              <div class="classify-card" data-speak="提子"><span class="classify-emoji">🍇</span><span class="classify-name">提子</span></div>
+              <div class="classify-card" data-speak="太陽"><span class="classify-emoji">☀️</span><span class="classify-name">太陽</span></div>
+              <div class="classify-card" data-speak="月亮"><span class="classify-emoji">🌙</span><span class="classify-name">月亮</span></div>
+              <div class="classify-card" data-speak="星星"><span class="classify-emoji">⭐</span><span class="classify-name">星星</span></div>
               <div class="classify-card" data-speak="人造衛星"><span class="classify-emoji">🛰️</span><span class="classify-name">人造衛星</span></div>
             </div>
           `;
@@ -552,18 +552,18 @@
         dim: 'SUB',
         skill_id: 'SUB-1',
         level: 'L1',
-        reportLabel: '10以內基礎減法(6-2純算式)',
-        text: '6 減 2 等於幾多呀？',
-        speech: '第六題！六減二等於幾多呀？',
-        hint: '伸出 6 隻手指，收埋其中 2 隻，數下仲剩幾多隻手指呀？',
-        praise: '減法魔法小廚師！6 減 2 等於 4，好爽手呀！',
+        reportLabel: '10以內基礎減法(10-6純算式)',
+        text: '10 減 6 等於幾多呀？',
+        speech: '第六題！十減六等於幾多呀？',
+        hint: '伸出 10 隻手指，收埋其中 6 隻，數下仲剩幾多隻手指呀？',
+        praise: '減法魔法小廚師！10 減 6 等於 4，好犀利呀！',
         options: ['3', '4', '5'],
         answer: '4',
         render: function () {
           return `
             <div class="scene-card">
               <div class="scene-icons">🐱🚀</div>
-              <div class="eq-badge" style="margin-bottom:0;">6 - 2 = ?</div>
+              <div class="eq-badge" style="margin-bottom:0;">10 - 6 = ?</div>
             </div>
           `;
         }
@@ -605,26 +605,20 @@
       },
       {
         dim: 'ADD',
-        skill_id: 'ADD-3',
-        level: 'L2',
-        reportLabel: '20以內進位加法(9+2)',
-        text: '9 加 2 等於幾多呀？',
-        speech: '第八題！九加二等於幾多呀？',
-        hint: '左邊已經有 9 粒隕石，由 9 接著數埋右邊 2 粒晶石：10、11，係幾多呀？',
-        praise: '進位火箭小隊長！9 加 2 等於 11！',
-        options: ['10', '11', '12'],
-        answer: '11',
+        skill_id: 'ADD-2',
+        level: 'L1',
+        reportLabel: '10以內基礎加法(5+4純算式)',
+        text: '5 加 4 等於幾多呀？',
+        speech: '第八題！五加四等於幾多呀？',
+        hint: '心入面記住 5，再伸出 4 隻手指接著數上去：6、7、8、9，係幾多呀？',
+        praise: '加法閃電俠！5 加 4 等於 9，算得又快又準！',
+        options: ['8', '9', '10'],
+        answer: '9',
         render: function () {
-          const nineMeteors = Array.from({ length: 9 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">☄️</span>').join('');
-          const twoGems = Array.from({ length: 2 }, () => '<span class="tap-item" onclick="toggleBlockLit(this)">💎</span>').join('');
           return `
-            <div class="calc-stage">
-              <div class="eq-badge" style="margin-bottom:0;">9 + 2 = ?</div>
-              <div class="add-groups-row">
-                <div class="add-group-box">${nineMeteors}</div>
-                <span class="plus-sign">＋</span>
-                <div class="add-group-box">${twoGems}</div>
-              </div>
+            <div class="scene-card">
+              <div class="scene-icons">🐱☄️</div>
+              <div class="eq-badge" style="margin-bottom:0;">5 + 4 = ?</div>
             </div>
           `;
         }
@@ -661,11 +655,11 @@
         dim: 'APP',
         skill_id: 'APP-4',
         level: 'L2',
-        reportLabel: '一步加減生活純聽題(7-2)',
-        text: '太空站本來有 7 頂太空帽，小貓咪戴走咗 2 頂，仲剩幾多頂太空帽呀？',
-        speech: '最後一題喇！太空站本來有七頂太空帽，小貓咪戴走咗兩頂，仲剩幾多頂太空帽呀？',
-        hint: '心入面記住本來嘅 7 頂太空帽，向後倒數戴走嗰 2 頂：6、5，仲剩幾多頂呀？',
-        praise: '小貓咪星際太空站大成功！7 減 2 等於 5，仲剩 5 頂太空帽！',
+        reportLabel: '一步加減生活純聽題(8-3)',
+        text: '太空站本來有 8 頂太空帽，小貓咪戴走咗 3 頂，仲剩幾多頂太空帽呀？',
+        speech: '最後一題喇！太空站本來有八頂太空帽，小貓咪戴走咗三頂，仲剩幾多頂太空帽呀？',
+        hint: '心入面記住本來嘅 8 頂太空帽，向後倒數戴走嗰 3 頂：7、6、5，仲剩幾多頂呀？',
+        praise: '小貓咪星際太空站大成功！8 減 3 等於 5，仲剩 5 頂太空帽！',
         options: ['4', '5', '6'],
         answer: '5',
         render: function () {
@@ -682,7 +676,7 @@
       day: 47,
       theme: '小貓咪星際太空站',
       term: 'K2-T1',
-      finishSpeech: '嘩！恭喜玲玲圓滿完成小貓咪星際太空站 10 關大冒險！倒數艙門、左邊飛船、雙數跳格、星星分合、太空分類、純算式減法、兩點半時鐘、隕石進位加、星月相差同太空帽純聽題全部過關，你真係最叻嘅星際數學小隊長！',
+      finishSpeech: '嘩！恭喜玲玲圓滿完成小貓咪星際太空站 10 關大冒險！倒數艙門、左邊飛船、單數跳格、星星湊十、星體分類、進階純算式加減、兩點半時鐘、星月相差同太空帽純聽題全部過關，你真係最叻嘅星際數學小隊長！',
       quizData: quizData
     });
   </script>
