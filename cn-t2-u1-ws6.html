@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>中文立體電子工作紙 · 單元 1 喜氣洋洋過新年 WS6（終極年宵大挑戰）｜玲玲學習樂園</title>
+  <!-- 引入全站共用樣式、戰報系統與中文互動引擎 -->
+  <link rel="stylesheet" href="theme.css?v=3">
+  <script src="report-hub.js?v=4"></script>
+  <script src="cn-engine.js?v=2"></script>
+  <style>
+    :root {
+      --ll-page-bg: linear-gradient(155deg, #FFF7ED 0%, #FEF3C7 48%, #FFE4E6 100%);
+      --ll-primary: #DC2626;
+      --ll-primary-dark: #991B1B;
+      --ll-primary-light: #FEE2E2;
+      --ll-accent: #D97706;
+      --ll-card-border: #F59E0B;
+      --ll-shadow-color: rgba(220, 38, 38, 0.18);
+    }
+
+    * { box-sizing: border-box; }
+
+    .ws-guest-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #EEF2FF;
+      border: 2px solid #818CF8;
+      color: #3730A3;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* 共用頂部工具列 */
+    .ws6-toolbar {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ws6-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+    .ws6-tool-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ws6-tip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FEF9C3, #FDE68A);
+      border: 3px solid #EAB308;
+      border-bottom-width: 6px;
+      border-bottom-color: #CA8A04;
+      color: #854D0E;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+    .ws6-tip-btn:active { transform: translateY(3px); border-bottom-width: 3px; }
+    .ws6-replay-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FEE2E2, #FECACA);
+      border: 3px solid #EF4444;
+      border-bottom-width: 6px;
+      border-bottom-color: #B91C1C;
+      color: #991B1B;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+    .ws6-replay-btn:active { transform: translateY(3px); border-bottom-width: 3px; }
+
+    /* ==========================================
+       第 1 頁：🔍 新年賀卡・火眼金睛捉錯別字
+    ========================================== */
+    .ws6-card-board {
+      width: 100%;
+      max-width: 780px;
+      background: linear-gradient(155deg, #FFFDF7 0%, #FEF2F2 100%);
+      border: 5px solid #DC2626;
+      border-bottom-width: 10px;
+      border-bottom-color: #991B1B;
+      border-radius: 28px;
+      padding: 20px 18px 22px;
+      box-shadow: 0 12px 26px rgba(153, 27, 27, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .ws6-card-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #991B1B;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      border-radius: 16px;
+      padding: 8px 14px;
+      text-align: center;
+    }
+    .ws6-art-reveal {
+      width: 128px;
+      height: 128px;
+      border-radius: 22px;
+      background: #FFFBEB;
+      border: 3px dashed #F59E0B;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      color: #B45309;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-align: center;
+      gap: 4px;
+    }
+    .ws6-art-reveal.solved {
+      border-style: solid;
+      border-color: #10B981;
+      background: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.18);
+    }
+    .ws6-art-reveal img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      animation: ws6Pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .ws6-char-strip {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .ws6-sent-char {
+      min-width: 58px;
+      height: 68px;
+      padding: 0 8px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 3px solid #FCD34D;
+      border-bottom-width: 6px;
+      border-bottom-color: #F59E0B;
+      color: #78350F;
+      font-size: 1.95rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.14s, background 0.2s, border-color 0.2s;
+      touch-action: manipulation;
+    }
+    .ws6-sent-char:active { transform: translateY(2px); }
+    .ws6-sent-char.punct {
+      min-width: 34px;
+      background: transparent;
+      border: none;
+      cursor: default;
+      color: #991B1B;
+    }
+    .ws6-sent-char.caught {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      border-bottom-color: #991B1B;
+      color: #DC2626;
+      animation: ws6Pulse 1s ease-in-out infinite;
+    }
+    .ws6-sent-char.repaired {
+      background: #D1FAE5;
+      border-color: #10B981;
+      border-bottom-color: #059669;
+      color: #047857;
+      animation: ws6Pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .ws6-repair-box {
+      width: 100%;
+      background: #FFFBEB;
+      border: 3px dashed #F59E0B;
+      border-radius: 20px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      animation: ws6Pop 0.25s ease;
+    }
+    .ws6-repair-box.show { display: flex; }
+    .ws6-repair-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #92400E;
+      margin: 0;
+    }
+    .ws6-repair-opts {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .ws6-repair-btn {
+      width: 82px;
+      height: 76px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #DC2626, #B91C1C);
+      border: 3px solid #FDE68A;
+      border-bottom-width: 7px;
+      border-bottom-color: #991B1B;
+      color: #FFFFFF;
+      font-size: 2.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+    .ws6-repair-btn:active { transform: translateY(3px); border-bottom-width: 4px; }
+
+    /* ==========================================
+       第 2 頁：🍱 紅木年貨格仔櫃・12 格連拼辦年貨
+    ========================================== */
+    .ws6-shop-layout {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ws6-basket-bar {
+      width: 100%;
+      background: linear-gradient(135deg, #FFFBEB, #FEF3C7);
+      border: 4px solid #D97706;
+      border-radius: 22px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ws6-builder-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ws6-build-slot {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      border: 3px dashed #DC2626;
+      background: #FFF1F2;
+      color: #DC2626;
+      font-size: 1.7rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ws6-build-slot.active-step {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+    }
+    .ws6-build-slot.locked {
+      border-style: solid;
+      border-color: #10B981;
+      background: #D1FAE5;
+      color: #047857;
+      animation: ws6Pop 0.25s ease;
+    }
+    .ws6-basket-items {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ws6-basket-mini {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      border: 2px dashed #F59E0B;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: #D97706;
+      padding: 4px;
+    }
+    .ws6-basket-mini.got {
+      border-style: solid;
+      border-color: #10B981;
+      background: #ECFDF5;
+    }
+    .ws6-basket-mini img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      animation: ws6Pop 0.35s ease;
+    }
+    .ws6-cabinet {
+      width: 100%;
+      background: linear-gradient(180deg, #991B1B 0%, #7F1D1D 100%);
+      border: 5px solid #F59E0B;
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: 0 12px 24px rgba(127, 29, 29, 0.25);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ws6-drawer-cell {
+      width: 100%;
+      min-height: 76px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FEF3C7 100%);
+      border: 3px solid #FCD34D;
+      border-bottom-width: 7px;
+      border-bottom-color: #D97706;
+      color: #78350F;
+      font-size: 2.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s, background 0.2s, border-color 0.2s;
+      touch-action: manipulation;
+    }
+    .ws6-drawer-cell:active { transform: translateY(3px); border-bottom-width: 4px; }
+    .ws6-drawer-cell.picked-first {
+      background: #DBEAFE;
+      border-color: #3B82F6;
+      border-bottom-color: #1D4ED8;
+      color: #1E40AF;
+    }
+    .ws6-drawer-cell.used-done {
+      background: #ECFDF5;
+      border-color: #34D399;
+      border-bottom-color: #059669;
+      color: #047857;
+      opacity: 0.55;
+    }
+
+    /* ==========================================
+       第 3 頁：📜 新年吉祥長卷・4 塊詞語積木捲軸
+    ========================================== */
+    .ws6-scroll-wrap {
+      width: 100%;
+      max-width: 780px;
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 5px solid #B45309;
+      border-left: 16px solid #991B1B;
+      border-right: 16px solid #991B1B;
+      border-radius: 24px;
+      padding: 18px 16px;
+      box-shadow: 0 12px 24px rgba(146, 64, 14, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .ws6-scroll-art {
+      width: 100%;
+      min-height: 118px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 3px dashed #F59E0B;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .ws6-scroll-art.unfurled {
+      border-style: solid;
+      border-color: #10B981;
+      background: #FFFFFF;
+    }
+    .ws6-scroll-art img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      animation: ws6Pop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .ws6-scroll-slots {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ws6-seq-slot {
+      min-height: 62px;
+      border-radius: 16px;
+      border: 3px dashed #DC2626;
+      background: #FFF1F2;
+      color: #DC2626;
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      text-align: center;
+    }
+    .ws6-seq-slot.active-next {
+      border-color: #2563EB;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22);
+    }
+    .ws6-seq-slot.filled {
+      border-style: solid;
+      border-color: #059669;
+      background: #D1FAE5;
+      color: #047857;
+      font-size: 1.45rem;
+      animation: ws6Pop 0.28s ease;
+    }
+    .ws6-block-pool {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .ws6-seq-block {
+      min-height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #DC2626, #B91C1C);
+      border: 3px solid #FDE68A;
+      border-bottom-width: 7px;
+      border-bottom-color: #991B1B;
+      color: #FFFFFF;
+      font-size: 1.45rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 6px 8px;
+      touch-action: manipulation;
+      transition: transform 0.14s, opacity 0.2s;
+    }
+    .ws6-seq-block:active { transform: translateY(3px); border-bottom-width: 4px; }
+    .ws6-seq-block.used {
+      opacity: 0.24;
+      pointer-events: none;
+      filter: grayscale(60%);
+    }
+
+    /* ==========================================
+       第 4 頁：🎐 12 格全單元靜音福字風鈴牆（美化內建 red_circle）
+    ========================================== */
+    .ll-char-wall {
+      width: 100%;
+      max-width: 680px;
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 12px !important;
+      background: linear-gradient(160deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 4px solid #F59E0B;
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 10px 22px rgba(217, 119, 6, 0.15);
+    }
+    .ll-char-cell {
+      min-height: 82px !important;
+      border-radius: 20px !important;
+      font-size: 2.15rem !important;
+      font-weight: 900 !important;
+      background: #FFFFFF !important;
+      border: 3px solid #FCD34D !important;
+      color: #78350F !important;
+    }
+    .ll-char-cell.circled {
+      background: #FEF2F2 !important;
+      border: 4px solid #DC2626 !important;
+      color: #B91C1C !important;
+      box-shadow: inset 0 0 0 4px rgba(220, 38, 38, 0.18), 0 6px 14px rgba(220, 38, 38, 0.2) !important;
+    }
+
+    @keyframes ws6Pop {
+      0% { transform: scale(0.82); opacity: 0.45; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes ws6Pulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22); }
+      50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0.42); }
+    }
+
+    @media (max-width: 720px) {
+      .ws6-cabinet { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .ws6-scroll-slots, .ws6-block-pool { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ll-char-wall { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+      .ws6-sent-char { min-width: 48px; height: 58px; font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cnApp"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 0. 訪客試玩模式（?guest=1）：分享給朋友在 iPad 玩，不寫入戰報與貼紙進度
+      // ==========================================
+      const urlParams = new URLSearchParams(window.location.search);
+      const isGuestMode = urlParams.get('guest') === '1';
+
+      if (isGuestMode) {
+        window.LinglingReport = window.LinglingReport || {};
+        window.LinglingReport.save = function () {
+          return Promise.resolve({ skipped: true, guest: true });
+        };
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      // ==========================================
+      // 1. 第 1 頁：🔍 新年賀卡・火眼金睛捉錯別字 (CN-MOR-3, L2)
+      //    先喺句中搵出邊隻字寫錯，再揀正確形近字修補！專攻 年糕、新年、和、春
+      // ==========================================
+      function renderPage1Proofread(container, api) {
+        const CARDS = [
+          {
+            id: 'niangao',
+            targetLabel: '年糕',
+            chars: ['我', '食', '香', '甜', '米', '糕', '！'],
+            wrongIdx: 4,
+            correctChar: '年',
+            choices: ['年', '米', '羊'],
+            img: 'image/cn-t2-u1-niangao.png',
+            speech: '第一張新年賀卡原本想寫：我食香甜年糕！但入面有一隻字寫錯咗，請你用火眼金睛點出錯嗰隻字，再幫佢換返正確嘅字！',
+            hint: '望下「糕」字前面，寫咗「米」字喎，快啲點「米」字換成「年」字！',
+            fullSentence: '我食香甜年糕！'
+          },
+          {
+            id: 'newyear',
+            targetLabel: '新年',
+            chars: ['大', '家', '開', '心', '過', '新', '日', '！'],
+            wrongIdx: 6,
+            correctChar: '年',
+            choices: ['年', '日', '月'],
+            img: 'image/cn-t2-u1-newyear.png',
+            speech: '第二張賀卡原本想寫：大家開心過新年！邊一隻字寫錯咗呀？快啲點佢出嚟修補！',
+            hint: '望下「新」字後面寫錯咗「日」字，點「日」字換返「年」字啦！',
+            fullSentence: '大家開心過新年！'
+          },
+          {
+            id: 'and_lion',
+            targetLabel: '和',
+            chars: ['你', '利', '我', '一', '齊', '睇', '舞', '獅', '！'],
+            wrongIdx: 1,
+            correctChar: '和',
+            choices: ['和', '利', '抱'],
+            img: 'image/cn-t2-u1-liondance.png',
+            speech: '第三張賀卡原本想寫：你和我一齊睇舞獅！小心分辨「和」同「利」，搵出寫錯嗰隻字點佢出嚟！',
+            hint: '「你」同「我」中間寫錯咗「利」字，點「利」字換成右邊有口字嘅「和」字！',
+            fullSentence: '你和我一齊睇舞獅！'
+          },
+          {
+            id: 'faichun',
+            targetLabel: '揮春',
+            chars: ['大', '家', '齊', '齊', '貼', '揮', '日', '！'],
+            wrongIdx: 6,
+            correctChar: '春',
+            choices: ['春', '日', '香'],
+            img: 'image/cn-t2-u1-faichun.png',
+            speech: '最後一張賀卡原本想寫：大家齊齊貼揮春！邊隻字寫錯咗呀？點出嚟換返啱嘅字啦！',
+            hint: '「揮」字後面寫錯咗「日」字，點「日」字換返「春」字拼成揮春！',
+            fullSentence: '大家齊齊貼揮春！'
+          }
+        ];
+
+        let cardIdx = 0;
+        let hadWrongAny = false;
+
+        function renderCard() {
+          container.innerHTML = '';
+          const cur = CARDS[cardIdx];
+          let caught = false;
+          let solved = false;
+          let hadWrongCurrent = false;
+          const stepStartMs = Date.now();
+
+          const banner = '第 1 頁（' + (cardIdx + 1) + '/4）｜火眼金睛捉錯字！先點出句入面寫錯嘅字，再揀正字修補！';
+          api.setAnna(banner, cur.speech);
+          api.speak(cur.speech);
+
+          const toolbar = document.createElement('div');
+          toolbar.className = 'ws6-toolbar';
+          const progBadge = document.createElement('span');
+          progBadge.className = 'ws6-badge';
+          progBadge.textContent = '🔍 修補賀卡：' + (cardIdx + 1) + ' / 4';
+
+          const actions = document.createElement('div');
+          actions.className = 'ws6-tool-actions';
+          const replayBtn = document.createElement('button');
+          replayBtn.type = 'button';
+          replayBtn.className = 'ws6-replay-btn';
+          replayBtn.textContent = '🔊 再聽正確句子';
+          replayBtn.addEventListener('click', function () { api.speak(cur.speech); });
+
+          const tipBtn = document.createElement('button');
+          tipBtn.type = 'button';
+          tipBtn.className = 'ws6-tip-btn';
+          tipBtn.textContent = '💡 小提示錦囊';
+          tipBtn.addEventListener('click', function () {
+            api.setFeedback('💡 錦囊提示：' + cur.hint, 'hint');
+            api.speak(cur.hint);
+          });
+
+          actions.appendChild(replayBtn);
+          actions.appendChild(tipBtn);
+          toolbar.appendChild(progBadge);
+          toolbar.appendChild(actions);
+
+          const board = document.createElement('div');
+          board.className = 'ws6-card-board';
+
+          const header = document.createElement('div');
+          header.className = 'ws6-card-header';
+          header.textContent = '🔍 第 1 步：點一下句入面寫錯咗嘅淘氣字！';
+
+          const artBox = document.createElement('div');
+          artBox.className = 'ws6-art-reveal';
+          artBox.innerHTML = '<span style="font-size:2rem;">🧧</span><span>修好錯字<br>即亮水彩畫</span>';
+
+          const strip = document.createElement('div');
+          strip.className = 'ws6-char-strip';
+          const charButtons = [];
+
+          const repairBox = document.createElement('div');
+          repairBox.className = 'ws6-repair-box';
+          repairBox.innerHTML = '<p class="ws6-repair-title">✨ 捉到錯字喇！第 2 步：揀出正確嘅字幫賀卡修好！</p>';
+          const repairOpts = document.createElement('div');
+          repairOpts.className = 'ws6-repair-opts';
+
+          cur.chars.forEach(function (ch, idx) {
+            const isPunct = ch === '！' || ch === '。' || ch === '，';
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ws6-sent-char' + (isPunct ? ' punct' : '');
+            btn.setAttribute('data-char-idx', String(idx));
+            btn.textContent = ch;
+            if (!isPunct) {
+              btn.addEventListener('click', function () {
+                if (solved || caught) return;
+                if (idx === cur.wrongIdx) {
+                  caught = true;
+                  btn.classList.add('caught');
+                  header.textContent = '🎯 好眼力！而家揀下面正確嘅單字貼上去替換！';
+                  repairBox.classList.add('show');
+                  api.playTapPop();
+                  api.setFeedback('🔍 捉到淘氣錯字喇！快啲喺下面揀返正確嗰隻字！', 'ok');
+                } else {
+                  hadWrongCurrent = true;
+                  hadWrongAny = true;
+                  api.recordError('捉錯字', cur.targetLabel);
+                  btn.classList.add('wrong-shake');
+                  setTimeout(function () { btn.classList.remove('wrong-shake'); }, 400);
+                  api.setFeedback('💡 呢隻字冇寫錯喎，再聽一次正確句子逐隻字睇清楚！', 'hint');
+                }
+              });
+            }
+            charButtons.push(btn);
+            strip.appendChild(btn);
+          });
+
+          shuffle(cur.choices).forEach(function (optChar) {
+            const rb = document.createElement('button');
+            rb.type = 'button';
+            rb.className = 'ws6-repair-btn';
+            rb.setAttribute('data-repair-char', optChar);
+            rb.textContent = optChar;
+            rb.addEventListener('click', function () {
+              if (solved) return;
+              if (optChar === cur.correctChar) {
+                solved = true;
+                const targetBtn = charButtons[cur.wrongIdx];
+                targetBtn.classList.remove('caught');
+                targetBtn.classList.add('repaired');
+                targetBtn.textContent = cur.correctChar;
+                repairBox.classList.remove('show');
+                header.textContent = '🏆 賀卡修好晒：「' + cur.fullSentence + '」';
+                artBox.classList.add('solved');
+                artBox.innerHTML = '<img src="' + cur.img + '" alt="' + cur.targetLabel + '">';
+                api.fireworks();
+                const sec = (Date.now() - stepStartMs) / 1000;
+                api.recordSkill({ dim: 'MOR', skill_id: 'CN-MOR-3', level: 'L2' }, !hadWrongCurrent, sec);
+                api.setFeedback('✨ 修補成功！「' + cur.fullSentence + '」好犀利呀！', 'ok');
+
+                cardIdx++;
+                if (cardIdx < CARDS.length) {
+                  api.speak('好眼力呀！修好咗：' + cur.fullSentence, renderCard);
+                } else {
+                  api.speak('嘩！四張賀卡全部修好晒，而家去紅木年貨櫃辦年貨啦！', function () {
+                    api.next(hadWrongAny);
+                  });
+                }
+              } else {
+                hadWrongCurrent = true;
+                hadWrongAny = true;
+                api.recordError('修補字', cur.targetLabel);
+                rb.classList.add('wrong-shake');
+                setTimeout(function () { rb.classList.remove('wrong-shake'); }, 400);
+                api.setFeedback('💡 呢隻字未啱喎，試吓按「💡 小提示錦囊」再揀過！', 'hint');
+              }
+            });
+            repairOpts.appendChild(rb);
+          });
+
+          repairBox.appendChild(repairOpts);
+          board.appendChild(header);
+          board.appendChild(artBox);
+          board.appendChild(strip);
+          board.appendChild(repairBox);
+          container.appendChild(toolbar);
+          container.appendChild(board);
+        }
+
+        renderCard();
+      }
+
+      // ==========================================
+      // 2. 第 2 頁：🍱 紅木年貨格仔櫃・12 格連拼辦年貨 (CN-CTX-2, L2)
+      //    12 格純字紅木櫃，零劇透聽辦年貨任務，連續點啱第 1 字＋第 2 字收入年貨籃！
+      // ==========================================
+      function renderPage2Cabinet(container, api) {
+        const MISSIONS = [
+          {
+            id: 'niangao',
+            word: '年糕',
+            c1: '年',
+            c2: '糕',
+            img: 'image/cn-t2-u1-niangao.png',
+            speech: '第一樣年貨！媽媽要買金黃色、甜絲絲、煎到香噴噴嘅新年美食，請喺 12 個字櫃入面先點第 1 隻字、再點第 2 隻字拼出嚟！',
+            hint: '係「年糕」呀！先點「年」字，再點有米字旁嘅「糕」字！',
+            praise: '收入年貨籃！買到香甜嘅「年糕」喇！'
+          },
+          {
+            id: 'faichun',
+            word: '揮春',
+            c1: '揮',
+            c2: '春',
+            img: 'image/cn-t2-u1-faichun.png',
+            speech: '第二樣年貨！屋企大廳牆壁想貼紅噹噹寫住祝福語嘅菱形紅紙，請喺字櫃入面連續點出呢兩隻字！',
+            hint: '係「揮春」呀！先點提手旁嘅「揮」字，再點春天嘅「春」字！',
+            praise: '好眼力呀！「揮春」放入年貨籃喇！'
+          },
+          {
+            id: 'liondance',
+            word: '舞獅',
+            c1: '舞',
+            c2: '獅',
+            img: 'image/cn-t2-u1-liondance.png',
+            speech: '第三樣年貨寶物！新年敲鑼打鼓、紅噹噹大頭醒獅跳起嚟，請喺字櫃入面連續點出呢兩隻字！',
+            hint: '係「舞獅」呀！先點跳舞嘅「舞」字，再點反犬旁嘅「獅」字！',
+            praise: '太叻女喇！「舞獅」噹噹響放入年貨籃！'
+          },
+          {
+            id: 'redpacket',
+            word: '利是',
+            c1: '利',
+            c2: '是',
+            img: 'image/cn-t2-u1-redpacket.png',
+            speech: '最後一樣年貨！拜年嗰陣長輩派俾小朋友、紅噹噹裝住祝福嘅封套，請喺字櫃入面連續點出呢兩隻字！',
+            hint: '係「利是」呀！先點「利」字，再點「是」字！',
+            praise: '四樣年貨全部辦齊晒！我哋去展開新年吉祥長卷啦！'
+          }
+        ];
+
+        const CABINET_CHARS = shuffle(['新', '年', '花', '糕', '舞', '獅', '揮', '春', '利', '是', '燈', '籠']);
+
+        let mIdx = 0;
+        let stepPos = 0; // 0 = waiting for c1, 1 = waiting for c2
+        let firstPickedBtn = null;
+        let hadWrongCurrent = false;
+        let hadWrongAny = false;
+        let stepStartMs = Date.now();
+
+        const toolbar = document.createElement('div');
+        toolbar.className = 'ws6-toolbar';
+        const progBadge = document.createElement('span');
+        progBadge.className = 'ws6-badge';
+        progBadge.textContent = '🧺 年貨籃：0 / 4';
+
+        const actions = document.createElement('div');
+        actions.className = 'ws6-tool-actions';
+        const replayBtn = document.createElement('button');
+        replayBtn.type = 'button';
+        replayBtn.className = 'ws6-replay-btn';
+        replayBtn.textContent = '🔊 再聽任務';
+        replayBtn.addEventListener('click', function () {
+          if (MISSIONS[mIdx]) api.speak(MISSIONS[mIdx].speech);
+        });
+        const tipBtn = document.createElement('button');
+        tipBtn.type = 'button';
+        tipBtn.className = 'ws6-tip-btn';
+        tipBtn.textContent = '💡 小提示錦囊';
+        tipBtn.addEventListener('click', function () {
+          if (MISSIONS[mIdx]) {
+            api.setFeedback('💡 錦囊提示：' + MISSIONS[mIdx].hint, 'hint');
+            api.speak(MISSIONS[mIdx].hint);
+          }
+        });
+        actions.appendChild(replayBtn);
+        actions.appendChild(tipBtn);
+        toolbar.appendChild(progBadge);
+        toolbar.appendChild(actions);
+
+        const layout = document.createElement('div');
+        layout.className = 'ws6-shop-layout';
+
+        const basketBar = document.createElement('div');
+        basketBar.className = 'ws6-basket-bar';
+
+        const builderWrap = document.createElement('div');
+        builderWrap.className = 'ws6-builder-wrap';
+        const slot1 = document.createElement('div');
+        slot1.className = 'ws6-build-slot active-step';
+        slot1.textContent = '1';
+        const plus = document.createElement('span');
+        plus.style.cssText = 'font-size:1.4rem;font-weight:900;color:#B45309;';
+        plus.textContent = '＋';
+        const slot2 = document.createElement('div');
+        slot2.className = 'ws6-build-slot';
+        slot2.textContent = '2';
+        builderWrap.appendChild(slot1);
+        builderWrap.appendChild(plus);
+        builderWrap.appendChild(slot2);
+
+        const basketItems = document.createElement('div');
+        basketItems.className = 'ws6-basket-items';
+        const miniSlots = {};
+        MISSIONS.forEach(function (m) {
+          const box = document.createElement('div');
+          box.className = 'ws6-basket-mini';
+          box.textContent = '🧺';
+          miniSlots[m.id] = box;
+          basketItems.appendChild(box);
+        });
+
+        basketBar.appendChild(builderWrap);
+        basketBar.appendChild(basketItems);
+
+        const cabinet = document.createElement('div');
+        cabinet.className = 'ws6-cabinet';
+
+        function resetBuilder() {
+          stepPos = 0;
+          if (firstPickedBtn) { firstPickedBtn.classList.remove('picked-first'); firstPickedBtn = null; }
+          slot1.className = 'ws6-build-slot active-step';
+          slot1.textContent = '1';
+          slot2.className = 'ws6-build-slot';
+          slot2.textContent = '2';
+        }
+
+        function startMission() {
+          if (mIdx >= MISSIONS.length) return;
+          const cur = MISSIONS[mIdx];
+          hadWrongCurrent = false;
+          stepStartMs = Date.now();
+          resetBuilder();
+          const banner = '第 2 頁（' + (mIdx + 1) + '/4）｜聽語音任務，喺 12 格純字紅木櫃入面連續點啱 2 隻字辦年貨！';
+          api.setAnna(banner, cur.speech);
+          api.speak(cur.speech);
+        }
+
+        CABINET_CHARS.forEach(function (ch) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ws6-drawer-cell';
+          btn.setAttribute('data-cab-char', ch);
+          btn.textContent = ch;
+
+          btn.addEventListener('click', function () {
+            const cur = MISSIONS[mIdx];
+            if (!cur) return;
+            if (stepPos === 0) {
+              if (ch === cur.c1) {
+                stepPos = 1;
+                firstPickedBtn = btn;
+                btn.classList.add('picked-first');
+                slot1.className = 'ws6-build-slot locked';
+                slot1.textContent = ch;
+                slot2.className = 'ws6-build-slot active-step';
+                api.playTapPop();
+                api.setFeedback('🌟 搵啱第 1 隻字「' + ch + '」！快啲搵埋第 2 隻字啦！', 'ok');
+              } else {
+                hadWrongCurrent = true;
+                hadWrongAny = true;
+                api.recordError('辦年貨', cur.word);
+                btn.classList.add('wrong-shake');
+                setTimeout(function () { btn.classList.remove('wrong-shake'); }, 400);
+                api.setFeedback('💡 第 1 隻字未啱喎，試吓按「🔊 再聽任務」或「💡 小提示錦囊」！', 'hint');
+              }
+            } else {
+              if (ch === cur.c2) {
+                slot2.className = 'ws6-build-slot locked';
+                slot2.textContent = ch;
+                if (firstPickedBtn) {
+                  firstPickedBtn.classList.remove('picked-first');
+                  firstPickedBtn.classList.add('used-done');
+                }
+                btn.classList.add('used-done');
+                miniSlots[cur.id].classList.add('got');
+                miniSlots[cur.id].innerHTML = '<img src="' + cur.img + '" alt="' + cur.word + '">';
+                api.fireworks();
+                const sec = (Date.now() - stepStartMs) / 1000;
+                api.recordSkill({ dim: 'CTX', skill_id: 'CN-CTX-2', level: 'L2' }, !hadWrongCurrent, sec);
+                mIdx++;
+                progBadge.textContent = '🧺 年貨籃：' + mIdx + ' / 4';
+                api.setFeedback('🎉 拼啱「' + cur.word + '」！放入年貨籃喇！', 'ok');
+
+                if (mIdx < MISSIONS.length) {
+                  api.speak(cur.praise, startMission);
+                } else {
+                  api.speak(cur.praise, function () {
+                    api.next(hadWrongAny);
+                  });
+                }
+              } else {
+                hadWrongCurrent = true;
+                hadWrongAny = true;
+                api.recordError('辦年貨', cur.word);
+                btn.classList.add('wrong-shake');
+                setTimeout(function () { btn.classList.remove('wrong-shake'); }, 400);
+                api.setFeedback('💡 第 2 隻字未啱喎，諗下「' + cur.c1 + '」字後面應該配邊隻字！', 'hint');
+              }
+            }
+          });
+          cabinet.appendChild(btn);
+        });
+
+        layout.appendChild(basketBar);
+        layout.appendChild(cabinet);
+        container.appendChild(toolbar);
+        container.appendChild(layout);
+        startMission();
+      }
+
+      // ==========================================
+      // 3. 第 3 頁：📜 新年吉祥長卷・4 塊詞語積木捲軸 (CN-SEN-2, L2)
+      //    整句打散成 4 塊純字積木，零劇透排句，排好展開水彩長卷！
+      // ==========================================
+      function renderPage3Scroll(container, api) {
+        const SCROLLS = [
+          {
+            id: 's1',
+            blocks: ['你', '和', '我', '食年糕。'],
+            imgs: ['image/cn-t2-u1-niangao.png'],
+            speech: '第一幅新年長卷！請留心聽完再排次序：你和我食年糕。請按順序點下面四塊詞語積木排好長卷！',
+            hint: '先排「你」，再排「和」，再排「我」，最後排「食年糕。」！',
+            fullSentence: '你和我食年糕。'
+          },
+          {
+            id: 's2',
+            blocks: ['大家', '貼揮春', '過', '新年！'],
+            imgs: ['image/cn-t2-u1-faichun.png', 'image/cn-t2-u1-newyear.png'],
+            speech: '第二幅長卷！請聽清楚：大家貼揮春過新年！請按順序點四塊詞語積木排好！',
+            hint: '由「大家」開始，再排「貼揮春」，然後「過」，最後「新年！」！',
+            fullSentence: '大家貼揮春過新年！'
+          },
+          {
+            id: 's3',
+            blocks: ['爸爸', '買年花', '掛', '燈籠。'],
+            imgs: ['image/cn-t2-u1-flowers.png', 'image/cn-t2-u1-lantern.png'],
+            speech: '第三幅長卷！請聽清楚：爸爸買年花掛燈籠。請按順序點四塊詞語積木排好！',
+            hint: '先排「爸爸」，再排「買年花」，再排「掛」，最後「燈籠。」！',
+            fullSentence: '爸爸買年花掛燈籠。'
+          },
+          {
+            id: 's4',
+            blocks: ['我收', '利是', '開心', '睇舞獅！'],
+            imgs: ['image/cn-t2-u1-redpacket.png', 'image/cn-t2-u1-liondance.png'],
+            speech: '最後一幅壓軸長卷！請聽清楚：我收利是開心睇舞獅！請按順序點四塊積木排好！',
+            hint: '先排「我收」，跟住「利是」，再排「開心」，最後「睇舞獅！」！',
+            fullSentence: '我收利是開心睇舞獅！'
+          }
+        ];
+
+        let sIdx = 0;
+        let hadWrongAny = false;
+
+        function renderOneScroll() {
+          container.innerHTML = '';
+          const cur = SCROLLS[sIdx];
+          let nextPos = 0;
+          let hadWrongCurrent = false;
+          const stepStartMs = Date.now();
+
+          const banner = '第 3 頁（' + (sIdx + 1) + '/4）｜聽語音按順序點選 4 塊純字積木，展開新年吉祥長卷！';
+          api.setAnna(banner, cur.speech);
+          api.speak(cur.speech);
+
+          const toolbar = document.createElement('div');
+          toolbar.className = 'ws6-toolbar';
+          const progBadge = document.createElement('span');
+          progBadge.className = 'ws6-badge';
+          progBadge.textContent = '📜 吉祥長卷：' + (sIdx + 1) + ' / 4';
+
+          const actions = document.createElement('div');
+          actions.className = 'ws6-tool-actions';
+          const replayBtn = document.createElement('button');
+          replayBtn.type = 'button';
+          replayBtn.className = 'ws6-replay-btn';
+          replayBtn.textContent = '🔊 再聽句子';
+          replayBtn.addEventListener('click', function () { api.speak(cur.speech); });
+
+          const tipBtn = document.createElement('button');
+          tipBtn.type = 'button';
+          tipBtn.className = 'ws6-tip-btn';
+          tipBtn.textContent = '💡 小提示錦囊';
+          tipBtn.addEventListener('click', function () {
+            api.setFeedback('💡 錦囊提示：' + cur.hint, 'hint');
+            api.speak(cur.hint);
+          });
+          actions.appendChild(replayBtn);
+          actions.appendChild(tipBtn);
+          toolbar.appendChild(progBadge);
+          toolbar.appendChild(actions);
+
+          const scrollWrap = document.createElement('div');
+          scrollWrap.className = 'ws6-scroll-wrap';
+
+          const artArea = document.createElement('div');
+          artArea.className = 'ws6-scroll-art';
+          artArea.innerHTML = '<span style="font-size:1.05rem;font-weight:900;color:#B45309;">📜 排好 4 塊詞語積木，即刻展開水彩新年長卷！</span>';
+
+          const slotsRow = document.createElement('div');
+          slotsRow.className = 'ws6-scroll-slots';
+          const slotEls = [];
+          for (let i = 0; i < cur.blocks.length; i++) {
+            const sl = document.createElement('div');
+            sl.className = 'ws6-seq-slot' + (i === 0 ? ' active-next' : '');
+            sl.textContent = '第 ' + (i + 1) + ' 塊';
+            slotEls.push(sl);
+            slotsRow.appendChild(sl);
+          }
+
+          let poolOrder = shuffle(cur.blocks);
+          if (poolOrder.every(function (w, i) { return w === cur.blocks[i]; })) {
+            poolOrder = [poolOrder[1], poolOrder[2], poolOrder[3], poolOrder[0]];
+          }
+
+          const poolRow = document.createElement('div');
+          poolRow.className = 'ws6-block-pool';
+          poolOrder.forEach(function (blk) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'ws6-seq-block';
+            btn.setAttribute('data-seq-word', blk);
+            btn.textContent = blk;
+
+            btn.addEventListener('click', function () {
+              if (btn.classList.contains('used') || nextPos >= cur.blocks.length) return;
+              if (blk === cur.blocks[nextPos]) {
+                btn.classList.add('used');
+                slotEls[nextPos].classList.remove('active-next');
+                slotEls[nextPos].classList.add('filled');
+                slotEls[nextPos].textContent = blk;
+                nextPos++;
+                api.playTapPop();
+
+                if (nextPos < cur.blocks.length) {
+                  slotEls[nextPos].classList.add('active-next');
+                  api.setFeedback('🌟 排啱咗第 ' + nextPos + ' 塊！繼續排下一塊！', 'ok');
+                } else {
+                  artArea.classList.add('unfurled');
+                  artArea.innerHTML = '';
+                  cur.imgs.forEach(function (src) {
+                    const im = document.createElement('img');
+                    im.src = src;
+                    im.alt = '新年長卷';
+                    artArea.appendChild(im);
+                  });
+                  api.fireworks();
+                  const sec = (Date.now() - stepStartMs) / 1000;
+                  api.recordSkill({ dim: 'SEN', skill_id: 'CN-SEN-2', level: 'L2' }, !hadWrongCurrent, sec);
+                  api.setFeedback('📜 長卷展開！「' + cur.fullSentence + '」好犀利呀！', 'ok');
+
+                  sIdx++;
+                  if (sIdx < SCROLLS.length) {
+                    api.speak('排得好靚呀！' + cur.fullSentence, renderOneScroll);
+                  } else {
+                    api.speak('嘩！四幅新年吉祥長卷全部展開晒，去最後一頁蓋 12 格全單元靜音紅印章啦！', function () {
+                      api.next(hadWrongAny);
+                    });
+                  }
+                }
+              } else {
+                hadWrongCurrent = true;
+                hadWrongAny = true;
+                api.recordError('長卷', cur.fullSentence);
+                btn.classList.add('wrong-shake');
+                setTimeout(function () { btn.classList.remove('wrong-shake'); }, 400);
+                api.setFeedback('💡 呢一塊唔係排第 ' + (nextPos + 1) + ' 位喎，按「🔊 再聽句子」試多次！', 'hint');
+              }
+            });
+            poolRow.appendChild(btn);
+          });
+
+          scrollWrap.appendChild(artArea);
+          scrollWrap.appendChild(slotsRow);
+          scrollWrap.appendChild(poolRow);
+          container.appendChild(toolbar);
+          container.appendChild(scrollWrap);
+        }
+
+        renderOneScroll();
+      }
+
+      // ==========================================
+      // 4. 初始化中文互動引擎 (cn-engine.js?v=2)
+      // ==========================================
+      window.LinglingCnEngine.init({
+        subject: '中文AI課堂',
+        lesson: '[工作紙] 下學期單元 1 WS6：喜氣洋洋過新年（終極年宵大挑戰）',
+        title: '🧨 喜氣洋洋過新年 · 終極工作紙 6',
+        subtitle: isGuestMode
+          ? '👥 朋友試玩模式｜終極年宵大挑戰：賀卡捉錯別字、12 格純字紅木櫃辦年貨、4 塊積木排新年長卷同 12 格靜音福字紅印章！'
+          : '終極年宵高階立體工作紙！用火眼金睛捉錯字、喺 12 格純字紅木櫃連拼辦年貨、排 4 塊積木新年長卷同 12 格靜音福字牆！',
+        heroEmoji: '🧨',
+        startBtnText: '🧨 開始終極年宵工作紙 6！',
+        backUrl: 'cn-t2-u1.html?v=5',
+        term: 'K2-T2',
+        rate: 0.76,
+        enableShuffle: false,
+        allLearnedWords: ['揮', '春', '利', '是', '燈', '籠', '年', '糕', '舞', '獅', '和', '新', '花'],
+        finishSpeech: '嘩！恭喜玲玲完成晒終極年宵工作紙 6！捉錯字、辦年貨、排長卷同 12 格靜音牆都咁犀利，你係新年認字大將軍呀！',
+        stages: [
+          { type: 'custom', dotLabel: '🔍 捉錯字', render: renderPage1Proofread },
+          { type: 'custom', dotLabel: '🍱 辦年貨', render: renderPage2Cabinet },
+          { type: 'custom', dotLabel: '📜 排長卷', render: renderPage3Scroll },
+          {
+            type: 'red_circle',
+            dotLabel: '🎐 12格印章',
+            dim: 'REC',
+            skill_id: 'CN-REC-3',
+            level: 'L2',
+            introZh: '壓軸 12 格全單元靜音福字牆！呢頁無圖亦唔會讀字，睇下整個新年單元呢 12 隻字你認得邊幾隻，自己大聲讀出嚟再點佢「啪」蓋個紅印章！',
+            nextLabel: '蓋好 12 格紅印章，終極通關！🏆',
+            chars: ['揮', '春', '利', '是', '燈', '籠', '年', '糕', '舞', '獅', '和', '新']
+          }
+        ]
+      });
+
+      function customizeWorksheetChrome() {
+        const avatar = document.querySelector('.ll-anna-avatar');
+        if (avatar) avatar.textContent = '🧨';
+        const resTitle = document.querySelector('#llResultCard h2');
+        if (resTitle) resTitle.textContent = '🏆 超級厲害！WS6 終極年宵工作紙大通關！';
+        const resBack = document.getElementById('llResultBackBtn');
+        if (resBack) resBack.textContent = '🏮 返回新年單元頁';
+        if (isGuestMode) {
+          const topRow = document.querySelector('.ll-top-row');
+          if (topRow) {
+            const pill = document.createElement('span');
+            pill.className = 'ws-guest-pill';
+            pill.textContent = '👥 朋友試玩模式';
+            topRow.appendChild(pill);
+          }
+          const badge = document.querySelector('.ll-cloud-badge');
+          if (badge) badge.textContent = '👥 朋友試玩模式（今次唔會記錄落戰報表）';
+          const copyBtn = document.getElementById('llCopyBtn');
+          if (copyBtn) copyBtn.style.display = 'none';
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', customizeWorksheetChrome);
+      } else {
+        customizeWorksheetChrome();
+      }
+    })();
+  </script>
+</body>
+</html>
